@@ -1873,6 +1873,49 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .eng-u-note{ font-size:11px; color:var(--ink2); text-align:center; line-height:1.35; word-break:keep-all; }
 .eng-streak-chip{ flex:none; display:inline-flex; align-items:center; font-family:var(--f-title); font-size:11.5px; color:#7A530E; background:#FFF3C9; border:1.5px solid #E9C46B; border-radius:999px; padding:1px 8px; white-space:nowrap; line-height:1.5; }
 .eng-streak-chip.top{ color:#8E2648; background:#FFE1EA; border-color:#F19AB8; }
+/* ===== R11: 💬 상황 대화 고르기 ===== */
+.mg-conv{ --mbg:#F1EDFF; --mbc:#B9A6F0; }
+.mg-conv-art{ font-size:32px; }
+.conv-sit{ align-self:flex-start; display:inline-flex; align-items:center; gap:4px; font-family:var(--f-title); font-size:12.5px; color:#7A4A0E; background:#FFF6D8; border:1.5px solid #F2C77E; border-radius:999px; padding:2px 10px; line-height:1.4; }
+.conv-row{ display:flex; align-items:flex-end; gap:6px; min-width:0; }
+.conv-row.me{ justify-content:flex-end; }
+.conv-av{ flex:none; width:38px; height:38px; border-radius:50%; background:#FFF1F6; border:2px solid #F4B9CD; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; }
+.conv-av svg{ width:34px; height:34px; display:block; }
+.conv-bubble{ position:relative; max-width:calc(100% - 52px); min-width:0; padding:8px 12px; border-radius:18px 18px 18px 6px; background:#FFF7FB; border:2px solid #F2B5C9; box-shadow:0 3px 0 #F8DCE6; text-align:left; }
+.conv-bubble .cb-en{ display:block; font-family:var(--f-title); font-weight:400; font-size:17px; line-height:1.32; color:#5A1F3A; word-break:break-word; }
+.conv-row.me .conv-bubble{ border-radius:18px 18px 6px 18px; border-color:#8FD3A6; background:#EFFBF3; box-shadow:0 3px 0 #BFE8D1; }
+.conv-row.me .conv-bubble.bad{ border-color:#D9C4CC; background:#F3E9ED; box-shadow:0 3px 0 #E4D6DC; }
+.conv-row.me .conv-bubble.bad .cb-en{ color:#8A7682; }
+.conv-bubble.correct{ border-color:#3E9E6E; background:#E4F8EC; box-shadow:0 3px 0 #8FD3A6; }
+.conv-tools{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+.conv-listen{ flex:none; min-height:44px; padding:0 12px; border-radius:999px; border:2px solid #9CC3EE; background:#EAF4FF; box-shadow:0 3px 0 #9CC3EE; font-family:var(--f-title); font-size:13.5px; color:#234E82; white-space:nowrap; }
+.conv-listen:active{ transform:translateY(2px); box-shadow:none; }
+.conv-hintbtn{ flex:none; min-height:44px; padding:0 12px; border-radius:999px; border:2px solid #E9C46B; background:#FFF6D8; box-shadow:0 3px 0 #E9C46B; font-family:var(--f-title); font-size:13.5px; color:#7A4A0E; white-space:nowrap; }
+.conv-hintbtn:active{ transform:translateY(2px); box-shadow:none; }
+.conv-hint{ font-size:12.5px; color:#7A4A0E; background:#FFFBF0; border:1.5px dashed #F2C77E; border-radius:14px; padding:6px 10px; line-height:1.4; word-break:keep-all; }
+.conv-opts{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.conv-opt{ width:100%; min-height:56px; padding:7px 8px; border-radius:16px; border:2.5px solid #F2A9C3; background:#FFF4F8; box-shadow:0 3px 0 #F2B5C9; font-family:var(--f-title); font-size:14.5px; color:#3F1A2C; line-height:1.25; text-align:left; word-break:break-word; transition:transform .08s, box-shadow .08s; }
+.conv-opt:active{ transform:translateY(2px); box-shadow:0 1px 0 #F2B5C9; }
+.conv-opt.locked{ pointer-events:none; }
+.conv-opt.ans{ border-color:#3E9E6E; background:#E4F8EC; box-shadow:0 3px 0 #8FD3A6; color:#145236; }
+.conv-opt.wrong{ border-color:#E0A0B4; background:#F3E9ED; color:#8A7682; box-shadow:0 3px 0 #D9C4CC; }
+.conv-opt-num{ display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; margin-right:4px; border-radius:50%; background:#fff; border:1.5px solid #F2B5C9; font-size:11px; line-height:1; color:#A02E63; vertical-align:1px; }
+.conv-feed{ min-height:54px; display:flex; flex-direction:column; align-items:center; gap:4px; justify-content:center; }
+.conv-feed .conv-row{ width:100%; }
+.conv-ok{ font-family:var(--f-title); font-size:19px; color:#1F8A52; animation:engPop .35s cubic-bezier(.2,1.6,.4,1); }
+.conv-no{ font-family:var(--f-title); font-size:15px; color:#B04A6E; text-align:center; line-height:1.3; }
+.conv-meaning{ font-size:12.5px; color:var(--ink2); line-height:1.4; text-align:center; word-break:keep-all; }
+.conv-meaning b{ color:#7A3E58; }
+.conv-hintw{ font-size:12px; color:var(--ink2); text-align:center; }
+.conv-card.answered .conv-tools, .conv-card.answered .conv-hint{ display:none; }
+.conv-feed .conv-bubble{ padding:6px 10px; }
+.conv-feed .conv-bubble .cb-en{ font-size:15px; }
+@media (max-width:380px){
+  .mg-bar .mg-title{ font-size:16.5px; }
+  .mg-bar .eng-today-chip{ font-size:10.5px; padding:2px 6px; }
+  #mgConv .mg-title{ font-size:14px; }
+}
+#mgConv .mg-title{ font-size:15.5px; }
 /* R10: 좁은 화면(≤380)에서는 미니게임 상단 바 글자를 살짝 줄여 제목·칩이 넘치지 않게 */
 @media (max-width:380px){
   .mg-title{ font-size:17.5px; }
@@ -2026,8 +2069,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
         </div>
         <div class="mg-exp" aria-label="지금 EXP">
           <span class="exp-tag">EXP</span>
-          <div class="exp-bar" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mgExpBarWrap"><i id="mgExpBar" style="width:0%"></i></div>
-          <b class="exp-num" id="mgExpNum">0 / 100</b>
+          <div class="exp-bar" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="mgExpBarWrap"><i id="mgExpBar" style="width:0%"></i></div>
+          <b class="exp-num" id="mgExpNum">0 / 0</b>
         </div>
         <button type="button" class="mg-card mg-star" id="mgGoStar" aria-label="🎹 별모으기 피아노 놀러 가기">
           <span class="mg-art" id="mgStarArt" aria-hidden="true"></span>
@@ -2069,12 +2112,22 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
+        <button type="button" class="mg-card mg-conv" id="mgGoConv" aria-label="💬 상황 대화 고르기 놀러 가기 · 무한 플레이">
+          <span class="mg-art mg-conv-art" aria-hidden="true">💬</span>
+          <span class="mg-tx">
+            <b class="mg-name">💬 상황 대화 고르기</b>
+            <span class="mg-desc">친구 말풍선에 알맞은 영어 대답 고르기! 총 255대화 · 1세트 20문제 · 잘 풀면 자동으로 단계 UP!</span>
+            <span class="mg-rewards"><em class="mg-badge star">⭐ 정답 +2 · 완주 +30 (만점 70)</em><em class="mg-badge exp">✨ EXP +40~80</em><em class="mg-badge free">♾ 무한 플레이</em></span>
+            <span class="mg-meta"><span class="mg-today" id="hubConvToday">오늘 맞힌 대화 0개</span><span class="mg-today alt">하루 제한 없음 ♾</span></span>
+          </span>
+          <span class="mg-go" aria-hidden="true">›</span>
+        </button>
         <button type="button" class="mg-done-guide" id="mgDoneGuide" hidden>
           <span class="mdg-ic" aria-hidden="true">🔤</span>
-          <span class="mdg-tx"><b>오늘 3번 다 놀았어요!</b><small>대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</small></span>
+          <span class="mdg-tx"><b>오늘 3번 다 놀았어요!</b><small>대신 영어단어·상황 대화 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤💬</small></span>
           <span class="mdg-go" aria-hidden="true">›</span>
         </button>
-        <p class="mg-note">✨ EXP <b>100</b>을 모으면 자동 <b>레벨 업!</b> · <b>🎮 미니게임 미션</b> 4개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈</b>는 <b>하루 제한 없이 무한!</b> ♾ (총 1,500단어 · 30문제)</p>
+        <p class="mg-note">✨ EXP를 모으면 자동 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500 EXP) · <b>🎮 미니게임 미션</b> 4개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기</b>는 <b>하루 제한 없이 무한!</b> ♾ (1,500단어 · 255대화)</p>
         <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
       </div>
       <div class="mg-star-view" id="mgStar" hidden>
@@ -2134,6 +2187,19 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
         <div class="mg-eng-body" id="engBody"></div>
         <p class="game-tips">🔤 정답 <b>⭐+2</b> · 30문제 완주 <b>⭐+40</b> (만점 ⭐100!) · 잘 풀면 <b>단계 자동 UP</b> (EXP도 UP!)<br><b>하루 제한 없이 무한</b> ♾ · 🔊 자동 발음은 위 토글로 켜고 끌 수 있어요</p>
       </div>
+      <div class="mg-star-view" id="mgConv" hidden>
+        <div class="mg-bar">
+          <button type="button" class="room-back mg-back" id="convBack" aria-label="미니게임으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>미니게임</span></button>
+          <h2 class="mg-title">💬 상황 대화 고르기</h2>
+          <span class="eng-today-chip" id="convTodayChip">오늘 맞힌 대화 0개</span>
+        </div>
+        <div class="eng-autobar" id="convAutoBar">
+          <span class="eng-auto-hint" id="convAutoHint">상대방 말이 나오면 저절로 읽어 줘요</span>
+          <button type="button" class="eng-auto-btn on" id="convAutoBtn" role="switch" aria-checked="true" aria-label="자동 발음 끄기 (지금 ON)"><span class="eab-ic" aria-hidden="true">🔊</span><span class="eab-tx">자동 발음 <b id="convAutoVal">ON</b></span></button>
+        </div>
+        <div class="mg-eng-body" id="convBody"></div>
+        <p class="game-tips">💬 상대방 말을 듣고 <b>알맞은 영어 대답</b>을 골라요! 정답 <b>⭐+2</b> · 20문제 완주 <b>⭐+30</b> (만점 ⭐70!) · 잘 풀면 <b>단계 자동 UP</b> (EXP도 UP!)<br><b>하루 제한 없이 무한</b> ♾ · 🔊 자동 발음은 위 토글로 켜고 끌 수 있어요</p>
+      </div>
     </section>
 
     <!-- TAB 4 : 뽑기 & 도감 -->
@@ -2176,8 +2242,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <ul class="w-how-list">
         <li><i>1</i><span>우리 집을 구경하고 <b>셋 중에 친구를 골라요</b></span></li>
         <li><i>2</i><span><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>로 돌봐 줘! 하루 다 챙기면 <b>다음 날 레벨 +1</b></span></li>
-        <li><i>3</i><span><b>📋 일일미션</b> — <b>🏠 돌보기 미션</b>(우리 집 5곳 완료 → <b>레벨 +1</b>)과 <b>🎮 미니게임 미션</b>(4개 완료 → <b>⭐+30 · ✨+50</b>)이 매일 새로 시작돼요!</span></li>
-        <li><i>4</i><span><b>🎮 미니게임</b> — <b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>로 <b>⭐ 별 + ✨ EXP</b>! 셋 다 <b>하루 3번</b>이고, 다 놀면 내일 다시 열려요. <b>🔤 영어단어 퀴즈</b>는 <b>무한!</b> EXP 100이 차면 <b>레벨 업!</b></span></li>
+        <li><i>3</i><span><b>📋 일일미션</b> — <b>🏠 돌보기 미션</b>(우리 집 5곳 완료 → 한 곳당 <b>✨ EXP +60</b> · 하루 최대 +300)과 <b>🎮 미니게임 미션</b>(4개 완료 → <b>⭐+30 · ✨+50</b>)이 매일 새로 시작돼요!</span></li>
+        <li><i>4</i><span><b>🎮 미니게임</b> — <b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>로 <b>⭐ 별 + ✨ EXP</b>! 셋 다 <b>하루 3번</b>이고, 다 놀면 내일 다시 열려요. <b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기</b>는 <b>무한!</b> ✨ EXP가 차면 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500)</span></li>
         <li><i>5</i><span>모은 별로 <b>뽑기·꾸미기</b>! <b>Lv.5·12·20</b>이 되면 쪼꼬미가 <b>✨🐣→✨반짝→👼구름 요정→👑전설 구름</b>으로 <b>진화</b>해요! 낮은 확률로 <b>👑 전설 의상</b>도 나와요! (자세한 건 <b>📖 설명서</b>)</span></li>
       </ul>
     </div>
@@ -2461,7 +2527,7 @@ const ROOM_EMOJI = { living:'🛋️', kitchen:'🍽️', bath:'🛁', play:'�
 const MAP_ROOMS = ['living','kitchen','bath','play','bed','yard'];
 /* =====================================================================
    R9: 일일미션 2탭 — 🏠 돌보기 미션 · 🎮 미니게임 미션 (매일 자정에 새로 시작!)
-   - 돌보기: 거실·부엌·욕실·놀이터·침실 5곳을 오늘 하나씩 완료 → 5곳 모두 완료 시 레벨 +1 (하루 1번)
+   - 돌보기: 거실·부엌·욕실·놀이터·침실 5곳을 오늘 하나씩 완료 → 한 곳당 ✨ EXP +60 (하루 5곳 = +300, R11)
    - 미니게임: 별모으기 3판 · 구름 런 3판 · 폭탄 피하기 3판 · 영어단어 10개 → 4개 모두 완료 시 ⭐+30 · ✨+50
    - 날짜별 키라 자정이 지나면 자연히 새로 시작돼요. 기존 mm.tw.* 등 저장값은 지우지 않고 그대로 보존!
    ===================================================================== */
@@ -2474,6 +2540,7 @@ const MG_MISSION_ITEMS = [
   { key:'eng',  emoji:'🔤', name:'영어단어 퀴즈',   goal:10, sub:'오늘 맞힌 단어 10개' },
 ];
 const MG_BONUS_STARS = 30, MG_BONUS_EXP = 50;
+const CARE_MISS_EXP = 60;   /* R11: 돌보기 미션 한 곳 완료당 ✨ EXP +60 (하루 5곳 = +300) */
 let missionTab = 'care';   /* 'care' | 'mini' */
 function careMissKey(day, room){ return 'mm.dailyCareMission.' + day + '.' + room; }
 function careMissDone(room){ return getKey(careMissKey(todayKey(), room), '') === '1'; }
@@ -3048,11 +3115,30 @@ function towerCapUse(n){ const take = Math.min(n, towerCapLeft()); if(take > 0) 
 function jumpUsedToday(){ return Math.max(0, intVal(getKey('mm.dailyJump.' + todayKey(), '0'), 0)); }
 function jumpCapLeft(){ return Math.max(0, JUMP_DAILY_CAP - jumpUsedToday()); }
 function jumpCapUse(n){ const take = Math.min(n, jumpCapLeft()); if(take > 0) saveKey('mm.dailyJump.' + todayKey(), String(jumpUsedToday() + take)); return take; }
-/* ✨ EXP — 100 EXP마다 자동 레벨 업 (초과분은 다음 레벨로 이월). 저장 키: mm.exp.<친구>, mm.explv.<친구> (없으면 0 — 기존 저장값은 그대로) */
-const EXP_PER_LV = 100, STAR_DAILY_EXP = 40, STAR_EXP_BASE = 10, JUMP_STARS = 20, JUMP_EXP = 60, JUMP_DAILY_N = 3, PLAY_DAILY_N = 3;
-function expOf(f){ return clamp(intVal(getKey('mm.exp.' + f, '0'), 0), 0, EXP_PER_LV - 1); }
+/* ✨ EXP (R11 계단식 레벨 곡선) — Lv.0~4: 100 · Lv.5~11: 200 · Lv.12~19: 350 · Lv.20+: 500 EXP마다 자동 레벨 업
+   (초과분은 다음 레벨의 expNeededForLevel(newLv) 기준으로 차감·이월). 저장 키: mm.exp.<친구>, mm.explv.<친구> (없으면 0 — 기존 저장값은 그대로) */
+const EXP_STEP_4 = 100, EXP_STEP_11 = 200, EXP_STEP_19 = 350, EXP_STEP_MAX = 500;
+function expNeededForLevel(lv){
+  lv = Math.max(0, Math.floor(Number(lv) || 0));
+  if(lv <= 4) return EXP_STEP_4;
+  if(lv <= 11) return EXP_STEP_11;
+  if(lv <= 19) return EXP_STEP_19;
+  return EXP_STEP_MAX;
+}
+const STAR_DAILY_EXP = 40, STAR_EXP_BASE = 10, JUMP_STARS = 20, JUMP_EXP = 60, JUMP_DAILY_N = 3, PLAY_DAILY_N = 3;
+function expOf(f){ return clamp(intVal(getKey('mm.exp.' + f, '0'), 0), 0, expNeededForLevel(friendLv(f)) - 1); }
 function expLvOf(f){ return Math.max(0, intVal(getKey('mm.explv.' + f, '0'), 0)); }
-function expPct(f){ return Math.round(expOf(f) / EXP_PER_LV * 100); }
+function expPct(f){ return Math.round(expOf(f) / expNeededForLevel(friendLv(f)) * 100); }
+/* R11: 예전 저장값이 새 기준보다 크면 자동 정산(레벨로 올려 넘치지 않게) — 이미 쌓은 레벨·EXP는 절대 줄이지 않아요 */
+function expSettle(f){
+  const raw = Math.max(0, intVal(getKey('mm.exp.' + f, '0'), 0));
+  let exp = raw, lv = friendLv(f), gained = 0, need = expNeededForLevel(lv);
+  while(exp >= need){ exp -= need; gained++; lv++; need = expNeededForLevel(lv); }
+  if(exp !== raw) saveKey('mm.exp.' + f, String(exp));
+  if(gained > 0) saveKey('mm.explv.' + f, String(expLvOf(f) + gained));
+  return gained;
+}
+function expSettleAll(){ let n = 0; for(const f of Object.keys(FRIENDS)) n += expSettle(f); return n; }
 function starExpUsedToday(){ return clamp(intVal(getKey('mm.dailyStarExp.' + todayKey(), '0'), 0), 0, STAR_DAILY_EXP); }
 function starExpLeft(){ return Math.max(0, STAR_DAILY_EXP - starExpUsedToday()); }
 /* R7: 별모으기(피아노)·구름 런·폭탄 피하기 — 하루 3회 보상 한정 (mm.dailyGameN.<종류>.<날짜>) */
@@ -3077,12 +3163,12 @@ function playUse(kind){
 function playTodayLabel(kind){ const n = playUsedToday(kind); return n >= PLAY_DAILY_N ? ('오늘 완료 ' + n + '/' + PLAY_DAILY_N + ' ✓') : ('오늘 ' + n + '/' + PLAY_DAILY_N); }
 function jumpRewardsToday(){ return clamp(playUsedToday('jump'), 0, JUMP_DAILY_N); }
 function jumpRewardsLeft(){ return Math.max(0, JUMP_DAILY_N - jumpRewardsToday()); }
-/* EXP를 주고, 100이 차면 자동 레벨 업(여러 번 가능) + 해금·새 친구·마일스톤까지 한 번에 처리 */
+/* EXP를 주고, 지금 레벨의 expNeededForLevel(lv)이 차면 자동 레벨 업(여러 번 가능) + 해금·새 친구·마일스톤까지 한 번에 처리 */
 function expReward(f, n){
   n = Math.max(0, Math.round(n));
   const prevLv = friendLv(f);
-  let exp = expOf(f) + n, gained = 0;
-  while(exp >= EXP_PER_LV){ exp -= EXP_PER_LV; gained++; }
+  let lv = prevLv, exp = expOf(f) + n, gained = 0, need = expNeededForLevel(lv);
+  while(exp >= need){ exp -= need; gained++; lv++; need = expNeededForLevel(lv); }
   if(n > 0) saveKey('mm.exp.' + f, String(exp));
   if(gained > 0) saveKey('mm.explv.' + f, String(expLvOf(f) + gained));
   const newLv = friendLv(f);
@@ -3094,8 +3180,10 @@ function expReward(f, n){
     evo = evoScan(f);
     if(evo){ const ep = evoPopObj(f, evo.n); showLevelPop(ep.title, ep.lines, ep.ids, ep.friend, ep.go, ep.evo); }
   }
-  return { got:n, levels:gained, expNow:exp, need:EXP_PER_LV, prevLv:prevLv, newLv:newLv, unlocked:unlocked, newFr:newFr, ms:ms, evo:evo };
+  return { got:n, levels:gained, expNow:exp, need:expNeededForLevel(newLv), prevLv:prevLv, newLv:newLv, unlocked:unlocked, newFr:newFr, ms:ms, evo:evo };
 }
+/* R11: addExp(amount) — 레벨업마다 다음 레벨의 expNeededForLevel(newLv) 기준으로 차감·이월 (다중 레벨업 while 루프) */
+function addExp(f, n){ return expReward(f, n); }
 function towerCapMsg(){ return '📋 오늘 일일미션 레벨은 5까지 다 채웠어요! 내일 또 오르자! (미니게임·밥 주기·씻기기, 꾸미기·뽑기는 계속 할 수 있어 ♪)'; }
 function jumpCapMsg(){ return '🏃‍♀️ 오늘 구름 런 보상(하루 3번)은 다 받았어요! 내일 다시 열려요 ♪'; }
 function towerHeld(f, tw){ return getKey(twKey(f, tw, 'held'), '') === '1'; }
@@ -4512,7 +4600,7 @@ function praiseText(f){
   if(s.happy < 30) return N + '가 심심해 보여! 같이 놀아 주자!';
   const lv = friendLv(f);
   if(careMissAllDone() && careClaimDone()) return '오늘 일일미션을 완료했어! ' + N + '는 최고야 ♥';
-  return '돌보기 미션을 완료하면 Lv.' + (lv + 1) + ' 레벨 업! ★';
+  return '돌보기 미션을 완료하면 ✨ EXP +' + CARE_MISS_EXP + '! ★';
 }
 /* ---------- 3탄: 지금 할 일 / 다음 목표 미니 가이드 칩 (누르면 1탭 이동) ---------- */
 function careTodo(){
@@ -4529,7 +4617,7 @@ function renderGuide(){
   const mDone = missionDoneToday(), mAll = mDone >= CARE_MISSION_ROOMS.length;
   const c1 = td.next
     ? '<button type="button" class="gchip g-care" data-guide="care" data-room="' + td.next.room + '" aria-label="' + td.next.label + ' 하러 가기"><span class="g-ic">' + td.next.emoji + '</span><b>' + td.next.label + '</b><em>돌보기 ' + td.doneN + '/' + td.total + '</em></button>'
-    : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>오늘 +1레벨</em></button>';
+    : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>오늘 EXP +300</em></button>';
   const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (🏠 돌보기 ' + mDone + '/5 · 🎮 미니게임 ' + mgMissDoneCount() + '/4)"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
   const c3 = '<button type="button" class="gchip g-jt" data-guide="game" aria-label="미니게임 놀러 가기"><span class="g-ic">🎮</span><b>미니게임</b><em>별 + EXP</em></button>';
   let c4;
@@ -4586,12 +4674,12 @@ function runPopGo(go){
 }
 function renderStats(){
   const f = state.current, F = FRIENDS[f], s = state.stats[f];
-  const lv = friendLv(f), ex = expOf(f), pct = expPct(f), evoN = evoViewStage(f), evoD = evoDef(evoN);
+  const lv = friendLv(f), ex = expOf(f), pct = expPct(f), needExp = expNeededForLevel(lv), evoN = evoViewStage(f), evoD = evoDef(evoN);
   $('#statsCard').innerHTML =
     '<div class="lv-row">'
     + '<span class="lv-badge">Lv.' + lv + '</span>'
     + '<div class="lv-mid"><div class="lv-name"><b>' + fname(f) + '</b><span class="evo-badge evo-' + evoD.n + '" id="evoBadge" aria-label="진화: ' + evoD.name + '">' + evoD.emoji + ' ' + evoD.short + '</span><span class="lv-kind">' + F.kind + '</span></div>'
-    + '<div class="exp-row"><span class="exp-tag">EXP</span><div class="exp-bar" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="' + EXP_PER_LV + '" aria-valuenow="' + ex + '"><i style="width:' + pct + '%"></i></div><b class="exp-num">' + ex + ' / ' + EXP_PER_LV + '</b></div></div>'
+    + '<div class="exp-row"><span class="exp-tag">EXP</span><div class="exp-bar" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="' + needExp + '" aria-valuenow="' + ex + '"><i style="width:' + pct + '%"></i></div><b class="exp-num">' + ex + ' / ' + needExp + '</b></div></div>'
     + '<span class="lv-heart">♥ ' + s.aff + '</span>'
     + '</div>'
     + '<div class="bars">'
@@ -5176,7 +5264,7 @@ function roomStatsHTML(){
   return pill('bowl', '#E08A2E', '배부름', s.full, Math.round(s.full))
     + pill('heart', '#E4548A', '행복', s.happy, Math.round(s.happy))
     + pill('bubble', '#3B9AD6', '청결', s.clean, Math.round(s.clean))
-    + pill('star', '#7B5BD6', 'EXP', expOf(f), expPct(f), 'EXP ' + expOf(f) + ' / ' + EXP_PER_LV);
+    + pill('star', '#7B5BD6', 'EXP', expOf(f), expPct(f), 'EXP ' + expOf(f) + ' / ' + expNeededForLevel(lv));
 }
 function renderRoomStats(){
   const el = $('#roomStats'); if(!el) return;
@@ -5981,13 +6069,13 @@ function renderCodi(){
   const f = state.current, lv = friendLv(f), s = state.stats[f];
   const lvEl = $('#codiLv');
   if(lvEl){
-    const lvN = friendLv(f), exN = expOf(f), prog = expPct(f);
-    const expTxt = 'EXP ' + exN + '/' + EXP_PER_LV;
+    const lvN = friendLv(f), exN = expOf(f), prog = expPct(f), needCN = expNeededForLevel(lvN);
+    const expTxt = 'EXP ' + exN + '/' + needCN;
     const nextLine = lvN >= 15 ? 'Lv.15 달성! 자유 이동·반려동물 ♥' : (lvN >= 10 ? 'Lv.15까지 ' + (15 - lvN) + ' 남았어! · ' + expTxt : expTxt + ' · 야외까지 ' + (10 - lvN) + '레벨');
     const evoCN = evoViewStage(f), evoCD = evoDef(evoCN);
     lvEl.innerHTML = '<span class="clv-av">' + avatarSVG(f) + '</span>'
       + '<span class="clv-tx"><b>' + fname(f) + ' <em>Lv.' + lvN + '</em> <em class="clv-evo" id="codiEvoBadge">' + evoCD.emoji + ' ' + evoCD.short + '</em></b><span>' + evoCD.name + ' · ' + nextLine + '</span></span>'
-      + '<span class="clv-bar" role="progressbar" aria-label="' + expTxt + '" aria-valuemin="0" aria-valuemax="' + EXP_PER_LV + '" aria-valuenow="' + exN + '"><i style="width:' + prog + '%"></i></span>'
+      + '<span class="clv-bar" role="progressbar" aria-label="' + expTxt + '" aria-valuemin="0" aria-valuemax="' + needCN + '" aria-valuenow="' + exN + '"><i style="width:' + prog + '%"></i></span>'
       + '<span class="clv-h">♥ ' + s.aff + '</span>';
   }
   const cats = $('#codiCats');
@@ -6525,6 +6613,306 @@ function engFinish(){
 }
 
 /* =====================================================================
+   R11: 💬 상황 대화 고르기 — 친구 말풍선 질문에 알맞은 영어 대답 고르기 (초등 실전 회화)
+   - 3단계 적응형(입문·성장·도전 각 85쌍 · 총 255쌍), 1세트 20문제 · 하루 제한 없이 무한
+   - 정답 ⭐+2 · 20문제 완주 ⭐+30 (만점 ⭐70) · 완주 EXP 40/60/80
+   - 5연속 정답 승급(최초 1회 ⭐+20 / +50) · 3연속 오답 완화 · 🔊 자동 발음(mm.engAutoSpeak 공유)
+   데이터 형식: '상황이모지|상황태그|상대방대사|한국어힌트|정답대답|정답해석|오답1;오답2;오답3' 를 ^ 로 이음
+   ===================================================================== */
+const CONV_RAW = {
+  easy: '👋|처음 만났을 때|Hi! I am Mina. What is your name?|안녕! 나는 미나야. 이름이 뭐야?|My name is Jiyu.|내 이름은 지유야.|I am ten years old.;It is a yellow cat.;I like strawberries.^👋|처음 만났을 때|Nice to meet you!|만나서 반가워!|Nice to meet you, too!|나도 만나서 반가워!|See you tomorrow morning.;I am very hungry now.;It is raining outside.^🌤️|아침에 만났을 때|Good morning! How are you?|좋은 아침! 어떻게 지내?|Good morning! I am fine, thank you.|좋은 아침! 잘 지내, 고마워.|Sweet dreams and sleep well.;Happy birthday to you.;Please open the window.^🌙|잘 자 인사|Good night!|잘 자!|Good night! See you tomorrow.|잘 자! 내일 봐.|Morning, teacher.;Here is your apple.;I am nine years old.^🎒|친구와 헤어질 때|See you later!|나중에 봐!|See you later, bye!|나중에 봐, 안녕!|How much is it?;Where is my pencil?;It is very cold today.^🙏|도와줬을 때|Thank you for your help!|도와줘서 고마워!|You are welcome!|천만에!|I am sorry about that.;Where do you live?;This is my red bag.^🙏|선물 받았을 때|This gift is for you.|이 선물은 너에게 주는 거야.|Thank you very much!|정말 고마워!|I want to sleep now.;The sky is blue today.;Open your book, please.^🙇|실수했을 때|Oops! You stepped on my foot.|앗! 내 발을 밟았어.|I am very sorry!|정말 미안해!|Happy new year!;I have three brothers.;She is my little sister.^🙇|지각했을 때|You are late for class.|수업에 늦었어.|Sorry, I will be on time next time.|미안해, 다음엔 제시간에 올게.|Nice to meet you too.;The cat likes milk.;Fifteen apples, please.^🙆|괜찮다고 할 때|I am sorry I broke your pencil.|네 연필을 부러뜨려서 미안해.|That is okay. Do not worry.|괜찮아. 걱정하지 마.|I am five years old.;Where is the playground?;Thank you for the cake.^🤔|말을 걸 때|Excuse me, is this seat free?|실례지만, 이 자리 비었어?|Yes, please sit down.|응, 앉아도 돼.|No, I do not like fish.;My birthday is in May.;It is a big elephant.^🏠|자기소개|Where are you from?|어디에서 왔어?|I am from Korea.|나는 한국에서 왔어.|I am washing my hands.;She is in the kitchen.;It costs ten dollars.^🏠|나이를 물을 때|How old are you?|몇 살이야?|I am nine years old.|나는 아홉 살이야.|I am from Canada.;My favorite color is pink.;I can swim very fast.^🏫|좋아하는 색|What is your favorite color?|가장 좋아하는 색은 뭐야?|My favorite color is pink.|내가 가장 좋아하는 색은 분홍색이야.|I am ten years old.;It is rainy today.;My father is a doctor.^🍎|좋아하는 음식|Do you like apples?|사과 좋아해?|Yes, I like apples very much.|응, 사과를 아주 좋아해.|No, it is too cold.;My sister is sleeping.;I have a blue pen.^🍦|간식 권할 때|Do you want some ice cream?|아이스크림 좀 먹을래?|No, thank you. I am full.|아니, 고마워. 배불러.|Yes, I am from Busan.;It is sunny outside.;She has long hair.^🌦️|오늘 날씨|How is the weather today?|오늘 날씨 어때?|It is sunny and warm.|맑고 따뜻해.|I am eight years old.;It is in my bag.;My dog is very cute.^🌧️|비 오는 날|It is raining outside.|밖에 비가 와.|Take your umbrella with you.|우산 챙겨 가.|Wash your hands first.;Eat your breakfast now.;Turn on the television.^❄️|추운 날|It is very cold today.|오늘은 정말 추워.|Put on your warm coat.|따뜻한 코트를 입어.|Drink some cold water.;Let us swim in the sea.;Pick a red flower.^🥵|더운 날|It is so hot!|정말 덥다!|Let us drink some water.|물 좀 마시자.|Wear your thick jacket.;Make a white snowman.;I lost my gloves.^😊|기분을 물을 때|How do you feel now?|지금 기분이 어때?|I feel very happy!|정말 기뻐!|I have two pencils.;Open the door, please.;She lives in Seoul.^😢|슬퍼 보일 때|You look sad. What is wrong?|슬퍼 보여. 무슨 일이야?|I lost my favorite doll.|가장 좋아하는 인형을 잃어버렸어.|I want some bread.;The sun is very bright.;My shoes are new.^😴|졸려 보일 때|You look sleepy.|너 졸려 보여.|I want to go to bed now.|지금 자러 가고 싶어.|I will eat three apples.;She can sing very well.;It is on the table.^🍚|배고플 때|I am hungry.|나 배고파.|Let us eat lunch together.|같이 점심 먹자.|Go to bed early tonight.;I can draw a cat.;This bag is very heavy.^🥛|목마를 때|I am thirsty.|나 목말라.|Here is some cold milk.|여기 차가운 우유 있어.|Let us run in the park.;I have a new hat.;The book is very thick.^🎨|색을 물을 때|What color is this apple?|이 사과는 무슨 색이야?|It is red.|빨간색이야.|It is under the desk.;I am seven years old.;She is my teacher.^🎨|색 확인|Is this banana yellow?|이 바나나는 노란색이야?|Yes, it is yellow.|응, 노란색이야.|No, I am not hungry.;It is my little brother.;They are playing soccer.^🔢|개수 물을 때|How many apples are there?|사과가 몇 개 있어?|There are five apples.|사과가 다섯 개 있어.|I am eight years old.;The fruit is green.;It is a small dog.^🔢|개수 말할 때|How many cats do you have?|고양이가 몇 마리 있어?|I have two cats.|나는 고양이 두 마리가 있어.|My kitten is white and small.;I like to read books.;It is sleeping now.^🧸|물건 물을 때|What is this?|이게 뭐야?|It is a teddy bear.|곰인형이야.|I am nine years old.;She is my mother.;It is raining outside.^🖍️|물건 확인|Is it a pencil?|이거 연필이야?|No, it is a crayon.|아니, 크레용이야.|Yes, I like bananas.;It is under the chair.;My name is Minho.^🎂|생일 축하|Happy birthday!|생일 축하해!|Thank you! Come to my party.|고마워! 내 파티에 와.|Good night, mom.;I am sorry I am late.;The cake is on the desk.^🎈|생일 물을 때|When is your birthday?|생일이 언제야?|It is on May fifth.|5월 5일이야.|I am eleven years old.;It is a sunny day.;My favorite food is pizza.^🙋|친구 소개|This is my friend, Sora.|이쪽은 내 친구 소라야.|Nice to meet you, Sora!|만나서 반가워, 소라!|Goodbye, see you soon.;Thank you for the pizza.;I am doing my homework.^👋|다시 만났을 때|I am happy to see you again!|다시 만나서 기뻐!|Me too! I missed you.|나도! 보고 싶었어.|Please close the window.;It is ten minutes past two.;The soup is too hot.^🙏|고마움 표현|Thank you for the delicious cake.|맛있는 케이크 고마워.|I am glad you like it.|마음에 들어서 다행이야.|I want to buy a new bag.;The bus is very late.;He is playing the piano.^🙇|소리 질렀을 때|I am sorry for shouting at you.|너한테 소리 질러서 미안해.|It is all right. Let us be friends.|괜찮아. 우리 친구 하자.|I have a big lunch box.;The flower smells sweet.;Please turn off the light.^🤝|도와달라는 말|Can you help me, please?|나 좀 도와줄 수 있어?|Sure! What do you need?|물론이지! 뭐가 필요해?|I am going to the zoo.;She is my older sister.;It is very windy today.^🙋|먼저 해 볼 때|Who wants to try first?|누가 먼저 해 볼래?|I want to try first!|내가 먼저 해 볼래!|I forgot my umbrella.;The cat is under the bed.;She likes green apples.^📚|수업 시작|Open your books, please.|책을 펴세요.|Okay, which page is it?|네, 몇 쪽이에요?|I want some orange juice.;My shoes are very dirty.;He plays baseball well.^📚|질문 확인|Do you have a question?|질문 있어?|Yes, I have a question.|응, 질문이 있어.|No, I am from China.;It is a yellow bus.;She is reading a book.^✏️|지우개 빌릴 때|Can I borrow your eraser?|네 지우개 빌려도 돼?|Sure, here you are.|그래, 여기 있어.|I want to go home.;The sky is very clear.;She has a pink dress.^🎒|가방 안 물건|What is in your bag?|가방 안에 뭐가 있어?|There is a book and a pencil.|책 한 권과 연필이 있어.|I am going to school.;It is my birthday party.;My bag is very heavy.^🏫|학교 생활|What do you do at school?|학교에서 뭐 해?|I study and play with friends.|공부하고 친구들과 놀아.|I brush my teeth every day.;The soup is very salty.;My father drives a bus.^🏠|엄마 계신 곳|Where is your mom?|엄마는 어디 계셔?|She is in the kitchen.|부엌에 계셔.|He is my best friend.;It is a blue pencil.;I like to sing songs.^🛏️|인형 찾을 때|Where is my doll?|내 인형 어디 있어?|It is on your bed.|네 침대 위에 있어.|I want to eat noodles.;She is very tall.;We are going to the park.^🐶|반려동물|Do you have a pet?|반려동물 있어?|Yes, I have a small dog.|응, 작은 강아지가 있어.|No, I am not sleepy.;It is under the table.;She likes purple flowers.^🐱|고양이 울음|What does a cat say?|고양이는 뭐라고 울어?|It says meow.|야옹 하고 울어.|It is on the moon.;I have seven pens.;My mother is cooking.^🐘|동물 크기|Is the elephant big?|코끼리는 커?|Yes, it is very big.|응, 아주 커.|No, I am fine.;It is my notebook.;She can dance well.^🌞|오후 인사|Good afternoon, everyone!|모두 좋은 오후 보내!|Good afternoon, teacher!|선생님, 좋은 오후 보내세요!|Sweet dreams and sleep well.;Thank you for the meal.;Where is the bathroom?^🌆|저녁 인사|Good evening! How was your day?|좋은 저녁! 오늘 하루 어땠어?|It was great, thank you.|정말 좋았어, 고마워.|Good morning, sleepyhead.;I am brushing my teeth.;The car is very fast.^😁|안부 묻기|How are you doing?|어떻게 지내?|I am doing great!|아주 잘 지내!|She is my aunt.;I have a red ball.;The water is very cold.^🙋|이름 확인|Are you Jiyu?|너 지유야?|Yes, I am Jiyu.|응, 나야.|No, it is a cat.;I am very sleepy.;The apple is sweet.^🧑‍🏫|학생인지 확인|Are you a student?|학생이니?|Yes, I am a student.|응, 나는 학생이야.|No, I am from Jeju.;She is my grandma.;It is a green frog.^🎵|노래 부를 때|Can you sing a song?|노래 부를 수 있어?|Yes, I can sing well.|응, 잘 부를 수 있어.|No, it is too expensive.;I lost my key.;The flower is red.^💃|춤출 때|Can you dance?|춤출 수 있어?|No, I cannot dance well.|아니, 잘 못 춰.|Yes, I am ten years old.;It is on the shelf.;She has a nice hat.^🏊|수영할 때|Can you swim?|수영할 수 있어?|Yes, I can swim fast.|응, 빨리 헤엄칠 수 있어.|No, I want some cake.;It is my new bike.;She is reading a letter.^🚲|자전거 확인|Is that your bike?|저거 네 자전거야?|Yes, it is my new bike.|응, 내 새 자전거야.|No, I am not ready.;She is my cousin.;It is a very cold day.^🍞|아침 식사|What do you eat for breakfast?|아침으로 뭐 먹어?|I eat bread and eggs.|빵과 달걀을 먹어.|I sleep at nine o clock.;She is my classmate.;The bus is coming now.^🥣|국이 뜨거운지|Is the soup hot?|국이 뜨거워?|Yes, be careful. It is hot.|응, 조심해. 뜨거워.|No, it is under the bed.;I like blue shoes.;My brother is tall.^🍌|과일 권할 때|Do you want a banana?|바나나 먹을래?|Yes, please. Thank you.|응, 고마워.|No, I am from Seoul.;The dog is running fast.;It is a rainy day.^💧|물 권할 때|Would you like some water?|물 좀 마실래?|No, thanks. I am not thirsty.|아니, 괜찮아. 안 목말라.|Yes, I am very tall.;My pencil is on the desk.;The sky is gray.^🍪|쿠키 줄 때|Here is a cookie for you.|너 줄 쿠키 여기 있어.|Thank you! It looks yummy.|고마워! 맛있어 보여.|Please leave me alone.;I cannot find my socks.;The train is very long.^🎁|시합에서 이겼을 때|We won the game!|우리 게임 이겼어!|Hooray! That is wonderful.|와! 정말 멋지다.|I am sorry to hear that.;Please clean your room.;It is ten past nine.^😭|위로할 때|I lost my toy.|내 장난감 잃어버렸어.|I am sorry to hear that.|그런 일이 있어서 안타깝다.|Congratulations on your prize!;Let us eat some pizza.;The sky is blue today.^😊|칭찬받았을 때|You are so kind!|너 정말 착하다!|Thank you, you are kind too.|고마워, 너도 착해.|I am going to bed.;The soup is on the table.;She is my little cousin.^🤗|괜찮은지 물을 때|Are you okay?|괜찮아?|Yes, I am okay, thanks.|응, 괜찮아, 고마워.|Where is the library?;I want three pencils.;The cat is black.^🙌|격려할 때|You can do it!|넌 할 수 있어!|Thank you, I will try my best.|고마워, 최선을 다해 볼게.|I do not like carrots.;It is on the second floor.;She is my favorite singer.^👍|고를 때|Do you like this one or that one?|이거랑 저거 중에 뭐가 좋아?|I like this one.|이게 좋아.|It is on the wall.;My mom is a nurse.;I am eight years old.^🕐|좋은 하루 인사|Have a nice day!|좋은 하루 보내!|You too! Have a nice day!|너도! 좋은 하루 보내!|I am doing my homework.;The book is under the sofa.;She has two cats.^🚪|문 닫을 때|Please close the door.|문 좀 닫아 줘.|Okay, I will close it.|알았어, 내가 닫을게.|I want to drink juice.;She is very pretty.;It is a small bird.^💡|불 켤 때|Turn on the light, please.|불 좀 켜 줘.|Sure, I will turn it on.|그래, 내가 켤게.|I do not want it.;The bus is late today.;She likes yellow roses.^🪟|창문 열 때|Can you open the window?|창문 열어 줄 수 있어?|Yes, it is hot in here.|응, 여기 덥네.|I am reading a comic book.;She has a pink bag.;The ice cream is cold.^🧹|방 정리할 때|Please clean your room.|방 좀 치워라.|Okay, I will clean it now.|알았어, 지금 치울게.|I want some ice cream.;The park is very big.;She can ride a horse.^🛁|목욕할 때|Time to take a bath!|목욕할 시간이야!|Okay, I will wash my hair.|알았어, 머리 감을게.|I want to eat dinner.;The moon is bright.;She is my best friend.^🛏️|잘 시간|It is time to sleep.|잘 시간이야.|Good night, mom.|잘 자, 엄마.|Morning, dad.;Thank you for lunch.;Let us go outside.^⏰|아침에 깨울 때|Wake up, sleepyhead!|일어나, 잠꾸러기야!|Just five more minutes, please.|5분만 더 자게 해 줘.|I am going to school.;The soup smells good.;She is my teacher.^🍽️|식탁에 앉을 때|Please sit at the table.|식탁에 앉아라.|Okay, I am coming.|알았어, 갈게.|I am watching a movie.;The cat is sleeping.;She has long legs.^🙏|식사 전 인사|Let us say thank you for the food.|음식 고마움 인사하자.|Thank you for the meal!|식사 잘하겠습니다!|Good luck on your test!;Happy new year to you!;See you at the station!^🎒|등교할 때|Hurry up! The bus is coming.|서둘러! 버스 온다.|I am ready. Let us go!|준비됐어. 가자!|I want to stay home.;The bus is very slow.;She is eating breakfast.^🌈|무지개 볼 때|Look at the rainbow!|무지개 좀 봐!|Wow, it is so beautiful!|와, 정말 아름답다!|I have a headache today.;Please give me the salt.;She is my twin sister.^⭐|별 볼 때|I can see many stars tonight.|오늘 밤 별이 많이 보여.|Let us count them together.|같이 세어 보자.|Wash your face with soap.;The train leaves at six.;My shoes are too small.^🎨|그림 그릴 때|What are you drawing?|뭐 그려?|I am drawing a big tree.|큰 나무를 그리고 있어.|I am eating a sandwich.;She is my neighbor.;The window is open.^🎮|같이 놀 때|Do you want to play with me?|나랑 놀래?|Yes, let us play together!|응, 같이 놀자!|No, I am washing dishes.;It is on the desk.;She is my aunt.^😄|웃길 때|That is so funny!|정말 웃기다!|Haha, I know right?|하하, 그렇지?|I am very angry now.;The milk is sour.;She is a tall girl.',
+  mid: '🏫|교실에서|Can I have some water?|물 좀 마셔도 돼요?|Sure, here is your cup.|그래, 여기 네 컵.|I finished my homework.;The library is closed.;My lunch is spicy.^🏫|교실에서|Where is the restroom?|화장실이 어디예요?|It is next to the gym.|체육관 옆에 있어요.|I am good at math.;The test is very easy.;She brought a red apple.^🏫|교실에서|What time is it now?|지금 몇 시예요?|It is ten fifteen.|10시 15분이에요.|I have two erasers.;The classroom is very bright.;She is my best friend.^🏫|교실에서|May I go to the bathroom?|화장실에 가도 돼요?|Yes, please hurry back.|네, 빨리 돌아와요.|No, I brought a pencil.;The math problem is hard.;She is singing a song.^🏫|교실에서|Can you repeat that, please?|다시 한 번 말해 줄래요?|Of course. Listen carefully.|물론이지. 잘 들어 봐.|I do not have a ruler.;The book is on the desk.;She is wearing glasses.^🏫|교실에서|I do not understand this question.|이 문제를 모르겠어요.|Let me explain it again.|다시 설명해 줄게.|Please put away your crayons.;The school bus is yellow.;I ate rice for lunch.^🍽️|식당에서|What would you like to drink?|음료는 뭘로 할래요?|I would like some orange juice.|오렌지 주스를 마실래요.|I already paid the bill.;The napkin is on the floor.;She ordered a sandwich.^🍽️|식당에서|Are you ready to order?|주문할 준비 됐어요?|Yes, I will have the pizza.|네, 피자로 할게요.|No, I am not hungry yet.;The waiter is very kind.;I forgot my wallet.^🍽️|식당에서|How much is the hamburger?|햄버거 얼마예요?|It is five dollars.|5달러예요.|It is next to the window.;I ordered two cups of tea.;She is sitting over there.^🍽️|식당에서|Would you like anything else?|더 필요한 거 있어요?|No, that is all. Thank you.|아니요, 그게 다예요. 감사합니다.|Yes, I am from BUSAN.;The soup is too salty.;My sister is a student.^🍽️|식당에서|Here is your food. Enjoy your meal!|음식 나왔습니다. 맛있게 드세요!|Thank you, it looks delicious!|고마워요, 정말 맛있어 보여요!|I will pay with my card.;Please bring the check.;The chair is broken.^🍽️|식당에서|Can I get the check, please?|계산서 주시겠어요?|Yes, let me bring it to you.|네, 가져다드릴게요.|No, the table is dirty.;I like spicy noodles.;She is my classmate.^🍽️|식당에서|Is this seat taken?|이 자리 주인 있나요?|No, please sit down.|아니요, 앉으세요.|Yes, I ordered steak.;The music is too loud.;She has short hair.^☕|카페에서|What can I get for you?|무엇을 드릴까요?|One iced latte, please.|아이스 라테 한 잔 주세요.|I lost my umbrella yesterday.;The library is over there.;She is reading a newspaper.^☕|카페에서|For here or to go?|드시고 가세요, 포장이세요?|To go, please.|포장해 주세요.|I want to sit outside.;The cake is very sweet.;Cash is not available.^☕|카페에서|How would you like your coffee?|커피는 어떻게 드릴까요?|With milk, please.|우유 넣어 주세요.|I do not like chocolate.;The shop closes at six.;My book is in the car.^☕|카페에서|Do you want it iced or hot?|아이스로 드릴까요, 핫으로 드릴까요?|Iced, please. I am hot.|아이스로 주세요. 더워요.|Small size is enough.;The bread is fresh.;She will pay the bill.^☕|카페에서|How much is the cake?|케이크 얼마예요?|It is six thousand won.|6천 원이에요.|I want a warm blanket.;The park is nearby.;He is my older brother.^☕|카페에서|Do you have Wi-Fi here?|여기 와이파이 있어요?|Yes, the password is on the board.|네, 비밀번호가 칠판에 있어요.|No, the soup is cold.;I am waiting for a friend.;The clock is wrong.^☕|카페에서|Where can I put my tray?|쟁반을 어디에 놓아요?|Please leave it on the counter.|카운터에 두고 가세요.|The milk is in the fridge.;I prefer tea over coffee.;She is wearing a uniform.^🛍️|쇼핑할 때|How much is this cap?|이 모자 얼마예요?|It is twenty dollars.|20달러예요.|It is on the second shelf.;I want to return the shoes.;The color is too dark.^🛍️|쇼핑할 때|Can I try on this jacket?|이 재킷 입어 봐도 돼요?|Sure, the fitting room is over there.|네, 탈의실이 저쪽에 있어요.|No, the shoes are too big.;I will buy the red hat.;She works at this store.^🛍️|쇼핑할 때|Do you have a bigger size?|더 큰 사이즈 있어요?|Yes, here is a large one.|네, 여기 큰 사이즈 있어요.|No, I lost the receipt.;The bag is very heavy.;She likes small earrings.^🛍️|쇼핑할 때|What size do you wear?|무슨 사이즈 입어요?|I wear a medium.|미디엄이요.|I paid in cash.;The hat is purple.;She is my little sister.^🛍️|쇼핑할 때|How would you like to pay?|어떻게 결제하시겠어요?|By credit card, please.|신용카드로 할게요.|Just a glass of water.;I will come back tomorrow.;The changing room is busy.^🛍️|쇼핑할 때|Can I get a receipt?|영수증 주시겠어요?|Yes, here you go.|네, 여기 있습니다.|No, the store is far.;She is buying a scarf.;I want a sweet snack.^🛍️|쇼핑할 때|Is this on sale?|이거 세일 중이에요?|Yes, it is thirty percent off.|네, 30% 할인이에요.|The line is very long.;I need a new notebook.;She is looking for a pen.^🛍️|쇼핑할 때|Would you like a bag?|봉투 필요하세요?|No, I brought my own bag.|아니요, 제 가방 가져왔어요.|Yes, I will pay now.;The price is too high.;She bought a necklace.^🛍️|쇼핑할 때|Where is the shoe section?|신발 코너는 어디예요?|It is on the first floor.|1층에 있어요.|I do not wear glasses.;The socks are on sale.;She has a pretty dress.^🛍️|쇼핑할 때|Can I exchange this shirt?|이 셔츠 다른 걸로 바꿀 수 있어요?|Yes, if you have the receipt.|네, 영수증이 있으면 돼요.|No, it is too expensive.;I am making a cake.;The pants are blue.^🏠|집에서|Can you set the table?|상 좀 차려 줄래?|Sure, I will put the plates.|그래, 접시 놓을게.|I am playing outside.;The bathroom is clean.;She is reading a book.^🏠|집에서|Can you take out the trash?|쓰레기 좀 버려 줄래?|Okay, I will do it after dinner.|알았어, 저녁 먹고 버릴게.|I finished my homework already.;The sofa is very soft.;She is my neighbor.^🏠|집에서|What are you doing in your room?|방에서 뭐 해?|I am doing my homework.|숙제하고 있어.|I will wash the car.;The kitchen is messy.;She is watching TV.^🏠|집에서|Can you help me wash the dishes?|설거지 좀 도와줄래?|Yes, I will dry them.|응, 내가 닦을게.|I want to buy a doll.;The window is very clean.;She is cooking rice.^🏠|집에서|Please make your bed.|이불 좀 정리해.|Okay, I am doing it now.|알았어, 지금 할게.|I already ate breakfast.;The pillow is very soft.;She is in the garden.^🏠|집에서|Where are my keys?|내 열쇠 어디 있어?|They are on the table.|식탁 위에 있어.|I will open the window.;The keys are very old.;She is my sister.^🏠|집에서|Do you want to watch a movie?|영화 볼래?|Yes, what movie is it?|응, 무슨 영화야?|No, I am washing my hair.;The popcorn is salty.;She is my cousin.^🏠|집에서|It is your turn to walk the dog.|네가 강아지 산책시킬 차례야.|Okay, I will go right now.|알았어, 지금 갈게.|The cat is sleeping upstairs.;I do not like carrots.;She bought a leash.^🏠|집에서|Did you lock the front door?|현관문 잠갔어?|Yes, I locked it already.|응, 벌써 잠갔어.|No, the window is open.;I am eating dinner.;She is my aunt.^🛝|놀이터에서|Let us play together!|같이 놀자!|Great! What should we play?|좋아! 뭐 하고 놀까?|I have to go home now.;The slide is very high.;She is reading a book.^🛝|놀이터에서|Can I have a turn on the swing?|그네 한 번 타도 돼?|Sure, wait a minute.|그래, 잠깐만 기다려.|I do not know the answer.;The sand is very wet.;She is my younger sister.^🛝|놀이터에서|Be careful! The slide is slippery.|조심해! 미끄럼틀이 미끄러워.|Thanks, I will hold on tight.|고마워, 꼭 잡을게.|Let us run across the street.;The bench is broken.;She has a red ball.^🛝|놀이터에서|What are you playing?|뭐 하고 놀아?|We are playing hide and seek.|숨바꼭질하고 있어.|I am flying a kite.;She is my neighbor.;The dog is barking.^🛝|놀이터에서|Do you want to play soccer with us?|우리랑 축구할래?|Yes, I love soccer!|응, 축구 정말 좋아해!|No, I am afraid of dogs.;The ball is under the car.;She is eating ice cream.^🛝|놀이터에서|It is getting dark. Let us go home.|어두워진다. 집에 가자.|Okay, I will call my mom.|알았어, 엄마한테 전화할게.|The sun is very bright.;I want to play more.;She is my teacher.^🛝|놀이터에서|Where is the ball?|공 어디 있어?|It is under the bench.|벤치 밑에 있어.|I will drink some juice.;The sky is cloudy.;She is sitting on the swing.^🛝|놀이터에서|Are you hurt?|다쳤어?|No, I am fine. Thanks.|아니, 괜찮아. 고마워.|I want to eat lunch.;The slide is yellow.;She is my friend.^🕒|시간을 물을 때|What time do you get up?|몇 시에 일어나?|I get up at seven.|7시에 일어나.|I go to bed late.;The clock is on the wall.;She likes morning walks.^🕒|시간을 물을 때|What time does the class start?|수업 몇 시에 시작해?|It starts at nine.|9시에 시작해.|I finished my lunch.;The teacher is kind.;She is in the library.^🕒|오늘 요일|What day is it today?|오늘 무슨 요일이야?|It is Wednesday.|수요일이야.|I have a music class.;The weather is nice.;She is my sister.^🕒|시험 일정|When is the test?|시험이 언제야?|It is next Friday.|다음 주 금요일이야.|I want some bread.;The library is big.;She will come here.^🕒|걸리는 시간|How long does it take?|얼마나 걸려?|It takes ten minutes.|10분 걸려.|I need a new pencil.;The bus is very crowded.;She is my mom.^🕒|약속 확인|Are you free this afternoon?|오늘 오후에 시간 있어?|Yes, I have time after lunch.|응, 점심 후에 시간 있어.|No, I am very busy.;The movie is boring.;She is playing the piano.^🕒|가게 문 닫는 시간|When does the store close?|가게 몇 시에 문 닫아?|It closes at eight.|8시에 닫아.|I want to buy shoes.;The owner is friendly.;She is my neighbor.^🕒|방과 후|What do you do after school?|방과 후에 뭐 해?|I go to the academy.|학원에 가.|I wake up early.;The food is delicious.;She is my classmate.^🕒|점심시간 확인|Is it time for lunch?|점심시간이야?|Yes, let us go to the cafeteria.|응, 급식실 가자.|I am doing my homework.;The clock is broken.;She has a new bag.^🙏|부탁할 때|Can you do me a favor?|부탁 하나 들어줄래?|Sure, what is it?|그래, 뭔데?|I am going to bed.;The picture is pretty.;She is my cousin.^🙏|기다려 달라고 할 때|Could you wait a moment?|잠깐만 기다려 줄래요?|Of course, take your time.|물론이죠, 천천히 하세요.|No, the door is locked.;I like chocolate milk.;She is my aunt.^🙏|천천히 말해 달라고 할 때|Please speak slowly.|천천히 말해 줘.|Sorry, I will speak slowly.|미안해, 천천히 말할게.|I do not like apples.;The test was easy.;She is very tall.^🙏|소금 건네달라고 할 때|Can you pass me the salt?|소금 좀 건네줄래?|Of course, here you go.|물론이지, 여기 있어.|I do not want it.;The soup is cold.;She is my sister.^🙏|상자 옮길 때|Could you help me with this box?|이 상자 좀 도와줄 수 있어?|No problem, it is light.|문제없어, 가벼워.|I forgot my pencil case.;The bag is very heavy.;She is in the room.^🙏|펜 빌릴 때|Can I borrow your pen?|펜 좀 빌려도 돼?|Yes, but give it back later.|응, 나중에 돌려줘.|I bought a new book.;The pen is blue.;She is my teacher.^🙏|음악 줄여 달라고 할 때|Please turn down the music.|음악 좀 줄여 줘.|Okay, I will lower the volume.|알았어, 소리 줄일게.|The song is very nice.;I want to dance.;She is my friend.^📱|전화할 때|Hello, may I speak to Jiyu?|여보세요, 지유와 통화할 수 있을까요?|Speaking. Who is this?|저예요. 누구세요?|I do not have a phone.;The line is busy now.;She is not at home.^📱|전화할 때|Can you call me later?|나중에 전화해 줄래?|Sure, what is your number?|그래, 번호가 뭐야?|I am eating dinner.;The phone is broken.;She is my mom.^📱|전화할 때|Sorry, I think I have the wrong number.|죄송해요, 잘못 걸었나 봐요.|That is okay. Have a nice day.|괜찮아요. 좋은 하루 보내세요.|Please leave a message.;I will call you back.;The phone is ringing.^📱|전화할 때|The phone is ringing. Can you answer it?|전화 울린다. 받아 줄래?|Okay, I will get it.|알았어, 내가 받을게.|I am busy cooking.;The door is open.;She is sleeping.^🎂|생일 파티|Would you like to come to my birthday party?|내 생일 파티에 올래?|Yes, I would love to.|응, 가고 싶어.|No, I am from Daegu.;The cake is on the table.;She is my sister.^🎂|생일 파티|What time does the party start?|파티 몇 시에 시작해?|It starts at three.|3시에 시작해.|I brought a gift.;The balloons are red.;She is my friend.^🎂|생일 파티|What should I bring?|뭘 가져가야 해?|Just bring yourself and a smile.|너만 오면 돼, 웃으면서.|I will buy some balloons.;The pizza is very big.;She is my cousin.^🎂|생일 파티|This present is for you.|이 선물은 너 거야.|Wow, thank you! Can I open it now?|와, 고마워! 지금 열어 봐도 돼?|I want to go home early.;The party is over.;She is my neighbor.^🎂|생일 파티|Do you want some more cake?|케이크 더 먹을래?|No, I am full. Thank you.|아니, 배불러. 고마워.|Yes, I am from Seoul.;The candle is pink.;She is my aunt.^🏫|선생님 이름|Who is your teacher?|선생님이 누구야?|Mr. Kim is my teacher.|김 선생님이 우리 선생님이야.|I like math and art.;The classroom is clean.;She is my friend.^🏫|좋아하는 과목|What is your favorite subject?|가장 좋아하는 과목이 뭐야?|I like science the most.|과학을 가장 좋아해.|I do my homework at night.;The school is very big.;She is my sister.^🏫|공책 확인|Did you bring your notebook?|공책 가져왔어?|Yes, I put it in my bag.|응, 가방에 넣었어.|No, the lesson is over.;The notebook is very thick.;She is my teacher.^🏫|책 같이 보기|Can you share your book with me?|책 좀 같이 봐도 돼?|Sure, we can read together.|그래, 같이 읽자.|I have no money today.;The desk is dirty.;She is my friend.^🏫|숙제 확인|What is the homework for today?|오늘 숙제 뭐야?|We have to read page ten.|10쪽 읽어야 해.|I finished my art project.;The teacher is very kind.;She is my classmate.^🏫|시험 준비|Are you ready for the test?|시험 준비됐어?|Yes, I studied hard last night.|응, 어젯밤에 열심히 공부했어.|No, I am going to the zoo.;The test is tomorrow morning.;She is my friend.^🏫|교실 청소|Let us clean the classroom together.|같이 교실 청소하자.|Okay, I will sweep the floor.|알았어, 내가 바닥 쓸게.|I want to play outside.;The window is very big.;She is my sister.^🍱|급식실에서|Do you want some more rice?|밥 더 줄까?|Yes, please. Just a little.|응, 조금만 주세요.|No, I am from China.;The soup is on the tray.;She is my friend.^🍱|급식실에서|Where do we return the tray?|쟁반 어디에 반납해?|Put it near the window.|창문 쪽에 놓아.|I want to eat pizza.;The food is spicy.;She is my classmate.^🧹|집안일|Can you water the plants?|식물에 물 좀 줘.|Okay, where is the watering can?|알았어, 물뿌리개 어디 있어?|I am playing video games.;The plant is very tall.;She is my sister.^🧹|집안일|Can you feed the fish?|물고기 밥 좀 줘.|Sure, how much food do I give?|그래, 먹이를 얼마나 줘?|I will clean the bathroom.;The fish is very small.;She is my aunt.^🛏️|늦은 밤|It is late. Go to bed.|늦었다. 자라.|Can I read one more page?|한 쪽만 더 읽어도 돼?|I already ate dinner.;The bed is very soft.;She is my mom.^🏫|수업 끝|See you after class!|수업 끝나고 봐!|Okay, wait for me at the gate.|알았어, 정문에서 기다려.|I want some ice cream.;The class is very long.;She is my teacher.',
+  hard: '😢|친구 걱정|You look upset. Did something happen?|속상해 보여. 무슨 일 있었어?|I failed my math test. I feel awful.|수학 시험 망쳤어. 너무 속상해.|I would love some ice cream.;The library is next to the bank.;You should take the subway.^🤗|위로|I did not win the contest.|나 대회에서 상 못 탔어.|That is disappointing, but you did your best.|아쉽겠다, 그래도 최선을 다했잖아.|Let me show you the way.;I have a doctor appointment today.;Could you speak louder?^🎉|축하|I passed the exam!|나 시험 합격했어!|Congratulations! I knew you could do it.|축하해! 넌 할 수 있을 줄 알았어.|I am sorry to hear that.;Please turn left at the corner.;The hospital is quite far.^😟|걱정|I think I caught a cold.|감기 걸린 것 같아.|You should rest at home today.|오늘은 집에서 쉬어야 해.|Let us go to the beach together.;The bus leaves in five minutes.;I want to buy a new pen.^💊|병원에서|What seems to be the problem?|어디가 불편하세요?|I have a sore throat and a fever.|목이 아프고 열이 나요.|I lost my student card.;The pharmacy is closed now.;I went to the museum.^💊|병원에서|How long have you felt this way?|언제부터 그랬어요?|Since yesterday morning.|어제 아침부터요.|I am allergic to peanuts.;Take this medicine after meals.;The doctor is very busy.^💊|병원에서|You should take this medicine three times a day.|이 약을 하루에 세 번 드세요.|After meals or before meals?|식후에요, 식전이에요?|I would like to book a flight.;Please wait in the waiting room.;My head hurts a lot.^💊|병원에서|Do you have any allergies?|알레르기가 있으세요?|Yes, I am allergic to milk.|네, 우유 알레르기가 있어요.|No, I slept very well.;The nurse gave me a form.;I like to swim in summer.^🗺️|길 안내|Excuse me, how do I get to the station?|실례지만, 역에 어떻게 가요?|Go straight and turn left at the bank.|직진하다가 은행에서 왼쪽으로 도세요.|I will stay here for a week.;The train is very crowded.;You should drink warm tea.^🗺️|길 안내|Is the museum far from here?|박물관이 여기서 멀어요?|No, it is about five minutes on foot.|아니요, 걸어서 5분쯤 걸려요.|Yes, I like this painting.;The ticket costs ten dollars.;Please follow me carefully.^🗺️|길 안내|Where is the nearest subway station?|가장 가까운 지하철역이 어디예요?|It is just around the corner.|바로 모퉁이를 돌면 있어요.|The train is leaving now.;I prefer to take a taxi.;The map is on the wall.^🗺️|길 안내|Could you tell me the way to the airport?|공항 가는 길 좀 알려 주시겠어요?|Take the airport bus from gate three.|3번 게이트에서 공항 버스를 타세요.|I have never been abroad.;The flight was delayed.;My luggage is very heavy.^✈️|여행|Where are you going for vacation?|방학 때 어디 갈 거야?|I am going to Jeju Island with my family.|가족이랑 제주도에 갈 거야.|I have a lot of homework.;The hotel is near the beach.;Please show me your passport.^✈️|여행|Have you ever been to Busan?|부산에 가 본 적 있어?|Yes, I went there last summer.|응, 지난여름에 갔었어.|No, I do not like seafood.;The train station is huge.;I will buy a travel bag.^✈️|여행|What should we pack for the trip?|여행 가서 뭐 챙겨야 할까?|We need sunscreen and a hat.|선크림과 모자가 필요해.|I forgot my homework at home.;The flight is at midnight.;She is my favorite singer.^✈️|여행|How long are you staying in Seoul?|서울에 얼마나 머물 거예요?|For three nights and four days.|3박 4일이요.|I live near the mountain.;The food here is excellent.;I came by airplane.^✈️|여행|Did you enjoy your trip?|여행 즐거웠어?|Yes, it was an unforgettable experience.|응, 잊지 못할 경험이었어.|No, I stayed at home all day.;The weather was terrible.;I am going to bed early.^📅|약속|Are you free on Saturday afternoon?|토요일 오후에 시간 있어?|I am afraid I have plans. How about Sunday?|아쉽게도 일정이 있어. 일요일은 어때?|I finished the project yesterday.;The restaurant is very noisy.;Let us meet at the library.^📅|약속|What time should we meet?|몇 시에 만날까?|Let us meet at two in front of the cinema.|2시에 영화관 앞에서 만나자.|I watched a sad movie.;The bus was ten minutes late.;Please bring your notebook.^📅|약속|Can we change the meeting time?|만나는 시간 바꿀 수 있어?|Sure, is three o clock okay for you?|그래, 3시 괜찮아?|I already bought the tickets.;The park is closed today.;She is waiting outside.^📅|약속|Sorry, I have to cancel our plan.|미안해, 약속 취소해야 해.|That is fine. Let us meet next time.|괜찮아. 다음에 만나자.|I am excited about tomorrow.;The movie starts at seven.;Please sit beside me.^📅|약속|Do not forget our promise!|우리 약속 잊지 마!|Do not worry. I will keep my word.|걱정 마. 약속 지킬게.|The promise is very important.;I want to eat noodles now.;She is my best friend.^💡|제안|Why do not we take a walk in the park?|공원에서 산책할까?|That sounds like a great idea!|좋은 생각이야!|I am too tired to move.;The park is very far from here.;I lost my new shoes.^💡|제안|Would you like to join us for dinner?|저녁 같이 먹을래?|I would love to, but I have to study.|가고 싶지만 공부해야 해.|Yes, I finished my homework.;The dinner was delicious.;Let us go to the gym.^💡|제안|How about going to the beach tomorrow?|내일 바다 갈까?|That sounds fun, but the weather will be rainy.|재밌겠지만 내일 비 온대.|I already went there yesterday.;The beach is very crowded.;I like to collect shells.^💡|제안|Shall we order some pizza?|피자 시킬까?|Good idea. I am really hungry.|좋아. 정말 배고파.|I do not like cheese.;The delivery is very slow.;Let us cook dinner together.^💡|조언|Maybe you should apologize to her.|그녀에게 사과하는 게 좋겠어.|You are right. I will talk to her.|네 말이 맞아. 그녀와 얘기해 볼게.|I cannot remember the address.;She gave me a present.;The apology was too late.^💡|조언|Why do not you ask your teacher for help?|선생님께 도움을 요청해 보는 게 어때?|That is a good point. I will ask tomorrow.|좋은 지적이야. 내일 여쭤볼게.|I already finished the report.;The teacher is very strict.;Let us play computer games.^🎯|조언|I cannot fall asleep at night.|밤에 잠이 잘 안 와.|Try drinking warm milk before bed.|자기 전에 따뜻한 우유를 마셔 봐.|You should run a marathon.;I will buy a new blanket.;The night sky is lovely.^🎯|조언|I want to improve my English.|영어 실력을 늘리고 싶어.|You should read English books every day.|매일 영어 책을 읽어 봐.|I do not like music at all.;The grammar test was hard.;Let us watch a Korean movie.^🎯|조언|I am nervous about the presentation.|발표 때문에 긴장돼.|Take a deep breath and speak slowly.|깊게 숨 쉬고 천천히 말해.|I forgot my lines yesterday.;The audience was very small.;Please turn on the microphone.^🎯|조언|My little brother always bothers me.|남동생이 자꾸 방해해.|Tell him how you feel calmly.|침착하게 네 기분을 말해 봐.|I want to buy a puppy.;Let us eat some snacks.;He is good at soccer.^🎯|조언|I spent too much money this week.|이번 주에 돈을 너무 많이 썼어.|You should make a budget plan.|예산 계획을 세워 봐.|I will lend you some cash.;The shop is having a sale.;My wallet is very old.^💬|주말 대화|How was your weekend?|주말 어땠어?|It was relaxing. I stayed home and read.|편안했어. 집에서 책 읽었어.|I went hiking with my family.;The weekend is too short.;I have a test tomorrow.^💬|어젯밤 대화|What did you do last night?|어젯밤에 뭐 했어?|I watched a baseball game on TV.|TV로 야구 경기 봤어.|I will go to the dentist.;The dinner was delicious.;She is my older sister.^💬|오랜만에 만났을 때|Long time no see! How have you been?|오랜만이야! 어떻게 지냈어?|I have been busy with school projects.|학교 과제로 바빴어.|I saw a rainbow yesterday.;The weather is getting warmer.;My mom is a teacher.^💬|여름 계획|What are you planning to do this summer?|이번 여름에 뭐 할 계획이야?|I am going to learn how to swim.|수영을 배울 거야.|I do not like hot weather.;The camp is near the lake.;She is my classmate.^💬|더 말해 달라고 할 때|That sounds interesting. Tell me more.|재미있겠다. 더 말해 줘.|Well, we made a robot with our team.|음, 우리 팀이랑 로봇을 만들었어.|I have to leave right now.;The movie was very boring.;She is my cousin.^🤔|의견 물을 때|What do you think about this idea?|이 아이디어 어떻게 생각해?|I think it is a wonderful plan.|정말 멋진 계획이라고 생각해.|I do not want to go there.;The problem is too difficult.;She is my favorite teacher.^🤔|의견 말할 때|In my opinion, we should start early.|내 생각엔 일찍 시작해야 해.|I agree. Early is better.|동의해. 일찍이 더 좋아.|I do not care about it.;The train arrives at noon.;She is my friend.^🙅|반대 의견|I think this plan will not work.|이 계획은 안 될 것 같아.|I see what you mean, but let us try.|무슨 말인지 알겠지만 한번 해 보자.|You are absolutely right.;The plan was a great success.;Cancel the whole thing immediately.^🤝|메뉴 정할 때|What should we eat for dinner?|저녁 뭐 먹을까?|How about trying the new restaurant?|새 식당 어때?|I already ate dinner.;The museum was closed yesterday.;She is my mom.^📅|내일 계획|What are your plans for tomorrow?|내일 계획이 뭐야?|I am going to visit my grandparents.|조부모님을 찾아갈 거야.|I finished my homework today.;The museum is very big.;She is my sister.^📅|주말 계획|Do you have any plans for the weekend?|주말에 계획 있어?|Nothing special. I will just relax.|별거 없어. 그냥 쉴 거야.|I will travel to Europe.;The park is crowded on weekends.;She is my classmate.^🏫|과학 대회|Our team won the science contest.|우리 팀이 과학 대회에서 이겼어.|That is amazing! Your hard work paid off.|대단하다! 노력한 보람이 있었네.|I am sorry you lost the game.;The science lab is on the third floor.;Let us buy some snacks.^🏫|발표 부담|I have to give a speech in front of everyone.|모두 앞에서 발표해야 해.|Do not be afraid. Just believe in yourself.|무서워하지 마. 너 자신을 믿어.|I will read your speech.;The classroom is very quiet.;She is my teacher.^🏫|모둠 과제|Who is responsible for the group project?|모둠 과제 책임자가 누구야?|I am in charge of the research.|내가 조사를 맡고 있어.|The project was finished early.;She is very kind to me.;We will meet in the lab.^🏫|작동 방법|Could you explain how this works?|이게 어떻게 작동하는지 설명해 줄래?|Sure, first you press this button.|그래, 먼저 이 버튼을 눌러.|I already turned off the light.;The machine is very expensive.;She is my classmate.^🏫|둘의 차이|What is the difference between these two?|이 둘의 차이가 뭐야?|The first one is much lighter.|첫 번째 것이 훨씬 가벼워.|I do not like both of them.;They are on the same shelf.;She is my friend.^🏫|요약해 달라고 할 때|Can you summarize the story?|이야기를 요약해 줄래?|In short, a girl finds a lost dog.|간단히 말하면, 여자아이가 잃어버린 개를 찾아.|I do not remember the title.;The book is very thick.;She is my teacher.^🌧️|일기예보|Do you think it will rain tomorrow?|내일 비 올 것 같아?|I think it is going to rain.|비 올 것 같아.|The sun is shining brightly.;I will wear a new dress.;She is my sister.^🌧️|태풍 소식|The typhoon is coming this weekend.|이번 주말에 태풍이 온대.|We should stay indoors and be safe.|집 안에 있고 조심해야 해.|Let us go swimming at the beach.;The party will start early.;She is my friend.^☀️|더운 오후|It is going to be very hot this afternoon.|오늘 오후에는 아주 덥대.|Make sure to drink plenty of water.|물을 충분히 마셔야 해.|Wear a thick winter coat.;The snow is falling heavily.;She is my sister.^🌦️|내일 날씨|What will the weather be like tomorrow?|내일 날씨 어때?|It will be cloudy in the morning.|아침에는 흐릴 거야.|I will finish my homework.;The sky is full of stars.;She is my classmate.^🚌|버스 노선|Which bus goes to the city hall?|시청에 가는 버스는 몇 번이야?|Take bus number fifteen.|15번 버스를 타.|The subway is faster than a taxi.;I missed the train this morning.;She is my teacher.^🚌|등교 시간|How long does it take to get to school?|학교까지 얼마나 걸려?|It takes about twenty minutes by bus.|버스로 20분쯤 걸려.|I walk to the library every day.;The school is very close.;She is my friend.^🚉|기차 승강장|Which platform does the train leave from?|기차가 몇 번 승강장에서 출발해?|It leaves from platform four.|4번 승강장에서 출발해.|The train was ten minutes late.;I bought a bottle of water.;She is my sister.^🚉|예약 좌석|Is this seat reserved for someone?|이 자리 예약된 자리야?|Yes, it belongs to that gentleman.|네, 저 신사분 자리예요.|No, I prefer to stand.;The ticket office is closed.;She is my classmate.^🏨|호텔 체크인|I would like to check in, please.|체크인하고 싶어요.|May I see your ID, please?|신분증 좀 보여 주시겠어요?|The room is very clean.;Breakfast starts at seven.;She is my sister.^🏨|호텔 조식|What time is breakfast served?|아침식사는 몇 시예요?|From seven to nine in the dining room.|7시부터 9시까지 식당에서요.|The elevator is out of order.;I would like a wake-up call.;She is my friend.^🏨|모닝콜|Could I have a wake-up call at six?|6시에 모닝콜 해 주시겠어요?|Certainly, what is your room number?|물론이죠, 객실 번호가 뭐예요?|The pool is on the roof.;I forgot the elevator key.;She is my teacher.^🏨|온수 문제|There is no hot water in my room.|방에 온수가 안 나와요.|I am sorry. I will send someone right away.|죄송합니다. 바로 사람을 보내 드릴게요.|The bed is very comfortable.;You should take a shower.;She is my classmate.^🎒|캠핑|Did you bring a flashlight?|손전등 가져왔어?|Yes, it is in my backpack.|응, 배낭에 있어.|No, the tent is too small.;The stars are very bright.;She is my sister.^🎒|캠핑|How do we start the campfire?|불은 어떻게 피워?|We need dry leaves and small sticks.|마른 잎과 작은 나뭇가지가 필요해.|Let us swim in the river.;The night is getting cold.;She is my teacher.^🎒|캠핑|Watch out for wild animals.|야생동물 조심해.|Thanks, we will stay together.|고마워, 우리 같이 있을게.|The forest is very quiet.;I want to take a photo.;She is my friend.^🎒|캠핑|Let us look at the stars.|별 좀 보자.|They are so bright tonight.|오늘 밤 정말 밝다.|I cannot find my sleeping bag.;The fire is going out.;She is my sister.^🎤|발표 차례|It is your turn to present.|네가 발표할 차례야.|I am a little nervous, but here I go.|조금 긴장되지만 시작할게.|I forgot the last question.;The projector is broken.;She is my classmate.^🎤|발표 후 질문|Thank you for your presentation. Any questions?|발표 잘 들었어요. 질문 있나요?|Yes, I have one question about the data.|네, 자료에 대해 질문 하나 있어요.|No, I do not speak Korean.;The presentation was too short.;She is my sister.^🎤|프로젝트 설명|Can you tell us more about your project?|프로젝트에 대해 더 말해 줄래?|We collected data from our classmates.|급우들로부터 자료를 모았어.|I finished the project last week.;The poster is very colorful.;She is my teacher.^🎭|자랑스러울 때|I am so proud of you!|네가 정말 자랑스러워!|Thank you. I could not do it without you.|고마워. 너 없이는 못 했을 거야.|I am tired of waiting here.;The game will start soon.;She is my friend.^🎭|외로울 때|I feel lonely sometimes.|가끔 외로워.|You can always talk to me.|언제든 나한테 얘기해.|I want to play soccer now.;The room is very dark.;She is my teacher.^🎭|웃긴 영화|That was a hilarious movie!|그 영화 진짜 웃겼어!|I laughed so hard from beginning to end.|처음부터 끝까지 엄청 웃었어.|I cried at the sad ending.;The theater was almost empty.;She is my sister.^🎭|실망했을 때|I am disappointed with the result.|결과가 실망스러워.|Do not give up. You can try again.|포기하지 마. 다시 도전할 수 있어.|I already celebrated the victory.;The result was a big surprise.;She is my classmate.^🎭|여행 기대|I am so excited about the trip!|여행 정말 기대돼!|Me too. I cannot wait to go.|나도. 얼른 가고 싶어.|I am worried about the weather.;The trip was cancelled yesterday.;She is my friend.^🧠|컴퓨터 문제|My computer is not working.|내 컴퓨터가 안 돼.|Did you check the battery?|배터리 확인해 봤어?|The computer is very expensive.;I will buy a new screen.;She is my sister.^🧠|지갑 분실|I lost my wallet on the street.|길에서 지갑을 잃어버렸어.|You should report it to the police.|경찰에 신고해야 해.|I found it in my bag.;The street is very narrow.;She is my teacher.^🧠|선물 값 문제|We do not have enough money for the gift.|선물 살 돈이 충분하지 않아.|Let us make something by hand instead.|대신 손으로 뭔가 만들어 보자.|I already paid for everything.;The gift shop is very big.;She is my classmate.^🧠|보고서 깜빡|I forgot to bring my report.|보고서 가져오는 걸 깜빡했어.|Tell the teacher honestly right now.|지금 선생님께 솔직히 말씀드려.|I finished it last night.;The report was very long.;She is my sister.^📚|독서 취향|What kind of books do you enjoy reading?|어떤 책 읽는 걸 좋아해?|I enjoy reading science fiction novels.|공상과학 소설 즐겨 읽어.|I do not have a library card.;The bookstore is next to the school.;She is my friend.^📚|작가가 누구인지|Who is the author of this novel?|이 소설 작가가 누구야?|I am not sure, but she is famous.|잘 모르겠지만 유명한 작가야.|I read this book three times.;The cover is very beautiful.;She is my teacher.^📚|결말 물을 때|How did the story end?|이야기 결말이 어땠어?|The main character becomes a hero.|주인공이 영웅이 돼.|I liked the first chapter best.;The book has many pictures.;She is my classmate.^🎨|여가 시간|What do you usually do in your free time?|여가 시간에 보통 뭐 해?|I usually listen to music or draw.|보통 음악 듣거나 그림 그려.|I have lots of homework today.;The art room is on the second floor.;She is my sister.^🎨|사진 좋아하는 이유|Why do you like photography?|사진 찍는 거 왜 좋아해?|Because I can keep beautiful memories.|예쁜 추억을 간직할 수 있어서.|My camera is very expensive.;I do not like taking photos.;She is my teacher.^🎵|악기 다룰 줄 아는지|Can you play any musical instruments?|악기 다룰 줄 아는 거 있어?|I can play the piano a little.|피아노를 조금 칠 수 있어.|I lost my music book yesterday.;The concert was very loud.;She is my friend.^🧩|건강한 습관|What is the best way to stay healthy?|건강을 유지하는 가장 좋은 방법은 뭐야?|Eat well and exercise every day.|잘 먹고 매일 운동해.|Buy expensive medicine.;Sleep only three hours.;She is my classmate.'
+};
+function convParse(s){
+  if(!s) return [];
+  return s.split('^').map(rec => {
+    const p = rec.split('|');
+    return { emoji:p[0], tag:p[1], line:p[2], hint:p[3], ans:p[4], ko:p[5], wrongs:p[6].split(';') };
+  });
+}
+const CONV_LEVELS = [
+  { id:'easy', name:'입문', emoji:'🌱', star:2, bonusStar:30, exp:40, desc:'인사·감사·사과·기분·날씨·색·숫자 기초', max:70, promoStar:0,
+    items: convParse(CONV_RAW.easy) },
+  { id:'mid', name:'성장', emoji:'⭐', star:2, bonusStar:30, exp:60, desc:'학교·식당·카페·쇼핑·집·놀이터·부탁·시간', max:70, promoStar:20,
+    items: convParse(CONV_RAW.mid) },
+  { id:'hard', name:'도전', emoji:'🔥', star:2, bonusStar:30, exp:80, desc:'감정 공감·제안·약속·여행·길 안내·조언·병원', max:70, promoStar:50,
+    items: convParse(CONV_RAW.hard) },
+];
+const CONV_QN = 20;
+const CONV_PROMO_KEY = 'mm.convPromoBonus.';   /* mm.convPromoBonus.mid / .hard = '1' 이면 이미 받음 */
+const CONV_STAR_PER = 2, CONV_BONUS_STAR = 30, CONV_MAX_STAR = 70;
+/* R11: 자동 적응형 대화 난이도 저장값 — mm.convTier(easy|mid|hard) · mm.convHitStreak · mm.convMissStreak */
+const CONV_TIER_KEY = 'mm.convTier', CONV_HIT_KEY = 'mm.convHitStreak', CONV_MISS_KEY = 'mm.convMissStreak';
+const CONV_HIT_UP = 5, CONV_MISS_DOWN = 3;
+function convLevel(id){ for(const l of CONV_LEVELS){ if(l.id === id) return l; } return null; }
+function convTierId(){ const t = getKey(CONV_TIER_KEY, 'easy'); return convLevel(t) ? t : 'easy'; }
+function convTier(){ return convLevel(convTierId()) || CONV_LEVELS[0]; }
+function convHitN(){ return Math.max(0, intVal(getKey(CONV_HIT_KEY, '0'), 0)); }
+function convMissN(){ return Math.max(0, intVal(getKey(CONV_MISS_KEY, '0'), 0)); }
+function convSetTier(id){ if(!convLevel(id)) return; saveKey(CONV_TIER_KEY, id); saveKey(CONV_HIT_KEY, '0'); saveKey(CONV_MISS_KEY, '0'); }
+function convTodayN(){ return Math.max(0, intVal(getKey('mm.dailyConvCorrect.' + todayKey(), '0'), 0)); }
+function convBumpToday(n){ saveKey('mm.dailyConvCorrect.' + todayKey(), String(convTodayN() + n)); }
+function convShuffle(arr){
+  const r = arr.slice();
+  for(let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
+  return r;
+}
+/* R11: 최근 출제 대화 큐(sessionStorage mm.convRecent) — 최근 60대화는 피해서 계속 새 대화가 나와요 */
+const CONV_RECENT_MAX = 60, CONV_RECENT_KEY = 'mm.convRecent';
+let convRecent = { easy:[], mid:[], hard:[] };
+try{
+  const r = JSON.parse(sessionStorage.getItem(CONV_RECENT_KEY) || '{}');
+  for(const k of ['easy','mid','hard']){ if(r && Array.isArray(r[k])) convRecent[k] = r[k].filter(x => typeof x === 'string').slice(-CONV_RECENT_MAX); }
+}catch(e){}
+function convSaveRecent(){ try{ sessionStorage.setItem(CONV_RECENT_KEY, JSON.stringify(convRecent)); }catch(e){} }
+function convPickItems(lv, n){
+  const rec = convRecent[lv.id] || (convRecent[lv.id] = []);
+  const recSet = new Set(rec);
+  let cand = lv.items.filter(it => !recSet.has(it.line));
+  if(cand.length < n) cand = lv.items.slice();
+  const picked = convShuffle(cand).slice(0, n);
+  for(const it of picked) rec.push(it.line);
+  while(rec.length > CONV_RECENT_MAX) rec.shift();
+  convSaveRecent();
+  return picked;
+}
+/* R11: 정답과 오답의 '내용 토큰'이 하나라도 겹치면 의미가 겹치는 것으로 봐요 (데이터 검증·QA 공용) */
+const CONV_STOP = { i:1, im:1, you:1, your:1, youre:1, it:1, its:1, is:1, am:1, are:1, was:1, were:1, be:1, to:1, of:1, in:1, on:1, at:1, for:1, and:1, but:1, or:1, so:1, a:1, an:1, the:1, my:1, me:1, we:1, our:1, us:1, this:1, that:1, these:1, those:1, have:1, has:1, had:1, do:1, does:1, did:1, can:1, could:1, would:1, will:1, please:1, oh:1, yes:1, no:1, not:1, very:1, too:1, some:1, any:1, here:1, there:1, what:1, how:1, he:1, she:1, her:1, him:1, his:1, they:1, them:1, their:1 };
+function convTokens(text){
+  return String(text || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && !CONV_STOP[w]);
+}
+function convMeaningOverlap(a, b){
+  const ka = convTokens(a), kb = convTokens(b);
+  for(const x of ka){ if(kb.indexOf(x) >= 0) return true; }
+  return false;
+}
+function convMakeQs(lv, n){
+  const pool = convPickItems(lv, Math.max(1, Math.min(CONV_QN, n || CONV_QN)));
+  return pool.map(it => {
+    const opts = convShuffle([it.ans].concat(it.wrongs));
+    return { it:it, opts:opts, ans:opts.indexOf(it.ans) };
+  });
+}
+/* R11: 자동 발음 — 영어단어 퀴즈와 같은 저장값·토글(mm.engAutoSpeak · 기본 ON)을 공유해요 */
+function convSyncAutoUI(){
+  const bar = $('#convAutoBar'), btn = $('#convAutoBtn'), val = $('#convAutoVal'), hint = $('#convAutoHint');
+  if(!bar || !btn) return;
+  const ok = engSpeechOK(), on = engAutoOn();
+  bar.hidden = !ok;
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  btn.setAttribute('aria-label', '자동 발음 ' + (on ? '끄기' : '켜기') + ' (지금 ' + (on ? 'ON' : 'OFF') + ')');
+  if(val) val.textContent = on ? 'ON' : 'OFF';
+  if(hint) hint.textContent = on ? '상대방 말이 나오면 저절로 읽어 줘요' : '자동 발음이 꺼져 있어요 · 🔊 듣기로 들을 수 있어요';
+}
+function convToggleAuto(){
+  const next = !engAutoOn();
+  saveKey(ENG_AUTO_KEY, next ? '1' : '0');
+  if(!next && engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  sfx('tap');
+  convSyncAutoUI();
+  if(next && Conv.phase === 'play' && Conv.lv && Conv.qs[Conv.idx]){
+    const q = Conv.qs[Conv.idx];
+    if(Conv.locked) engSpeak(q.it.ans, ENG_AUTO_RATE, 'auto'); else engSpeak(q.it.line, ENG_AUTO_RATE, 'auto');
+  }
+}
+const Conv = { phase:'pick', lv:null, qs:[], idx:0, correct:0, locked:false, lastStars:0, lastExp:0, lastRes:null, hintOpen:false };
+let convNextTimer = 0, convSpeakTimer = 0;
+function convRenderTodayChip(){
+  const t = '오늘 맞힌 대화 ' + convTodayN() + '개';
+  const a = $('#convTodayChip'); if(a) a.textContent = t;
+  const b = $('#hubConvToday'); if(b) b.textContent = t;
+}
+/* R11: 진입 화면 단일 통합 — 영어단어 퀴즈 R10과 같은 구성 (실력 배지·보상·연속 게이지·큰 시작 버튼 1개) */
+function renderConvPick(){
+  const b = $('#convBody'); if(!b) return;
+  const speechNote = engSpeechOK() ? '' : ' · 🔊 듣기·자동 발음은 이 기기에서 안 돼요';
+  const lv = convTier(), idx = CONV_LEVELS.indexOf(lv), isTop = idx >= CONV_LEVELS.length - 1;
+  const nextLv = isTop ? null : CONV_LEVELS[idx + 1];
+  const hit = Math.min(CONV_HIT_UP, convHitN());
+  const pct = isTop ? 100 : Math.round(hit / CONV_HIT_UP * 100);
+  const total = CONV_LEVELS.reduce((a, l) => a + l.items.length, 0);
+  const gauge = isTop
+    ? '<div class="eng-gauge top"><div class="eg-row"><span>🔥 최고 단계 도전 중!</span><b>MAX</b></div><div class="eg-bar"><i style="width:100%"></i></div></div>'
+    : '<div class="eng-gauge"><div class="eg-row"><span>🔥 연속 정답 <b>' + hit + '/' + CONV_HIT_UP + '</b> → 다음 단계 UP!</span><b>' + pct + '%</b></div><div class="eg-bar"><i style="width:' + pct + '%"></i></div></div>';
+  b.innerHTML = '<div class="eng-unified">'
+    + '<div class="eng-u-card t-' + lv.id + '">'
+    +   '<div class="eng-u-top"><span class="eng-tier-badge">' + lv.emoji + ' ' + lv.name + '</span><span class="eng-u-label">자동 실력 배지</span></div>'
+    +   '<div class="eng-u-rule">정답 <b>⭐+2</b> · 완주 <b>⭐+30</b> <span>(만점 ⭐70!)</span></div>'
+    +   '<div class="eng-u-rew">'
+    +     '<span class="eu-chip x">완주 EXP <b>✨+' + lv.exp + '</b></span>'
+    +     '<span class="eu-chip">단계가 오를수록 EXP UP <b>40→60→80</b></span>'
+    +   '</div>'
+    +   '<div class="eng-u-meta">💬 총 <b>' + total + '대화</b> · 1세트 <b>20문제</b> · <b>무한!</b> ♾</div>'
+    +   '<div class="eng-u-meta2">친구 말풍선에 알맞은 영어 대답 고르기 · ' + lv.desc + ' ' + lv.items.length + '대화</div>'
+    +   '<div class="eng-u-today">오늘 맞힌 대화 <b>' + convTodayN() + '개</b></div>'
+    +   gauge
+    +   (nextLv ? '<div class="eng-u-next">다음 단계 ' + nextLv.emoji + ' ' + nextLv.name + ' · 완주 EXP ✨+' + nextLv.exp + '</div>' : '')
+    +   '<div class="eng-u-promo">🎁 승급 보너스 ⭐+20 / +50 (최초 1회)</div>'
+    +   '<button type="button" class="eng-start-big" id="convStartBig" aria-label="상황 대화 시작">🚀 대화 시작!</button>'
+    +   '<p class="eng-u-note">하나로 시작! 잘 풀면 자동으로 단계가 올라가요 (EXP도 UP!)' + speechNote + '</p>'
+    + '</div>'
+    + '</div>';
+  const sb = $('#convStartBig'); if(sb) sb.addEventListener('click', () => { sfx('tap'); convStart(); });
+  convSyncAutoUI();
+  convRenderTodayChip();
+}
+function convTierOf(id){ return convLevel(id) || CONV_LEVELS[0]; }
+function convStart(lvId){
+  const lv = convTierOf(lvId || convTierId());
+  clearTimeout(convNextTimer); clearTimeout(convSpeakTimer);
+  Conv.lv = lv; Conv.qs = convMakeQs(lv, CONV_QN); Conv.idx = 0; Conv.correct = 0; Conv.locked = false; Conv.hintOpen = false;
+  Conv.phase = 'play'; Conv.lastStars = 0; Conv.lastExp = 0; Conv.lastRes = null;
+  renderConvPlay();
+}
+/* R11: 답한 직후 연속 정답/오답 기록 — 5연속 정답 → 승급 · 3연속 오답 → 한 단계 완화 (영어단어 퀴즈 R10과 같은 규칙) */
+function convAfterAnswer(ok){
+  const curId = Conv.lv ? Conv.lv.id : convTierId();
+  const curIdx = CONV_LEVELS.indexOf(convLevel(curId));
+  const rest = Math.max(0, CONV_QN - Conv.idx - 1);
+  const switchTo = nl => {
+    saveKey(CONV_TIER_KEY, nl.id);
+    Conv.lv = nl;
+    Conv.qs = Conv.qs.slice(0, Conv.idx + 1).concat(rest > 0 ? convMakeQs(nl, rest) : []);
+  };
+  if(ok){
+    const hit = convHitN() + 1;
+    saveKey(CONV_MISS_KEY, '0');
+    if(hit >= CONV_HIT_UP && curIdx >= 0 && curIdx < CONV_LEVELS.length - 1){
+      const nl = CONV_LEVELS[curIdx + 1];
+      switchTo(nl); saveKey(CONV_HIT_KEY, '0');
+      /* 승급 보너스 별 — 최초 1회만 (내려갔다 재승급해도 중복 지급 0) */
+      let promo = 0;
+      const pk = CONV_PROMO_KEY + nl.id;
+      if(nl.promoStar > 0 && getKey(pk, '') !== '1'){
+        promo = nl.promoStar; saveKey(pk, '1'); addCoins(promo); updateCoinUI();
+      }
+      if(promo > 0) toast('🎉 ' + nl.emoji + ' ' + nl.name + ' 단계 승급! 보너스 ⭐+' + promo + '!', 3000);
+      else toast('🎉 ' + nl.emoji + ' ' + nl.name + ' 단계 복귀! 화이팅!', 2800);
+      sfx('level');
+      return { type:'up', lv:nl, promo:promo };
+    }
+    saveKey(CONV_HIT_KEY, String(Math.min(CONV_HIT_UP, hit)));
+  } else {
+    const miss = convMissN() + 1;
+    saveKey(CONV_HIT_KEY, '0');
+    if(miss >= CONV_MISS_DOWN && curIdx > 0){
+      const nl = CONV_LEVELS[curIdx - 1];
+      switchTo(nl); saveKey(CONV_MISS_KEY, '0');
+      toast('조금 편한 대화로 워밍업해요 ♪ ' + nl.emoji + ' ' + nl.name + ' 단계', 2600);
+      return { type:'down', lv:nl };
+    }
+    saveKey(CONV_MISS_KEY, String(Math.min(CONV_MISS_DOWN, miss)));
+  }
+  return { type:null, lv:Conv.lv };
+}
+function convToggleHint(){
+  if(Conv.phase !== 'play' || Conv.locked) return;
+  Conv.hintOpen = !Conv.hintOpen;
+  sfx('tap');
+  const h = $('#convHint'), btn = $('#convHintBtn');
+  if(h) h.hidden = !Conv.hintOpen;
+  if(btn){ btn.textContent = Conv.hintOpen ? '힌트 숨기기' : '힌트 보기'; btn.setAttribute('aria-expanded', Conv.hintOpen ? 'true' : 'false'); }
+}
+function renderConvPlay(){
+  const b = $('#convBody'); if(!b || !Conv.lv) return;
+  const q = Conv.qs[Conv.idx], lv = Conv.lv, it = q.it;
+  const speakBtn = engSpeechOK() ? '<button type="button" class="conv-listen" id="convListen" aria-label="상대방 말 듣기">🔊 듣기</button>' : '';
+  b.innerHTML = '<div class="eng-card conv-card" id="convCard">'
+    + '<div class="eng-top"><span class="eng-prog">' + (Conv.idx + 1) + ' / ' + CONV_QN + '</span><span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · 상황 대화</span>'
+    + (lv.id === 'hard' ? '<span class="eng-streak-chip top" aria-label="최고 단계 도전 중">🔥 최고 단계</span>' : '<span class="eng-streak-chip" aria-label="연속 정답 ' + Math.min(CONV_HIT_UP, convHitN()) + '/' + CONV_HIT_UP + '">🔥 ' + Math.min(CONV_HIT_UP, convHitN()) + '/' + CONV_HIT_UP + '</span>')
+    + '<span class="eng-right">맞힌 수 ' + Conv.correct + '</span></div>'
+    + '<span class="conv-sit"><span aria-hidden="true">' + it.emoji + '</span>' + it.tag + '</span>'
+    + '<div class="conv-row"><span class="conv-av" aria-hidden="true">' + avatarSVG(state.current) + '</span>'
+    +   '<div class="conv-bubble"><span class="cb-en" id="convLine">' + it.line + '</span></div></div>'
+    + '<div class="conv-tools">' + speakBtn
+    +   '<button type="button" class="conv-hintbtn" id="convHintBtn" aria-expanded="' + (Conv.hintOpen ? 'true' : 'false') + '">' + (Conv.hintOpen ? '힌트 숨기기' : '힌트 보기') + '</button></div>'
+    + '<div class="conv-hint" id="convHint"' + (Conv.hintOpen ? '' : ' hidden') + '>💡 ' + it.hint + '</div>'
+    + '<div class="conv-opts" role="group" aria-label="알맞은 대답 고르기">' + q.opts.map((o, i) =>
+        '<button type="button" class="conv-opt" data-opt="' + i + '" aria-label="보기 ' + (i + 1) + ' · ' + o + '"><span class="conv-opt-num">' + (i + 1) + '</span>' + o + '</button>').join('') + '</div>'
+    + '<div class="conv-feed" id="convFeed" aria-live="polite"><span class="conv-hintw">상대방 말을 듣고 알맞은 대답을 골라 봐! (모르면 힌트를 눌러도 돼 ♪)</span></div>'
+    + '</div>';
+  $$('#convBody .conv-opt').forEach(btn => btn.addEventListener('click', () => convAnswer(parseInt(btn.dataset.opt, 10))));
+  const ls = $('#convListen'); if(ls) ls.addEventListener('click', () => engSpeak(it.line, 0.82, 'manual'));
+  const hb = $('#convHintBtn'); if(hb) hb.addEventListener('click', convToggleHint);
+  convSyncAutoUI();
+  /* R11: 새 문제가 뜨면 상대방 대사를 자동 발음 1회 (rate 0.86) */
+  engAutoSpeak(it.line);
+  convRenderTodayChip();
+}
+function convAnswer(i){
+  if(Conv.phase !== 'play' || Conv.locked || !Conv.lv) return;
+  Conv.locked = true;
+  const q = Conv.qs[Conv.idx], lv = Conv.lv, it = q.it;
+  const ok = i === q.ans;
+  const btns = $$('#convBody .conv-opt');
+  btns.forEach((b, k) => { b.classList.add('locked'); if(k === q.ans) b.classList.add('ans'); if(k === i && !ok) b.classList.add('wrong'); });
+  const card = $('#convCard'), fb = $('#convFeed');
+  if(card) card.classList.add('answered');
+  if(ok){
+    Conv.correct++; convBumpToday(1); Conv.lastStars += lv.star;
+    addCoins(lv.star); updateCoinUI();
+    sfx('coin');
+    if(card){ card.classList.remove('good'); void card.offsetWidth; card.classList.add('good'); }
+    if(fb) fb.innerHTML = '<div class="conv-row me"><div class="conv-bubble correct"><span class="cb-en">' + it.ans + '</span></div></div>'
+      + '<div class="conv-ok">✨ 정답! +⭐' + lv.star + '</div>'
+      + '<div class="conv-meaning"><b>' + it.ans + '</b> = ' + it.ko + '</div>'
+      + '<button type="button" class="btn-soft eng-next" id="convNext">' + (Conv.idx + 1 >= CONV_QN ? '결과 보기 →' : '다음 →') + '</button>';
+  } else {
+    sfx('error');
+    if(card){ card.classList.remove('bad'); void card.offsetWidth; card.classList.add('bad'); }
+    if(fb) fb.innerHTML = '<div class="conv-row me"><div class="conv-bubble bad"><span class="cb-en">' + q.opts[i] + '</span></div></div>'
+      + '<div class="conv-row me"><div class="conv-bubble correct"><span class="cb-en">' + it.ans + '</span></div></div>'
+      + '<div class="conv-no">아쉬워요! 이렇게 대답해요</div>'
+      + '<div class="conv-meaning"><b>' + it.ans + '</b> = ' + it.ko + '</div>'
+      + '<button type="button" class="btn-soft eng-next" id="convNext">' + (Conv.idx + 1 >= CONV_QN ? '결과 보기 →' : '다음 →') + '</button>';
+  }
+  const nb = $('#convNext'); if(nb) nb.addEventListener('click', convNext);
+  /* R11: 정답 대사도 짧은 딜레이(0.42초) 후 1회 자동 발음 — 실제 대화가 완성되는 연출 */
+  clearTimeout(convSpeakTimer);
+  convSpeakTimer = setTimeout(() => { if(Conv.phase === 'play' && Conv.locked) engAutoSpeak(it.ans); }, 420);
+  convAfterAnswer(ok);
+  clearTimeout(convNextTimer);
+  convNextTimer = setTimeout(convNext, 1900);
+  convRenderTodayChip();
+}
+function convNext(){
+  clearTimeout(convNextTimer); clearTimeout(convSpeakTimer);
+  if(Conv.phase !== 'play' || Conv.locked !== true) return;
+  Conv.locked = false; Conv.hintOpen = false;
+  Conv.idx++;
+  if(Conv.idx >= CONV_QN) convFinish(); else renderConvPlay();
+}
+function convFinish(){
+  Conv.phase = 'done';
+  clearTimeout(convSpeakTimer);
+  const lv = Conv.lv;
+  const bonusStar = lv.bonusStar, exp = lv.exp;
+  Conv.lastStars += bonusStar;
+  addCoins(bonusStar);
+  const res = expReward(state.current, exp);
+  Conv.lastExp = exp; Conv.lastRes = res;
+  updateCoinUI(); renderStats(); renderGacha(); renderCodi(); renderMiniMap(); renderMgHub();
+  sfx('level');
+  const b = $('#convBody'); if(!b) return;
+  b.innerHTML = '<div class="eng-card eng-done" id="convDone">'
+    + '<div class="eng-done-emoji" aria-hidden="true">' + lv.emoji + '</div>'
+    + '<div class="eng-done-title">' + CONV_QN + '문제 완주!</div>'
+    + '<div class="eng-done-score"><b>' + Conv.correct + '</b> / ' + CONV_QN + ' 맞혔어!</div>'
+    + '<div class="go-rewards"><span class="rw-chip star">⭐ +' + Conv.lastStars + '별</span><span class="rw-chip exp">✨ +' + exp + ' EXP</span></div>'
+    + '<div class="go-stats-line"><span>정답 ⭐+' + CONV_STAR_PER + ' × ' + Conv.correct + '</span><span>완주 ⭐+' + bonusStar + '</span><span>(만점 ⭐' + CONV_MAX_STAR + '!)</span></div>'
+    + (res ? expGainHTML(res) : '')
+    + '<p class="eng-done-msg">' + (Conv.correct === CONV_QN ? '다 맞혔어! 회화 달인 ♥' : (Conv.correct >= Math.ceil(CONV_QN * 0.6) ? '잘했어! 다음엔 더 자연스럽게 말해 보자 ♥' : '도전해 줘서 고마워! 틀려도 괜찮아, 하나씩 배우면 돼 ♥')) + '</p>'
+    + '<p class="eng-today-line">오늘 맞힌 대화 <b>' + convTodayN() + '개</b> · ♾ 무한으로 계속 할 수 있어!</p>'
+    + '<div class="eng-done-btns"><button type="button" class="btn-primary" id="convAgain">다시 하기</button><button type="button" class="btn-ghost" id="convHub">미니게임으로</button></div>'
+    + '</div>';
+  const ag = $('#convAgain'); if(ag) ag.addEventListener('click', () => { sfx('tap'); convStart(); });
+  const hb = $('#convHub'); if(hb) hb.addEventListener('click', () => { sfx('tap'); Conv.phase = 'pick'; Conv.lv = null; mgShow('hub'); });
+  convRenderTodayChip();
+}
+
+/* =====================================================================
    MINI GAME — ⭐ 별모으기 🎹 피아노 타일 (4레인 · 동요 6곡 + 랜덤 오르골 · 하루 3회 보상)
    ===================================================================== */
 const STAR_BEAT = 60 / 84;           /* 기본 1박자(초) — 곡마다 bpm으로 조절 */
@@ -6649,12 +7037,12 @@ function expGainHTML(res){
   let h = '';
   if(res.evo) h += '<div class="lp-sub evo-up">' + res.evo.emoji + ' 진화! Lv.' + res.evo.min + ' <b>' + res.evo.name + '</b>이 되었어요!</div>';
   if(res.levels > 0){
-    h += '<div class="lp-sub exp-up">🎉 레벨 업! Lv.' + res.newLv + ' 달성!<br><span>EXP ' + res.expNow + ' / ' + EXP_PER_LV + ' · 넘친 EXP는 다음 레벨로 이월!</span></div>';
+    h += '<div class="lp-sub exp-up">🎉 레벨 업! Lv.' + res.newLv + ' 달성!<br><span>EXP ' + res.expNow + ' / ' + res.need + ' · 넘친 EXP는 다음 레벨로 이월!</span></div>';
     if(res.unlocked.length) h += '<div class="lp-sub">새로 열렸어요: ' + res.unlocked.map(id => ITEMS[id].name).join(', ') + '</div>';
     if(res.newFr.length) h += '<div class="lp-sub">🎉 새 친구 ' + res.newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥</div>';
     res.ms.forEach(l => { h += '<div class="lp-sub">' + l + '</div>'; });
   } else {
-    h += '<div class="lp-sub exp-left">✨ EXP ' + res.expNow + ' / ' + EXP_PER_LV + ' · 다음 레벨까지 ' + (EXP_PER_LV - res.expNow) + ' 남았어!</div>';
+    h += '<div class="lp-sub exp-left">✨ EXP ' + res.expNow + ' / ' + res.need + ' · 다음 레벨까지 ' + (res.need - res.expNow) + ' 남았어!</div>';
   }
   return h;
 }
@@ -7560,7 +7948,7 @@ function switchTab(name){
 }
 /* ---------- 🎮 미니게임 허브 (허브 ↔ 별모으기) · 점프게임은 허브에서 연다 ---------- */
 function mgShow(view){
-  const hub = $('#mgHub'), star = $('#mgStar'), bomb = $('#mgBomb'), eng = $('#mgEng'); if(!hub || !star) return;
+  const hub = $('#mgHub'), star = $('#mgStar'), bomb = $('#mgBomb'), eng = $('#mgEng'), conv = $('#mgConv'); if(!hub || !star) return;
   if(view === 'star' && playLeft('star') <= 0){ sfx('error'); toast('오늘 별모으기 3번을 다 놀았어요! 내일 다시 열려요 ♪', 2200); view = 'hub'; }
   if(view === 'bomb' && playLeft('bomb') <= 0){ sfx('error'); toast('오늘 폭탄 피하기 3번을 다 놀았어요! 내일 다시 열려요 ♪', 2200); view = 'hub'; }
   if(view === 'star'){
@@ -7568,6 +7956,7 @@ function mgShow(view){
     if(Bomb.phase === 'over') Bomb.phase = 'idle';
     if(bomb) bomb.hidden = true;
     if(eng) eng.hidden = true;
+    if(conv) conv.hidden = true;
     hub.hidden = true; star.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     renderGameOverlay();
@@ -7577,7 +7966,7 @@ function mgShow(view){
     if(Game.phase === 'over') Game.phase = 'idle';
     if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
     Bomb.phase = 'idle';
-    hub.hidden = true; star.hidden = true; if(eng) eng.hidden = true; bomb.hidden = false;
+    hub.hidden = true; star.hidden = true; if(eng) eng.hidden = true; if(conv) conv.hidden = true; bomb.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     renderBombOverlay();
     requestAnimationFrame(resizeBombCanvas);
@@ -7587,27 +7976,36 @@ function mgShow(view){
     if(Game.phase === 'over') Game.phase = 'idle';
     if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
     if(Bomb.phase === 'over') Bomb.phase = 'idle';
-    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; eng.hidden = false;
+    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; if(conv) conv.hidden = true; eng.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     if(Eng.phase !== 'play'){ Eng.phase = 'pick'; Eng.lv = null; renderEngPick(); } else renderEngPlay();
+  } else if(view === 'conv' && conv){
+    if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
+    if(Game.phase === 'over') Game.phase = 'idle';
+    if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
+    if(Bomb.phase === 'over') Bomb.phase = 'idle';
+    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; conv.hidden = false;
+    const c = $('#content'); if(c) c.scrollTop = 0;
+    if(Conv.phase !== 'play'){ Conv.phase = 'pick'; Conv.lv = null; renderConvPick(); } else renderConvPlay();
   } else {
     if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
     if(Game.phase === 'over') Game.phase = 'idle';
     if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
     if(Bomb.phase === 'over') Bomb.phase = 'idle';
     if(Eng.phase === 'play'){ Eng.phase = 'pick'; Eng.lv = null; clearTimeout(engNextTimer); }
-    star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; hub.hidden = false;
+    if(Conv.phase === 'play'){ Conv.phase = 'pick'; Conv.lv = null; clearTimeout(convNextTimer); clearTimeout(convSpeakTimer); }
+    star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; if(conv) conv.hidden = true; hub.hidden = false;
     renderMgHub();
     const c = $('#content'); if(c) c.scrollTop = 0;
   }
 }
 function renderMgHub(){
   if(!$('#mgHub')) return;
-  const f = state.current, lv = friendLv(f), ex = expOf(f);
+  const f = state.current, lv = friendLv(f), ex = expOf(f), needM = expNeededForLevel(lv);
   const sub = $('#mgSub'); if(sub) sub.textContent = fname(f) + ' Lv.' + lv + ' · 별과 EXP를 모아 봐!';
   const bar = $('#mgExpBar'); if(bar) bar.style.width = expPct(f) + '%';
-  const wrap = $('#mgExpBarWrap'); if(wrap) wrap.setAttribute('aria-valuenow', String(ex));
-  const num = $('#mgExpNum'); if(num) num.textContent = ex + ' / ' + EXP_PER_LV;
+  const wrap = $('#mgExpBarWrap'); if(wrap){ wrap.setAttribute('aria-valuenow', String(ex)); wrap.setAttribute('aria-valuemax', String(needM)); }
+  const num = $('#mgExpNum'); if(num) num.textContent = ex + ' / ' + needM;
   const sa = $('#mgStarArt'); if(sa) sa.innerHTML = starCoin(46);
   const ja = $('#mgJumpArt'); if(ja) ja.innerHTML = avatarSVG(f);
   const sb = $('#hubStarBest'); if(sb) sb.textContent = String(state.best);
@@ -7617,6 +8015,7 @@ function renderMgHub(){
   const bb = $('#hubBombBest'); if(bb) bb.textContent = String(Math.max(0, intVal(getKey('mm.bestBomb', '0'), 0)));
   const be = $('#hubBombExp'); if(be) be.textContent = '✨ EXP ' + bombExpUsedToday() + '/' + BOMB_DAILY_EXP;
   engRenderTodayChip();
+  convRenderTodayChip();
   const cards = [
     { kind:'star', card:'#mgGoStar', desc:'#mgStarDesc', today:'#hubStarToday' },
     { kind:'jump', card:'#mgGoJump', desc:'#mgJumpDesc', today:'#hubJumpToday' },
@@ -7633,7 +8032,7 @@ function renderMgHub(){
     const d = $(c.desc);
     if(d){
       if(!d.dataset.orig) d.dataset.orig = d.textContent;
-      d.textContent = done ? '오늘 3번 다 놀았어요! 대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤' : d.dataset.orig;
+      d.textContent = done ? '오늘 3번 다 놀았어요! 대신 영어단어·상황 대화 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤💬' : d.dataset.orig;
     }
     const td = $(c.today);
     if(td) td.textContent = done ? '오늘 완료 3/3 ✓ · 내일 다시 열려요!' : ('오늘 ' + n + '/3');
@@ -7941,8 +8340,8 @@ function renderTowerMap(){
     : (tab === 'mini'
         ? (mgClaimed ? '🎁 오늘 미니게임 보너스를 받았어! 내일 또 하자 ♥'
             : (mgAll ? '🎉 4개 모두 완료! 아래 🎁 보너스 받기를 눌러 ⭐+30 · ✨+50 받자!' : '4개를 모두 완료하면 🎁 ⭐+30 · ✨+50 보너스! (매일 새로 시작 ♪)'))
-        : (careAll ? (careClaimed ? '✅ 오늘 돌보기 미션 완료! 레벨 +1 받았어 ♥ 내일 또 하자!' : '🎉 오늘 돌보기 미션 5곳 완료!')
-            : '5곳을 모두 완료하면 레벨 +1! (방을 누르면 바로 이동해요 ♪)'));
+        : (careAll ? (careClaimed ? '✅ 오늘 돌보기 미션 완료! ✨ EXP +60씩 받았어 ♥ 내일 또 하자!' : '🎉 오늘 돌보기 미션 5곳 완료!')
+            : '한 곳 완료할 때마다 ✨ EXP +60! 5곳 모두 = EXP +300 (방을 누르면 바로 이동해요 ♪)'));
   const cur = state.room || 'living';
   let h = '';
   if(tab === 'care'){
@@ -7958,7 +8357,7 @@ function renderTowerMap(){
         + '<span class="tw-state" aria-hidden="true">' + (done ? '✓' : '→') + '</span></button>';
     });
   } else {
-    h += '<div class="tw-mg-note">누르면 그 미니게임으로 <b>바로 출발!</b> 4개를 모두 완료하면 <b>⭐+30 · ✨+50</b> 보너스 ♥</div>';
+    h += '<div class="tw-mg-note">누르면 그 미니게임으로 <b>바로 출발!</b> 4개를 모두 완료하면 <b>⭐+30 · ✨+50</b> 보너스 ♥<br><b>🔤 영어단어 · 💬 상황 대화</b>는 하루 제한 없이 무한 ♾</div>';
     MG_MISSION_ITEMS.forEach(it => {
       const n = mgMissCount(it), done = n >= it.goal, pct = Math.round(n / it.goal * 100);
       h += '<button type="button" class="tw-mg' + (done ? ' done' : '') + '" data-mg="' + it.key + '" aria-label="' + it.name + ' · 오늘 ' + n + '/' + it.goal + (done ? ' 완료' : ' · 바로 놀러 가기') + '">'
@@ -8038,8 +8437,25 @@ function careMissMark(room){
   if(getKey(k, '') === '1') return false;
   saveKey(k, '1');
   sfx('coin');
-  toast('🏠 오늘 돌보기 미션 · ' + ROOM_LABEL[room] + ' 완료 ✓ (' + careMissCount() + '/5)', 2200);
+  const f = state.current;
+  /* R11: 돌보기 미션 한 곳 완료할 때마다 ✨ EXP +60 (레벨 +1 통째 지급 대신 — 하루 5곳 = +300) */
+  const res = expReward(f, CARE_MISS_EXP);
+  toast('🏠 오늘 돌보기 미션 · ' + ROOM_LABEL[room] + ' 완료 ✓ ✨ EXP +' + CARE_MISS_EXP + ' (' + careMissCount() + '/5)', 2600);
+  if(res && res.levels > 0){
+    const lines = ['🏠 ' + ROOM_LABEL[room] + ' 돌보기 미션 완료! ✨ EXP +' + CARE_MISS_EXP + ' 받았어 ♥'];
+    const names = (res.unlocked || []).map(id => ITEMS[id].name);
+    if(names.length) lines.push('새로 열렸어요: ' + names.join(', '));
+    if(res.newFr && res.newFr.length) lines.push('🎉 새 친구 ' + res.newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥');
+    if(res.ms && res.ms.length) lines.push(...res.ms);
+    let go;
+    if(res.unlocked && res.unlocked.length){ const it0 = ITEMS[res.unlocked[0]]; go = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat: it0.type === 'outfit' ? 'outfit' : (it0.type === 'shoes' ? 'shoes' : 'acc') }; }
+    else if(res.newFr && res.newFr.length) go = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
+    else go = { label:'📋 돌보기 미션 보기 →', act:'tower' };
+    queuePop({ title:'🎉 레벨 업! Lv.' + res.newLv + ' 달성!', lines:lines, ids:res.unlocked || [], friend:(res.newFr && res.newFr[0]) || null, go:go, evo:res.evo || null });
+    setTimeout(flushPopsIfIdle, 430);
+  }
   if(careMissAllDone() && !careClaimDone()) careMissClaim();
+  renderStats(); renderMiniMap(); renderCodi(); renderGacha(); renderMgHub();
   return true;
 }
 function careMissClaim(){
@@ -8047,38 +8463,15 @@ function careMissClaim(){
   if(getKey('mm.dailyCareClaim.' + day, '') !== '') return null;
   if(!careMissAllDone()) return null;
   saveKey('mm.dailyCareClaim.' + day, f);
-  const prevLv = friendLv(f);
-  if(towerCapLeft() <= 0){
-    /* 기존 하루 레벨 규칙(하루 5레벨까지)과 중복 지급 방지 — 상한을 다 채웠으면 내일 +1로 미뤄요 */
-    saveKey('mm.careHeld.' + f, '1');
-    toast('🏠 오늘 돌보기 미션 5곳 완료! 레벨 +1은 내일 올라가 ♪', 2600);
-    sfx('level');
-    renderMiniMap();
-    return null;
-  }
-  towerCapUse(1);
-  saveKey('mm.day.' + f + '.lv', String(dailyLv(f) + 1));
-  const newLv = friendLv(f);
-  const unlocked = newUnlocks(f, prevLv, newLv); markUnlocks(f, unlocked);
-  const newFr = newFriendsAt(maxFriendLv()); newFr.forEach(id => saveKey('mm.fu.' + id, '1'));
-  const ms = milestoneLines(f, prevLv, newLv);
-  const evo = evoScan(f);
-  const names = unlocked.map(id => ITEMS[id].name);
-  const lines = ['🏠 오늘 돌보기 미션 5곳을 모두 완료했어요! 보상 레벨 +1 ★'];
-  if(names.length) lines.push('새로 열렸어요: ' + names.join(', '));
-  if(newFr.length) lines.push('🎉 새 친구 ' + newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥');
-  lines.push(...ms);
-  if(evo) lines.push('✨ 진화! ' + evo.emoji + ' ' + evo.name + '이 되었어요!');
-  let go;
-  if(unlocked.length){ const it0 = ITEMS[unlocked[0]]; go = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat: it0.type === 'outfit' ? 'outfit' : (it0.type === 'shoes' ? 'shoes' : 'acc') }; }
-  else if(newFr.length) go = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
-  else go = { label:'🎮 미니게임 미션 보러 가기 →', act:'game' };
-  queuePop({ title:'🎉 레벨 업! Lv.' + newLv + ' 달성!', lines:lines, ids:unlocked, friend:newFr[0] || null, go:go, evo:(evo ? { f:f, stage:evo.n } : null) });
+  /* R11: 5/5 완료 표시(mm.dailyCareClaim)만 남기고, 보상은 방마다 이미 ✨ EXP +60씩 지급 (하루 최대 +300) — 레벨 +1 지급 없음 */
+  queuePop({ title:'🏠 오늘 돌보기 미션 5곳 완주!',
+    lines:['거실·부엌·욕실·놀이터·침실 5곳을 모두 완료했어요!', '한 곳마다 ✨ EXP +' + CARE_MISS_EXP + ' · 오늘 총 ✨ EXP +' + (CARE_MISS_EXP * CARE_MISSION_ROOMS.length) + ' 받았어 ♥'],
+    ids:[], friend:null, go:{ label:'🎮 미니게임 미션 보러 가기 →', act:'game' } });
   setTimeout(flushPopsIfIdle, 430);
   sfx('level');
   if(state.room) fxSparkles(6);
   renderStats(); renderMiniMap(); renderCodi(); renderGacha(); renderMgHub();
-  return newLv;
+  return true;
 }
 function mgMissionClaim(){
   const day = todayKey();
@@ -9141,12 +9534,15 @@ function closeLockCard(){ const lb = $('#lockBack'); if(lb){ lb.hidden = true; l
 function manualHTML(){
   const decoN = DECO.length, houseN = HOUSE_ORDER.length, petN = Object.keys(PET_KINDS).length;
   const totalWords = ENG_LEVELS.reduce((a, l) => a + l.words.length, 0);
+  const totalConv = CONV_LEVELS.reduce((a, l) => a + l.items.length, 0);
+  const convN = CONV_LEVELS.map(l => l.name + ' ' + l.items.length).join(' · ');
   const engChips = ENG_LEVELS.map((l, i) => '<span class="e' + i + '">' + l.emoji + ' ' + l.name + ' ' + l.words.length + ' · ✨+' + l.exp + ' EXP</span>').join('');
   const games = [
     { e:'🎹', n:'별모으기 피아노', d:'동요 6곡 + <b>매번 새로 만드는 랜덤 오르골 곡!</b> 별 타일을 리듬에 맞춰 톡톡 ♪', tag:'하루 3회', free:false },
     { e:'🏃‍♀️', n:'구름 런', d:'화면 톡 → <b>2단 점프!</b> 하트 3개로 <b>300m</b> 달리기', tag:'하루 3회', free:false },
     { e:'💣', n:'폭탄 피하기', d:'◀ ▶·드래그로 움직여 <b>목숨 1개</b>로 <b>20초</b> 피하기!', tag:'하루 3회', free:false },
     { e:'🔤', n:'영어단어 퀴즈', d:'총 <b>' + totalWords.toLocaleString('en-US') + '단어!</b> (입문 500 · 성장 500 · 도전 500) · 1세트 <b>30문제</b><br>하나로 시작! 정답 <b>⭐+2</b> · 완주 <b>⭐+40</b> (만점 <b>⭐100!</b>) · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
+    { e:'💬', n:'상황 대화 고르기', d:'친구 말풍선에 <b>알맞은 영어 대답</b> 고르기! 총 <b>' + totalConv + '대화!</b> (' + convN + ') · 1세트 <b>20문제</b><br>정답 <b>⭐+2</b> · 완주 <b>⭐+30</b> (만점 <b>⭐70!</b>) · 완주 EXP <b>40 / 60 / 80</b> · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
   ];
   return '<div class="manual-card" role="dialog" aria-label="구름빵 쪼꼬미 설명서">'
     + '<div class="manual-head"><h2>📖 구름빵 쪼꼬미 설명서</h2><button type="button" class="icon-btn" id="manualClose" aria-label="설명서 닫기"></button></div>'
@@ -9156,9 +9552,9 @@ function manualHTML(){
     + '<div class="m2-hero">'
     +   '<div class="m2-hero-t">🌤️ 하루 루틴은 이 세 가지면 끝!</div>'
     +   '<div class="m2-routine">'
-    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🏠</span><b>돌보기 5곳</b><em>모두 완료 → <b>레벨 +1</b></em></div>'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🏠</span><b>돌보기 5곳</b><em>한 곳당 <b>✨ EXP +60</b> · 하루 +300</em></div>'
     +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🎮</span><b>미니게임 미션</b><em>4개 완료 → <b>⭐+30 · ✨+50</b></em></div>'
-    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🔤</span><b>영어단어 퀴즈</b><em><b>하루 제한 없이 무한!</b> ♾</em></div>'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">💬</span><b>영어단어·상황 대화</b><em><b>하루 제한 없이 무한!</b> ♾</em></div>'
     +   '</div>'
     + '</div>'
 
@@ -9169,14 +9565,14 @@ function manualHTML(){
         + '<span class="m2-gt"><b>' + g.n + '</b><small>' + g.d + '</small></span>'
         + '<span class="m2-tag' + (g.free ? ' free' : '') + '">' + g.tag + '</span></div>').join('')
     +   '<div class="m2-engrow">' + engChips + '</div>'
-    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>하나로 시작!</b> 잘 풀면(연속 5정답) 자동으로 단계가 올라가고(EXP UP!), 3번 틀리면 한 단계 내려서 워밍업 ♪ 승급 보너스 ⭐+20 / +50 (최초 1회) · 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 자동 발음 ON/OFF 토글로 새 단어를 저절로 들을 수 있어요.</div>'
+    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>하나로 시작!</b> 잘 풀면(연속 5정답) 자동으로 단계가 올라가고(EXP UP!), 3번 틀리면 한 단계 내려서 워밍업 ♪ 승급 보너스 ⭐+20 / +50 (최초 1회) · 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 자동 발음 ON/OFF 토글로 새 단어를 저절로 들을 수 있어요.<br>💬 <b>상황 대화 고르기</b>는 총 <b>' + totalConv + '대화</b>(' + convN + ') · 1세트 20문제 · 정답 ⭐+2 · 완주 ⭐+30(만점 ⭐70) · 완주 EXP 40/60/80 · 연속 5정답 승급(보너스 ⭐+20 / +50 최초 1회) · 3연속 오답 완화 · <b>힌트 보기</b> 버튼 · 🔊 자동 발음은 상대방 대사 → 정답 대사 순서로 읽어 줘요.</div>'
     + '</div>'
 
     /* 3) 일일미션 2탭 */
     + '<div class="m2-sec">📋 일일미션 — 매일 새로 시작!</div>'
     + '<div class="m2-cards">'
-    +   '<div class="m2-card"><b>🏠 돌보기 미션</b><span>거실 <b>쓰다듬기</b> · 부엌 <b>밥 주기</b> · 욕실 <b>씻기기</b> · 놀이터 <b>놀아 주기</b> · 침실 <b>재우기</b><br>오늘 5곳을 모두 완료하면 <b>레벨 +1</b>! (하루 1번 · 자정에 새로 시작)</span></div>'
-    +   '<div class="m2-card"><b>🎮 미니게임 미션</b><span>🎹 별모으기 <b>3판</b> · 🏃 구름 런 <b>3판</b> · 💣 폭탄 피하기 <b>3판</b> · 🔤 영어단어 <b>10개</b><br>4개를 모두 완료하면 <b>🎁 ⭐+30 · ✨+50</b> 보너스! 카드를 누르면 바로 놀러 가요.</span></div>'
+    +   '<div class="m2-card"><b>🏠 돌보기 미션</b><span>거실 <b>쓰다듬기</b> · 부엌 <b>밥 주기</b> · 욕실 <b>씻기기</b> · 놀이터 <b>놀아 주기</b> · 침실 <b>재우기</b><br>한 곳을 완료할 때마다 <b>✨ EXP +60</b>! 5곳 모두 완료하면 하루 최대 <b>✨ EXP +300</b>! (자정에 새로 시작)</span></div>'
+    +   '<div class="m2-card"><b>🎮 미니게임 미션</b><span>🎹 별모으기 <b>3판</b> · 🏃 구름 런 <b>3판</b> · 💣 폭탄 피하기 <b>3판</b> · 🔤 영어단어 <b>10개</b><br>4개를 모두 완료하면 <b>🎁 ⭐+30 · ✨+50</b> 보너스! 카드를 누르면 바로 놀러 가요. <b>💬 상황 대화</b>는 무한 ♾</span></div>'
     + '</div>'
 
     /* 4) 성장 & 꾸미기 */
@@ -9186,7 +9582,7 @@ function manualHTML(){
     +   '<div class="m2-card"><b>🌳 Lv.10 야외 공원 & 집 꾸미기</b><span>야외 <b>배경 4종</b> · 🦋 나비·클로버 찾기 (<b>하루 별 50개 · EXP 40 상한</b>) · 📸 소풍 사진<br>집 꾸미기 <b>가구 ' + decoN + '종</b> · <b>집 ' + houseN + '종</b> (전설 궁전까지!)</span></div>'
     +   '<div class="m2-card"><b>🐕 Lv.15 반려동물 & 자유 이동</b><span>반려동물 <b>' + petN + '종</b> 중 골라서 이름 짓고 산책도 시켜 줘요! 설정에서 자유 이동 켜고 끄기 ♪</span></div>'
     +   '<div class="m2-card"><b>🎀 의상 · 신발 · 액세서리</b><span>레벨 구간별로 열려요 (<b>Lv.0 · 5 · 10 · 15 · 20+</b>) — <b>이미 가진 건 언제든 착용 가능!</b><br>모은 별은 ⭐50개로 <b>뽑기</b>! 일반(64%) · 💎 희귀(35%) · 👑 전설(1%)</span></div>'
-    +   '<div class="m2-card"><b>⭐ 레벨 오르는 법</b><span>① 🏠 돌보기 미션 5곳 완료 → <b>레벨 +1</b> (하루 1번)<br>② 미니게임 <b>✨ EXP 100</b> → 자동 레벨 업 (넘친 EXP는 다음 레벨로!)<br>③ 오늘의 선물 <b>⭐10</b> · 출석 50일이면 <b>레벨 +5</b>!</span></div>'
+    +   '<div class="m2-card"><b>⭐ 레벨 오르는 법</b><span>① 🏠 돌보기 미션 → 한 곳당 <b>✨ EXP +60</b> (하루 최대 +300)<br>② 미니게임·퀴즈 <b>✨ EXP</b> → 자동 레벨 업! 계단식 <b>Lv.0~4: 100 · 5~11: 200 · 12~19: 350 · 20+: 500 EXP</b> (넘친 EXP는 다음 레벨로!)<br>③ 오늘의 선물 <b>⭐10</b> · 출석 50일이면 <b>레벨 +5</b>!</span></div>'
     + '</div>'
 
     /* 5) 공유 & 바로가기 */
@@ -10100,6 +10496,7 @@ function renderDeco(){
    ===================================================================== */
 function init(){
   loadState();
+  expSettleAll();   /* R11: 새 계단식 곡선보다 큰 기존 EXP는 자동 정산 (레벨·EXP는 절대 줄이지 않아요) */
   // 어제 상한에 걸려 미뤄 둔 레벨을 먼저 올려 주고, 날짜가 바뀌었으면 어제까지의 하루 돌보기 보상(레벨 +1)을 지급
   const heldLines = grantHeldLevels();
   if(heldLines.length) queuePop({ title:'🎉 어제 미뤄 둔 레벨 업!', lines:heldLines, ids:[], friend:null });
@@ -10148,6 +10545,9 @@ function init(){
   const mgJumpBtn = $('#mgGoJump'); if(mgJumpBtn) mgJumpBtn.addEventListener('click', () => { sfx('tap'); jtOpen(); });
   const mgBombBtn = $('#mgGoBomb'); if(mgBombBtn) mgBombBtn.addEventListener('click', () => { sfx('tap'); mgShow('bomb'); });
   const mgEngBtn = $('#mgGoEng'); if(mgEngBtn) mgEngBtn.addEventListener('click', () => { sfx('tap'); mgShow('eng'); });
+  const mgConvBtn = $('#mgGoConv'); if(mgConvBtn) mgConvBtn.addEventListener('click', () => { sfx('tap'); mgShow('conv'); });
+  const convBackBtn = $('#convBack'); if(convBackBtn) convBackBtn.addEventListener('click', () => { sfx('tap'); Conv.phase = 'pick'; Conv.lv = null; clearTimeout(convNextTimer); clearTimeout(convSpeakTimer); mgShow('hub'); });
+  const convAutoBtn = $('#convAutoBtn'); if(convAutoBtn) convAutoBtn.addEventListener('click', convToggleAuto);
   const mgDoneBtn = $('#mgDoneGuide'); if(mgDoneBtn) mgDoneBtn.addEventListener('click', () => { sfx('tap'); mgShow('eng'); });
   const engBackBtn = $('#engBack'); if(engBackBtn) engBackBtn.addEventListener('click', () => { sfx('tap'); Eng.phase = 'pick'; Eng.lv = null; clearTimeout(engNextTimer); mgShow('hub'); });
   const engAutoBtn = $('#engAutoBtn'); if(engAutoBtn) engAutoBtn.addEventListener('click', engToggleAuto);
@@ -10382,7 +10782,7 @@ window.MM = {
   install: { state: installState, ask: askHomeInstall, openGuide: openInstallGuide, closeGuide: closeInstallGuide, guideOpen: () => !!(($('#installBack')) && !$('#installBack').hidden), guideHTML: installGuideHTML, ua: () => installGuideEnv(), render: renderInstallUI },
   weekly: { start: wkEnsureStart, days: wkDays, earned: wkEarned, granted: wkGranted, pending: wkPending, owned: id => getKey('mm.wk.' + id, '0') === '1', ownedN: wkOwnedN, next: wkNextChar, daysToNext: wkDaysToNext, open: openWeeklyGift, claim: claimWeeklyGift, close: closeWeeklyGift, openNow: () => !!(($('#wkBack')) && !$('#wkBack').hidden) },
   cap: { towerUsed: towerUsedToday, towerLeft: towerCapLeft, jumpUsed: jumpUsedToday, jumpLeft: jumpCapLeft, towerHeld: towerHeld, jumpLv: jumpLvOf, grantHeld: grantHeldLevels },
-  exp: { get: expOf, need: EXP_PER_LV, lv: expLvOf, add: expReward, starUsed: starExpUsedToday, starLeft: starExpLeft, jumpUsedN: jumpRewardsToday, jumpLeftN: jumpRewardsLeft, consts: { starDaily: STAR_DAILY_EXP, starBase: STAR_EXP_BASE, jumpStars: JUMP_STARS, jumpExp: JUMP_EXP, jumpDailyN: JUMP_DAILY_N } },
+  exp: { get: expOf, needFor: expNeededForLevel, need: () => expNeededForLevel(friendLv(state.current)), lv: expLvOf, add: expReward, addExp: addExp, settle: expSettle, settleAll: expSettleAll, starUsed: starExpUsedToday, starLeft: starExpLeft, jumpUsedN: jumpRewardsToday, jumpLeftN: jumpRewardsLeft, consts: { starDaily: STAR_DAILY_EXP, starBase: STAR_EXP_BASE, jumpStars: JUMP_STARS, jumpExp: JUMP_EXP, jumpDailyN: JUMP_DAILY_N } },
   mgShow: mgShow, renderMgHub: renderMgHub,
   mission: {
     tab: () => missionTab, setTab: t => { missionTab = (t === 'mini') ? 'mini' : 'care'; renderTowerMap(); },
@@ -10390,7 +10790,7 @@ window.MM = {
     mgCount: () => MG_MISSION_ITEMS.map(it => ({ key:it.key, n:mgMissCount(it), goal:it.goal, done:mgMissDone(it) })),
     mgDoneCount: mgMissDoneCount, mgAll: mgMissAllDone, mgClaimed: mgBonusClaimed, claim: mgMissionClaim,
     bonus: { stars: MG_BONUS_STARS, exp: MG_BONUS_EXP },
-    claimDaily: careMissClaim, mark: careMissMark,
+    claimDaily: careMissClaim, mark: careMissMark, careExp: CARE_MISS_EXP,
   },
   bomb: {
     open: () => mgShow('bomb'), close: bombClose, start: bombStart, end: () => bombEnd(false, false), hit: bombHit,
@@ -10451,6 +10851,22 @@ window.MM = {
     today: engTodayN, speechOK: engSpeechOK,
     auto: { on: engAutoOn, toggle: engToggleAuto, set: v => { saveKey(ENG_AUTO_KEY, v ? '1' : '0'); engSyncAutoUI(); }, key: ENG_AUTO_KEY, rate: ENG_AUTO_RATE, log: () => ENG_SPEAK_LOG.slice(), sync: engSyncAutoUI },
     tier: { get: engTierId, set: engSetTier, hit: engHitN, miss: engMissN, hitUp: ENG_HIT_UP, missDown: ENG_MISS_DOWN, key: ENG_TIER_KEY, levels: () => ENG_LEVELS.map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, promoStar:l.promoStar, n:l.words.length })), promoGot: id => getKey(ENG_PROMO_KEY + id, '') === '1', starPer: ENG_STAR_PER, bonusStar: ENG_BONUS_STAR, maxStar: ENG_MAX_STAR },
+  },
+  conv: {
+    levels: () => CONV_LEVELS.map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, promoStar:l.promoStar, n:l.items.length })),
+    all: () => CONV_LEVELS.map(l => ({ id:l.id, items:l.items.map(it => ({ emoji:it.emoji, tag:it.tag, line:it.line, hint:it.hint, ans:it.ans, ko:it.ko, wrongs:it.wrongs.slice() })) })),
+    overlap: (a, b) => convMeaningOverlap(a, b),
+    tokens: t => convTokens(t),
+    qn: CONV_QN,
+    makeQs: id => { const lv = convLevel(id); return lv ? convShuffle(lv.items).slice(0, CONV_QN).map(it => ({ it:it, others:it.wrongs })) : []; },
+    start: convStart, answer: convAnswer, next: convNext,
+    pick: () => { Conv.phase = 'pick'; Conv.lv = null; clearTimeout(convNextTimer); clearTimeout(convSpeakTimer); renderConvPick(); },
+    hint: convToggleHint,
+    state: () => ({ phase:Conv.phase, lv:Conv.lv ? Conv.lv.id : null, idx:Conv.idx, correct:Conv.correct, locked:Conv.locked, hintOpen:Conv.hintOpen, lastStars:Conv.lastStars, lastExp:Conv.lastExp, q: (Conv.lv && Conv.qs[Conv.idx]) ? { it:Conv.qs[Conv.idx].it, opts:Conv.qs[Conv.idx].opts.slice(), ans:Conv.qs[Conv.idx].ans } : null, qn:CONV_QN }),
+    today: convTodayN,
+    speechOK: engSpeechOK,
+    auto: { on: engAutoOn, toggle: convToggleAuto, set: v => { saveKey(ENG_AUTO_KEY, v ? '1' : '0'); convSyncAutoUI(); }, key: ENG_AUTO_KEY, rate: ENG_AUTO_RATE, log: () => ENG_SPEAK_LOG.slice(), sync: convSyncAutoUI },
+    tier: { get: convTierId, set: convSetTier, hit: convHitN, miss: convMissN, hitUp: CONV_HIT_UP, missDown: CONV_MISS_DOWN, key: CONV_TIER_KEY, promoGot: id => getKey(CONV_PROMO_KEY + id, '') === '1', starPer: CONV_STAR_PER, bonusStar: CONV_BONUS_STAR, maxStar: CONV_MAX_STAR },
   },
 };
 
