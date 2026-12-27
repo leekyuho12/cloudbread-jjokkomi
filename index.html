@@ -82,7 +82,7 @@ svg{ overflow:visible; }
 .brand-tx{ display:flex; flex-direction:column; gap:2px; min-width:0; }
 .title-row{ display:flex; align-items:center; gap:2px; min-width:0; }
 .brand h1{ font-family:var(--f-title); font-weight:400; font-size:21px; letter-spacing:-.01em; color:var(--ink); line-height:1.05; white-space:nowrap; }
-.welcome-btn{ width:44px; height:44px; flex:none; display:inline-flex; align-items:center; justify-content:center; margin:-11px -8px -11px -2px; }
+.welcome-btn{ width:44px; height:44px; flex:none; display:inline-flex; align-items:center; justify-content:center; margin:-11px 0 -11px -2px; }
 .welcome-btn i{ width:28px; height:28px; border-radius:50%; background:linear-gradient(180deg,#FFE58F,#FFD45E); border:2px solid #D9A83A; box-shadow:0 2px 0 #D9A83A; display:inline-flex; align-items:center; justify-content:center; font-style:normal; }
 .welcome-btn:active i{ transform:translateY(2px); box-shadow:none; }
 .welcome-btn svg{ width:17px; height:17px; display:block; }
@@ -250,7 +250,7 @@ svg{ overflow:visible; }
   color:#3F1A2C; border-radius:999px; padding:4px 10px; line-height:1;
 }
 .lv-mid{ flex:1; min-width:0; }
-.lv-name{ display:flex; align-items:baseline; gap:6px; min-width:0; }
+.lv-name{ display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 6px; min-width:0; }
 .lv-name b{ font-family:var(--f-title); font-weight:400; font-size:17px; color:var(--ink); white-space:nowrap; }
 .lv-name span{ font-size:12px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .lv-bar{ height:9px; border-radius:99px; background:#FBE3EC; margin-top:4px; overflow:hidden; }
@@ -538,26 +538,33 @@ button.tile:active{ transform:scale(.96); }
 .gh-time{ flex:1; min-width:0; height:14px; border-radius:99px; background:rgba(255,255,255,.78); border:2px solid #fff; overflow:hidden; box-shadow:0 2px 8px rgba(120,90,60,.12); }
 .gh-time i{ display:block; height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,#FFD45E,#FF9CBC); transition:width .1s linear; }
 .gh-clock{ border-color:#CFE6F7; padding:0 10px 0 8px; }
+/* R10: 결과 카드 — 어떤 화면 높이에서도 위·아래 잘림 없이(넘치면 카드 안에서 스크롤), 버튼 글자 넘침 0 */
 .game-overlay{
-  position:absolute; inset:0; z-index:5; display:flex; align-items:center; justify-content:center;
-  padding:16px; background:rgba(255,247,250,.32);
+  position:absolute; inset:0; z-index:5; display:flex; justify-content:center;
+  padding:12px; background:rgba(255,247,250,.32); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
 }
 .go-card{
-  width:min(100%, 300px); background:rgba(255,255,255,.95); border:2.5px solid #F0BFD0; border-radius:26px;
-  padding:16px 14px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center;
-  box-shadow:0 14px 30px rgba(120,80,110,.18);
+  margin:auto; width:min(100%, 318px); max-width:100%; background:rgba(255,255,255,.96); border:2.5px solid #F0BFD0; border-radius:26px;
+  padding:18px 14px 16px; display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center;
+  box-shadow:0 14px 30px rgba(120,80,110,.18); flex:none;
 }
-.go-title{ font-family:var(--f-title); font-size:24px; color:#B7376B; line-height:1.1; }
-.go-desc{ font-size:13.5px; line-height:1.55; color:var(--ink2); word-break:keep-all; }
+.go-card > *{ max-width:100%; min-width:0; }
+.go-title{ font-family:var(--f-title); font-size:22px; color:#B7376B; line-height:1.15; word-break:keep-all; }
+.go-desc{ font-size:13px; line-height:1.5; color:var(--ink2); word-break:keep-all; }
 .go-desc b{ color:#7A530E; }
-.go-result{ font-family:var(--f-title); font-size:21px; color:var(--ink); display:flex; align-items:center; gap:5px; }
-.go-result b{ font-weight:400; font-size:29px; color:#B7376B; }
+.go-result{ font-family:var(--f-title); font-size:20px; color:var(--ink); display:flex; align-items:center; justify-content:center; gap:5px; }
+.go-result b{ font-weight:400; font-size:28px; color:#B7376B; }
 .go-best{
-  font-family:var(--f-title); font-size:14.5px; color:#7A530E; background:#FFF6D8; border-radius:999px;
-  padding:5px 12px; display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center;
+  font-family:var(--f-title); font-size:13.5px; color:#7A530E; background:#FFF6D8; border-radius:999px;
+  padding:4px 11px; display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center;
 }
-.new-rec{ background:#FFE1EA; color:#A02E63; font-size:12px; padding:2px 8px; border-radius:99px; margin-left:2px; }
-.go-btns{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.new-rec{ background:#FFE1EA; color:#A02E63; font-size:12px; padding:2px 8px; border-radius:99px; margin-left:2px; font-style:normal; }
+.go-btns{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:100%; }
+.go-btns .btn-primary, .go-btns .btn-ghost{ max-width:100%; min-height:48px; padding:0 16px; font-size:16px; }
+/* R10: 결과 한 줄 통계 (칩 대신 가볍게) — 2단 칩(보상) + 1~2줄 */
+.go-stats-line{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 8px; font-size:12px; font-weight:700; color:var(--ink2); line-height:1.4; }
+.go-stats-line span{ white-space:nowrap; }
+.go-stats-line em.new-rec{ margin-left:2px; }
 .game-count{
   position:absolute; inset:0; z-index:6; display:flex; align-items:center; justify-content:center; pointer-events:none;
   font-family:var(--f-title); font-size:84px; color:#fff; text-shadow:0 4px 0 #E4548A, 0 8px 18px rgba(150,60,100,.35); opacity:0;
@@ -839,7 +846,7 @@ a.btn-primary{ text-decoration:none; }
 .tw-mg-num{ flex:none; font-family:var(--f-title); font-size:14px; color:#B7376B; white-space:nowrap; }
 .tw-mg.done .tw-mg-num{ color:#2F7A4A; }
 .tw-mg.done .tw-state{ color:#3C8A55; }
-.tw-bonus{ width:100%; min-height:48px; flex:none; }
+.tw-bonus{ width:100%; min-height:48px; flex:none; white-space:normal; font-size:16px; line-height:1.25; padding:6px 14px; word-break:keep-all; }
 .tw-bonus:disabled{ filter:grayscale(.35); opacity:.72; }
 .tw-bonus.got{ background:linear-gradient(180deg,#E4F9EE,#C8F0DC); border-color:#7CCFA4; color:#1F6A47; box-shadow:0 4px 0 #7CCFA4; }
 .tw-sub{ font-size:12px; color:var(--ink2); text-align:center; line-height:1.3; min-height:16px; }
@@ -887,7 +894,7 @@ a.btn-primary{ text-decoration:none; }
 .set-f.locked .set-av svg{ opacity:.32; }
 .set-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
 .set-tx b{ font-family:var(--f-title); font-weight:400; font-size:16px; color:var(--ink); line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.set-tx small{ font-size:11.5px; color:var(--ink2); line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.set-tx small{ font-size:11.5px; color:var(--ink2); line-height:1.25; word-break:keep-all; }
 .set-lv{ flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:1px; font-family:var(--f-title); font-size:12px; color:#B7376B; white-space:nowrap; }
 .set-lv em{ font-style:normal; font-size:11px; color:#fff; background:#FF86AC; border-radius:99px; padding:1px 7px; }
 .set-cur{ flex:none; font-family:var(--f-title); font-size:12px; color:#A02E63; background:#FFE4EE; border:1.5px solid #F2A9C3; border-radius:99px; padding:3px 8px; white-space:nowrap; }
@@ -932,7 +939,7 @@ a.btn-primary{ text-decoration:none; }
 .clv-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
 .clv-tx b{ font-family:var(--f-title); font-weight:400; font-size:14.5px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .clv-tx b em{ font-style:normal; font-size:12px; color:#fff; background:#FF86AC; border-radius:99px; padding:1px 7px; margin-left:2px; }
-.clv-tx span{ font-size:11px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.clv-tx span{ font-size:11px; color:var(--ink2); line-height:1.3; word-break:keep-all; }
 .clv-bar{ flex:none; width:56px; height:8px; border-radius:99px; background:#FBE7EE; overflow:hidden; }
 .clv-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#FFD45E,#FF9CBC); }
 .clv-h{ flex:none; font-family:var(--f-title); font-size:12.5px; color:#B02B66; white-space:nowrap; }
@@ -993,7 +1000,7 @@ a.btn-primary{ text-decoration:none; }
   .brand{ gap:6px; }
   .brand-mark{ width:36px; height:36px; }
   .brand h1{ font-size:18.5px; }
-  .welcome-btn{ margin:-11px -10px -11px -6px; }
+  .welcome-btn{ margin:-11px 0 -11px -6px; }
   .made-by{ font-size:10.5px; padding:2px 7px 2px 5px; }
   .topright{ gap:4px; }
   .coin-chip{ padding:0 8px 0 6px; gap:3px; font-size:16.5px; }
@@ -1233,13 +1240,13 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 /* 점프게임 */
 .jt{ position:fixed; inset:0; z-index:92; display:flex; align-items:stretch; justify-content:center; background:linear-gradient(180deg,#FFD9EC 0%,#E3F1FF 55%,#FFF4E0 100%); }
 .jt-box{ width:min(100%, 480px); display:flex; flex-direction:column; padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px)); gap:6px; min-height:0; }
-.jt-head{ flex:none; display:flex; align-items:center; gap:8px; }
+.jt-head{ flex:none; display:flex; align-items:center; gap:6px; }
 .jt-icon{ width:44px; height:44px; flex:none; border-radius:50%; background:#fff; border:2px solid #F0BFD0; box-shadow:0 3px 0 #F4C6D6; font-family:var(--f-title); font-size:18px; color:#7B4F63; }
 .jt-icon:active{ transform:translateY(2px); box-shadow:none; }
-.jt-title{ flex:1; min-width:0; display:flex; align-items:baseline; gap:6px; font-family:var(--f-title); color:#3F1A2C; }
-.jt-title b{ font-weight:400; font-size:19px; }
-.jt-title span{ font-size:14px; color:#B7376B; background:#FFE4EE; border:1.5px solid #F2A9C3; border-radius:999px; padding:2px 9px; white-space:nowrap; }
-.jt-best{ flex:none; font-family:var(--f-title); font-size:12.5px; color:#7A4A0E; background:#FFF6D8; border:2px solid #F2C77E; border-radius:999px; padding:4px 9px; white-space:nowrap; }
+.jt-title{ flex:1; min-width:0; display:flex; align-items:baseline; gap:4px; font-family:var(--f-title); color:#3F1A2C; }
+.jt-title b{ font-weight:400; font-size:17px; }
+.jt-title span{ font-size:12.5px; color:#B7376B; background:#FFE4EE; border:1.5px solid #F2A9C3; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+.jt-best{ flex:none; font-family:var(--f-title); font-size:12px; color:#7A4A0E; background:#FFF6D8; border:2px solid #F2C77E; border-radius:999px; padding:3px 8px; white-space:nowrap; }
 .jt-stage{ position:relative; flex:1 1 auto; min-height:0; border-radius:24px; overflow:hidden; border:2.5px solid #F0BFD0; box-shadow:0 10px 22px rgba(214,130,165,.18); background:#CDE8FF; }
 .jt-stage canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
 .jt-help{ flex:none; text-align:center; font-family:var(--f-title); font-size:12.5px; color:#7A3E58; min-height:18px; }
@@ -1688,7 +1695,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .evo-badge.evo-3{ background:#EAF4FF; border-color:#9CC3EE; color:#2E5E8E; }
 .evo-badge.evo-4{ background:linear-gradient(180deg,#FFF3C9,#FFE1F0 55%,#EDE6FF); border-color:#E0B454; color:#7A3E0E; box-shadow:0 0 0 2px rgba(255,224,138,.45); }
 .lv-name .evo-badge{ font-size:11px; padding:1px 7px; flex:none; }
-.lv-name .lv-kind{ font-size:12px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lv-name .lv-kind{ font-size:11.5px; color:var(--ink2); white-space:nowrap; flex:none; max-width:100%; }
 .clv-tx b em.clv-evo{ background:#EFE8FF; color:#4A3A8A; border:1px solid #C6B4FF; }
 /* 진화 SVG 애니메이션 */
 .evo-heart-in{ transform-box:fill-box; transform-origin:center; animation:evoFloat 3.2s ease-in-out infinite; }
@@ -1747,8 +1754,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .mg-done-guide .mdg-tx small{ font-size:11.5px; color:#2E6A4A; line-height:1.3; word-break:keep-all; }
 .mg-done-guide .mdg-go{ flex:none; width:30px; height:30px; border-radius:50%; background:#fff; border:2px solid #8FD3A6; color:#1F6A46; display:inline-flex; align-items:center; justify-content:center; font-family:var(--f-title); font-size:20px; }
 .mg-done-guide:active{ transform:translateY(2px); box-shadow:0 2px 0 #8FD3A6; }
-.go-eng{ width:100%; min-height:48px; font-size:13px; line-height:1.35; padding:8px 10px; }
-.go-guide{ width:100%; background:#FFF6D8; border:2px solid #F2C77E; border-radius:16px; padding:7px 10px; display:flex; flex-direction:column; gap:2px; }
+.go-eng{ width:100%; max-width:100%; min-height:46px; font-size:15px; line-height:1.25; padding:6px 12px; white-space:normal; word-break:keep-all; border-radius:22px; }
+.go-guide{ width:100%; background:#FFF6D8; border:2px solid #F2C77E; border-radius:16px; padding:7px 10px; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; }
 .go-guide b{ font-family:var(--f-title); font-weight:400; font-size:13.5px; color:#7A4A0E; }
 .go-guide span{ font-size:11.5px; color:#7A4A0E; line-height:1.35; word-break:keep-all; }
 .go-stats{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px; font-family:var(--f-title); font-size:12px; color:#5A3347; }
@@ -1814,11 +1821,67 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .eng-done-btns{ display:flex; gap:8px; width:100%; }
 .eng-done-btns button{ flex:1; min-height:48px; }
 /* 구름 런 (점프게임) */
-.jt-hearts{ flex:none; font-size:15px; letter-spacing:-1px; white-space:nowrap; }
+.jt-hearts{ flex:none; font-size:14px; letter-spacing:-1.5px; white-space:nowrap; }
 .jt-pad-run{ justify-content:center; }
 .jt-jump-big{ width:100%; height:76px; font-size:22px; display:flex; align-items:center; justify-content:center; gap:8px; }
 .jt-jump-big small{ font-size:13px; opacity:.85; }
 .jt-title b{ white-space:nowrap; }
+/* R10: 🔤 영어단어 퀴즈 자동 발음 ON/OFF 토글 */
+.eng-autobar{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 2px 6px; min-width:0; }
+.eng-auto-hint{ flex:1; min-width:0; font-size:11.5px; color:#7A3E58; line-height:1.3; word-break:keep-all; }
+.eng-auto-btn{ flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; min-width:44px; padding:0 13px; border-radius:999px; border:2px solid #CFC3D2; background:#F4F1F5; box-shadow:0 3px 0 #CFC3D2; font-family:var(--f-title); font-size:14px; color:#6B5A66; white-space:nowrap; transition:transform .08s, box-shadow .08s, background .15s; }
+.eng-auto-btn .eab-ic{ font-size:15px; line-height:1; }
+.eng-auto-btn b{ font-weight:400; font-size:14px; color:#8A7682; }
+.eng-auto-btn.on{ background:linear-gradient(180deg,#BFE6FF,#9AD4FF); border-color:#5FA9D8; box-shadow:0 3px 0 #5FA9D8; color:#123E66; }
+.eng-auto-btn.on b{ color:#0E3459; }
+.eng-auto-btn:active{ transform:translateY(2px); box-shadow:none; }
+/* R10: 🔤 영어단어 퀴즈 — 단일 통합 시작 화면 + 자동 적응형 단계 */
+.eng-unified{ display:flex; flex-direction:column; gap:8px; }
+.eng-u-card{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px 12px 14px; border-radius:24px; border:2.5px solid var(--etc,#8FD3A6); background:linear-gradient(180deg,var(--etbg,#F2FCF5),#FFFFFF 72%); box-shadow:0 5px 0 var(--etc,#8FD3A6); text-align:center; }
+.eng-u-card.t-easy{ --etc:#8FD3A6; --etbg:#EFFBF3; --etink:#1F6A46; }
+.eng-u-card.t-mid{ --etc:#E3B85C; --etbg:#FFF8E3; --etink:#7A530E; }
+.eng-u-card.t-hard{ --etc:#E58FB2; --etbg:#FFEFF5; --etink:#8E2648; }
+.eng-u-top{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+.eng-tier-badge{ display:inline-flex; align-items:center; gap:3px; font-family:var(--f-title); font-size:22px; color:var(--etink); background:#fff; border:2.5px solid var(--etc); border-radius:999px; padding:3px 16px; line-height:1.2; }
+.eng-u-label{ font-size:11.5px; color:var(--ink2); font-weight:700; }
+.eng-u-rew{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
+.eu-chip{ display:inline-flex; align-items:center; gap:3px; font-family:var(--f-title); font-size:12.5px; color:var(--etink); background:#fff; border:1.5px solid var(--etc); border-radius:999px; padding:2px 9px; line-height:1.3; white-space:nowrap; }
+.eu-chip b{ font-weight:400; }
+.eu-chip.x{ color:#4A3A8A; border-color:#C6B4FF; }
+.eng-u-meta{ font-size:13px; color:var(--ink); line-height:1.4; word-break:keep-all; }
+.eng-u-meta b{ color:var(--etink); }
+.eng-u-meta2{ font-size:11.5px; color:var(--ink2); line-height:1.4; word-break:keep-all; }
+.eng-u-today{ font-family:var(--f-title); font-size:12.5px; color:#1F6A46; background:#E4F8EC; border:1.5px solid #8FD3A6; border-radius:999px; padding:2px 12px; }
+.eng-u-today b{ font-weight:400; }
+.eng-gauge{ width:100%; display:flex; flex-direction:column; gap:4px; padding:8px 10px 9px; border-radius:16px; background:#FFFBF0; border:2px solid #F2D28E; }
+.eng-gauge .eg-row{ display:flex; align-items:center; justify-content:space-between; gap:6px; font-family:var(--f-title); font-size:12.5px; color:#7A4A0E; }
+.eng-gauge .eg-row b{ font-weight:400; color:#A8731E; }
+.eng-gauge.top{ background:#FFEFF5; border-color:#F19AB8; }
+.eng-gauge.top .eg-row{ color:#8E2648; }
+.eng-gauge.top .eg-row b{ color:#B7376B; }
+.eg-bar{ height:10px; border-radius:99px; background:#FBE3C0; overflow:hidden; }
+.eng-gauge.top .eg-bar{ background:#F9C9DA; }
+.eg-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#FFD45E,#FF9CBC); transition:width .3s; }
+.eng-u-next{ font-size:11.5px; color:var(--ink2); line-height:1.35; word-break:keep-all; }
+.eng-u-rule{ font-family:var(--f-title); font-size:13.5px; color:var(--ink); line-height:1.35; word-break:keep-all; }
+.eng-u-rule b{ font-weight:400; color:var(--etink,#1F6A46); }
+.eng-u-rule span{ color:#7A4A0E; }
+.eng-u-promo{ font-size:11.5px; color:#7A4A0E; background:#FFF6D8; border:1.5px solid #F2C77E; border-radius:999px; padding:2px 10px; line-height:1.35; word-break:keep-all; }
+.eng-done-rule{ font-size:11.5px; color:var(--ink2); line-height:1.4; word-break:keep-all; }
+.eng-start-big{ width:100%; min-height:60px; margin-top:2px; border-radius:22px; border:2.5px solid #E4648C; background:linear-gradient(180deg,#FFB0C9,#FF86AC); box-shadow:0 5px 0 #D9547F, 0 10px 18px rgba(228,84,138,.25); font-family:var(--f-title); font-size:21px; color:#3F1A2C; display:flex; align-items:center; justify-content:center; gap:6px; transition:transform .08s, box-shadow .08s; }
+.eng-start-big:active{ transform:translateY(3px); box-shadow:0 2px 0 #D9547F; }
+.eng-u-note{ font-size:11px; color:var(--ink2); text-align:center; line-height:1.35; word-break:keep-all; }
+.eng-streak-chip{ flex:none; display:inline-flex; align-items:center; font-family:var(--f-title); font-size:11.5px; color:#7A530E; background:#FFF3C9; border:1.5px solid #E9C46B; border-radius:999px; padding:1px 8px; white-space:nowrap; line-height:1.5; }
+.eng-streak-chip.top{ color:#8E2648; background:#FFE1EA; border-color:#F19AB8; }
+/* R10: 좁은 화면(≤380)에서는 미니게임 상단 바 글자를 살짝 줄여 제목·칩이 넘치지 않게 */
+@media (max-width:380px){
+  .mg-title{ font-size:17.5px; }
+  .mg-bar .eng-today-chip{ font-size:10.5px; padding:2px 7px; }
+  .mg-bar .best-chip{ font-size:11px; padding:2px 8px; }
+}
+/* R10: 결과 카드 다이어트 보조 */
+.exp-left{ font-size:12px; }
+.jt-clear-card > *{ max-width:100%; }
 
 /* R7: 공유하기 모달 다이어트 (메인 2버튼 · 슬림 유틸 2행 · 1줄 팁) */
 .share-sheet{ gap:8px; }
@@ -2000,8 +2063,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mg-art mg-eng-art" aria-hidden="true">🔤</span>
           <span class="mg-tx">
             <b class="mg-name">🔤 영어단어 퀴즈</b>
-            <span class="mg-desc">영어 → 한글 뜻, 가끔 한글 → 영어! 총 1,500단어 · 3가지 난이도</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ 만점 80·160·280</em><em class="mg-badge exp">✨ EXP +40~100</em><em class="mg-badge free">♾ 무한 플레이</em></span>
+            <span class="mg-desc">총 1,500단어 · 1세트 30문제 · 잘 풀면 자동으로 단계 UP!</span>
+            <span class="mg-rewards"><em class="mg-badge star">⭐ 정답 +2 · 완주 +40 (만점 100)</em><em class="mg-badge exp">✨ EXP +40~80</em><em class="mg-badge free">♾ 무한 플레이</em></span>
             <span class="mg-meta"><span class="mg-today" id="hubEngToday">오늘 맞힌 단어 0개</span><span class="mg-today alt">하루 제한 없음 ♾</span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
@@ -2064,8 +2127,12 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <h2 class="mg-title">🔤 영어단어 퀴즈</h2>
           <span class="eng-today-chip" id="engTodayChip">오늘 맞힌 단어 0개</span>
         </div>
+        <div class="eng-autobar" id="engAutoBar">
+          <span class="eng-auto-hint" id="engAutoHint">새 영어 단어가 나오면 저절로 읽어 줘요</span>
+          <button type="button" class="eng-auto-btn on" id="engAutoBtn" role="switch" aria-checked="true" aria-label="자동 발음 끄기 (지금 ON)"><span class="eab-ic" aria-hidden="true">🔊</span><span class="eab-tx">자동 발음 <b id="engAutoVal">ON</b></span></button>
+        </div>
         <div class="mg-eng-body" id="engBody"></div>
-        <p class="game-tips">🔤 영어 → 한글 뜻, 가끔 <b>한글 → 영어</b>! 정답을 맞히면 <b>⭐ 별</b>을 바로 받고, 30문제를 다 풀면 <b>완주 보너스 ⭐ + ✨ EXP</b>!<br><b>하루 제한 없이 무한</b>으로 별을 모을 수 있어요 ♾ (난이도가 높을수록 별이 더 많이!)</p>
+        <p class="game-tips">🔤 정답 <b>⭐+2</b> · 30문제 완주 <b>⭐+40</b> (만점 ⭐100!) · 잘 풀면 <b>단계 자동 UP</b> (EXP도 UP!)<br><b>하루 제한 없이 무한</b> ♾ · 🔊 자동 발음은 위 토글로 켜고 끌 수 있어요</p>
       </div>
     </section>
 
@@ -5161,7 +5228,7 @@ function renderRoomControls(room){
       + '<button type="button" class="rbtn t-food" id="yardSnack"><span aria-hidden="true">🍎</span><span>간식 주기</span></button>'
       + '<button type="button" class="rbtn t-play2" id="yardNap"><span aria-hidden="true">☁️</span><span>풀밭 낮잠</span></button>'
       + dogBtn + '</div>'
-      + '<button type="button" class="rbtn yard-hunt" id="yardHunt" aria-label="나비와 네잎클로버 찾기 · 오늘 ' + fN + '/5"><span class="yh-ic" aria-hidden="true">🦋</span><span class="yh-tx"><b>나비·클로버 찾기</b><small>별 +2~5 · EXP +5~10 · 오늘 EXP ' + yardExpUsedToday() + '/' + YARD_DAILY_EXP + '</small></span><i class="rbtn-badge" id="yardHuntBadge">🦋 ' + fN + '/5</i></button>';
+      + '<button type="button" class="rbtn yard-hunt" id="yardHunt" aria-label="나비와 네잎클로버 찾기 · 오늘 ' + fN + '/5 · 별 ' + yardStarUsedToday() + '/' + YARD_DAILY_STAR + ' · EXP ' + yardExpUsedToday() + '/' + YARD_DAILY_EXP + '"><span class="yh-ic" aria-hidden="true">🦋</span><span class="yh-tx"><b>나비·클로버 찾기</b><small>별 +2~5 · EXP +5~10 · ⭐ ' + yardStarUsedToday() + '/' + YARD_DAILY_STAR + ' · EXP ' + yardExpUsedToday() + '/' + YARD_DAILY_EXP + '</small></span><i class="rbtn-badge" id="yardHuntBadge">🦋 ' + fN + '/5</i></button>';
     $$('.ybg-chip', box).forEach(b => b.addEventListener('click', () => setYardBg(b.dataset.ybg)));
     $('#yardWalk').addEventListener('click', () => { sfx('tap'); yardAction('walk'); });
     $('#yardSnack').addEventListener('click', () => { sfx('tap'); yardAction('snack'); });
@@ -6147,7 +6214,7 @@ const ENG_QN = 30;
 /* R9: 총 1,500단어(쉬움 500 · 보통 500 · 도전 500) — 'english|한글뜻' 파이프 구분 압축 문자열로 넣어 용량을 최소화
    (파싱: engParseWords → [['apple','사과'], ...]). 기존 106개 단어는 전부 그대로 유지하고 확장했어요. */
 const ENG_WORDS = {
-  easy: 'apple|사과,cat|고양이,dog|강아지,sun|해,book|책,happy|행복한,milk|우유,star|별,cloud|구름,bear|곰,red|빨간색,blue|파란색,fish|물고기,bird|새,cake|케이크,egg|달걀,hat|모자,cup|컵,tree|나무,moon|달,rain|비,snow|눈,bus|버스,bed|침대,pen|펜,box|상자,leg|다리,hand|손,face|얼굴,smile|미소,water|물,fire|불,door|문,shoe|신발,car|자동차,rice|밥,pig|돼지,cow|소,sheep|양,duck|오리,chicken|닭,horse|말,lion|사자,mouse|쥐,frog|개구리,bee|꿀벌,ant|개미,fox|여우,wolf|늑대,deer|사슴,snake|뱀,turtle|거북,seal|물개,whale|고래,dolphin|돌고래,shark|상어,crab|게,octopus|문어,snail|달팽이,spider|거미,owl|올빼미,eagle|독수리,chick|병아리,goat|염소,zebra|얼룩말,giraffe|기린,panda|판다,koala|코알라,camel|낙타,squirrel|다람쥐,hedgehog|고슴도치,goldfish|금붕어,dragonfly|잠자리,grasshopper|메뚜기,ladybug|무당벌레,parrot|앵무새,bat|박쥐,hippo|하마,worm|지렁이,swan|백조,rooster|수탉,calf|송아지,hamster|햄스터,black|검은색,white|흰색,green|초록색,pink|분홍색,brown|갈색,gray|회색,gold|금색,dark|어두운,bright|밝은,round|둥근,square|네모난,circle|동그라미,line|선,dot|점,heart|심장,big|큰,small|작은,long|긴,short|짧은,tall|키 큰,high|높은,thick|두꺼운,heavy|무거운,light|가벼운,fast|빠른,slow|느린,hot|뜨거운,cold|차가운,warm|따뜻한,new|새로운,old|오래된,young|어린,cute|귀여운,pretty|예쁜,clean|깨끗한,dirty|더러운,good|좋은,bad|나쁜,easy|쉬운,hard|어려운,soft|부드러운,strong|힘센,full|가득한,empty|빈,open|열린,one|하나,two|둘,three|셋,four|넷,five|다섯,six|여섯,seven|일곱,eight|여덟,nine|아홉,ten|열,twenty|스물,hundred|백,first|첫째,many|많은,few|적은,all|모두,half|반,number|숫자,more|더,mom|엄마,dad|아빠,mother|어머니,father|아버지,grandma|할머니,grandpa|할아버지,baby|아기,boy|남자아이,girl|여자아이,man|남자,woman|여자,son|아들,daughter|딸,uncle|삼촌,aunt|이모,cousin|사촌,parents|부모님,child|아이,teacher|선생님,student|학생,people|사람들,name|이름,bread|빵,jam|잼,soup|수프,salad|샐러드,noodle|국수,meat|고기,pork|돼지고기,beef|소고기,ham|햄,sausage|소시지,sandwich|샌드위치,hamburger|햄버거,hotdog|핫도그,potato|감자,tomato|토마토,carrot|당근,onion|양파,corn|옥수수,bean|콩,grape|포도,peach|복숭아,pear|배(과일),cherry|체리,lemon|레몬,melon|멜론,watermelon|수박,pineapple|파인애플,juice|주스,tea|차,coffee|커피,candy|사탕,ice|얼음,sugar|설탕,salt|소금,oil|기름,honey|꿀,flour|밀가루,donut|도넛,pie|파이,pancake|팬케이크,popcorn|팝콘,snack|간식,lunch|점심,dinner|저녁 식사,food|음식,meal|식사,seafood|해산물,head|머리,hair|머리카락,ear|귀,eye|눈(얼굴),nose|코,mouth|입,tooth|이,neck|목,shoulder|어깨,arm|팔,finger|손가락,knee|무릎,foot|발,back|등,belly|배(몸통),skin|피부,bone|뼈,blood|피,brain|뇌,voice|목소리,body|몸,sick|아픈,tired|피곤한,sleepy|졸린,hungry|배고픈,thirsty|목마른,healthy|건강한,medicine|약,cough|기침,fever|고열,wind|바람,storm|폭풍,fog|안개,sky|하늘,sea|바다,river|강,lake|호수,pond|연못,hill|언덕,beach|해변,island|섬,forest|숲,field|들판,grass|풀,leaf|잎,branch|가지,root|뿌리,seed|씨앗,soil|흙,rock|바위,sand|모래,sunny|맑은,cloudy|흐린,spring|봄,autumn|가을,season|계절,weather|날씨,earth|지구,world|세계,nature|자연,air|공기,sunlight|햇빛,morning|아침,night|밤,day|낮,house|집,room|방,wall|벽,floor|바닥,roof|지붕,stairs|계단,chair|의자,table|탁자,sofa|소파,lamp|램프,clock|시계,phone|전화기,radio|라디오,fridge|냉장고,spoon|숟가락,fork|포크,knife|칼,plate|접시,bowl|그릇,pot|냄비,bottle|병,glass|유리잔,towel|수건,soap|비누,comb|빗,shampoo|샴푸,toothbrush|칫솔,toothpaste|치약,toilet|변기,bathtub|욕조,shower|샤워기,sink|세면대,blanket|담요,curtain|커튼,shelf|선반,drawer|서랍,closet|옷장,basket|바구니,bag|가방,key|열쇠,fence|울타리,gate|대문,bathroom|화장실,yard|마당,garage|차고,paper|종이,card|카드,letter|편지,map|지도,picture|그림,photo|사진,toy|장난감,doll|인형,ball|공,balloon|풍선,kite|연,robot|로봇,blocks|블록,puzzle|퍼즐,drum|드럼,bell|종,coin|동전,money|돈,gift|선물,button|단추,scissors|가위,class|학급,classroom|교실,lesson|수업,homework|숙제,test|시험,question|질문,answer|대답,story|이야기,song|노래,game|놀이,art|미술,math|수학,science|과학,english|영어,crayon|크레용,paint|물감,eraser|지우개,notebook|공책,chalkboard|칠판,word|단어,shirt|셔츠,pants|바지,skirt|치마,dress|드레스,coat|코트,jacket|재킷,sweater|스웨터,socks|양말,glove|장갑,scarf|목도리,pocket|주머니,watch|손목시계,ring|반지,glasses|안경,go|가다,come|오다,run|달리다,walk|걷다,jump|뛰어오르다,sit|앉다,stand|서다,sleep|자다,eat|먹다,drink|마시다,sing|노래하다,dance|춤추다,play|놀다,read|읽다,write|쓰다,draw|그리다,swim|수영하다,fly|날다,climb|오르다,close|닫다,push|밀다,pull|당기다,throw|던지다,catch|잡다,give|주다,take|가져가다,get|얻다,make|만들다,help|돕다,love|사랑하다,like|좋아하다,want|원하다,need|필요하다,know|알다,think|생각하다,see|보다,look|쳐다보다,listen|듣다,speak|말하다,talk|이야기 나누다,wash|씻다,wake|깨다,cry|울다,laugh|웃다,kiss|뽀뽀하다,hug|안아 주다,touch|만지다,smell|냄새 맡다,taste|맛보다,cook|요리하다,bake|굽다,cut|자르다,fold|접다,buy|사다,sell|팔다,wait|기다리다,find|찾다,lose|잃어버리다,win|이기다,try|해 보다,stop|멈추다,start|시작하다,finish|끝내다,live|살다,grow|자라다,change|바꾸다,fix|고치다,build|짓다,dig|파다,plant|심다,dry|말리다,count|세다,show|보여 주다,ride|타다,drive|운전하다,follow|따라가다,turn|돌다,park|공원,zoo|동물원,shop|가게,market|시장,bank|은행,farm|농장,pool|수영장,cafe|카페,bakery|빵집,station|역,airport|공항,city|도시,town|마을,street|거리,road|도로,path|오솔길,playground|놀이터,country|나라,tower|탑,desert|사막,monday|월요일,tuesday|화요일,wednesday|수요일,thursday|목요일,friday|금요일,saturday|토요일,sunday|일요일,today|오늘,hour|시,minute|분,early|일찍,late|늦게,always|항상,again|다시,last|마지막,next|다음,before|전에,after|후에,now|지금,time|시간,week|주,dream|꿈',
+  easy: 'apple|사과,cat|고양이,dog|강아지,sun|해,book|책,happy|행복한,milk|우유,star|별,cloud|구름,bear|곰,red|빨간색,blue|파란색,fish|물고기,bird|새,cake|케이크,egg|달걀,hat|모자,cup|컵,tree|나무,moon|달,rain|비,snow|눈,bus|버스,bed|침대,pen|펜,box|상자,leg|다리,hand|손,face|얼굴,smile|미소,water|물,fire|불,door|문,shoe|신발,car|자동차,rice|밥,pig|돼지,cow|소,sheep|양,duck|오리,chicken|닭,horse|말,lion|사자,mouse|쥐,frog|개구리,bee|꿀벌,ant|개미,fox|여우,wolf|늑대,deer|사슴,snake|뱀,turtle|거북,seal|물개,whale|고래,dolphin|돌고래,shark|상어,crab|게,octopus|문어,snail|달팽이,spider|거미,owl|올빼미,eagle|독수리,chick|병아리,goat|염소,zebra|얼룩말,giraffe|기린,panda|판다,koala|코알라,camel|낙타,squirrel|다람쥐,hedgehog|고슴도치,goldfish|금붕어,dragonfly|잠자리,grasshopper|메뚜기,ladybug|무당벌레,parrot|앵무새,bat|박쥐,hippo|하마,worm|지렁이,swan|백조,rooster|수탉,calf|송아지,hamster|햄스터,black|검은색,white|흰색,green|초록색,pink|분홍색,brown|갈색,gray|회색,gold|금색,dark|어두운,bright|밝은,round|둥근,square|네모난,circle|동그라미,line|선,dot|점,heart|심장,big|큰,small|작은,long|긴,short|짧은,tall|키 큰,high|높은,thick|두꺼운,heavy|무거운,light|가벼운,fast|빠른,slow|느린,hot|뜨거운,cold|차가운,warm|따뜻한,new|새로운,old|오래된,young|어린,cute|귀여운,pretty|예쁜,clean|깨끗한,dirty|더러운,good|좋은,bad|나쁜,easy|쉬운,hard|어려운,soft|부드러운,strong|힘센,full|가득한,empty|빈,open|열린,one|하나,two|둘,three|셋,four|넷,five|다섯,six|여섯,seven|일곱,eight|여덟,nine|아홉,ten|열,twenty|스물,hundred|백,first|첫째,many|많은,few|적은,all|모두,half|반,number|숫자,more|더,mom|엄마,dad|아빠,mother|어머니,father|아버지,grandma|할머니,grandpa|할아버지,baby|아기,boy|남자아이,girl|여자아이,man|남자,woman|여자,son|아들,daughter|딸,uncle|삼촌,aunt|이모,cousin|사촌,parents|부모님,child|아이,teacher|선생님,student|학생,people|사람들,name|이름,bread|빵,jam|잼,soup|수프,salad|샐러드,noodle|국수,meat|고기,pork|돼지고기,beef|소고기,ham|햄,sausage|소시지,sandwich|샌드위치,hamburger|햄버거,hotdog|핫도그,potato|감자,tomato|토마토,carrot|당근,onion|양파,corn|옥수수,bean|콩,grape|포도,peach|복숭아,pear|배(과일),cherry|체리,lemon|레몬,melon|멜론,watermelon|수박,pineapple|파인애플,juice|주스,tea|차,coffee|커피,candy|사탕,ice|얼음,sugar|설탕,salt|소금,oil|기름,honey|꿀,flour|밀가루,donut|도넛,pie|파이,pancake|팬케이크,popcorn|팝콘,snack|간식,lunch|점심,dinner|저녁 식사,food|음식,meal|식사,seafood|해산물,head|머리,hair|머리카락,ear|귀,eye|눈(얼굴),nose|코,mouth|입,tooth|이,neck|목,shoulder|어깨,arm|팔,finger|손가락,knee|무릎,foot|발,back|등,belly|배(몸통),skin|피부,bone|뼈,blood|피,brain|뇌,voice|목소리,body|몸,sick|아픈,tired|피곤한,sleepy|졸린,hungry|배고픈,thirsty|목마른,healthy|건강한,medicine|약,cough|기침,fever|고열,wind|바람,storm|폭풍,fog|안개,sky|하늘,sea|바다,river|강,lake|호수,pond|연못,hill|언덕,beach|해변,island|섬,forest|숲,field|들판,grass|풀,leaf|잎,branch|가지,root|뿌리,seed|씨앗,soil|흙,rock|바위,sand|모래,sunny|맑은,cloudy|흐린,spring|봄,autumn|가을,season|계절,weather|날씨,earth|지구,world|세계,nature|자연,air|공기,sunlight|햇빛,morning|아침,night|밤,day|낮,house|집,room|방,wall|벽,floor|바닥,roof|지붕,stairs|계단,chair|의자,table|탁자,sofa|소파,lamp|램프,clock|시계,phone|전화기,radio|라디오,fridge|냉장고,spoon|숟가락,fork|포크,knife|칼,plate|접시,bowl|그릇,pot|냄비,bottle|병,glass|유리잔,towel|수건,soap|비누,comb|빗,shampoo|샴푸,toothbrush|칫솔,toothpaste|치약,toilet|변기,bathtub|욕조,shower|샤워기,sink|세면대,blanket|담요,curtain|커튼,shelf|선반,drawer|서랍,closet|옷장,basket|바구니,bag|가방,key|열쇠,fence|울타리,gate|대문,bathroom|화장실,yard|마당,garage|차고,paper|종이,card|카드,letter|편지,map|지도,picture|그림,photo|사진,toy|장난감,doll|인형,ball|공,balloon|풍선,kite|연,robot|로봇,blocks|블록,puzzle|퍼즐,drum|드럼,bell|종,coin|동전,money|돈,gift|선물,button|단추,scissors|가위,class|학급,classroom|교실,lesson|수업,homework|숙제,test|시험,question|질문,answer|대답,story|이야기,song|노래,game|놀이,art|미술,math|수학,science|과학,english|영어,crayon|크레용,paint|물감,eraser|지우개,notebook|공책,chalkboard|칠판,word|단어,shirt|셔츠,pants|바지,skirt|치마,dress|드레스,coat|코트,jacket|재킷,sweater|스웨터,socks|양말,glove|장갑,scarf|목도리,pocket|주머니,watch|손목시계,ring|반지,glasses|안경,go|가다,come|오다,run|달리다,walk|걷다,jump|뛰어오르다,sit|앉다,stand|서다,sleep|자다,eat|먹다,drink|마시다,sing|노래하다,dance|춤추다,play|놀다,read|읽다,write|쓰다,draw|그리다,swim|수영하다,fly|날다,climb|오르다,close|닫다,push|밀다,pull|당기다,throw|던지다,catch|잡다,give|주다,take|가져가다,get|얻다,make|만들다,help|돕다,love|사랑하다,like|좋아하다,want|원하다,need|필요하다,know|알다,think|생각하다,see|보다,look|쳐다보다,listen|듣다,speak|말하다,talk|이야기 나누다,wash|씻다,wake|깨다,cry|울다,laugh|웃다,kiss|뽀뽀하다,hug|안아 주다,touch|만지다,smell|냄새 맡다,taste|맛보다,cook|요리하다,bake|굽다,cut|자르다,fold|접다,buy|사다,sell|팔다,wait|기다리다,find|찾다,lose|잃어버리다,win|이기다,try|해 보다,stop|멈추다,start|시작하다,finish|끝내다,live|살다,grow|자라다,change|바꾸다,fix|고치다,build|짓다,dig|파다,plant|심다,dry|말리다,count|세다,show|보여 주다,ride|타다,drive|운전하다,follow|따라가다,turn|돌다,park|공원,zoo|동물원,shop|가게,market|시장,bank|은행,farm|농장,pool|수영장,cafe|카페,bakery|빵집,station|역,airport|공항,city|도시,town|마을,street|거리,road|도로,path|오솔길,playground|놀이터,country|나라,tower|높은 건물,desert|사막,monday|월요일,tuesday|화요일,wednesday|수요일,thursday|목요일,friday|금요일,saturday|토요일,sunday|일요일,today|오늘,hour|시,minute|분,early|일찍,late|늦게,always|항상,again|다시,last|마지막,next|다음,before|전에,after|후에,now|지금,time|시간,week|주,dream|꿈',
   mid: 'rabbit|토끼,banana|바나나,orange|오렌지,window|창문,school|학교,pencil|연필,flower|꽃,cookie|쿠키,sister|언니,brother|오빠,summer|여름,winter|겨울,yellow|노란색,purple|보라색,friend|친구,family|가족,music|음악,soccer|축구,doctor|의사,police|경찰,butter|버터,cheese|치즈,garden|정원,bridge|다리(강 위),mirror|거울,pillow|베개,bubble|비눗방울,ribbon|리본,castle|성,planet|행성,kitchen|부엌,tiger|호랑이,monkey|원숭이,desk|책상,pizza|피자,nurse|간호사,farmer|농부,pilot|조종사,chef|셰프,singer|가수,dancer|무용가,artist|화가,writer|작가,actor|배우,driver|운전기사,sailor|선원,baker|제빵사,firefighter|소방관,dentist|치과 의사,scientist|과학자,engineer|기술자,lawyer|변호사,reporter|기자,postman|집배원,waiter|웨이터,carpenter|목수,gardener|정원사,librarian|사서,fisherman|어부,soldier|군인,guard|경비원,king|왕,queen|여왕,prince|왕자,knight|기사(옛날),wizard|마법사,clown|광대,coach|코치,player|선수,judge|판사,vet|수의사,barber|이발사,tailor|재봉사,mechanic|정비사,architect|건축가,cashier|계산원,museum|박물관,cinema|영화관,theater|극장,bookstore|서점,supermarket|슈퍼마켓,mall|쇼핑몰,hotel|호텔,restaurant|식당,temple|절,palace|궁궐,church|교회,stadium|경기장,gym|체육관,factory|공장,office|사무실,balcony|발코니,hallway|복도,lobby|로비,apartment|아파트,village|마을,harbor|항구,crosswalk|횡단보도,sidewalk|인도,highway|고속도로,tunnel|터널,aquarium|수족관,space|우주,angry|화난,sad|슬픈,excited|신난,bored|지루한,scared|무서운,brave|용감한,shy|수줍은,proud|자랑스러운,sorry|미안한,glad|기쁜,worried|걱정되는,lonely|외로운,calm|차분한,surprised|놀란,curious|호기심 많은,kind|친절한,friendly|다정한,polite|예의 바른,honest|정직한,smart|똑똑한,funny|웃긴,quiet|조용한,noisy|시끄러운,busy|바쁜,patient|참을성 있는,careful|조심성 있는,cheerful|쾌활한,gentle|온화한,lovely|사랑스러운,relaxed|편안한,upset|속상한,baseball|야구,basketball|농구,volleyball|배구,tennis|테니스,badminton|배드민턴,swimming|수영,running|달리기,camping|캠핑,fishing|낚시,hiking|등산,skating|스케이트,skiing|스키,bowling|볼링,golf|골프,taekwondo|태권도,judo|유도,chess|체스,painting|그림 그리기,singing|노래 부르기,dancing|춤추기,cooking|요리,baking|베이킹,reading|독서,writing|글쓰기,gardening|정원 가꾸기,collecting|수집,magic|마술,puppet|인형극,picnic|소풍,yoga|요가,boxing|권투,hobby|취미,sport|운동,team|팀,match|경기,race|경주,medal|메달,trophy|트로피,helmet|헬멧,racket|라켓,net|그물,goal|골대,score|점수,rule|규칙,prize|상,train|기차,subway|지하철,boat|보트,taxi|택시,truck|트럭,van|밴,bike|자전거,motorcycle|오토바이,scooter|스쿠터,helicopter|헬리콥터,rocket|로켓,ticket|표,passport|여권,suitcase|여행 가방,trip|여행,tour|관광,travel|여행하다,arrive|도착하다,leave|떠나다,wheel|바퀴,engine|엔진,seat|좌석,traffic|교통,signal|신호,rainy|비 오는,snowy|눈 오는,windy|바람 부는,sunshine|햇살,snowman|눈사람,temperature|온도,forecast|예보,climate|기후,breeze|산들바람,typhoon|태풍,flood|홍수,earthquake|지진,sunrise|일출,sunset|일몰,melt|녹다,freeze|얼다,shine|빛나다,blow|불다,brush|솔질하다,wear|입다,hang|걸다,pick|줍다,clap|손뼉 치다,wave|손 흔들다,point|가리키다,blink|깜빡이다,yawn|하품하다,stretch|기지개 켜다,breathe|숨 쉬다,cheer|응원하다,share|나눠 주다,borrow|빌리다,lend|빌려주다,return|돌려주다,send|보내다,bring|가져오다,keep|간직하다,save|아끼다,spend|돈을 쓰다,choose|고르다,decide|정하다,plan|계획하다,prepare|준비하다,practice|연습하다,learn|배우다,teach|가르치다,study|공부하다,check|확인하다,promise|약속하다,invite|초대하다,introduce|소개하다,apologize|사과하다,thank|감사하다,greet|인사하다,welcome|환영하다,forgive|용서하다,believe|믿다,hope|바라다,wish|소원을 빌다,imagine|상상하다,wonder|궁금해하다,guess|짐작하다,agree|동의하다,refuse|거절하다,allow|허락하다,order|주문하다,repair|고치다,decorate|꾸미다,arrange|정리하다,tidy|깔끔히 하다,sweep|쓸다,wipe|닦다,boil|끓이다,fry|튀기다,serve|차려 주다,bite|물다,hurry|서두르다,rest|쉬다,nap|낮잠 자다,shout|소리치다,whisper|속삭이다,slide|미끄러지다,swing|그네 타다,bounce|통통 튀다,roll|구르다,float|둥둥 뜨다,purse|손지갑,wallet|지갑,backpack|책가방,boots|장화,sneakers|운동화,raincoat|우비,swimsuit|수영복,uniform|교복,jeans|청바지,shorts|반바지,blouse|블라우스,sunglasses|선글라스,bracelet|팔찌,crown|왕관,zipper|지퍼,flashlight|손전등,battery|건전지,screen|화면,camera|카메라,television|텔레비전,speaker|스피커,microphone|마이크,headphones|헤드폰,tablet|태블릿,laptop|노트북,printer|프린터,keyboard|키보드,switch|스위치,newspaper|신문,magazine|잡지,album|앨범,vase|꽃병,pan|프라이팬,kettle|주전자,jar|단지,napkin|냅킨,tissue|휴지,trash|쓰레기,broom|빗자루,laundry|빨래,machine|기계,tool|도구,hammer|망치,nail|못,stamp|우표,envelope|봉투,flag|깃발,poster|포스터,rose|장미,tulip|튤립,daisy|데이지,lily|백합,sunflower|해바라기,sprout|새싹,stem|줄기,petal|꽃잎,pollen|꽃가루,vine|덩굴,bamboo|대나무,pine|소나무,maple|단풍나무,cactus|선인장,mushroom|버섯,coral|산호,shell|조개껍데기,insect|곤충,cricket|귀뚜라미,mosquito|모기,caterpillar|애벌레,pony|조랑말,flamingo|홍학,seagull|갈매기,crow|까마귀,salmon|연어,shrimp|새우,squid|오징어,jellyfish|해파리,starfish|불가사리,monster|괴물,fairy|요정,witch|마녀,pirate|해적,spaghetti|스파게티,pasta|파스타,curry|카레,sushi|초밥,dumpling|만두,omelet|오믈렛,yogurt|요거트,pudding|푸딩,jelly|젤리,waffle|와플,cream|크림,sauce|소스,ketchup|케첩,garlic|마늘,cabbage|양배추,lettuce|상추,spinach|시금치,broccoli|브로콜리,pumpkin|호박,cucumber|오이,eggplant|가지(채소),peanut|땅콩,almond|아몬드,walnut|호두,steak|스테이크,tasty|맛있는,sweet|달콤한,sour|신,bitter|쓴,spicy|매운,salty|짠,fresh|신선한,stale|상한,ripe|익은,raw|날것의,juicy|즙 많은,smooth|매끄러운,sharp|날카로운,fluffy|폭신한,shiny|반짝이는,colorful|알록달록한,crowded|붐비는,narrow|좁은,deep|깊은,flat|평평한,straight|곧은,modern|현대의,ancient|아주 오래된,famous|유명한,special|특별한,perfect|완벽한,useful|쓸모 있는,helpful|도움이 되는,dangerous|위험한,safe|안전한,lucky|운이 좋은,boring|따분한,amazing|놀라운,fantastic|환상적인,tiny|아주 작은,huge|거대한,enough|충분한,same|같은,different|다른,correct|맞는,wrong|틀린,direction|방향,north|북쪽,south|남쪽,east|동쪽,west|서쪽,left|왼쪽,right|오른쪽,up|위로,down|아래로,inside|안쪽,outside|바깥쪽,front|앞,between|사이에,near|가까이,far|멀리,above|위에,below|아래에,center|가운데,top|꼭대기,bottom|맨 아래,middle|중간,weekend|주말,vacation|방학,beginning|시작,end|끝,future|미래,later|나중에,often|자주,sometimes|가끔,usually|보통,idea|아이디어,problem|문제,reason|이유,result|결과,chance|기회,choice|선택,mistake|실수,secret|비밀,truth|진실,lie|거짓말,joke|농담,courage|용기,memory|기억,mind|마음,feeling|느낌,life|삶,language|언어,message|메시지,news|소식,information|정보,tale|옛날이야기,comic|만화,movie|영화,grade|성적,report|보고서,group|모둠,leader|반장,customer|손님,stranger|낯선 사람,enemy|적,partner|짝꿍,crowd|군중,public|대중',
   hard: 'butterfly|나비,strawberry|딸기,chocolate|초콜릿,umbrella|우산,dinosaur|공룡,elephant|코끼리,kangaroo|캥거루,hospital|병원,library|도서관,airplane|비행기,computer|컴퓨터,birthday|생일,favorite|가장 좋아하는,delicious|맛있는,beautiful|아름다운,tomorrow|내일,remember|기억하다,together|함께,adventure|모험,treasure|보물,princess|공주,kingdom|왕국,rainbow|무지개,calendar|달력,vegetable|채소,breakfast|아침 식사,afternoon|오후,wonderful|멋진,important|중요한,surprise|놀람,mountain|산,penguin|펭귄,festival|축제,champion|챔피언,discover|발견하다,freedom|자유,justice|정의,peace|평화,honesty|정직,kindness|친절,friendship|우정,relationship|관계,responsibility|책임,respect|존경,trust|신뢰,patience|인내,confidence|자신감,experience|경험,wisdom|지혜,culture|문화,society|사회,community|공동체,government|정부,nation|국가,citizen|시민,law|법,duty|의무,vote|투표,election|선거,history|역사,challenge|도전,difficulty|어려움,opportunity|좋은 기회,method|방법,process|과정,purpose|목적,target|목표,effect|효과,cause|원인,meaning|의미,value|가치,quality|품질,price|가격,income|소득,economy|경제,industry|산업,business|사업,company|회사,research|연구,experiment|실험,theory|이론,evidence|증거,invention|발명,opinion|의견,discussion|토론,advantage|장점,disadvantage|단점,difference|차이,connection|연결,situation|상황,environment|환경,population|인구,tradition|전통,imagination|상상력,creativity|창의력,ability|능력,success|성공,failure|실패,progress|발전,victory|승리,safety|안전,health|건강,disease|질병,exercise|운동하기,habit|습관,attitude|태도,emotion|감정,fear|두려움,joy|기쁨,schedule|일정,decision|결정,conclusion|결론,summary|요약,pattern|무늬,distance|거리,technology|기술,energy|에너지,power|힘,familiar|익숙한,strange|이상한,simple|간단한,difficult|어려운,possible|가능한,impossible|불가능한,necessary|필요한,comfortable|편안한,uncomfortable|불편한,convenient|편리한,expensive|비싼,cheap|싼,valuable|소중한,rare|희귀한,common|흔한,unique|독특한,various|다양한,responsible|책임감 있는,reliable|믿을 만한,independent|독립적인,confident|자신 있는,creative|창의적인,logical|논리적인,scientific|과학적인,natural|자연스러운,positive|긍정적인,negative|부정적인,active|활동적인,official|공식적인,personal|개인적인,social|사회의,political|정치의,economic|경제의,cultural|문화의,historical|역사의,national|국가의,international|국제적인,global|세계적인,sudden|갑작스러운,final|마지막의,main|주요한,major|중대한,basic|기본적인,professional|전문적인,successful|성공한,peaceful|평화로운,powerful|강력한,grateful|감사하는,wise|현명한,foolish|어리석은,clever|영리한,brilliant|훌륭한,excellent|뛰어난,normal|정상적인,silent|침묵하는,embarrassed|창피한,disappointed|실망한,satisfied|만족한,optimistic|낙관적인,pessimistic|비관적인,sensitive|민감한,achieve|이루다,advise|충고하다,announce|발표하다,appear|나타나다,apply|신청하다,avoid|피하다,behave|행동하다,celebrate|축하하다,communicate|소통하다,compare|비교하다,complete|완성하다,connect|연결하다,consider|고려하다,contain|담고 있다,continue|계속하다,contribute|기여하다,control|조절하다,convince|납득시키다,create|창조하다,damage|손상시키다,defend|지키다,deliver|배달하다,depend|의존하다,describe|묘사하다,design|설계하다,destroy|파괴하다,develop|개발하다,discuss|토론하다,doubt|의심하다,earn|벌다,educate|교육하다,encourage|격려하다,escape|탈출하다,examine|조사하다,expect|기대하다,explain|설명하다,explore|탐험하다,express|표현하다,focus|집중하다,gather|모으다,ignore|무시하다,improve|향상시키다,include|포함하다,increase|증가하다,influence|영향을 미치다,inform|알리다,inspire|영감을 주다,install|설치하다,intend|의도하다,interpret|해석하다,invent|발명하다,involve|관련되다,justify|정당화하다,launch|출시하다,manage|관리하다,measure|측정하다,mention|언급하다,observe|관찰하다,obtain|획득하다,occur|일어나다,offer|제의하다,operate|작동하다,oppose|반대하다,organize|조직하다,overcome|극복하다,participate|참여하다,perform|공연하다,persuade|설득하다,predict|예측하다,prefer|선호하다,prevent|예방하다,produce|생산하다,protect|보호하다,prove|증명하다,provide|제공하다,publish|출판하다,punish|벌하다,pursue|추구하다,realize|깨닫다,recognize|알아보다,recommend|추천하다,reduce|줄이다,reflect|반영하다,regret|후회하다,reject|거부하다,relate|관련짓다,release|풀어 주다,rely|의지하다,remain|남아 있다,remind|생각나게 하다,remove|제거하다,repeat|반복하다,replace|교체하다,represent|대표하다,require|요구하다,rescue|구조하다,respond|응답하다,reveal|드러내다,review|검토하다,reward|보상하다,satisfy|만족시키다,select|선택하다,separate|분리하다,settle|해결하다,solve|풀다,spread|퍼뜨리다,struggle|애쓰다,succeed|성공하다,suffer|고통받다,suggest|제안하다,supply|공급하다,support|지지하다,suppose|가정하다,surround|둘러싸다,survive|살아남다,sustain|유지하다,transform|변화시키다,translate|번역하다,treat|대하다,unite|하나로 모으다,urge|촉구하다,vary|달라지다,verify|검증하다,warn|경고하다,waste|낭비하다,witness|목격하다,gravity|중력,electricity|전기,atom|원자,molecule|분자,cell|세포,organ|기관(신체),muscle|근육,skeleton|골격,oxygen|산소,hydrogen|수소,carbon|탄소,gas|기체,liquid|액체,solid|고체,matter|물질,shadow|그림자,universe|온 우주,galaxy|은하,orbit|궤도,satellite|위성,comet|혜성,ecosystem|생태계,pollution|오염,recycle|재활용,resource|자원,fuel|연료,mineral|광물,metal|금속,crystal|수정,fossil|화석,extinct|멸종한,species|종(생물),habitat|서식지,glacier|빙하,eruption|분출,tide|조수,canyon|협곡,valley|계곡,plateau|고원,peninsula|반도,continent|대륙,ocean|대양,coast|해안,germ|세균,virus|바이러스,vaccine|백신,nerve|신경,lung|폐,stomach|위(장기),gene|유전자,jungle|정글,century|세기,empire|제국,emperor|황제,dynasty|왕조,revolution|혁명,independence|독립,democracy|민주주의,president|대통령,capital|수도,border|국경,colony|식민지,ancestor|조상,descendant|후손,heritage|유산,monument|기념비,statue|동상,ruin|폐허,artifact|유물,civilization|문명,agriculture|농업,commerce|상업,currency|화폐,tax|세금,treaty|조약,alliance|동맹,conflict|갈등,war|전쟁,battle|전투,weapon|무기,army|군대,navy|해군,strategy|전략,diplomacy|외교,geography|지리,equator|적도,latitude|위도,knowledge|지식,education|교육,subject|학과목,semester|학기,assignment|과제,lecture|강의,textbook|교과서,dictionary|사전,encyclopedia|백과사전,chapter|장(책),paragraph|문단,sentence|문장,grammar|문법,vocabulary|어휘,pronunciation|발음,spelling|철자,essay|에세이,presentation|발표,diploma|졸업장,graduation|졸업,scholarship|장학금,campus|캠퍼스,professor|교수,principal|교장,attendance|출석,timetable|시간표,device|장치,digital|디지털의,internet|인터넷,website|웹사이트,network|네트워크,software|소프트웨어,hardware|하드웨어,program|프로그램,password|비밀번호,account|계정,email|이메일,file|파일,folder|폴더,document|문서,electric|전기의,electronic|전자의,automatic|자동의,manual|손으로 하는,finance|재정,loan|대출,interest|관심,budget|예산,salary|월급,career|진로,interview|인터뷰,consumer|소비자,product|제품,service|서비스,delivery|배달,payment|결제,receipt|영수증,discount|할인,advertisement|광고,transport|운송,vehicle|탈것,route|경로,destination|목적지,passenger|승객,license|면허,however|그러나,therefore|따라서,moreover|게다가,although|비록 ~일지라도,unless|~하지 않으면,whereas|반면에,besides|그 밖에,meanwhile|한편,otherwise|그렇지 않으면,instead|대신에,perhaps|아마도,probably|아마,certainly|확실히,definitely|분명히,especially|특히,exactly|정확히,actually|사실은,recently|최근에,eventually|결국,finally|마침내,immediately|즉시,suddenly|갑자기,carefully|조심스럽게,quietly|조용히,loudly|크게,politely|공손하게,bravely|용감하게,honestly|솔직히,basically|기본적으로,generally|일반적으로,apparently|보아하니,fortunately|다행히,unfortunately|불행히도,completely|완전히,partly|부분적으로,mostly|대부분,nearly|거의,hardly|거의 ~않다,merely|단지,simply|단순히,truly|진정으로,slightly|약간,extremely|극도로',
 };
@@ -6155,26 +6222,69 @@ function engParseWords(s){
   if(!s) return [];
   return s.split(',').map(t => { const i = t.indexOf('|'); return [t.slice(0, i), t.slice(i + 1)]; });
 }
+/* R10: 자동 적응형 3단계 — 입문(쉬움) → 성장(보통) → 도전 (잘 풀면 자동으로 승급!)
+   R10 보상 통일: 모든 단계 정답 ⭐+2 · 완주 ⭐+40 (만점 ⭐100!) — 단계가 오를수록 완주 EXP만 UP(40/60/80)
+   승급 보너스: easy→mid ⭐+20(mid) · mid→hard ⭐+50(hard) — 최초 1회만 */
 const ENG_LEVELS = [
-  { id:'easy', name:'쉬움', emoji:'🌱', star:2, bonusStar:20, exp:40, desc:'초등 기초·생활 필수 단어', max:80,
+  { id:'easy', name:'입문', emoji:'🌱', star:2, bonusStar:40, exp:40, desc:'초등 기초·생활 필수 단어', max:100, promoStar:0,
     words: engParseWords(ENG_WORDS.easy) },
-  { id:'mid', name:'보통', emoji:'⭐', star:4, bonusStar:40, exp:60, desc:'초등 2~4학년 확장 어휘', max:160,
+  { id:'mid', name:'성장', emoji:'⭐', star:2, bonusStar:40, exp:60, desc:'초등 2~4학년 확장 어휘', max:100, promoStar:20,
     words: engParseWords(ENG_WORDS.mid) },
-  { id:'hard', name:'도전', emoji:'🔥', star:7, bonusStar:70, exp:100, desc:'초등 고학년~중학 기초 어휘', max:280,
+  { id:'hard', name:'도전', emoji:'🔥', star:2, bonusStar:40, exp:80, desc:'초등 고학년~중학 기초 어휘', max:100, promoStar:50,
     words: engParseWords(ENG_WORDS.hard) },
 ];
+const ENG_PROMO_KEY = 'mm.engPromoBonus.';   /* mm.engPromoBonus.mid / .hard = '1' 이면 이미 받음 */
+const ENG_STAR_PER = 2, ENG_BONUS_STAR = 40, ENG_MAX_STAR = 100;
 function engLevel(id){ for(const l of ENG_LEVELS){ if(l.id === id) return l; } return null; }
+/* R10: 자동 적응형 난이도 저장값 — mm.engTier(easy|mid|hard) · mm.engHitStreak · mm.engMissStreak */
+const ENG_TIER_KEY = 'mm.engTier', ENG_HIT_KEY = 'mm.engHitStreak', ENG_MISS_KEY = 'mm.engMissStreak';
+const ENG_HIT_UP = 5, ENG_MISS_DOWN = 3;
+function engTierId(){ const t = getKey(ENG_TIER_KEY, 'easy'); return engLevel(t) ? t : 'easy'; }
+function engTier(){ return engLevel(engTierId()) || ENG_LEVELS[0]; }
+function engHitN(){ return Math.max(0, intVal(getKey(ENG_HIT_KEY, '0'), 0)); }
+function engMissN(){ return Math.max(0, intVal(getKey(ENG_MISS_KEY, '0'), 0)); }
+function engSetTier(id){ if(!engLevel(id)) return; saveKey(ENG_TIER_KEY, id); saveKey(ENG_HIT_KEY, '0'); saveKey(ENG_MISS_KEY, '0'); }
 function engTodayN(){ return Math.max(0, intVal(getKey('mm.dailyEngN.' + todayKey(), '0'), 0)); }
 function engBumpToday(n){ saveKey('mm.dailyEngN.' + todayKey(), String(engTodayN() + n)); }
 function engSpeechOK(){ try{ return !!(window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined'); }catch(e){ return false; } }
-function engSpeak(word){
+/* R10: 자동 발음 — 기본 ON (localStorage mm.engAutoSpeak: '0'이면 OFF, '1'이면 ON)
+   새 영어 단어가 나오면 천천히(0.86) 1회 자동 재생 · 한글→영어는 답을 스포하지 않도록 정답 공개 때 재생 */
+const ENG_AUTO_KEY = 'mm.engAutoSpeak', ENG_AUTO_RATE = 0.86;
+const ENG_SPEAK_LOG = [];
+function engAutoOn(){ try{ return getKey(ENG_AUTO_KEY, '1') !== '0'; }catch(e){ return true; } }
+function engSpeak(word, rate, how){
   if(!engSpeechOK()) return;
   try{
+    const r = rate || 0.72;
     const u = new SpeechSynthesisUtterance(word);
-    u.lang = 'en-US'; u.rate = 0.72; u.pitch = 1.08;
+    u.lang = 'en-US'; u.rate = r; u.pitch = 1.08;
+    try{ ENG_SPEAK_LOG.push({ word:String(word), rate:+r, how:how || 'manual' }); if(ENG_SPEAK_LOG.length > 40) ENG_SPEAK_LOG.shift(); }catch(e){}
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
   }catch(e){}
+}
+function engAutoSpeak(word){ if(engAutoOn()) engSpeak(word, ENG_AUTO_RATE, 'auto'); }
+function engSyncAutoUI(){
+  const bar = $('#engAutoBar'), btn = $('#engAutoBtn'), val = $('#engAutoVal'), hint = $('#engAutoHint');
+  if(!bar || !btn) return;
+  const ok = engSpeechOK(), on = engAutoOn();
+  bar.hidden = !ok;                       /* 음성 미지원 기기에서는 조용히 숨김 */
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  btn.setAttribute('aria-label', '자동 발음 ' + (on ? '끄기' : '켜기') + ' (지금 ' + (on ? 'ON' : 'OFF') + ')');
+  if(val) val.textContent = on ? 'ON' : 'OFF';
+  if(hint) hint.textContent = on ? '새 영어 단어가 나오면 저절로 읽어 줘요' : '자동 발음이 꺼져 있어요 · 🔊 듣기로 들을 수 있어요';
+}
+function engToggleAuto(){
+  const next = !engAutoOn();
+  saveKey(ENG_AUTO_KEY, next ? '1' : '0');
+  if(!next && engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  sfx('tap');
+  engSyncAutoUI();
+  if(next && Eng.phase === 'play' && Eng.lv && Eng.qs[Eng.idx]){
+    const q = Eng.qs[Eng.idx];
+    if(q.mode === 'en2ko' || Eng.locked) engSpeak(q.w[0], ENG_AUTO_RATE, 'auto');
+  }
 }
 const Eng = { phase:'pick', lv:null, qs:[], idx:0, correct:0, locked:false, lastStars:0, lastExp:0, lastRes:null };
 let engNextTimer = 0;
@@ -6228,8 +6338,8 @@ function engPickDistractors(lv, w, n){
   if(out.length < n){ for(const x of pool){ if(out.length >= n) break; if(x[0] !== w[0] && out.indexOf(x) < 0) out.push(x); } }
   return out;
 }
-function engMakeQs(lv){
-  const pool = engPickWords(lv, ENG_QN);
+function engMakeQs(lv, n){
+  const pool = engPickWords(lv, Math.max(1, Math.min(ENG_QN, n || ENG_QN)));
   return pool.map(w => {
     const ko2en = Math.random() < 0.28;
     const others = engPickDistractors(lv, w, 3);
@@ -6243,43 +6353,110 @@ function engRenderTodayChip(){
   const a = $('#engTodayChip'); if(a) a.textContent = t;
   const b = $('#hubEngToday'); if(b) b.textContent = t;
 }
+/* R10: 진입 화면 단일 통합 — 현재 자동 실력 배지 + 보상 + 연속 정답 게이지 + 큰 시작 버튼 1개 */
 function renderEngPick(){
   const b = $('#engBody'); if(!b) return;
-  const speechNote = engSpeechOK() ? '' : ' · 🔊 듣기는 이 기기에서 안 돼요';
-  b.innerHTML = '<div class="eng-intro"><p><span class="eng-total">📚 총 <b>1,500단어!</b> (쉬움 500 · 보통 500 · 도전 500)</span><br>영어 → 한글 뜻, 가끔 <b>한글 → 영어</b>!<br>30문제를 다 풀면 <b>⭐ 별 + ✨ EXP</b> — 난이도가 높을수록 보너스가 커요! <b>하루 제한 없이 무한!</b> ♾</p></div>'
-    + '<div class="eng-levels">' + ENG_LEVELS.map(l =>
-        '<button type="button" class="eng-lv-btn el-' + l.id + '" data-eng-lv="' + l.id + '" aria-label="' + l.name + ' 난이도 시작 · 만점 별 ' + l.max + '개">'
-        + '<span class="elv-emoji" aria-hidden="true">' + l.emoji + '</span>'
-        + '<span class="elv-tx"><b>' + l.name + '</b><small>' + l.desc + ' ' + l.words.length + '개 · ' + ENG_QN + '문제</small>'
-        + '<span class="elv-rew"><em class="s">⭐ 정답 +' + l.star + '</em><em class="s">⭐ 완주 +' + l.bonusStar + '</em><em class="x">✨ +' + l.exp + ' EXP</em><em class="m">만점 ⭐' + l.max + '</em></span></span>'
-        + '<span class="elv-go" aria-hidden="true">›</span></button>').join('') + '</div>'
-    + '<p class="eng-note">💡 세 난이도 모두 Lv.0부터 도전할 수 있어요!' + speechNote + '</p>';
-  $$('#engBody .eng-lv-btn').forEach(btn => btn.addEventListener('click', () => { sfx('tap'); engStart(btn.dataset.engLv); }));
+  const speechNote = engSpeechOK() ? '' : ' · 🔊 듣기·자동 발음은 이 기기에서 안 돼요';
+  const lv = engTier(), idx = ENG_LEVELS.indexOf(lv), isTop = idx >= ENG_LEVELS.length - 1;
+  const nextLv = isTop ? null : ENG_LEVELS[idx + 1];
+  const hit = Math.min(ENG_HIT_UP, engHitN());
+  const pct = isTop ? 100 : Math.round(hit / ENG_HIT_UP * 100);
+  const gauge = isTop
+    ? '<div class="eng-gauge top"><div class="eg-row"><span>🔥 최고 단계 도전 중!</span><b>MAX</b></div><div class="eg-bar"><i style="width:100%"></i></div></div>'
+    : '<div class="eng-gauge"><div class="eg-row"><span>🔥 연속 정답 <b>' + hit + '/' + ENG_HIT_UP + '</b> → 다음 단계 UP!</span><b>' + pct + '%</b></div><div class="eg-bar"><i style="width:' + pct + '%"></i></div></div>';
+  b.innerHTML = '<div class="eng-unified">'
+    + '<div class="eng-u-card t-' + lv.id + '">'
+    +   '<div class="eng-u-top"><span class="eng-tier-badge">' + lv.emoji + ' ' + lv.name + '</span><span class="eng-u-label">자동 실력 배지</span></div>'
+    +   '<div class="eng-u-rule">정답 <b>⭐+2</b> · 완주 <b>⭐+40</b> <span>(만점 ⭐100!)</span></div>'
+    +   '<div class="eng-u-rew">'
+    +     '<span class="eu-chip x">완주 EXP <b>✨+' + lv.exp + '</b></span>'
+    +     '<span class="eu-chip">단계가 오를수록 EXP UP <b>40→60→80</b></span>'
+    +   '</div>'
+    +   '<div class="eng-u-meta">📚 총 <b>1,500단어</b> · 1세트 <b>30문제</b> · <b>무한!</b> ♾</div>'
+    +   '<div class="eng-u-meta2">영어 → 한글 뜻, 가끔 <b>한글 → 영어</b> · ' + lv.desc + ' ' + lv.words.length + '단어</div>'
+    +   '<div class="eng-u-today">오늘 맞힌 단어 <b>' + engTodayN() + '개</b></div>'
+    +   gauge
+    +   (nextLv ? '<div class="eng-u-next">다음 단계 ' + nextLv.emoji + ' ' + nextLv.name + ' · 완주 EXP ✨+' + nextLv.exp + '</div>' : '')
+    +   '<div class="eng-u-promo">🎁 승급 보너스 ⭐+20 / +50 (최초 1회)</div>'
+    +   '<button type="button" class="eng-start-big" id="engStartBig" aria-label="영어단어 퀴즈 시작">🚀 퀴즈 시작!</button>'
+    +   '<p class="eng-u-note">하나로 시작! 잘 풀면 자동으로 단계가 올라가요 (EXP도 UP!)' + speechNote + '</p>'
+    + '</div>'
+    + '</div>';
+  const sb = $('#engStartBig'); if(sb) sb.addEventListener('click', () => { sfx('tap'); engStart(); });
+  engSyncAutoUI();
   engRenderTodayChip();
 }
 function engStart(lvId){
-  const lv = engLevel(lvId); if(!lv) return;
+  const lv = engTierOf(lvId || engTierId()); if(!lv) return;
   clearTimeout(engNextTimer);
-  Eng.lv = lv; Eng.qs = engMakeQs(lv); Eng.idx = 0; Eng.correct = 0; Eng.locked = false;
+  Eng.lv = lv; Eng.qs = engMakeQs(lv, ENG_QN); Eng.idx = 0; Eng.correct = 0; Eng.locked = false;
   Eng.phase = 'play'; Eng.lastStars = 0; Eng.lastExp = 0; Eng.lastRes = null;
   renderEngPlay();
+}
+function engTierOf(id){ return engLevel(id) || ENG_LEVELS[0]; }
+/* R10: 답한 직후 연속 정답/오답 기록 — 5연속 정답 → 승급 · 3연속 오답 → 한 단계 완화.
+   단계가 바뀌면 남은 문제를 새 단계 단어 풀·보상으로 다시 만들고, 토스트로 알려요. */
+function engAfterAnswer(ok){
+  const curId = Eng.lv ? Eng.lv.id : engTierId();
+  const curIdx = ENG_LEVELS.indexOf(engLevel(curId));
+  const rest = Math.max(0, ENG_QN - Eng.idx - 1);
+  const switchTo = nl => {
+    saveKey(ENG_TIER_KEY, nl.id);
+    Eng.lv = nl;
+    Eng.qs = Eng.qs.slice(0, Eng.idx + 1).concat(rest > 0 ? engMakeQs(nl, rest) : []);
+  };
+  if(ok){
+    const hit = engHitN() + 1;
+    saveKey(ENG_MISS_KEY, '0');
+    if(hit >= ENG_HIT_UP && curIdx >= 0 && curIdx < ENG_LEVELS.length - 1){
+      const nl = ENG_LEVELS[curIdx + 1];
+      switchTo(nl); saveKey(ENG_HIT_KEY, '0');
+      /* R10: 승급 보너스 별 — 최초 1회만 (내려갔다 재승급해도 중복 지급 0) */
+      let promo = 0;
+      const pk = ENG_PROMO_KEY + nl.id;
+      if(nl.promoStar > 0 && getKey(pk, '') !== '1'){
+        promo = nl.promoStar; saveKey(pk, '1'); addCoins(promo); updateCoinUI();
+      }
+      if(promo > 0) toast('🎉 ' + nl.emoji + ' ' + nl.name + ' 단계 승급! 보너스 ⭐+' + promo + '!', 3000);
+      else toast('🎉 ' + nl.emoji + ' ' + nl.name + ' 단계 복귀! 화이팅!', 2800);
+      sfx('level');
+      return { type:'up', lv:nl, promo:promo };
+    }
+    saveKey(ENG_HIT_KEY, String(Math.min(ENG_HIT_UP, hit)));
+  } else {
+    const miss = engMissN() + 1;
+    saveKey(ENG_HIT_KEY, '0');
+    if(miss >= ENG_MISS_DOWN && curIdx > 0){
+      const nl = ENG_LEVELS[curIdx - 1];
+      switchTo(nl); saveKey(ENG_MISS_KEY, '0');
+      toast('조금 편한 단어로 워밍업해요 ♪ ' + nl.emoji + ' ' + nl.name + ' 단계', 2600);
+      return { type:'down', lv:nl };
+    }
+    saveKey(ENG_MISS_KEY, String(Math.min(ENG_MISS_DOWN, miss)));
+  }
+  return { type:null, lv:Eng.lv };
 }
 function renderEngPlay(){
   const b = $('#engBody'); if(!b || !Eng.lv) return;
   const q = Eng.qs[Eng.idx], lv = Eng.lv;
   const en2ko = q.mode === 'en2ko';
   const prompt = en2ko ? q.w[0] : q.w[1];
-  const label = en2ko ? '🔤 영어 → 한글 뜻' : '🇰🇷 한글 → 영어';
+  const label = en2ko ? '영어 → 한글' : '한글 → 영어';
   const speakBtn = (en2ko && engSpeechOK()) ? '<button type="button" class="eng-listen" id="engListen" aria-label="단어 듣기">🔊 듣기</button>' : '';
   b.innerHTML = '<div class="eng-card" id="engCard">'
-    + '<div class="eng-top"><span class="eng-prog">' + (Eng.idx + 1) + ' / ' + ENG_QN + '</span><span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · ' + label + '</span><span class="eng-right">맞힌 수 ' + Eng.correct + '</span></div>'
+    + '<div class="eng-top"><span class="eng-prog">' + (Eng.idx + 1) + ' / ' + ENG_QN + '</span><span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · ' + label + '</span>'
+    + (lv.id === 'hard' ? '<span class="eng-streak-chip top" aria-label="최고 단계 도전 중">🔥 최고 단계</span>' : '<span class="eng-streak-chip" aria-label="연속 정답 ' + Math.min(ENG_HIT_UP, engHitN()) + '/' + ENG_HIT_UP + '">🔥 ' + Math.min(ENG_HIT_UP, engHitN()) + '/' + ENG_HIT_UP + '</span>')
+    + '<span class="eng-right">맞힌 수 ' + Eng.correct + '</span></div>'
     + '<div class="eng-q"><span class="eng-word" id="engWord">' + prompt + '</span>' + speakBtn + '</div>'
     + '<div class="eng-opts" role="group" aria-label="정답 고르기">' + q.opts.map((o, i) =>
         '<button type="button" class="eng-opt" data-opt="' + i + '" aria-label="보기 ' + (i + 1) + ' · ' + (en2ko ? o[1] : o[0]) + '">' + (i + 1) + '. ' + (en2ko ? o[1] : o[0]) + '</button>').join('') + '</div>'
     + '<div class="eng-feed" id="engFeed" aria-live="polite"><span class="eng-hint">정답을 골라 봐! (모르면 편하게 찍어도 돼 ♪)</span></div>'
     + '</div>';
   $$('#engBody .eng-opt').forEach(btn => btn.addEventListener('click', () => engAnswer(parseInt(btn.dataset.opt, 10))));
-  const ls = $('#engListen'); if(ls) ls.addEventListener('click', () => engSpeak(q.w[0]));
+  const ls = $('#engListen'); if(ls) ls.addEventListener('click', () => engSpeak(q.w[0], 0.72, 'manual'));
+  engSyncAutoUI();
+  /* R10: 영어 → 한글 문제는 새 단어가 나오는 순간 자동 발음 1회 (한글 → 영어는 답을 스포하지 않도록 정답 공개 때 재생) */
+  if(en2ko) engAutoSpeak(q.w[0]);
   engRenderTodayChip();
 }
 function engAnswer(i){
@@ -6305,6 +6482,10 @@ function engAnswer(i){
       + '<button type="button" class="btn-soft eng-next" id="engNext">' + (Eng.idx + 1 >= ENG_QN ? '결과 보기 →' : '다음 →') + '</button>';
   }
   const nb = $('#engNext'); if(nb) nb.addEventListener('click', engNext);
+  /* R10: 한글 → 영어 문제는 정답 공개와 함께 영어 정답 단어를 자동 재생 (맞힘·틀림 모두) */
+  if(q.mode === 'ko2en') engAutoSpeak(q.w[0]);
+  /* R10: 자동 적응형 난이도 — 5연속 정답이면 승급, 3연속 오답이면 완화 (다음 문제부터 새 단계 적용) */
+  engAfterAnswer(ok);
   clearTimeout(engNextTimer);
   engNextTimer = setTimeout(engNext, 1700);
   engRenderTodayChip();
@@ -6331,13 +6512,14 @@ function engFinish(){
     + '<div class="eng-done-emoji" aria-hidden="true">' + lv.emoji + '</div>'
     + '<div class="eng-done-title">' + ENG_QN + '문제 완주!</div>'
     + '<div class="eng-done-score"><b>' + Eng.correct + '</b> / ' + ENG_QN + ' 맞혔어!</div>'
-    + '<div class="go-rewards"><span class="rw-chip star">⭐ +' + Eng.lastStars + '별 (정답 ' + Eng.correct + '×' + lv.star + ' + 완주 ' + bonusStar + ')</span><span class="rw-chip exp">✨ +' + exp + ' EXP</span></div>'
+    + '<div class="go-rewards"><span class="rw-chip star">⭐ +' + Eng.lastStars + '별</span><span class="rw-chip exp">✨ +' + exp + ' EXP</span></div>'
+    + '<div class="go-stats-line"><span>정답 ⭐+' + ENG_STAR_PER + ' × ' + Eng.correct + '</span><span>완주 ⭐+' + bonusStar + '</span><span>(만점 ⭐' + ENG_MAX_STAR + '!)</span></div>'
     + (res ? expGainHTML(res) : '')
     + '<p class="eng-done-msg">' + (Eng.correct === ENG_QN ? '다 맞혔어! 완벽해 ♥' : (Eng.correct >= Math.ceil(ENG_QN * 0.6) ? '잘했어! 다음엔 더 많이 맞혀 보자 ♥' : '도전해 줘서 고마워! 틀려도 괜찮아, 하나씩 배우면 돼 ♥')) + '</p>'
     + '<p class="eng-today-line">오늘 맞힌 단어 <b>' + engTodayN() + '개</b> · ♾ 무한으로 계속 할 수 있어!</p>'
-    + '<div class="eng-done-btns"><button type="button" class="btn-primary" id="engAgain">한 세트 더!</button><button type="button" class="btn-ghost" id="engPick">다른 난이도</button></div>'
+    + '<div class="eng-done-btns"><button type="button" class="btn-primary" id="engAgain">한 세트 더!</button><button type="button" class="btn-ghost" id="engPick">처음으로</button></div>'
     + '</div>';
-  const ag = $('#engAgain'); if(ag) ag.addEventListener('click', () => { sfx('tap'); engStart(lv.id); });
+  const ag = $('#engAgain'); if(ag) ag.addEventListener('click', () => { sfx('tap'); engStart(); });
   const pk = $('#engPick'); if(pk) pk.addEventListener('click', () => { sfx('tap'); Eng.phase = 'pick'; Eng.lv = null; renderEngPick(); });
   engRenderTodayChip();
 }
@@ -6436,12 +6618,13 @@ const Game = {
 function resizeCanvas(){
   const box = $('#gameBox'), cv = $('#gameCanvas');
   if(!box || !cv) return;
-  const r = box.getBoundingClientRect();
-  if(r.width < 10 || r.height < 10) return;
+  /* R10: 테두리(2.5px) 안쪽 실제 크기(clientWidth/Height)로 맞춰 캔버스가 박스 밖으로 넘치지 않게 */
+  const w = box.clientWidth, h = box.clientHeight;
+  if(w < 10 || h < 10) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  Game.W = r.width; Game.H = r.height; Game.dpr = dpr;
-  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-  cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+  Game.W = w; Game.H = h; Game.dpr = dpr;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
   const ctx = cv.getContext('2d');
   if(!ctx) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -6484,7 +6667,8 @@ function goEngQuiz(){
   mgShow('eng');
 }
 function engCtaHTML(id, full){
-  return '<button type="button" class="btn-primary go-eng" id="' + (id || 'btnGoEng') + '">' + (full ? '오늘 3번 다 놀았어요! 대신 ' : '') + '영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</button>';
+  /* R10: 버튼 넘침 버그 수정 — 짧고 명쾌한 라벨 */
+  return '<button type="button" class="btn-primary go-eng" id="' + (id || 'btnGoEng') + '">🔤 영어단어 퀴즈 →</button>';
 }
 function bindEngCta(root){
   const b = (root || document).querySelector('.go-eng');
@@ -6499,24 +6683,23 @@ function renderGameOverlay(){
     const s = Game.lastScore;
     const rw = Game.lastReward || { stars:s, perfect:0, good:0, miss:0, maxCombo:0, expGot:0, capped:false, res:null, limited:false };
     const gotAll = left <= 0;
+    const capDesc = rw.capped ? '<p class="go-desc">오늘 EXP 상한(' + STAR_DAILY_EXP + ')을 다 채웠어! 별은 그대로 들어왔어 ♥</p>' : '';
     ov.innerHTML = '<div class="go-card">'
       + '<div class="go-title">' + (rw.songName ? ('🎵 ' + rw.songName + ' 완주!') : '🎵 별모으기 완주!') + '</div>'
       + (rw.limited
-          ? '<p class="go-desc">이번 곡도 멋지게 완주했어! 그렇지만 오늘 별모으기 <b>3번</b>을 다 놀아서 지금은 <b>보상이 없어요</b>.</p>'
+          ? '<p class="go-desc">이번 곡도 멋지게 완주했어! ♥</p>'
           : '<div class="go-result">' + starCoin(26) + '<b>' + rw.stars + '</b>개 모았어!</div>'
             + '<div class="go-rewards"><span class="rw-chip star">⭐ +' + rw.stars + '별</span>'
-            + (rw.expGot > 0 ? '<span class="rw-chip exp">✨ +' + rw.expGot + ' EXP</span>' : '')
-            + (rw.capped ? '<span class="rw-chip cap">오늘 EXP 상한 ' + STAR_DAILY_EXP + '</span>' : '') + '</div>'
-            + '<div class="go-stats"><span>PERFECT ' + rw.perfect + '</span><span>GOOD ' + rw.good + '</span><span>아쉬움 ' + rw.miss + '</span><span>최고 콤보 ' + rw.maxCombo + '</span></div>'
-            + (rw.capped ? '<p class="go-desc">오늘 EXP 상한(' + STAR_DAILY_EXP + ')을 다 채웠어! 별은 그대로 들어왔어 ♥</p>' : '')
+            + (rw.expGot > 0 ? '<span class="rw-chip exp">✨ +' + rw.expGot + ' EXP</span>' : '') + '</div>'
+            + '<div class="go-stats-line"><span>PERFECT ' + rw.perfect + '</span><span>GOOD ' + rw.good + '</span><span>아쉬움 ' + rw.miss + '</span><span>🔥 콤보 ' + rw.maxCombo + '</span></div>'
+            + capDesc
             + (rw.res ? expGainHTML(rw.res) : ''))
       + (gotAll
-          ? '<div class="go-guide"><b>오늘 완료 3/3 ✓ · 내일 다시 열려요!</b><span>오늘 3번 다 놀았어요! 대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</span></div>'
-            + engCtaHTML('btnGoEng', false)
+          ? '<div class="go-guide"><b>오늘 3/3 완료 · 내일 다시 열려요!</b></div>' + engCtaHTML('btnGoEng', false)
           : '')
       + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + state.best + '</b>점' + (Game.isBest ? '<span class="new-rec">새 기록!</span>' : '') + '</div>'
       + '<div class="go-btns">'
-      +   (left > 0 ? '<button type="button" class="btn-primary" id="btnAgain">한 번 더! (오늘 ' + playUsedToday('star') + '/3)</button>' : '')
+      +   (left > 0 ? '<button type="button" class="btn-primary" id="btnAgain">한 번 더! (' + playUsedToday('star') + '/3)</button>' : '')
       +   '<button type="button" class="btn-ghost" id="btnQuit">미니게임으로</button>'
       + '</div>'
       + '</div>';
@@ -6528,13 +6711,12 @@ function renderGameOverlay(){
     setSongBadge('🎵 동요 6곡 + 매번 새 랜덤 오르골!');
     ov.innerHTML = '<div class="go-card">'
       + '<div class="go-title">🎹 별모으기 피아노!</div>'
-      + '<p class="go-desc">위에서 내려오는 <b>⭐ 별 타일</b>을 아래 판정선에 맞춰 톡톡!<br>4개의 건반(레인)을 누르면 <b>동요 6곡 + 매번 새로 만드는 랜덤 오르골 곡</b>이 흘러나와요 ♪</p>'
-      + '<div class="go-rewards"><span class="rw-chip star">⭐ PERFECT +2 · GOOD +1</span><span class="rw-chip exp">✨ 완주 +10 + 별의 절반</span><span class="rw-chip cap">하루 3번</span></div>'
-      + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + state.best + '</b>점</div>'
-      + '<p class="go-desc">오늘 보상 <b>' + playUsedToday('star') + '/3</b>' + (left > 0 ? '' : ' · 오늘 완료 ✓') + '</p>'
+      + '<p class="go-desc">위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡!<br>4개의 건반을 누르면 <b>동요 6곡 + 랜덤 오르골</b>이 흘러나와요 ♪</p>'
+      + '<div class="go-rewards"><span class="rw-chip star">⭐ PERFECT +2 · GOOD +1</span><span class="rw-chip exp">✨ 완주 +10~</span></div>'
+      + '<div class="go-stats-line"><span>🏆 최고 ' + state.best + '점</span><span>오늘 ' + playUsedToday('star') + '/3</span></div>'
       + (left > 0
           ? '<button type="button" class="btn-primary" id="btnStart">시작! 🎹 동요 랜덤!</button>'
-          : '<div class="go-guide"><b>오늘 완료 3/3 ✓ · 내일 다시 열려요!</b><span>오늘 3번 다 놀았어요! 대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</span></div>' + engCtaHTML('btnGoEng2', false))
+          : '<div class="go-guide"><b>오늘 3/3 완료 · 내일 다시 열려요!</b></div>' + engCtaHTML('btnGoEng2', false))
       + '</div>';
     const b = $('#btnStart');
     if(b) b.addEventListener('click', () => { sfx('tap'); startGame(); });
@@ -6892,11 +7074,12 @@ function bombIconSVG(){
 }
 function resizeBombCanvas(){
   const box = $('#bombBox'), cv = $('#bombCanvas'); if(!box || !cv) return;
-  const r = box.getBoundingClientRect(); if(r.width < 10 || r.height < 10) return;
+  /* R10: 테두리 안쪽 실제 크기로 맞춰 캔버스 넘침 0 */
+  const w = box.clientWidth, h = box.clientHeight; if(w < 10 || h < 10) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  Bomb.W = r.width; Bomb.H = r.height; Bomb.dpr = dpr;
-  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-  cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+  Bomb.W = w; Bomb.H = h; Bomb.dpr = dpr;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
   const ctx = cv.getContext('2d'); if(!ctx) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if(Bomb.phase === 'play' || Bomb.phase === 'countdown') drawBombFrame();
@@ -7183,29 +7366,24 @@ function renderBombOverlay(){
   const left = playLeft('bomb');
   if(Bomb.phase === 'over'){
     const rw = Bomb.lastReward || { points:0, stars:0, bonus:0, expWant:0, expGot:0, capped:false, res:null, survived:false, hit:false, time:0, limited:false };
+    const bDesc = rw.limited ? '이번 판은 보상 없이 놀았어! ♥'
+      : (rw.capped ? '오늘 EXP 상한(' + BOMB_DAILY_EXP + ')을 다 채웠어! 별은 그대로 들어왔어 ♥'
+        : (rw.survived ? '완주 보너스 ⭐+' + BOMB_SURVIVE_STARS + '까지 받았어! 모은 별·하트 그대로 넣어 줬어 ♥'
+          : '목숨은 딱 1개! 모은 별은 그대로 넣어 줬어 ♥'));
     ov.innerHTML = '<div class="go-card">'
       + '<div class="go-title">' + (rw.limited ? '💣 오늘 3번 다 놀았어!' : (rw.survived ? '🎉 20초 완주!' : '💥 폭탄에 맞았어!')) + '</div>'
-      + (rw.limited
-          ? '<p class="go-desc">이번에도 끝까지 피했어! 그렇지만 오늘 폭탄 피하기 <b>3번</b>을 다 놀아서 지금은 <b>보상이 없어요</b>.</p><div class="go-rewards"><span class="rw-chip time">⏱ 버틴 시간 ' + rw.time.toFixed(1) + '초</span></div>'
-          : '<div class="go-result">' + starCoin(26) + '<b>' + rw.stars + '</b>개 모았어!</div>'
-            + '<div class="go-rewards">'
-            +   '<span class="rw-chip star">⭐ +' + rw.stars + '별' + (rw.bonus ? ' (완주 +' + rw.bonus + ')' : '') + '</span>'
-            +   (rw.expGot > 0 ? '<span class="rw-chip exp">✨ +' + rw.expGot + ' EXP</span>' : '')
-            +   '<span class="rw-chip time">⏱ 버틴 시간 ' + rw.time.toFixed(1) + '초</span>'
-            +   (rw.capped ? '<span class="rw-chip cap">오늘 EXP 상한 ' + BOMB_DAILY_EXP + '</span>' : '')
-            + '</div>'
-            + '<p class="go-desc">' + (rw.capped
-                  ? '오늘 폭탄 피하기 EXP 상한(' + BOMB_DAILY_EXP + ')을 다 채웠어! 별은 그대로 들어왔어 ♥'
-                  : (rw.survived ? '완주 보너스 ⭐ +' + BOMB_SURVIVE_STARS + '을 받았어! 모은 별·하트도 그대로 넣어 줬어 ♥'
-                                 : '목숨은 딱 1개! 폭탄에 한 번 맞으면 끝이야. 여기까지 모은 별은 그대로 넣어 줬어 ♥')) + '</p>'
-            + '<p class="go-desc">오늘 보상 <b>' + playUsedToday('bomb') + '/3</b></p>'
-            + (rw.res ? expGainHTML(rw.res) : ''))
+      + ((rw.limited || rw.stars <= 0) ? '' : '<div class="go-result">' + starCoin(26) + '<b>' + rw.stars + '</b>개 모았어!</div>')
+      + ((rw.limited || (rw.stars <= 0 && rw.expGot <= 0)) ? '' : '<div class="go-rewards">'
+          + (rw.stars > 0 ? '<span class="rw-chip star">⭐ +' + rw.stars + '별' + (rw.bonus ? ' (완주 +' + rw.bonus + ')' : '') + '</span>' : '')
+          + (rw.expGot > 0 ? '<span class="rw-chip exp">✨ +' + rw.expGot + ' EXP</span>' : '') + '</div>')
+      + '<div class="go-stats-line"><span>⏱ ' + rw.time.toFixed(1) + '초 버팀</span><span>🏆 최고 ' + best + (Bomb.isBest ? ' <em class="new-rec">새 기록!</em>' : '') + '</span></div>'
+      + '<p class="go-desc">' + bDesc + '</p>'
+      + (rw.limited ? '' : (rw.res ? expGainHTML(rw.res) : ''))
       + (left <= 0
-          ? '<div class="go-guide"><b>오늘 완료 3/3 ✓ · 내일 다시 열려요!</b><span>오늘 3번 다 놀았어요! 대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</span></div>' + engCtaHTML('btnGoEngB', false)
+          ? (rw.limited ? engCtaHTML('btnGoEngB', false) : '<div class="go-guide"><b>오늘 3/3 완료 · 내일 다시 열려요!</b></div>' + engCtaHTML('btnGoEngB', false))
           : '')
-      + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + best + '</b>' + (Bomb.isBest ? '<span class="new-rec">새 기록!</span>' : '') + '</div>'
       + '<div class="go-btns">'
-      +   (left > 0 ? '<button type="button" class="btn-primary" id="bombAgain">한 번 더! (오늘 ' + playUsedToday('bomb') + '/3)</button>' : '')
+      +   (left > 0 ? '<button type="button" class="btn-primary" id="bombAgain">한 번 더! (' + playUsedToday('bomb') + '/3)</button>' : '')
       +   '<button type="button" class="btn-ghost" id="bombQuit">미니게임으로</button>'
       + '</div>'
       + '</div>';
@@ -7216,14 +7394,13 @@ function renderBombOverlay(){
   } else {
     ov.innerHTML = '<div class="go-card">'
       + '<div class="go-title">💣 폭탄 피하기!</div>'
-      + '<p class="go-desc">20초 동안 하늘에서 떨어지는 <b>폭탄</b>을 피해 봐!<br><b>⭐ 별</b>·<b>💖 하트</b>는 먹으면 보너스!<br><b>💖 목숨은 딱 1개</b> — 한 번 맞으면 끝이야!</p>'
-      + '<div class="go-rewards"><span class="rw-chip star">⭐ 완주 보너스 +10별</span><span class="rw-chip exp">✨ 완주 +30 · 최대 +50 EXP</span><span class="rw-chip cap">하루 3번</span></div>'
-      + '<p class="go-desc">◀ ▶ 버튼을 꾹 누르거나 화면을 <b>드래그</b>해서 움직여!<br>⭐ 별 +1 · 💖 하트 +2</p>'
-      + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + best + '</b></div>'
-      + '<p class="go-desc">오늘 보상 <b>' + playUsedToday('bomb') + '/3</b>' + (left > 0 ? '' : ' · 오늘 완료 ✓') + '</p>'
+      + '<p class="go-desc">20초 동안 하늘에서 떨어지는 <b>폭탄</b>을 피해!</p>'
+      + '<div class="go-rewards"><span class="rw-chip star">⭐ 완주 +10별</span><span class="rw-chip exp">✨ 완주 +30~50 EXP</span></div>'
+      + '<div class="go-stats-line"><span>⭐ 별 +1</span><span>💖 하트 +2</span><span>💖 목숨 1개</span><span>🏆 최고 ' + best + '</span><span>오늘 ' + playUsedToday('bomb') + '/3</span></div>'
+      + '<p class="go-desc">◀ ▶ 버튼을 꾹 누르거나 화면을 <b>드래그</b>해서 움직여!</p>'
       + (left > 0
           ? '<button type="button" class="btn-primary" id="bombStart">시작! 20초</button>'
-          : '<div class="go-guide"><b>오늘 완료 3/3 ✓ · 내일 다시 열려요!</b><span>오늘 3번 다 놀았어요! 대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</span></div>' + engCtaHTML('btnGoEngB2', false))
+          : '<div class="go-guide"><b>오늘 3/3 완료 · 내일 다시 열려요!</b></div>' + engCtaHTML('btnGoEngB2', false))
       + '</div>';
     const b = $('#bombStart');
     if(b) b.addEventListener('click', () => { sfx('tap'); bombStart(); });
@@ -7257,7 +7434,9 @@ function bombBind(){
   hold($('#bombLeft'), 'left');
   hold($('#bombRight'), 'right');
   const bd = $('#bombBack'); if(bd) bd.addEventListener('click', () => { sfx('tap'); bombClose(); });
-  window.addEventListener('resize', () => { if(Bomb.phase === 'play' || Bomb.phase === 'countdown') resizeBombCanvas(); });
+  /* R10: 결과 오버레이가 떠 있을 때도 화면 크기가 바뀌면 캔버스를 박스 안쪽 크기에 맞춰 다시 그림(넘침 0) */
+  window.addEventListener('resize', () => resizeBombCanvas());
+  if(window.ResizeObserver){ try{ new ResizeObserver(() => resizeBombCanvas()).observe($('#bombBox')); }catch(e){} }
   window.addEventListener('keyup', e => { if(e.key === 'ArrowLeft') Bomb.keys.left = false; else if(e.key === 'ArrowRight') Bomb.keys.right = false; });
 }
 
@@ -7804,7 +7983,7 @@ function renderTowerMap(){
     if(showBonus){
       if(mgClaimed){ bonus.textContent = '🎁 오늘 보너스 받았어 ✓ 내일 또 모으자!'; bonus.disabled = true; bonus.classList.add('got'); }
       else if(mgAll){ bonus.textContent = '🎁 보너스 받기! ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP; bonus.disabled = false; bonus.classList.remove('got'); }
-      else { bonus.textContent = '🎁 보너스 받기 (4개 모두 완료하면 열려요 · ' + mgN + '/4)'; bonus.disabled = true; bonus.classList.remove('got'); }
+      else { bonus.textContent = '🎁 보너스 받기 (4개 완료하면 열려요 · ' + mgN + '/4)'; bonus.disabled = true; bonus.classList.remove('got'); }
       bonus.onclick = () => { if(bonus.disabled) return; sfx('tap'); mgMissionClaim(); };
     }
   }
@@ -8097,10 +8276,10 @@ const JT = {
   open:false, raf:0, lastTs:0, t:0, W:360, H:640, cw:0, ch:0, scale:1, dpr:1,
   dist:0, speed:13, goal:300, PXM:12,
   hearts:3, invuln:0, score:0, combo:0, maxCombo:0, stars:0, jellies:0,
-  p:{ x:78, y:0, w:30, h:46, vy:0, grounded:true, jumps:0 },
-  obs:[], items:[], over:false, completed:false, cleared:false,
+  p:{ x:78, y:0, w:26, h:42, vy:0, grounded:true, jumps:0, plat:-1, sq:0, dust:0 },
+  obs:[], items:[], plats:[], over:false, completed:false, cleared:false,
   groundY:0, img:null, imgFor:'', flash:0, shake:0, helpTimer:0,
-  lastReward:null, isBest:false, pops:[], trail:[], _hudM:-1,
+  lastReward:null, isBest:false, pops:[], parts:[], _hudM:-1,
 };
 const JT_OBS = {
   cone:     { w:26, h:44 },
@@ -8108,28 +8287,72 @@ const JT_OBS = {
   cloudgap: { w:58, h:28 },
 };
 const JT_GRAV = 1900, JT_JUMP = 640, JT_JUMP2 = 580;
+/* R10: 점프 궤적 계산 — 1단 점프 최고점 ≈107.8 · 2단(최고점에서 한 번 더) 최고점 ≈196.3 */
+const JT_PEAK1 = (JT_JUMP * JT_JUMP) / (2 * JT_GRAV);
+const JT_PEAK2 = JT_PEAK1 + (JT_JUMP2 * JT_JUMP2) / (2 * JT_GRAV);
 function jtBuildWorld(){
-  const obs = [], items = [];
-  /* 시작 구간 연습 별·젤리 (첫 장애물 전에 손풀기) */
-  [[8,'star'],[10.4,'star'],[12.8,'jelly'],[15.2,'star'],[17.6,'jelly'],[20,'star']].forEach(it => items.push({ m:it[0], kind:it[1], alt:15, got:false }));
-  let m = 37 + Math.random() * 4;
+  const obs = [], items = [], plats = [];
+  const ARC1_OFF = [-3.8, -2.0, 0, 2.0, 3.8], ARC1_RAT = [0.42, 0.76, 1, 0.76, 0.42];
+  const ARC2_OFF = [-3.3, -1.7, 0, 1.7, 3.3], ARC2_RAT = [0.74, 0.90, 1, 0.90, 0.74];
+  /* R10: 포물선 아치 — 가운데가 가장 높고 양끝이 낮은 '진짜 점프 궤적' 모양으로 별·딸기 젤리를 배치 */
+  const addArc = (centerM, peakAlt, peakKind, offs, ratios) => {
+    const mid = Math.floor(offs.length / 2);
+    offs.forEach((df, i) => {
+      const mm = centerM + df;
+      if(mm < 3 || mm > JT.goal - 2) return;
+      let kind = 'star';
+      if(i === mid) kind = peakKind;
+      else if(Math.abs(i - mid) === 1 && peakKind === 'jelly' && Math.random() < 0.3) kind = 'jelly';
+      items.push({ m:mm, kind:kind, alt:Math.round(peakAlt * ratios[i]), got:false });
+    });
+  };
+  /* R10: 공중 구름 발판 + 발판 위 보너스 라인(별 3~4 + 가운데 딸기 젤리) */
+  const addPlat = (startM, w, alt, tier) => {
+    const pl = { m:startM, w:w, alt:alt, tier:tier, landT:-9 };
+    plats.push(pl);
+    const n = 4;
+    for(let i = 0; i < n; i++){
+      const mm = startM + w * ((i + 0.5) / n);
+      const kind = (i === 1) || (i === 2 && Math.random() < 0.6) ? 'jelly' : 'star';
+      items.push({ m:mm, kind:kind, alt: alt + (i % 2 === 0 ? 27 : 31), got:false });
+    }
+    return pl;
+  };
+  /* 손풀기: 첫 장애물 전에 1단 점프 아치 2개 (공중 별 맛보기) */
+  addArc(11.5, 122, 'star', ARC1_OFF, ARC1_RAT);
+  addArc(23.5, 130, 'jelly', ARC1_OFF, ARC1_RAT);
+  let m = 38 + Math.random() * 4;
   let k = 0;
-  while(m < JT.goal - 8){
+  let nextPlatAt = 62 + Math.random() * 8;      /* 첫 구름 발판은 60m 무렵 */
+  while(m < JT.goal - 9){
+    if(m >= nextPlatAt && m < JT.goal - 21){
+      /* 구름 발판 구간: 낮은 발판(1단 점프)과 높은 발판(2단 점프)이 번갈아 — 높은 발판은 점프 준비 거리를 더 확보 */
+      const high = plats.length % 2 === 1;
+      if(obs.length){
+        const need = obs[obs.length - 1].m + (high ? 21.5 : 17.5);
+        if(m < need) m = need + Math.random() * 1.5;
+      }
+      if(m < JT.goal - 21){
+        const w = high ? (5.2 + Math.random() * 1.6) : (6.2 + Math.random() * 2.2);
+        const alt = high ? Math.round(150 + Math.random() * 12) : Math.round(88 + Math.random() * 10);
+        addPlat(m, w, alt, high ? 2 : 1);
+        nextPlatAt = m + w + 36 + Math.random() * 14;
+        m = m + w + 12.5 + Math.random() * 4;   /* 발판 끝 → 다음 장애물까지 여유 (떨어져서 다시 점프할 시간) */
+        continue;
+      }
+    }
     const pool = m < 70 ? ['cone', 'spike'] : (m < 160 ? ['cone', 'spike', 'cloudgap'] : ['spike', 'cloudgap', 'cone']);
     const t = pool[Math.floor(Math.random() * pool.length)];
     obs.push({ m:m, type:t, done:false });
-    const arcAlt = t === 'cloudgap' ? [46, 70, 92, 70, 46] : [44, 68, 44];
-    arcAlt.forEach((alt, i) => {
-      const mm = m - 2.2 + i * 1.1;
-      if(mm > 8 && mm < JT.goal - 3) items.push({ m:mm, kind: (i === Math.floor(arcAlt.length / 2) && Math.random() < 0.5) ? 'jelly' : 'star', alt:alt, got:false });
-    });
-    const gapStars = 1 + Math.floor(Math.random() * 2);
-    const base = m + 5.2;
-    for(let i = 0; i < gapStars; i++) items.push({ m:base + i * 1.7, kind:'star', alt:15, got:false });
+    /* 1단 점프 아치 (별 5개, 가운데 가끔 딸기 젤리) — 장애물을 넘는 포물선 궤적 */
+    const r = Math.random();
+    addArc(m, (t === 'cloudgap' ? 126 : 122) + r * 10, r < 0.28 ? 'jelly' : 'star', ARC1_OFF, ARC1_RAT);
+    /* 2단 점프 보너스 아치 (60%, 첫 장애물은 guaranteed) — 1단 점프 최고점에서 한 번 더 톡! 꼭대기는 딸기 젤리 ⭐+5 */
+    if(k === 0 || Math.random() < 0.6) addArc(m + 4.25, 200 + Math.random() * 10, 'jelly', ARC2_OFF, ARC2_RAT);
     k++;
     m += (t === 'cloudgap' ? 19 : 15) + Math.random() * 6 + Math.min(6, k * 0.3);
   }
-  JT.obs = obs; JT.items = items;
+  JT.obs = obs; JT.items = items; JT.plats = plats;
 }
 function jtHelpMsg(txt, ms){
   const el = $('#jtHelp'); if(!el) return;
@@ -8144,7 +8367,10 @@ function jtResize(){
   JT.dpr = dpr; JT.cw = r.width; JT.ch = r.height;
   JT.scale = r.width / JT.W; JT.H = r.height / JT.scale;
   JT.groundY = JT.H - 86;
-  if(JT.p && JT.p.grounded) JT.p.y = JT.groundY;
+  if(JT.p && JT.p.grounded){
+    const pl = JT.p.plat >= 0 ? JT.plats[JT.p.plat] : null;
+    JT.p.y = pl ? JT.groundY - pl.alt : JT.groundY;
+  }
 }
 function jtEnsureImg(){
   const f = state.current;
@@ -8162,10 +8388,10 @@ function jtEnsureImg(){
 function jtReset(){
   JT.dist = 0; JT.hearts = 3; JT.invuln = 0; JT.score = 0; JT.combo = 0; JT.maxCombo = 0;
   JT.stars = 0; JT.jellies = 0; JT.over = false; JT.completed = false; JT.cleared = false;
-  JT.flash = 0; JT.shake = 0; JT.pops = []; JT.trail = []; JT.lastReward = null; JT.isBest = false; JT._hudM = -1;
+  JT.flash = 0; JT.shake = 0; JT.pops = []; JT.parts = []; JT.lastReward = null; JT.isBest = false; JT._hudM = -1;
   JT.t = 0; JT.lastTs = 0;
   JT.groundY = JT.H - 86;
-  JT.p.x = 78; JT.p.y = JT.groundY; JT.p.vy = 0; JT.p.grounded = true; JT.p.jumps = 0;
+  JT.p.x = 78; JT.p.y = JT.groundY; JT.p.vy = 0; JT.p.grounded = true; JT.p.jumps = 0; JT.p.plat = -1; JT.p.sq = 0; JT.p.dust = 0;
   jtBuildWorld();
   const cl = $('#jtClear'); if(cl){ cl.hidden = true; cl.innerHTML = ''; }
   jtEnsureImg();
@@ -8213,8 +8439,31 @@ function jtFrame(ts){
 function jtJump(){
   if(!JT.open || JT.over) return;
   const p = JT.p;
-  if(p.grounded){ p.vy = -JT_JUMP; p.grounded = false; p.jumps = 1; sfx('tap'); boing(520, 900, 0.1, 0.045); }
-  else if(p.jumps < 2){ p.vy = -JT_JUMP2; p.jumps = 2; beep(880, 0.07, 'triangle', 0.05); boing(700, 1250, 0.1, 0.04); }
+  if(p.grounded){
+    p.vy = -JT_JUMP; p.grounded = false; p.jumps = 1; p.plat = -1; p.sq = 0.16;
+    sfx('tap'); boing(520, 900, 0.1, 0.045);
+    jtPuff(p.x, p.y, 3, '#FFFFFF');
+  } else if(p.jumps < 2){
+    p.vy = -JT_JUMP2; p.jumps = 2; p.sq = 0.2;
+    beep(880, 0.07, 'triangle', 0.05); boing(700, 1250, 0.1, 0.04);
+    jtPuff(p.x, p.y - 8, 4, '#FFF3B0');
+  }
+}
+/* R10: 구름 발판·파티클 도우미 */
+function jtPuff(x, y, n, col){
+  for(let i = 0; i < n; i++){
+    JT.parts.push({ x:x + (Math.random() - 0.5) * 16, y:y - Math.random() * 5, vx:(Math.random() - 0.5) * 34, vy:-8 - Math.random() * 36, grav:0, life:0.36 + Math.random() * 0.24, max:0.6, size:2.8 + Math.random() * 3.6, color:col || '#FFFFFF', shape:'puff' });
+  }
+  if(JT.parts.length > 90) JT.parts.splice(0, JT.parts.length - 90);
+}
+function jtBurst(x, y, kind){
+  const cols = kind === 'jelly' ? ['#FF8FAE', '#FFC2D2', '#FFF0F4', '#FFE27A'] : ['#FFD45E', '#FFF3B0', '#FFFFFF', '#FFD1E2'];
+  const n = kind === 'jelly' ? 8 : 5;
+  for(let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, sp = 36 + Math.random() * 92;
+    JT.parts.push({ x:x, y:y, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 46, grav:360, life:0.4 + Math.random() * 0.26, max:0.66, size:2.6 + Math.random() * 2.8, color:cols[i % cols.length], shape:'spark' });
+  }
+  if(JT.parts.length > 90) JT.parts.splice(0, JT.parts.length - 90);
 }
 function jtStep(dt){
   JT.t += dt;
@@ -8223,24 +8472,59 @@ function jtStep(dt){
   if(JT.invuln > 0) JT.invuln = Math.max(0, JT.invuln - dt);
   if(JT.flash > 0) JT.flash = Math.max(0, JT.flash - dt);
   if(JT.shake > 0) JT.shake = Math.max(0, JT.shake - dt * 40);
-  if(!p.grounded) p.vy += JT_GRAV * dt;
-  p.y += p.vy * dt;
-  if(p.y >= JT.groundY){ p.y = JT.groundY; p.vy = 0; p.grounded = true; p.jumps = 0; }
-  if(p.grounded && Math.random() < dt * 14) JT.trail.push({ x:p.x - 12, y:JT.groundY, life:0.4, r:2 + Math.random() * 2.2 });
-  for(const tr of JT.trail){ tr.x -= (JT.speed * JT.PXM) * dt; tr.life -= dt; }
-  JT.trail = JT.trail.filter(tr => tr.life > 0);
-  const px0 = p.x - p.w / 2, px1 = p.x + p.w / 2, py0 = p.y - p.h, py1 = p.y;
-  /* 장애물 충돌 */
+  p.sq += (0 - p.sq) * Math.min(1, dt * 12);
+  const prevY = p.y;
+  if(!p.grounded){
+    p.vy += JT_GRAV * dt;
+    p.y += p.vy * dt;
+    if(p.vy >= 0){
+      /* R10: 구름 발판 착지 — 위에서 떨어질 때(한 방향 발판)만 딛고, 발판 위에서도 다시 점프 가능 */
+      let landed = -1;
+      for(let i = 0; i < JT.plats.length; i++){
+        const pl = JT.plats[i];
+        if(JT.dist + 1.0 < pl.m || JT.dist - 1.0 > pl.m + pl.w) continue;
+        const top = JT.groundY - pl.alt;
+        if(prevY <= top + 0.01 && p.y >= top){ landed = i; break; }
+      }
+      if(landed >= 0){
+        const pl = JT.plats[landed];
+        p.y = JT.groundY - pl.alt; p.vy = 0; p.grounded = true; p.jumps = 0; p.plat = landed; p.sq = -0.24;
+        pl.landT = JT.t;
+        jtPuff(p.x, p.y - 2, 5, '#FFFFFF');
+        boing(460, 320, 0.07, 0.03);
+      } else if(p.y >= JT.groundY){
+        p.y = JT.groundY; p.vy = 0; p.grounded = true; p.jumps = 0; p.plat = -1; p.sq = -0.22;
+        jtPuff(p.x, p.y - 2, 4, '#FFFFFF');
+      }
+    }
+  } else if(p.plat >= 0){
+    const pl = JT.plats[p.plat];
+    if(!pl || JT.dist + 1.0 < pl.m || JT.dist - 1.0 > pl.m + pl.w){
+      p.grounded = false; p.plat = -1; p.jumps = 1; p.vy = 0;
+    } else {
+      p.y = JT.groundY - pl.alt;
+    }
+  }
+  /* 달릴 때 발밑 작은 구름 먼지 톡톡 */
+  if(p.grounded){
+    p.dust += dt;
+    if(p.dust > 0.11){ p.dust = 0; jtPuff(p.x - 13, p.y, 1, '#FFFFFF'); }
+  } else p.dust = 0;
+  for(const pt of JT.parts){ pt.x += (pt.vx - JT.speed * JT.PXM * 0.5) * dt; pt.y += pt.vy * dt; pt.vy += pt.grav * dt; pt.life -= dt; }
+  if(JT.parts.length) JT.parts = JT.parts.filter(pt => pt.life > 0);
+  const px0 = p.x - p.w / 2, px1 = p.x + p.w / 2, py0 = p.y - p.h, py1 = p.y - 4;
+  /* 장애물 충돌 — 히트박스는 보이는 크기보다 살짝 작게(공정하게) */
   for(const o of JT.obs){
     if(o.done) continue;
     const d = JT_OBS[o.type];
     const sx = (o.m - JT.dist) * JT.PXM + p.x;
-    if(sx + d.w / 2 < px0 - 2 || sx - d.w / 2 > px1 + 2) continue;
-    const oy0 = JT.groundY - d.h, oy1 = JT.groundY;
-    if(py1 > oy0 + 6 && py0 < oy1){
+    const hw = d.w * 0.38;
+    if(sx + hw < px0 || sx - hw > px1) continue;
+    const oy0 = JT.groundY - (d.h - 5), oy1 = JT.groundY;
+    if(py1 > oy0 && py0 < oy1){
       o.done = true;
       if(JT.invuln <= 0){
-        JT.hearts--; JT.invuln = 1.35; JT.flash = 0.28; JT.shake = 9; JT.combo = 0;
+        JT.hearts--; JT.invuln = 1.35; JT.flash = 0.28; JT.shake = 9; JT.combo = 0; p.sq = -0.18;
         sfx('error'); boing(320, 100, 0.26, 0.07);
         JT.pops.push({ x:sx, y:JT.groundY - 70, text:'앗! 괜찮아~', t:0 });
         jtHud();
@@ -8261,6 +8545,7 @@ function jtStep(dt){
     if(it.kind === 'jelly') JT.jellies++; else JT.stars++;
     JT.combo++; if(JT.combo > JT.maxCombo) JT.maxCombo = JT.combo;
     JT.pops.push({ x:sx, y:iy - 14, text:'+' + pts + (it.kind === 'jelly' ? ' 🍓' : ' ⭐'), t:0, gold:true });
+    jtBurst(sx, iy, it.kind);
     beep(it.kind === 'jelly' ? 1040 : 820 + Math.min(5, JT.combo) * 40, 0.06, 'triangle', 0.035);
   }
   for(const pp of JT.pops){ pp.t += dt; pp.y -= 36 * dt; }
@@ -8307,23 +8592,21 @@ function renderJtClear(){
   let rewardHtml = '';
   if(rw.canReward){
     rewardHtml = '<div class="go-rewards"><span class="rw-chip star">⭐ +' + rw.stars + '별' + (rw.bonus ? ' (완주 +' + rw.bonus + ')' : '') + '</span><span class="rw-chip exp">✨ +' + rw.expGot + ' EXP</span></div>'
-      + '<div class="jt-clear-sub">오늘 구름 런 보상 ' + playUsedToday('jump') + ' / ' + PLAY_DAILY_N + (rw.completed ? '' : ' · 완주하면 ⭐+10 보너스!') + '</div>'
+      + '<div class="go-stats-line"><span>🏁 ' + rw.dist + 'm</span><span>⭐ ' + rw.starsN + '</span><span>🍓 ' + rw.jellies + '</span><span>🔥 콤보 ' + rw.maxCombo + '</span></div>'
       + expGainHTML(rw.expRes);
   } else {
-    rewardHtml = '<p class="go-desc">오늘 구름 런 보상 3번을 다 받았어요!</p>';
+    rewardHtml = '<p class="go-desc">오늘 보상은 여기까지! 다음엔 별을 더 모아 봐 ♥</p>';
   }
   const guideHtml = (left <= 0)
-    ? '<div class="go-guide"><b>오늘 완료 3/3 ✓ · 내일 다시 열려요!</b><span>오늘 3번 다 놀았어요! 대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</span></div>' + engCtaHTML('jtGoEng', false)
+    ? '<div class="go-guide"><b>오늘 3/3 완료 · 내일 다시 열려요!</b></div>' + engCtaHTML('jtGoEng', false)
     : '';
   cl.innerHTML = '<div class="jt-clear-card" role="dialog" aria-label="구름 런 결과">'
-    + '<div class="daily-top">' + (rw.completed ? '🏆 구름 런 완주!' : '🏃‍♀️ 구름 런') + '</div>'
     + '<div class="jt-clear-title">' + title + '</div>'
     + '<div class="jt-clear-sub">' + sub + '</div>'
-    + '<div class="go-stats"><span>🏁 ' + rw.dist + ' / ' + JT.goal + 'm</span><span>⭐ 별 ' + rw.starsN + '</span><span>🍓 젤리 ' + rw.jellies + '</span><span>🔥 최고 콤보 ' + rw.maxCombo + '</span></div>'
     + rewardHtml
     + guideHtml
     + (left > 0
-        ? '<div class="jt-clear-btns"><button type="button" class="btn-primary" id="jtAgain">한 번 더! (오늘 ' + playUsedToday('jump') + '/3)</button><button type="button" class="btn-ghost" id="jtQuit">나가기</button></div>'
+        ? '<div class="jt-clear-btns"><button type="button" class="btn-primary" id="jtAgain">한 번 더! (' + playUsedToday('jump') + '/3)</button><button type="button" class="btn-ghost" id="jtQuit">나가기</button></div>'
         : '<div class="jt-clear-btns"><button type="button" class="btn-primary" id="jtQuit">미니게임으로</button></div>')
     + '</div>';
   cl.hidden = false;
@@ -8333,53 +8616,161 @@ function renderJtClear(){
   if(qt) qt.addEventListener('click', () => { sfx('tap'); cl.hidden = true; cl.innerHTML = ''; jtClose(); });
   bindEngCta(cl);
 }
+/* R10: 그리기 도우미 — 구름·별 반짝이·둥근 사각형 */
+function jtMod(v, m){ return ((v % m) + m) % m; }
+function jtRRect(ctx, x, y, w, h, r){
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function jtCloud(ctx, cx, cy, r, a, col){
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col || '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.arc(cx + r * 0.92, cy + r * 0.14, r * 0.78, 0, Math.PI * 2);
+  ctx.arc(cx - r * 0.92, cy + r * 0.18, r * 0.7, 0, Math.PI * 2);
+  ctx.arc(cx + r * 0.08, cy - r * 0.46, r * 0.72, 0, Math.PI * 2);
+  ctx.fill(); ctx.restore();
+}
+function jtSparkle(ctx, x, y, r, a, col){
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col || '#FFFFFF';
+  ctx.beginPath();
+  ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + r * 0.16, y - r * 0.16, x + r, y);
+  ctx.quadraticCurveTo(x + r * 0.16, y + r * 0.16, x, y + r);
+  ctx.quadraticCurveTo(x - r * 0.16, y + r * 0.16, x - r, y);
+  ctx.quadraticCurveTo(x - r * 0.16, y - r * 0.16, x, y - r);
+  ctx.fill(); ctx.restore();
+}
 function jtDraw(){
   const cv = $('#jtCanvas'); if(!cv) return;
   const ctx = cv.getContext('2d'); if(!ctx) return;
-  const W = JT.W, H = JT.H, gy = JT.groundY;
+  const W = JT.W, H = JT.H, gy = JT.groundY, p = JT.p;
   const s = JT.scale * JT.dpr;
+  const w2 = JT.dist * JT.PXM;              /* 지금까지 달린 픽셀 거리 */
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const sh = JT.shake > 0 ? Math.sin(JT.t * 60) * JT.shake : 0;
   /* 하늘 */
   const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#BFE3FF'); sky.addColorStop(0.5, '#FFE6F2'); sky.addColorStop(1, '#FFF6DF');
+  sky.addColorStop(0, '#A9D8FF'); sky.addColorStop(0.42, '#D7ECFF'); sky.addColorStop(0.72, '#FFE6F2'); sky.addColorStop(1, '#FFF6DF');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(s, 0, 0, s, sh * s, 0);
-  /* 구름 배경 (패럴랙스) */
-  const w2 = JT.dist * JT.PXM;
-  const cloud = (cx, cy, r, a) => {
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.arc(cx + r * 0.95, cy + r * 0.12, r * 0.78, 0, Math.PI * 2); ctx.arc(cx - r * 0.95, cy + r * 0.16, r * 0.7, 0, Math.PI * 2); ctx.arc(cx + r * 0.1, cy - r * 0.45, r * 0.7, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+  /* ── 1층 패럴랙스(아주 먼 곳): 포근한 파스텔 언덕 ── */
+  const drawHill = (speedK, base, amp, freq, phase, col, alpha) => {
+    const off = w2 * speedK;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for(let x = 0; x <= W + 10; x += 10){
+      const y = gy - base + Math.sin((x + off) * freq + phase) * amp + Math.sin((x + off) * freq * 2.1 + phase * 1.7) * amp * 0.32;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.restore();
   };
-  for(let i = 0; i < 7; i++){
-    const span = 520;
-    const x = ((i * 190 - w2 * 0.22) % span + span) % span - 80;
-    const y = 60 + (i * 53) % 150;
-    cloud(x, y, 24 + (i % 3) * 6, 0.75);
+  drawHill(0.08, 98, 26, 0.011, 0.6, '#D6F1E6', 0.78);
+  drawHill(0.13, 62, 22, 0.014, 2.1, '#E7E2FB', 0.72);
+
+  /* ── 가끔 무지개 (먼 배경만큼 천천히) ── */
+  [25, 78].forEach(am => {
+    const rx = p.x + (am - JT.dist * 0.20) * JT.PXM;
+    if(rx < -130 || rx > W + 130) return;
+    const cols = ['#FFB3C7', '#FFD59E', '#FFF2A6', '#B9EBC9', '#B5D6FF'];
+    ctx.save(); ctx.globalAlpha = 0.62; ctx.lineCap = 'round';
+    for(let c = 0; c < cols.length; c++){
+      ctx.beginPath(); ctx.strokeStyle = cols[c]; ctx.lineWidth = 6.5;
+      ctx.arc(rx, gy - 128, 74 - c * 6.4, Math.PI, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  /* ── 해 (살짝 반짝) ── */
+  const sunR = 25 + Math.sin(JT.t * 1.6) * 1.2;
+  ctx.save();
+  ctx.fillStyle = '#FFF3B0'; ctx.globalAlpha = .28; ctx.beginPath(); ctx.arc(W - 46, 56, sunR + 17, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = .95; ctx.beginPath(); ctx.arc(W - 46, 56, sunR, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = .5; ctx.fillStyle = '#FFFBE0'; ctx.beginPath(); ctx.arc(W - 52, 50, sunR * 0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  /* ── 2층 패럴랙스: 먼 구름 (천천히) ── */
+  for(let i = 0; i < 6; i++){
+    const span = 560;
+    const x = jtMod(i * 137 - w2 * 0.20, span) - 90;
+    const y = 84 + (i * 61) % 170;
+    jtCloud(ctx, x, y, 22 + (i % 3) * 6, 0.66);
   }
-  /* 해 */
-  ctx.save(); ctx.globalAlpha = .9; ctx.fillStyle = '#FFF3B0'; ctx.beginPath(); ctx.arc(W - 44, 54, 26, 0, Math.PI * 2); ctx.fill();
-  ctx.globalAlpha = .35; ctx.beginPath(); ctx.arc(W - 44, 54, 40, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  /* ── 하늘 반짝이 ── */
+  for(let i = 0; i < 9; i++){
+    const sx = jtMod(i * 97 + 23 - w2 * 0.06, 460) - 40;
+    const sy = 46 + (i * 53) % 240;
+    const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(JT.t * 2.2 + i * 1.7));
+    jtSparkle(ctx, sx, sy, 3.6 + (i % 3) * 1.7, tw, i % 2 ? '#FFFDF0' : '#FFF1A8');
+  }
+  /* ── 3층 패럴랙스: 가까운 구름 (좀 더 빠르고 또렷하게) ── */
+  for(let i = 0; i < 4; i++){
+    const span = 620;
+    const x = jtMod(i * 193 + 80 - w2 * 0.48, span) - 70;
+    const y = 118 + (i * 83) % 190;
+    jtCloud(ctx, x, y, 17 + (i % 2) * 5, 0.94);
+  }
   /* 50m 깃발 표시 */
   for(let fm = 50; fm < JT.goal; fm += 50){
-    const fx = (fm - JT.dist) * JT.PXM + JT.p.x;
+    const fx = (fm - JT.dist) * JT.PXM + p.x;
     if(fx < -30 || fx > W + 30) continue;
     ctx.save(); ctx.translate(fx, gy - 2);
-    ctx.strokeStyle = '#B88AD0'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -44); ctx.stroke();
-    ctx.fillStyle = '#FFD1E2'; ctx.strokeStyle = '#C2427A'; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(26, -36); ctx.lineTo(0, -26); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#B88AD0'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -48); ctx.stroke();
+    ctx.fillStyle = '#FFD1E2'; ctx.strokeStyle = '#C2427A'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -48); ctx.quadraticCurveTo(14, -50, 27, -38); ctx.quadraticCurveTo(13, -36, 0, -26); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#8E2648'; ctx.font = '700 11px Jua, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText(fm + 'm', 5, -30);
+    ctx.fillText(fm + 'm', 6, -31);
+    ctx.restore();
+  }
+  /* ── R10: 공중 구름 발판 ── */
+  for(const pl of JT.plats){
+    const x0 = (pl.m - JT.dist) * JT.PXM + p.x, x1 = (pl.m + pl.w - JT.dist) * JT.PXM + p.x;
+    if(x1 < -40 || x0 > W + 40) continue;
+    const top = gy - pl.alt, wpx = x1 - x0;
+    const edge = pl.tier === 2 ? '#C8B4F2' : '#F1BBD2';
+    const n = Math.max(3, Math.round(wpx / 26));
+    const puffs = [];
+    for(let i = 0; i < n; i++){
+      const cx = x0 + 15 + (wpx - 30) * (i / (n - 1));
+      const rr = 11 + ((i % 2) ? 4 : 0) + ((i === 0 || i === n - 1) ? -2 : 0);
+      puffs.push([cx, top + 5 - rr * 0.42, rr]);
+    }
+    ctx.save();
+    ctx.globalAlpha = .10; ctx.fillStyle = '#6B4A8A';
+    ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, top + 24, wpx * 0.44, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    /* 윤곽 패스 */
+    ctx.fillStyle = edge;
+    jtRRect(ctx, x0 - 3, top - 2, wpx + 6, 17, 8.5); ctx.fill();
+    for(const pf of puffs){ ctx.beginPath(); ctx.arc(pf[0], pf[1], pf[2] + 3, 0, Math.PI * 2); ctx.fill(); }
+    /* 흰 구름 몸통 */
+    ctx.fillStyle = '#FFFFFF';
+    jtRRect(ctx, x0, top + 1, wpx, 11, 5.5); ctx.fill();
+    for(const pf of puffs){ ctx.beginPath(); ctx.arc(pf[0], pf[1], pf[2], 0, Math.PI * 2); ctx.fill(); }
+    /* 하이라이트 + 아래쪽 옅은 음영 */
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    jtRRect(ctx, x0 + 7, top + 2.5, wpx - 14, 4, 2); ctx.fill();
+    ctx.fillStyle = 'rgba(205,185,230,.32)';
+    jtRRect(ctx, x0 + 5, top + 8.5, wpx - 10, 3.2, 1.6); ctx.fill();
+    if(pl.tier === 2) jtSparkle(ctx, (x0 + x1) / 2, top - 24, 6, 0.6 + 0.3 * Math.sin(JT.t * 3), '#FFE27A');
     ctx.restore();
   }
   /* 장애물 */
   for(const o of JT.obs){
     if(o.done) continue;
     const d = JT_OBS[o.type];
-    const sx = (o.m - JT.dist) * JT.PXM + JT.p.x;
+    const sx = (o.m - JT.dist) * JT.PXM + p.x;
     if(sx < -60 || sx > W + 60) continue;
     const by = gy;
+    ctx.save(); ctx.globalAlpha = .12; ctx.fillStyle = '#5A3347';
+    ctx.beginPath(); ctx.ellipse(sx, by + 2, d.w * 0.55, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     if(o.type === 'cone'){
       ctx.save(); ctx.translate(sx, by);
       ctx.beginPath(); ctx.moveTo(0, -d.h); ctx.lineTo(d.w / 2, 0); ctx.lineTo(-d.w / 2, 0); ctx.closePath();
@@ -8404,30 +8795,39 @@ function jtDraw(){
       ctx.restore();
     }
   }
-  /* 별 · 딸기 젤리 */
+  /* 별 · 딸기 젤리 (살짝 둥실 + 은은한 빛) */
   for(const it of JT.items){
     if(it.got) continue;
-    const sx = (it.m - JT.dist) * JT.PXM + JT.p.x;
+    const sx = (it.m - JT.dist) * JT.PXM + p.x;
     if(sx < -30 || sx > W + 30) continue;
-    const iy = gy - it.alt;
+    const bob = Math.sin(JT.t * 3.1 + it.m * 0.8) * 2.4;
+    const iy = gy - it.alt + bob;
     ctx.save(); ctx.translate(sx, iy);
+    const pulse = 1 + Math.sin(JT.t * 4 + it.m) * 0.06;
+    ctx.scale(pulse, pulse);
     if(it.kind === 'jelly'){
+      ctx.save(); ctx.globalAlpha = .22; ctx.fillStyle = '#FF9DB8'; ctx.beginPath(); ctx.arc(0, 1, 18, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       ctx.fillStyle = '#FF6F8F'; ctx.strokeStyle = '#9E2B4C'; ctx.lineWidth = 2.6;
       ctx.beginPath(); ctx.moveTo(0, -11); ctx.bezierCurveTo(11, -6, 12, 5, 0, 12); ctx.bezierCurveTo(-12, 5, -11, -6, 0, -11); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#7ED98B'; ctx.strokeStyle = '#3C8A55'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(-8, -17); ctx.lineTo(-2, -13); ctx.lineTo(0, -18); ctx.lineTo(2, -13); ctx.lineTo(8, -17); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.ellipse(-3.5, -2, 2, 3, -0.4, 0, Math.PI * 2); ctx.fill();
     } else {
+      ctx.save(); ctx.globalAlpha = .26; ctx.fillStyle = '#FFE27A'; ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       pathStar(ctx, 12, 5.4);
       ctx.fillStyle = '#FFD45E'; ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#A8731E'; ctx.lineJoin = 'round'; ctx.stroke();
       ctx.fillStyle = '#FFF6C8'; ctx.beginPath(); ctx.arc(-3.4, -3.6, 1.8, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
-  /* 발밑 반짝이 */
-  for(const tr of JT.trail){
-    ctx.save(); ctx.globalAlpha = Math.max(0, tr.life / 0.4) * 0.9; ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.arc(tr.x, tr.y - 2, tr.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  /* 파티클 (구름 먼지·획득 반짝이) */
+  for(const pt of JT.parts){
+    const a = Math.max(0, Math.min(1, pt.life / pt.max));
+    if(pt.shape === 'spark') jtSparkle(ctx, pt.x, pt.y, pt.size * (0.6 + a * 0.7), a, pt.color);
+    else {
+      ctx.save(); ctx.globalAlpha = a * 0.9; ctx.fillStyle = pt.color || '#FFFFFF';
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * (0.5 + a * 0.6), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
   }
   /* 구름 길 */
   ctx.fillStyle = '#FFE9F3'; ctx.fillRect(0, gy + 4, W, H - gy);
@@ -8442,25 +8842,27 @@ function jtDraw(){
   for(let x = -step + off - step; x < W + step; x += step){
     ctx.beginPath(); ctx.arc(x, gy + 58, 22, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
   }
-  /* 플레이어 쪼꼬미 */
-  const p = JT.p;
+  /* 플레이어 쪼꼬미 — 점프/착지 스쿼시·스트레치 + 달리기 통통 */
   const blink = JT.invuln > 0 && Math.floor(JT.invuln * 14) % 2 === 0;
+  const surfY = (p.plat >= 0 && JT.plats[p.plat]) ? gy - JT.plats[p.plat].alt : gy;
+  const airH = Math.max(0, surfY - p.y);
+  const shk = clamp(1 - airH / 170, 0.25, 1);
+  ctx.save(); ctx.globalAlpha = .15; ctx.fillStyle = '#5A3347';
+  ctx.beginPath(); ctx.ellipse(p.x, surfY + 4, 18 * shk, 5 * shk, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   if(!blink){
     const run = p.grounded ? Math.abs(Math.sin(JT.t * 12)) : 0;
-    const bob = p.grounded ? -run * 3 : 0;
+    const bob = p.grounded ? -run * 2.6 : 0;
     const hgt = 66, wid = hgt * 320 / 370;
     const tilt = p.grounded ? Math.sin(JT.t * 12) * 0.05 : clamp(p.vy / 2600, -0.16, 0.2);
+    const sq = clamp(p.sq, -0.28, 0.22);
+    const sy = 1 + sq, sx = 1 - sq * 0.62;
     ctx.save();
-    ctx.translate(p.x, p.y - 4 + bob);
+    ctx.translate(p.x, p.y + bob);
     ctx.rotate(tilt);
-    /* 그림자 */
-    ctx.save(); ctx.rotate(-tilt); ctx.globalAlpha = .16; ctx.fillStyle = '#5A3347';
-    const shk = clamp(1 - (JT.groundY - p.y) / 160, 0.25, 1);
-    ctx.beginPath(); ctx.ellipse(0, (JT.groundY - p.y) + 4, 18 * shk, 5 * shk, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.scale(sx, sy);
     if(JT.img){
-      ctx.drawImage(JT.img, -wid / 2, -hgt + 4, wid, hgt);
+      ctx.drawImage(JT.img, -wid / 2, -hgt, wid, hgt);
     } else {
-      /* 이미지 로딩 전 임시 미니 쪼꼬미 */
       const F = FRIENDS[state.current] || FRIENDS.mong;
       ctx.fillStyle = F.body; ctx.strokeStyle = F.outline; ctx.lineWidth = 2.8;
       ctx.beginPath(); ctx.ellipse(0, -hgt * 0.42, wid * 0.4, hgt * 0.42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -8468,11 +8870,10 @@ function jtDraw(){
       ctx.beginPath(); ctx.arc(-wid * 0.14, -hgt * 0.5, 2.6, 0, Math.PI * 2); ctx.arc(wid * 0.14, -hgt * 0.5, 2.6, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
-  }
-  /* 점프 발판 먼지 */
-  if(!p.grounded && p.vy > 0){
-    ctx.save(); ctx.globalAlpha = .6; ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.arc(p.x - 10, p.y - 6, 4, 0, Math.PI * 2); ctx.arc(p.x + 8, p.y - 10, 3, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    if(!p.grounded && p.jumps >= 2){
+      jtSparkle(ctx, p.x - 16, p.y - 30 + Math.sin(JT.t * 20) * 3, 4.6, .72, '#FFF2A6');
+      jtSparkle(ctx, p.x + 15, p.y - 18, 3.4, .55, '#FFFFFF');
+    }
   }
   /* 팝업 텍스트 */
   for(const pp of JT.pops){
@@ -8490,6 +8891,7 @@ function jtDraw(){
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
+
 function jtBind(){
   const jumpBtn = $('#jtJump');
   if(jumpBtn){
@@ -8739,12 +9141,12 @@ function closeLockCard(){ const lb = $('#lockBack'); if(lb){ lb.hidden = true; l
 function manualHTML(){
   const decoN = DECO.length, houseN = HOUSE_ORDER.length, petN = Object.keys(PET_KINDS).length;
   const totalWords = ENG_LEVELS.reduce((a, l) => a + l.words.length, 0);
-  const engChips = ENG_LEVELS.map((l, i) => '<span class="e' + i + '">' + l.emoji + ' ' + l.name + ' ' + l.words.length + ' · 만점 ⭐' + l.max + '</span>').join('');
+  const engChips = ENG_LEVELS.map((l, i) => '<span class="e' + i + '">' + l.emoji + ' ' + l.name + ' ' + l.words.length + ' · ✨+' + l.exp + ' EXP</span>').join('');
   const games = [
     { e:'🎹', n:'별모으기 피아노', d:'동요 6곡 + <b>매번 새로 만드는 랜덤 오르골 곡!</b> 별 타일을 리듬에 맞춰 톡톡 ♪', tag:'하루 3회', free:false },
     { e:'🏃‍♀️', n:'구름 런', d:'화면 톡 → <b>2단 점프!</b> 하트 3개로 <b>300m</b> 달리기', tag:'하루 3회', free:false },
     { e:'💣', n:'폭탄 피하기', d:'◀ ▶·드래그로 움직여 <b>목숨 1개</b>로 <b>20초</b> 피하기!', tag:'하루 3회', free:false },
-    { e:'🔤', n:'영어단어 퀴즈', d:'총 <b>' + totalWords.toLocaleString('en-US') + '단어!</b> (쉬움 500 · 보통 500 · 도전 500) · 1세트 <b>30문제</b>', tag:'무한 ♾', free:true },
+    { e:'🔤', n:'영어단어 퀴즈', d:'총 <b>' + totalWords.toLocaleString('en-US') + '단어!</b> (입문 500 · 성장 500 · 도전 500) · 1세트 <b>30문제</b><br>하나로 시작! 정답 <b>⭐+2</b> · 완주 <b>⭐+40</b> (만점 <b>⭐100!</b>) · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
   ];
   return '<div class="manual-card" role="dialog" aria-label="구름빵 쪼꼬미 설명서">'
     + '<div class="manual-head"><h2>📖 구름빵 쪼꼬미 설명서</h2><button type="button" class="icon-btn" id="manualClose" aria-label="설명서 닫기"></button></div>'
@@ -8767,7 +9169,7 @@ function manualHTML(){
         + '<span class="m2-gt"><b>' + g.n + '</b><small>' + g.d + '</small></span>'
         + '<span class="m2-tag' + (g.free ? ' free' : '') + '">' + g.tag + '</span></div>').join('')
     +   '<div class="m2-engrow">' + engChips + '</div>'
-    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>영어 → 한글 뜻</b>, 가끔 <b>한글 → 영어</b>! 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 듣기 버튼으로 단어를 들어 볼 수 있어요.</div>'
+    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>하나로 시작!</b> 잘 풀면(연속 5정답) 자동으로 단계가 올라가고(EXP UP!), 3번 틀리면 한 단계 내려서 워밍업 ♪ 승급 보너스 ⭐+20 / +50 (최초 1회) · 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 자동 발음 ON/OFF 토글로 새 단어를 저절로 들을 수 있어요.</div>'
     + '</div>'
 
     /* 3) 일일미션 2탭 */
@@ -8781,7 +9183,7 @@ function manualHTML(){
     + '<div class="m2-sec">✨ 성장 & 꾸미기</div>'
     + '<div class="m2-cards">'
     +   '<div class="m2-card"><b>✨ 진화 4단계</b><span><b>Lv.0 아기 → Lv.5 ✨ 반짝 → Lv.12 👼 구름 요정 → Lv.20 👑 전설 구름</b><br>⚙️ 설정에서 이전 모습도 다시 볼 수 있어요!</span></div>'
-    +   '<div class="m2-card"><b>🌳 Lv.10 야외 공원 & 집 꾸미기</b><span>야외 <b>배경 4종</b> · 🦋 나비·클로버 찾기 · 📸 소풍 사진<br>집 꾸미기 <b>가구 ' + decoN + '종</b> · <b>집 ' + houseN + '종</b> (전설 궁전까지!)</span></div>'
+    +   '<div class="m2-card"><b>🌳 Lv.10 야외 공원 & 집 꾸미기</b><span>야외 <b>배경 4종</b> · 🦋 나비·클로버 찾기 (<b>하루 별 50개 · EXP 40 상한</b>) · 📸 소풍 사진<br>집 꾸미기 <b>가구 ' + decoN + '종</b> · <b>집 ' + houseN + '종</b> (전설 궁전까지!)</span></div>'
     +   '<div class="m2-card"><b>🐕 Lv.15 반려동물 & 자유 이동</b><span>반려동물 <b>' + petN + '종</b> 중 골라서 이름 짓고 산책도 시켜 줘요! 설정에서 자유 이동 켜고 끄기 ♪</span></div>'
     +   '<div class="m2-card"><b>🎀 의상 · 신발 · 액세서리</b><span>레벨 구간별로 열려요 (<b>Lv.0 · 5 · 10 · 15 · 20+</b>) — <b>이미 가진 건 언제든 착용 가능!</b><br>모은 별은 ⭐50개로 <b>뽑기</b>! 일반(64%) · 💎 희귀(35%) · 👑 전설(1%)</span></div>'
     +   '<div class="m2-card"><b>⭐ 레벨 오르는 법</b><span>① 🏠 돌보기 미션 5곳 완료 → <b>레벨 +1</b> (하루 1번)<br>② 미니게임 <b>✨ EXP 100</b> → 자동 레벨 업 (넘친 EXP는 다음 레벨로!)<br>③ 오늘의 선물 <b>⭐10</b> · 출석 50일이면 <b>레벨 +5</b>!</span></div>'
@@ -8907,9 +9309,11 @@ function setYardBg(id){
   if(state.room === 'yard') renderRoom();
   toast(YARD_BGS[id].label + ' 배경으로 바뀌었어!', 1500);
 }
-const YARD_DAILY_EXP = 40, YARD_DAILY_N = 5;
+const YARD_DAILY_EXP = 40, YARD_DAILY_N = 5, YARD_DAILY_STAR = 50;
 function yardExpUsedToday(){ return clamp(intVal(getKey('mm.dailyYardExp.' + todayKey(), '0'), 0), 0, YARD_DAILY_EXP); }
 function yardExpLeft(){ return Math.max(0, YARD_DAILY_EXP - yardExpUsedToday()); }
+function yardStarUsedToday(){ return clamp(intVal(getKey('mm.dailyYardStar.' + todayKey(), '0'), 0), 0, YARD_DAILY_STAR); }
+function yardStarLeft(){ return Math.max(0, YARD_DAILY_STAR - yardStarUsedToday()); }
 function yardFoundToday(){ return clamp(intVal(getKey('mm.dailyYardN.' + todayKey(), '0'), 0), 0, YARD_DAILY_N); }
 function yardBackSVG(){
   const id = yardBgId(), B = YARD_BGS[id];
@@ -9036,14 +9440,15 @@ function yardHuntTap(){
 }
 function renderYardHud(){
   const fN = Math.min(YARD_DAILY_N, yardFoundToday());
+  const sN = yardStarUsedToday(), eN = yardExpUsedToday();
   const el = $('#yardHud');
-  if(el) el.innerHTML = '<span>🦋 <b>' + fN + '/5</b></span><span>✨ EXP <b>' + yardExpUsedToday() + '/' + YARD_DAILY_EXP + '</b></span>';
+  if(el) el.innerHTML = '<span>🦋 <b>' + fN + '/5</b></span><span>⭐ <b>' + sN + '/' + YARD_DAILY_STAR + '</b></span><span>✨ EXP <b>' + eN + '/' + YARD_DAILY_EXP + '</b></span>';
   const b = $('#yardHuntBadge'); if(b) b.textContent = '🦋 ' + fN + '/5';
   const hb = $('#yardHunt');
   if(hb){
-    hb.setAttribute('aria-label', '나비와 네잎클로버 찾기 · 오늘 ' + fN + '/5');
+    hb.setAttribute('aria-label', '나비와 네잎클로버 찾기 · 오늘 ' + fN + '/5 · 별 ' + sN + '/' + YARD_DAILY_STAR + ' · EXP ' + eN + '/' + YARD_DAILY_EXP);
     const sm = hb.querySelector('small');
-    if(sm) sm.textContent = '별 +2~5 · EXP +5~10 · 오늘 EXP ' + yardExpUsedToday() + '/' + YARD_DAILY_EXP;
+    if(sm) sm.textContent = '별 +2~5 · EXP +5~10 · ⭐ ' + sN + '/' + YARD_DAILY_STAR + ' · EXP ' + eN + '/' + YARD_DAILY_EXP;
   }
 }
 function yardTreasureTap(){
@@ -9052,7 +9457,12 @@ function yardTreasureTap(){
   YardTreasure.kind = null;
   renderYardTreasure();
   const f = state.current;
-  const stars = 2 + Math.floor(Math.random() * 4);       /* 별 +2~5 */
+  /* R10: 야외 보물찾기 일일 별 상한 50개 (mm.dailyYardStar.<날짜>) — 남은 상한 안에서만 지급 */
+  const starWant = 2 + Math.floor(Math.random() * 4);     /* 별 +2~5 */
+  const starLeftBefore = yardStarLeft();
+  const starFullBefore = starLeftBefore <= 0;
+  const stars = Math.min(starWant, starLeftBefore);
+  const starCapped = !starFullBefore && stars < starWant;
   const expWant = 5 + Math.floor(Math.random() * 6);     /* EXP +5~10 */
   const expGot = Math.min(expWant, yardExpLeft());
   const foundBefore = yardFoundToday();
@@ -9063,7 +9473,10 @@ function yardTreasureTap(){
     saveKey('mm.dailyYardExp.' + todayKey(), String(yardExpUsedToday() + expGot));
     res = expReward(f, expGot);
   }
-  addCoins(stars);
+  if(stars > 0){
+    saveKey('mm.dailyYardStar.' + todayKey(), String(yardStarUsedToday() + stars));
+    addCoins(stars);
+  }
   addStat(f, 'happy', 2); addStat(f, 'aff', 1);
   /* 파티클: 하트 · 별 · 반짝이 */
   for(let i = 0; i < 3; i++) fxEl(HEART_SVG, clamp(tx + (Math.random() * 2 - 1) * 8, 6, 94), clamp(ty - Math.random() * 6, 8, 86), { dx:(Math.random() * 2 - 1) * 30, dy:-40 - Math.random() * 40, rot:(Math.random() * 2 - 1) * 30, delay:i * 70 }, 950 + Math.random() * 250);
@@ -9071,15 +9484,24 @@ function yardTreasureTap(){
   for(let i = 0; i < 2; i++) fxEl(SPARKLE_SVG, clamp(tx + (Math.random() * 2 - 1) * 12, 6, 94), clamp(ty + (Math.random() * 2 - 1) * 8, 8, 86), { dx:(Math.random() * 2 - 1) * 46, dy:-30 - Math.random() * 34, rot:Math.random() * 180, delay:i * 90 }, 900 + Math.random() * 200);
   sfx('coin'); boing(760, 1120, 0.09, 0.05);
   const nameTxt = kind === 'clover' ? '🍀 네잎클로버' : '🦋 나비';
-  let sayMsg = nameTxt + ' 발견! ⭐+' + stars + (expGot > 0 ? ' ✨+' + expGot : '') + ' 최고야! ♥';
-  if(expGot <= 0) sayMsg = nameTxt + ' 발견! ⭐+' + stars + ' (오늘 EXP는 다 채웠어!)';
-  else if(expGot < expWant) sayMsg = nameTxt + ' 발견! ⭐+' + stars + ' ✨+' + expGot + ' (오늘 EXP 상한!)';
-  say(pick([sayMsg, nameTxt + '를 찾았어! ⭐+' + stars + ' · ✨+' + expGot + ' ♪']), 2300);
-  let toastMsg = nameTxt + ' 발견! ⭐ +' + stars + ' · ✨ EXP +' + expGot;
-  if(expGot < expWant) toastMsg += ' (오늘 EXP 상한!)';
-  if(!counted) toastMsg += ' · 오늘 보물 5/5 ✓';
-  if(res && res.levels > 0) toastMsg += ' · 🎉 Lv.' + res.newLv + ' 달성!';
-  toast(toastMsg, 2400);
+  if(starFullBefore){
+    /* 50/50 도달 후: 놀이·이펙트·EXP는 그대로, 별은 더 주지 않고 안내 */
+    say(nameTxt + ' 발견! 오늘 야외 별 50개는 다 모았어 ♥' + (expGot > 0 ? ' ✨+' + expGot : ''), 2300);
+    toast('오늘 야외 별 50개를 다 모았어! 영어단어 퀴즈에서 무한으로 모을 수 있어 🔤', 2800);
+  } else {
+    let sayMsg = nameTxt + ' 발견! ⭐+' + stars + (expGot > 0 ? ' ✨+' + expGot : '') + ' 최고야! ♥';
+    if(starCapped) sayMsg = nameTxt + ' 발견! ⭐+' + stars + ' (오늘 별 상한!)' + (expGot > 0 ? ' ✨+' + expGot : '');
+    else if(expGot <= 0) sayMsg = nameTxt + ' 발견! ⭐+' + stars + ' (오늘 EXP는 다 채웠어!)';
+    else if(expGot < expWant) sayMsg = nameTxt + ' 발견! ⭐+' + stars + ' ✨+' + expGot + ' (오늘 EXP 상한!)';
+    say(starCapped ? sayMsg : pick([sayMsg, nameTxt + '를 찾았어! ⭐+' + stars + ' · ✨+' + expGot + ' ♪']), 2300);
+    let toastMsg = nameTxt + ' 발견! ⭐ +' + stars + ' · ✨ EXP +' + expGot;
+    if(starCapped) toastMsg += ' (오늘 별 상한!)';
+    if(expGot < expWant) toastMsg += ' (오늘 EXP 상한!)';
+    if(!counted) toastMsg += ' · 오늘 보물 5/5 ✓';
+    if(starCapped || yardStarLeft() <= 0) toastMsg += ' · ⭐ 50/50';
+    if(res && res.levels > 0) toastMsg += ' · 🎉 Lv.' + res.newLv + ' 달성!';
+    toast(toastMsg, 2400);
+  }
   if(res && res.levels > 0){
     const lines = [nameTxt + ' 보물을 찾아서 레벨 업!'];
     if(res.unlocked.length) lines.push('새로 열렸어요: ' + res.unlocked.map(id => ITEMS[id].name).join(', '));
@@ -9728,6 +10150,7 @@ function init(){
   const mgEngBtn = $('#mgGoEng'); if(mgEngBtn) mgEngBtn.addEventListener('click', () => { sfx('tap'); mgShow('eng'); });
   const mgDoneBtn = $('#mgDoneGuide'); if(mgDoneBtn) mgDoneBtn.addEventListener('click', () => { sfx('tap'); mgShow('eng'); });
   const engBackBtn = $('#engBack'); if(engBackBtn) engBackBtn.addEventListener('click', () => { sfx('tap'); Eng.phase = 'pick'; Eng.lv = null; clearTimeout(engNextTimer); mgShow('hub'); });
+  const engAutoBtn = $('#engAutoBtn'); if(engAutoBtn) engAutoBtn.addEventListener('click', engToggleAuto);
   const setEvoTg = $('#setEvoToggle'); if(setEvoTg) setEvoTg.addEventListener('click', toggleEvoView);
   bombBind();
   const mgBackBtn = $('#mgBack'); if(mgBackBtn) mgBackBtn.addEventListener('click', () => { sfx('tap'); mgShow('hub'); });
@@ -9947,6 +10370,7 @@ window.MM = {
   yard: {
     bgs: YARD_BG_ORDER, bg: () => yardBgId(), setBg: setYardBg,
     expUsed: yardExpUsedToday, expLeft: yardExpLeft, found: yardFoundToday, dailyExp: YARD_DAILY_EXP, dailyN: YARD_DAILY_N,
+    starUsed: yardStarUsedToday, starLeft: yardStarLeft, dailyStar: YARD_DAILY_STAR,
     spawn: (silent) => yardSpawnTreasure(silent !== false), tap: yardTreasureTap, hunt: yardHuntTap,
     state: () => ({ kind: YardTreasure.kind, x: YardTreasure.x, y: YardTreasure.y, active: !!YardTreasure.kind }),
     photo: () => buildYardPhotoSceneSVG(480, 360),
@@ -9982,9 +10406,10 @@ window.MM = {
   },
   jump: {
     open: jtOpen, close: jtClose, reset: jtReset, openNow: () => !!JT.open, jump: () => jtJump(),
-    state: () => ({ open:JT.open, over:JT.over, cleared:JT.cleared, completed:JT.completed, dist:+JT.dist.toFixed(1), goal:JT.goal, hearts:JT.hearts, invuln:JT.invuln, score:JT.score, combo:JT.combo, maxCombo:JT.maxCombo, starsN:JT.stars, jellies:JT.jellies, x:JT.p.x, y:JT.p.y, vy:JT.p.vy, grounded:JT.p.grounded, jumps:JT.p.jumps, groundY:JT.groundY, H:JT.H, W:JT.W, obs:JT.obs.map(o => ({ m:+o.m.toFixed(1), type:o.type, done:o.done })), items:JT.items.map(i => ({ m:+i.m.toFixed(1), kind:i.kind, alt:i.alt, got:i.got })), lastReward:JT.lastReward, imgReady:!!JT.img }),
+    state: () => ({ open:JT.open, over:JT.over, cleared:JT.cleared, completed:JT.completed, dist:+JT.dist.toFixed(1), goal:JT.goal, hearts:JT.hearts, invuln:JT.invuln, score:JT.score, combo:JT.combo, maxCombo:JT.maxCombo, starsN:JT.stars, jellies:JT.jellies, x:JT.p.x, y:JT.p.y, vy:JT.p.vy, grounded:JT.p.grounded, jumps:JT.p.jumps, plat:JT.p.plat, sq:JT.p.sq, groundY:JT.groundY, H:JT.H, W:JT.W, peaks:{ one:+JT_PEAK1.toFixed(1), two:+JT_PEAK2.toFixed(1) }, obs:JT.obs.map(o => ({ m:+o.m.toFixed(1), type:o.type, done:o.done })), items:JT.items.map(i => ({ m:+i.m.toFixed(1), kind:i.kind, alt:i.alt, got:i.got })), plats:JT.plats.map(pl => ({ m:+pl.m.toFixed(1), w:+pl.w.toFixed(1), alt:pl.alt, tier:pl.tier, end:+(pl.m + pl.w).toFixed(1) })), partsN:JT.parts.length, popsN:JT.pops.length, lastReward:JT.lastReward, imgReady:!!JT.img }),
     clearOpen: () => !!(($('#jtClear')) && !$('#jtClear').hidden),
     clearText: () => { const c = $('#jtClear'); return c ? c.innerText : ''; },
+    finish: b => jtFinish(!!b), setDist: m => { JT.dist = m; }, bumpScore: n => { JT.score += n; },
   },
   game: {
     start: startGame,
@@ -10024,6 +10449,8 @@ window.MM = {
     start: engStart, answer: engAnswer, next: engNext, pick: () => { Eng.phase = 'pick'; Eng.lv = null; renderEngPick(); },
     state: () => ({ phase:Eng.phase, lv:Eng.lv ? Eng.lv.id : null, idx:Eng.idx, correct:Eng.correct, locked:Eng.locked, lastStars:Eng.lastStars, lastExp:Eng.lastExp, q: (Eng.lv && Eng.qs[Eng.idx]) ? { word:Eng.qs[Eng.idx].w, mode:Eng.qs[Eng.idx].mode, ans:Eng.qs[Eng.idx].ans, opts:Eng.qs[Eng.idx].opts } : null, qn:ENG_QN }),
     today: engTodayN, speechOK: engSpeechOK,
+    auto: { on: engAutoOn, toggle: engToggleAuto, set: v => { saveKey(ENG_AUTO_KEY, v ? '1' : '0'); engSyncAutoUI(); }, key: ENG_AUTO_KEY, rate: ENG_AUTO_RATE, log: () => ENG_SPEAK_LOG.slice(), sync: engSyncAutoUI },
+    tier: { get: engTierId, set: engSetTier, hit: engHitN, miss: engMissN, hitUp: ENG_HIT_UP, missDown: ENG_MISS_DOWN, key: ENG_TIER_KEY, levels: () => ENG_LEVELS.map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, promoStar:l.promoStar, n:l.words.length })), promoGot: id => getKey(ENG_PROMO_KEY + id, '') === '1', starPer: ENG_STAR_PER, bonusStar: ENG_BONUS_STAR, maxStar: ENG_MAX_STAR },
   },
 };
 
