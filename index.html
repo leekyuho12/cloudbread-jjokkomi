@@ -10,9 +10,9 @@
    이 페이지가 될 수 있었던 세 가지:
    1) 딸기우유빛 스티커 다이어리(크림 종이 + 스티커 판)
    2) 구름처럼 폭신한 파스텔 쪼꼬미 방(작은 토이하우스를 여는 느낌)
-   3) 뽑기 가게(캡슐·별사탕이 가득한 진열대)
+   3) 뽑기 가게(캡슐·별이 가득한 진열대)
    고른 것: 2+3 — 구름빵처럼 부풀어 오른 파스텔 방 하나를 껴안고, 그 안에서
-   별똥별을 모아 캡슐 뽑기로 방을 꾸미는 '몽글몽글 장난감 집'.
+   미니게임으로 별을 모아 캡슐 뽑기로 방을 꾸미는 '몽글몽글 장난감 집'.
    바탕: 딸기우유 크림(#FFEAF2) + 크림(#FFF7FA), 베리 잉크(#5A3347), 파스텔 파스텔.
    모든 것은 둥글고 통통하게, 손그림 브라운/다크베리 외곽선으로. */
 :root{
@@ -259,7 +259,7 @@ svg{ overflow:visible; }
 }
 
 /* ---------- actions ---------- */
-.actions{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; }
+.actions{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:7px; }
 .act{
   min-height:78px; border-radius:20px; border:2.5px solid var(--bc); background:var(--b);
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
@@ -535,7 +535,7 @@ button.tile:active{ transform:scale(.96); }
   box-shadow:0 14px 30px rgba(120,80,110,.18);
 }
 .go-title{ font-family:var(--f-title); font-size:24px; color:#B7376B; line-height:1.1; }
-.go-desc{ font-size:13.5px; line-height:1.55; color:var(--ink2); }
+.go-desc{ font-size:13.5px; line-height:1.55; color:var(--ink2); word-break:keep-all; }
 .go-desc b{ color:#7A530E; }
 .go-result{ font-family:var(--f-title); font-size:21px; color:var(--ink); display:flex; align-items:center; gap:5px; }
 .go-result b{ font-weight:400; font-size:29px; color:#B7376B; }
@@ -558,7 +558,7 @@ button.tile:active{ transform:scale(.96); }
 }
 .combo.show{ animation:comboPop .5s ease; }
 @keyframes comboPop{ 0%{opacity:0; transform:translate(-50%, 8px) scale(.6)} 35%{opacity:1; transform:translate(-50%, 0) scale(1.15)} 100%{opacity:0; transform:translate(-50%, -10px) scale(1)} }
-.game-tips{ font-size:12.5px; color:var(--ink2); text-align:center; line-height:1.45; padding:0 6px; }
+.game-tips{ font-size:12.5px; color:var(--ink2); text-align:center; line-height:1.45; padding:0 6px; word-break:keep-all; }
 
 /* ---------- camera button on stage ---------- */
 .stage-cam{
@@ -668,9 +668,10 @@ a.btn-primary{ text-decoration:none; }
 .room-back:active{ transform:translateY(2px); box-shadow:none; }
 .room-title{ flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:5px; font-family:var(--f-title); font-size:17px; color:var(--ink); white-space:nowrap; }
 .room-title .rt-e{ font-size:20px; line-height:1; }
-.room-who{ flex:none; max-width:98px; display:inline-flex; align-items:center; gap:3px; height:36px; padding:0 9px 0 4px; border-radius:999px; background:#fff; border:2px solid var(--line); font-family:var(--f-title); font-size:12.5px; color:var(--ink2); min-width:0; }
+.room-who{ flex:none; max-width:132px; display:inline-flex; align-items:center; gap:3px; height:36px; padding:0 9px 0 4px; border-radius:999px; background:#fff; border:2px solid var(--line); font-family:var(--f-title); font-size:12.5px; color:var(--ink2); min-width:0; }
 .room-who svg{ width:26px; height:26px; flex:none; display:block; }
 .room-who b{ font-weight:400; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.room-lv{ font-style:normal; flex:none; font-family:var(--f-title); font-size:10.5px; color:#fff; background:#FF86AC; border-radius:99px; padding:1px 5px; line-height:1.25; white-space:nowrap; }
 .room-scene-wrap{ display:flex; justify-content:center; min-width:0; }
 .room-scene{
   position:relative; width:min(100%, calc(min(53vh, 560px) * 360 / 460)); aspect-ratio:360/460; border-radius:26px;
@@ -985,6 +986,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .room-ctrl-grid.four{ grid-template-columns:repeat(2, minmax(0,1fr)); }
 .minimap{ grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
 .mm-btn b{ font-size:11px; }
+.mm-btn.mm-map b{ font-size:10px; }
 .mm-btn.locked{ background:#F7F1F4; border-style:dashed; color:#8A5E74; }
 .mm-btn.locked em{ color:#8A5E74; }
 .codi-cats{ grid-template-columns:repeat(5, minmax(0,1fr)); gap:4px; }
@@ -1079,14 +1081,14 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
   .reveal-card.opened .rays{ animation:none !important; }
 }
 
-/* ============ v3: 높은 타워 · 7일 선물 친구 · 친구와 교환 ============ */
+/* ============ v3: 점프게임 · 7일 선물 친구 · 친구와 교환 ============ */
 .care-home{ position:relative; }
 .stage-dock{ position:absolute; left:10px; top:10px; z-index:9; display:flex; gap:5px; max-width:calc(100% - 68px); }
 .dock-btn{ min-height:44px; padding:0 10px; border-radius:15px; display:inline-flex; align-items:center; justify-content:center; gap:3px; font-family:var(--f-title); font-size:12.5px; white-space:nowrap; box-shadow:0 3px 0 var(--dc); border:2px solid var(--db); transition:transform .08s, box-shadow .08s; }
 .dock-btn:active{ transform:translateY(2px); box-shadow:none; }
 .dock-tw{ --db:#F2C77E; --dc:#E3BC6B; background:#FFF6D8; color:#7A4A0E; }
 .dock-jt{ --db:#9FC6F0; --dc:#86B4E4; background:#E8F4FF; color:#2E5E8E; }
-.stage .bubble{ top:60px; }
+.stage .bubble{ top:8px; max-width:88%; font-size:clamp(14.5px,4.1vw,16.5px); padding:4px 11px 5px; }
 
 /* 7일 선물 친구 패널 */
 .wk-prog{ font-family:var(--f-title); font-size:13.5px; color:#7A4A0E; background:#FFF6D8; border:2px solid #F2C77E; border-radius:14px; padding:7px 10px; text-align:center; line-height:1.3; }
@@ -1158,7 +1160,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .tr-guide b{ color:#1F4E7E; }
 .tr-guide ol{ margin:4px 0 0; padding-left:18px; }
 
-/* 높은 타워 (점프 타워) */
+/* 점프게임 */
 .jt{ position:fixed; inset:0; z-index:92; display:flex; align-items:stretch; justify-content:center; background:linear-gradient(180deg,#FFD9EC 0%,#E3F1FF 55%,#FFF4E0 100%); }
 .jt-box{ width:min(100%, 480px); display:flex; flex-direction:column; padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px)); gap:6px; min-height:0; }
 .jt-head{ flex:none; display:flex; align-items:center; gap:8px; }
@@ -1254,8 +1256,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .tabbtn.active .tb-ic{ background:linear-gradient(180deg,#FFE3EC,#FFC9DC); box-shadow:0 2px 0 #F2A9C3; color:#7A2A4A; }
 .tabbtn[data-tab="care"] .tb-ic{
   width:46px; height:46px; margin-top:-14px; border:2.5px solid #fff;
-  background:linear-gradient(180deg,#FFD3E3,#FFA9C8);
-  box-shadow:0 5px 12px rgba(228,84,138,.28), 0 3px 0 #E87CA4; color:#7A2A4A;
+  background:linear-gradient(180deg,#FFF4F9,#FFDCE8);
+  box-shadow:0 4px 10px rgba(228,84,138,.18), 0 3px 0 #F2B5C9; color:#B06A88;
 }
 .tabbtn[data-tab="care"].active .tb-ic{ background:linear-gradient(180deg,#FFC0D6,#FF86AC); color:#fff; box-shadow:0 5px 14px rgba(228,84,138,.38), 0 3px 0 #D9547F; }
 
@@ -1299,6 +1301,56 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .lp-go:active{ transform:translateY(2px) scale(.97); box-shadow:0 1px 0 #D9547F; }
 .lp-close{ flex:none; width:48px; height:48px; border-radius:50%; background:#fff; border:2px solid #F2C55E; font-family:var(--f-title); font-size:15px; color:#7A4A0E; }
 .jt-go{ width:100%; min-height:46px; }
+
+/* ============ R4: ✨ EXP 바 · 🎮 미니게임 허브 · 보상 배지 ============ */
+.exp-row{ display:flex; align-items:center; gap:5px; margin-top:5px; min-width:0; }
+.exp-tag{ flex:none; font-family:var(--f-title); font-size:10px; color:#4A3A8A; background:#EFE8FF; border:1.5px solid #C6B4FF; border-radius:99px; padding:1px 6px; line-height:1.25; }
+.exp-bar{ flex:1; min-width:0; height:10px; border-radius:99px; background:#EFE8FF; overflow:hidden; }
+.exp-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#B9A6F0,#8B6BE8); transition:width .35s; }
+.exp-num{ flex:none; font-family:var(--f-title); font-weight:400; font-size:11.5px; color:#4A3A8A; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.mg-exp{ display:flex; align-items:center; gap:6px; background:#fff; border:2px solid #E4DBFF; border-radius:16px; padding:6px 10px; box-shadow:0 3px 0 #EDE7FF; min-width:0; }
+.mg-hub{ display:flex; flex-direction:column; gap:9px; min-width:0; }
+.mg-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; padding:2px 4px 0; }
+.mg-head h2{ font-family:var(--f-title); font-weight:400; font-size:20px; color:var(--ink); }
+.mg-sub{ font-size:12px; color:var(--ink2); }
+.mg-card{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:12px 10px 12px 12px; min-width:0;
+  border-radius:24px; border:2.5px solid var(--mbc); background:var(--mbg);
+  box-shadow:0 5px 0 var(--mbc), 0 12px 24px rgba(150,100,130,.12); transition:transform .08s, box-shadow .08s;
+}
+.mg-card:active{ transform:translateY(3px) scale(.985); box-shadow:0 2px 0 var(--mbc); }
+.mg-star{ --mbg:#FFF8DD; --mbc:#E9C46B; }
+.mg-jump{ --mbg:#EAF4FF; --mbc:#9CC3EE; }
+.mg-art{ flex:none; width:66px; height:66px; display:flex; align-items:center; justify-content:center; border-radius:20px; background:#fff; border:2px solid #F4C8D8; overflow:hidden; }
+.mg-art svg{ width:100%; height:100%; display:block; }
+.mg-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.mg-name{ font-family:var(--f-title); font-weight:400; font-size:20px; color:var(--ink); line-height:1.15; }
+.mg-desc{ font-size:12px; color:var(--ink2); line-height:1.3; word-break:keep-all; }
+.mg-rewards{ display:flex; flex-wrap:wrap; gap:4px; margin-top:1px; }
+.mg-badge{ font-style:normal; font-family:var(--f-title); font-size:11px; border-radius:999px; padding:2px 7px; line-height:1.25; white-space:nowrap; border:1.5px solid; }
+.mg-badge.star{ color:#7A530E; background:#FFF3C9; border-color:#E9C46B; }
+.mg-badge.exp{ color:#4A3A8A; background:#EFE8FF; border-color:#B9A6F0; }
+.mg-badge.cap{ color:#2E5E8E; background:#E4F2FF; border-color:#9CC3EE; }
+.mg-meta{ display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-top:2px; }
+.mg-today{ font-family:var(--f-title); font-size:11px; color:#7A4A0E; background:#FFF6D8; border-radius:99px; padding:1px 7px; white-space:nowrap; }
+.best-chip.small{ font-size:12px; padding:2px 8px; }
+.mg-go{ flex:none; width:32px; height:32px; border-radius:50%; background:#fff; border:2px solid #F2A9C3; color:#A02E63; display:inline-flex; align-items:center; justify-content:center; font-family:var(--f-title); font-size:21px; line-height:1; }
+.mg-note{ font-size:12px; color:var(--ink2); text-align:center; line-height:1.45; padding:2px 6px 0; word-break:keep-all; }
+.mg-note b{ color:#4A3A8A; }
+.mg-star-view{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.mg-bar{ display:flex; align-items:center; gap:6px; min-width:0; }
+.mg-title{ flex:1; min-width:0; font-family:var(--f-title); font-weight:400; font-size:19px; color:var(--ink); white-space:nowrap; text-align:center; }
+.mg-back{ padding:0 12px 0 8px; font-size:14px; }
+.reward-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
+.rw-chip{ display:inline-flex; align-items:center; gap:2px; font-family:var(--f-title); font-size:13px; border-radius:999px; padding:3px 10px; border:2px solid; line-height:1.25; white-space:nowrap; }
+.rw-chip.star{ color:#7A530E; background:#FFF3C9; border-color:#E9C46B; }
+.rw-chip.exp{ color:#4A3A8A; background:#EFE8FF; border-color:#B9A6F0; }
+.rw-chip.cap{ color:#2E5E8E; background:#E4F2FF; border-color:#9CC3EE; }
+.go-rewards{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
+.exp-up{ font-family:var(--f-title); font-size:15px; color:#B5306A; }
+.exp-up span{ font-size:11.5px; color:var(--ink2); font-weight:400; }
+.exp-left{ color:#4A3A8A; font-weight:700; }
+@media (max-height:740px){ .room-scene{ width:min(100%, calc(min(42vh, 560px) * 360 / 460)); } }
 </style>
 </head>
 <body>
@@ -1321,7 +1373,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
     <div class="topright">
       <button type="button" class="icon-btn" id="btnShare" aria-label="공유하기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button>
       <button type="button" class="icon-btn" id="btnSettings" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
-      <div class="coin-chip" id="coinChip" aria-label="별 코인">
+      <div class="coin-chip" id="coinChip" aria-label="별">
         <span id="coinStar" aria-hidden="true"></span><b id="coinNum">30</b>
       </div>
     </div>
@@ -1338,18 +1390,13 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
         </div>
         <div class="stage-wrap">
           <div class="stage theme-strawberry" id="stage"></div>
-          <div class="stage-dock" id="stageDock" role="group" aria-label="타워 가기">
-            <button type="button" class="dock-btn dock-tw" id="dockTower">🏠 우리 집 타워</button>
-            <button type="button" class="dock-btn dock-jt" id="dockJump">🧗 높은 타워 가기</button>
-          </div>
         </div>
-        <div class="minimap" id="miniMap" aria-label="우리 집 지도"></div>
+        <div class="actions" id="actions" role="group" aria-label="돌보기"></div>
+        <div class="stats-card" id="statsCard"></div>
         <div class="note-row">
           <button type="button" class="note-btn" id="btnNote"><span id="noteBtnIcon" aria-hidden="true"></span><span>오늘의 응원 쪽지</span><i>펼쳐 보기 ♥</i></button>
           <button type="button" class="manual-btn" id="btnManual" aria-label="설명서 다시 보기"><span aria-hidden="true">📖</span><b>설명서</b></button>
         </div>
-        <div class="stats-card" id="statsCard"></div>
-        <div class="actions" id="actions"></div>
       </div>
       <div class="room-view" id="careRoom" hidden>
         <div class="room-top">
@@ -1409,25 +1456,60 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
     </section>
 
-    <!-- TAB 3 : 별똥별 톡톡 -->
-    <section class="tab" id="tab-game" aria-label="미니게임 별똥별 톡톡" hidden>
-      <div class="game-head">
-        <h2>별똥별 톡톡</h2>
-        <span class="best-chip"><span id="bestStar" aria-hidden="true"></span>최고 기록 <b id="bestNum">0</b></span>
-      </div>
-      <div class="game-box" id="gameBox">
-        <canvas id="gameCanvas" aria-label="별똥별 톡톡 놀이 화면"></canvas>
-        <div class="game-hud" id="gameHud" hidden>
-          <div class="gh-chip"><span id="hudStar" aria-hidden="true"></span><b id="gScore">0</b></div>
-          <div class="gh-time"><i id="gTimeBar"></i></div>
-          <div class="gh-chip gh-clock" id="hudClock"></div>
+    <!-- TAB 3 : 미니게임 (허브 → 별모으기 · 점프게임) -->
+    <section class="tab" id="tab-game" aria-label="미니게임" hidden>
+      <div class="mg-hub" id="mgHub">
+        <div class="mg-head">
+          <h2>🎮 미니게임</h2>
+          <span class="mg-sub" id="mgSub">놀고 싶은 걸 골라 봐!</span>
         </div>
-        <div class="combo" id="combo" aria-hidden="true"></div>
-        <div class="game-count" id="gameCount" aria-hidden="true"></div>
-        <div class="game-overlay" id="gameOverlay"></div>
+        <div class="mg-exp" aria-label="지금 EXP">
+          <span class="exp-tag">EXP</span>
+          <div class="exp-bar" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mgExpBarWrap"><i id="mgExpBar" style="width:0%"></i></div>
+          <b class="exp-num" id="mgExpNum">0 / 100</b>
+        </div>
+        <button type="button" class="mg-card mg-star" id="mgGoStar" aria-label="⭐ 별모으기 놀러 가기">
+          <span class="mg-art" id="mgStarArt" aria-hidden="true"></span>
+          <span class="mg-tx">
+            <b class="mg-name">⭐ 별모으기</b>
+            <span class="mg-desc">20초 동안 떨어지는 별·딸기·하트를 톡톡!</span>
+            <span class="mg-rewards"><em class="mg-badge star">⭐ 모은 별 그대로</em><em class="mg-badge exp">✨ EXP +10~40</em></span>
+            <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 기록 <b id="hubStarBest">0</b></span><span class="mg-today" id="hubStarToday">오늘 EXP 0/40</span></span>
+          </span>
+          <span class="mg-go" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="mg-card mg-jump" id="mgGoJump" aria-label="🏃 점프게임 놀러 가기">
+          <span class="mg-art" id="mgJumpArt" aria-hidden="true"></span>
+          <span class="mg-tx">
+            <b class="mg-name">🏃 점프게임</b>
+            <span class="mg-desc">◀ ▶ 점프! 발판을 밟고 5층 꼭대기까지!</span>
+            <span class="mg-rewards"><em class="mg-badge star">⭐ +20별</em><em class="mg-badge exp">✨ +60 EXP</em><em class="mg-badge cap">하루 2번</em></span>
+            <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 <b id="hubJumpBest">0</b>층</span><span class="mg-today" id="hubJumpToday">오늘 보상 0/2</span></span>
+          </span>
+          <span class="mg-go" aria-hidden="true">›</span>
+        </button>
+        <p class="mg-note">✨ EXP <b>100</b>을 모으면 자동 <b>레벨 업!</b><br>하루 보상을 다 받아도 놀이는 계속 할 수 있어 ♪</p>
+        <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
       </div>
-      <p class="game-tips">별 ★1 · 딸기 ★2 · 하트 ★1 · <b>황금별 ★5</b> — 연달아 톡톡 치면 콤보!</p>
-      <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
+      <div class="mg-star-view" id="mgStar" hidden>
+        <div class="mg-bar">
+          <button type="button" class="room-back mg-back" id="mgBack" aria-label="미니게임으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>미니게임</span></button>
+          <h2 class="mg-title">⭐ 별모으기</h2>
+          <span class="best-chip"><span id="bestStar" aria-hidden="true"></span>최고 <b id="bestNum">0</b></span>
+        </div>
+        <div class="game-box" id="gameBox">
+          <canvas id="gameCanvas" aria-label="별모으기 놀이 화면"></canvas>
+          <div class="game-hud" id="gameHud" hidden>
+            <div class="gh-chip"><span id="hudStar" aria-hidden="true"></span><b id="gScore">0</b></div>
+            <div class="gh-time"><i id="gTimeBar"></i></div>
+            <div class="gh-chip gh-clock" id="hudClock"></div>
+          </div>
+          <div class="combo" id="combo" aria-hidden="true"></div>
+          <div class="game-count" id="gameCount" aria-hidden="true"></div>
+          <div class="game-overlay" id="gameOverlay"></div>
+        </div>
+        <p class="game-tips">별 ★1 · 딸기 ★2 · 하트 ★1 · <b>황금별 ★5</b> — 연달아 톡톡 치면 콤보!<br>모은 별은 그대로! ✨ EXP = 완주 보너스 10 + 모은 별 1개당 1 (하루 40까지)</p>
+      </div>
     </section>
 
     <!-- TAB 4 : 뽑기 & 도감 -->
@@ -1446,7 +1528,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="메뉴">
     <button type="button" class="tabbtn" data-tab="codi" role="tab" aria-selected="false"><span class="tb-ic" data-ic="bow"></span><span>꾸미기</span></button>
-    <button type="button" class="tabbtn" data-tab="game" role="tab" aria-selected="false"><span class="tb-ic" data-ic="star"></span><span>별똥별</span></button>
+    <button type="button" class="tabbtn" data-tab="game" role="tab" aria-selected="false"><span class="tb-ic" data-ic="game"></span><span>미니게임</span></button>
     <button type="button" class="tabbtn active" data-tab="care" role="tab" aria-selected="true"><span class="tb-ic" data-ic="home"></span><span>키우기</span></button>
     <button type="button" class="tabbtn" data-tab="gacha" role="tab" aria-selected="false"><span class="tb-ic" data-ic="gift"></span><span>뽑기</span></button>
     <button type="button" class="tabbtn" data-tab="settings" role="tab" aria-selected="false"><span class="tb-ic" data-ic="gear"></span><span>설정</span></button>
@@ -1467,11 +1549,11 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
     <div class="w-how">
       <div class="w-how-title">노는 방법</div>
       <ul class="w-how-list">
-        <li><i>1</i><span>타워 지도로 우리 집을 구경하고, <b>셋 중에 친구를 골라요</b></span></li>
-        <li><i>2</i><span><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>를 누르면 각자 자기 방으로 이동해요!</span></li>
-        <li><i>3</i><span>탑을 깨면 <b>레벨 업</b>! 꾸미기의 옷·신발·액세서리는 레벨이 되면 열려요 (Lv.0부터)</span></li>
-        <li><i>4</i><span>별똥별에서 모은 별로 <b>뽑기</b>! 친구 바꾸기는 ⚙️ <b>설정</b>에서!</span></li>
-        <li><i>5</i><span>레벨 규칙·일일 보상 같은 자세한 건 언제든 <b>📖 설명서</b>에서 다시 볼 수 있어!</span></li>
+        <li><i>1</i><span>우리 집을 구경하고 <b>셋 중에 친구를 골라요</b></span></li>
+        <li><i>2</i><span><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>로 돌봐 줘! 하루 다 챙기면 <b>다음 날 레벨 +1</b></span></li>
+        <li><i>3</i><span><b>📋 일일미션</b>을 완료하면 <b>레벨 +1</b> (하루 5까지)</span></li>
+        <li><i>4</i><span><b>🎮 미니게임</b> — <b>별모으기·점프게임</b>으로 <b>⭐ 별 + ✨ EXP</b>를 모아요! EXP 100이 차면 <b>레벨 업!</b></span></li>
+        <li><i>5</i><span>모은 별로 <b>뽑기</b>·<b>꾸미기</b>! 레벨이 되면 <b>야외·반려동물</b>이 열려요 (자세한 건 <b>📖 설명서</b>)</span></li>
       </ul>
     </div>
     <button type="button" class="btn-primary w-go" id="welcomeGo">놀러 가기!</button>
@@ -1490,13 +1572,13 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 </div>
 
 <!-- tower map -->
-<div class="twmap" id="towerMap" role="dialog" aria-modal="true" aria-label="우리 집 타워 지도" hidden>
+<div class="twmap" id="towerMap" role="dialog" aria-modal="true" aria-label="일일미션 지도" hidden>
   <div class="twmap-box">
     <div class="twmap-head">
-      <h2 id="twTitle">🏠 우리 집 타워</h2>
-      <button type="button" class="icon-btn" id="twClose" aria-label="지도 닫기"></button>
+      <h2 id="twTitle">📋 일일미션</h2>
+      <button type="button" class="icon-btn" id="twClose" aria-label="일일미션 닫기"></button>
     </div>
-    <div class="tw-tabs" id="twTabs" role="tablist" aria-label="탑 난이도"></div>
+    <div class="tw-tabs" id="twTabs" role="tablist" aria-label="일일미션 난이도"></div>
     <p class="tw-sub" id="twSub"></p>
     <div class="tw-scroll" id="twScroll">
       <div class="tw-tower" id="twTower"></div>
@@ -1512,7 +1594,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
     <section class="set-sec">
       <div class="set-sec-head"><h3>친구 바꾸기</h3><span>친구마다 레벨·하트가 따로 저장돼!</span></div>
       <div class="set-friends" id="setFriends"></div>
-      <p class="set-note">새 친구는 Lv.0부터 시작해. 탑을 깨서 레벨을 올리면 새 친구가 한 마리씩 와! 키우던 친구로 돌아오면 레벨이 그대로 남아 있어 ♪</p>
+      <p class="set-note">새 친구는 Lv.0부터 시작해. 일일미션·미니게임으로 레벨을 올리면 새 친구가 한 마리씩 와! 키우던 친구로 돌아오면 레벨이 그대로 남아 있어 ♪</p>
       <p class="set-att" id="setAtt"></p>
     </section>
     <section class="set-sec">
@@ -1614,16 +1696,16 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 <!-- 친구와 교환 -->
 <div class="note-back trade-back" id="tradeBack" hidden></div>
 
-<!-- 높은 타워 (점프 타워) -->
-<div class="jt" id="jumpTower" role="dialog" aria-modal="true" aria-label="높은 타워" hidden>
+<!-- 점프게임 -->
+<div class="jt" id="jumpTower" role="dialog" aria-modal="true" aria-label="점프게임" hidden>
   <div class="jt-box">
     <div class="jt-head">
-      <button type="button" class="jt-icon" id="jtClose" aria-label="높은 타워 나가기">✕</button>
-      <div class="jt-title"><b>🧗 높은 타워</b><span id="jtFloor">1층 / 5층</span></div>
+      <button type="button" class="jt-icon" id="jtClose" aria-label="점프게임 나가기">✕</button>
+      <div class="jt-title"><b>🏃 점프게임</b><span id="jtFloor">1층 / 5층</span></div>
       <span class="jt-best" id="jtBest">최고 0층</span>
     </div>
     <div class="jt-stage" id="jtStage">
-      <canvas id="jtCanvas" aria-label="높은 타워 점프 놀이 화면"></canvas>
+      <canvas id="jtCanvas" aria-label="점프게임 놀이 화면"></canvas>
       <div class="jt-clear" id="jtClear" hidden></div>
     </div>
     <div class="jt-help" id="jtHelp">◀ ▶ 로 움직이고, 점프! 발판을 밟고 꼭대기까지 올라가!</div>
@@ -1680,6 +1762,7 @@ const ICON = {
   balloon:'<path d="M12 3.5a5.8 5.8 0 0 1 5.8 5.8c0 3.8-3.2 6.2-5.8 7.8-2.6-1.6-5.8-4-5.8-7.8A5.8 5.8 0 0 1 12 3.5Z"/><path d="M10.6 17.4h2.8"/><path d="M12 18.2c0 1.8-1.2 2-1.2 3.3"/>',
   lamp:'<path d="M8.2 4h7.6l2.8 8H5.4Z"/><path d="M12 12v6"/><path d="M8 20h8"/><path d="M10 7.5h4"/>',
   jump:'<path d="M12 20V6"/><path d="M6.5 11.5 12 6l5.5 5.5"/><path d="M5 20h14"/>',
+  game:'<rect x="2.8" y="7.5" width="18.4" height="10.5" rx="5.2"/><path d="M7.6 10.9v4.2M5.5 13h4.2"/><circle cx="15.5" cy="11.7" r="1.05" fill="currentColor" stroke="none"/><circle cx="18" cy="13.9" r="1.05" fill="currentColor" stroke="none"/>',
   tower:'<path d="M7 21V8h10v13"/><path d="M5 8l3-2.5 4 3 4-3 3 2.5"/><path d="M4 21h16"/><path d="M10.5 21v-4.5h3V21"/><path d="M12 3v2.5"/><path d="M15 3.5l3-.8"/>',
   gear:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
 };
@@ -1732,13 +1815,13 @@ function blendHex(a, b, t){
 const GIFT_ORDER = ['byeoljji','dalgomi','mongsilbangul','noeuli'];
 const BASE_FRIEND_IDS = ['mong','bok','pogeun','ppiyak','mongsil','byeolkong'];
 
-/* ---------- 타워 (쉬움 · 보통 · 도전 — 높이는 5층으로 같고 미션 난이도만 다름) ---------- */
+/* ---------- 일일미션 (쉬움 · 중간 · 도전 — 5곳 미션, 난이도만 다름) ---------- */
 const TOWERS = {
-  easy: { id:'easy', name:'쉬운 탑', emoji:'🌱', line:'몽글몽글 첫걸음! 낮은 목표', floorReward:5, clearReward:20, item:'acc_medal',
+  easy: { id:'easy', name:'쉬운 미션', emoji:'🌱', line:'몽글몽글 첫걸음! 낮은 목표', floorReward:5, clearReward:20, item:'acc_medal',
     floors:{ living:{goal:2, text:'친구 쓰다듬기'}, kitchen:{goal:2, text:'밥 주기'}, bath:{goal:2, text:'씻기기'}, play:{goal:2, text:'놀아 주기'}, bed:{goal:1, text:'재우기'} } },
-  mid:  { id:'mid', name:'중간 탑', emoji:'⭐', line:'한 뼘 더 자란 탐험!', floorReward:10, clearReward:40, item:'out_cape',
+  mid:  { id:'mid', name:'중간 미션', emoji:'⭐', line:'한 뼘 더 자란 탐험!', floorReward:10, clearReward:40, item:'out_cape',
     floors:{ living:{goal:4, text:'친구 쓰다듬기'}, kitchen:{goal:4, text:'밥 주기'}, bath:{goal:4, text:'씻기기'}, play:{goal:4, text:'놀아 주기'}, bed:{goal:3, text:'재우기'} } },
-  hard: { id:'hard', name:'도전 탑', emoji:'🔥', line:'최고의 도전!', floorReward:15, clearReward:80, item:'acc_rainbow_crown',
+  hard: { id:'hard', name:'도전 미션', emoji:'🔥', line:'최고의 도전!', floorReward:15, clearReward:80, item:'acc_rainbow_crown',
     floors:{ living:{goal:7, text:'친구 쓰다듬기'}, kitchen:{goal:7, text:'밥 주기'}, bath:{goal:7, text:'씻기기'}, play:{goal:6, text:'놀아 주기'}, bed:{goal:5, text:'재우기'} } },
 };
 const TOWER_ORDER = ['easy','mid','hard'];
@@ -1785,10 +1868,10 @@ const ITEMS = {
   shoe_slipper: { type:'shoes', name:'토끼 슬리퍼', desc:'귀가 쏙- 나온 포근토끼 슬리퍼!', lv:2 },
   shoe_mary: { type:'shoes', name:'딸기 메리제인', desc:'리본이 달린 앙증맞은 빨간 구두!', lv:3 },
   shoe_star: { type:'shoes', name:'별 부츠', desc:'반짝별이 붙은 보라색 부츠!', lv:3 },
-  /* 탑 보상 */
-  acc_medal:  { type:'acc', name:'반짝 메달', desc:'쉬운 탑을 완주한 당당한 증표!', lv:0, reward:'easy' },
-  out_cape:   { type:'outfit', name:'용사 망토', desc:'중간 탑을 완주한 용감한 망토!', lv:0, reward:'mid' },
-  acc_rainbow_crown: { type:'acc', name:'무지개 왕관', desc:'챌린지 탑을 완주한 최고 왕관!', lv:0, reward:'hard' },
+  /* 일일미션 보상 */
+  acc_medal:  { type:'acc', name:'반짝 메달', desc:'쉬운 미션을 완주한 당당한 증표!', lv:0, reward:'easy' },
+  out_cape:   { type:'outfit', name:'용사 망토', desc:'중간 미션을 완주한 용감한 망토!', lv:0, reward:'mid' },
+  acc_rainbow_crown: { type:'acc', name:'무지개 왕관', desc:'도전 미션을 완주한 최고 왕관!', lv:0, reward:'hard' },
   /* 방 소품 */
   prop_cushion:{ type:'prop', name:'구름쿠션', desc:'폭신폭신 구름 방석' },
   prop_plant:  { type:'prop', name:'말랑 화분', desc:'초록초록 싱그러운 화분' },
@@ -1897,14 +1980,14 @@ function loadState(){
 }
 function isOwned(id){ return !!(ITEMS[id] && (ITEMS[id].basic || state.owned[id])); }
 function fname(id){ return state.names[id] || FRIENDS[id].name; }
-/* 레벨: 탑을 하나 깰 때마다 +1 (Lv.0부터 시작, 친구마다 따로 저장) */
+/* 레벨: 일일미션을 하나 완료할 때마다 +1 (Lv.0부터 시작, 친구마다 따로 저장) */
 function twKey(f, tw, room){ return 'mm.tw.' + f + '.' + tw + '.' + room; }
 function towerOf(id){ return TOWERS[id] || TOWERS.easy; }
 function towerProg(f, tw, room){ const T = towerOf(tw); return clamp(intVal(getKey(twKey(f, tw, room), '0'), 0), 0, T.floors[room].goal); }
 function towerDone(f, tw, room){ return towerProg(f, tw, room) >= towerOf(tw).floors[room].goal; }
 function towerCleared(f, tw){ return getKey(twKey(f, tw, 'clear'), '') === '1'; }
 function towerAllDone(f, tw){ return TOWER_FLOORS.every(r => towerDone(f, tw, r)); }
-/* 하루 레벨 상한 — 우리 집 타워는 하루 5레벨까지, 높은 타워는 하루 10레벨까지 (서로 독립 · 날짜별 기록 · 다음 날 0부터) */
+/* 하루 레벨 상한 — 일일미션은 하루 5레벨까지 (예전 점프 레벨 상한 기록은 저장값 호환용으로만 유지) */
 const TOWER_DAILY_CAP = 5, JUMP_DAILY_CAP = 10, JUMP_LV = 2;
 function towerUsedToday(){ return Math.max(0, intVal(getKey('mm.dailyTower.' + todayKey(), '0'), 0)); }
 function towerCapLeft(){ return Math.max(0, TOWER_DAILY_CAP - towerUsedToday()); }
@@ -1912,14 +1995,40 @@ function towerCapUse(n){ const take = Math.min(n, towerCapLeft()); if(take > 0) 
 function jumpUsedToday(){ return Math.max(0, intVal(getKey('mm.dailyJump.' + todayKey(), '0'), 0)); }
 function jumpCapLeft(){ return Math.max(0, JUMP_DAILY_CAP - jumpUsedToday()); }
 function jumpCapUse(n){ const take = Math.min(n, jumpCapLeft()); if(take > 0) saveKey('mm.dailyJump.' + todayKey(), String(jumpUsedToday() + take)); return take; }
-function towerCapMsg(){ return '🏠 오늘 우리 집 타워 레벨은 5까지 다 채웠어요! 내일 또 오르자! (높은 타워·밥 주기·씻기기, 친구 초대·교환은 계속 할 수 있어 ♪)'; }
-function jumpCapMsg(){ return '🧗 오늘 높은 타워 레벨은 다 채웠어요! 내일 또 오르자! (우리 집 타워·밥 주기·씻기기, 친구 초대·교환은 계속 할 수 있어 ♪)'; }
+/* ✨ EXP — 100 EXP마다 자동 레벨 업 (초과분은 다음 레벨로 이월). 저장 키: mm.exp.<친구>, mm.explv.<친구> (없으면 0 — 기존 저장값은 그대로) */
+const EXP_PER_LV = 100, STAR_DAILY_EXP = 40, STAR_EXP_BASE = 10, JUMP_STARS = 20, JUMP_EXP = 60, JUMP_DAILY_N = 2;
+function expOf(f){ return clamp(intVal(getKey('mm.exp.' + f, '0'), 0), 0, EXP_PER_LV - 1); }
+function expLvOf(f){ return Math.max(0, intVal(getKey('mm.explv.' + f, '0'), 0)); }
+function expPct(f){ return Math.round(expOf(f) / EXP_PER_LV * 100); }
+function starExpUsedToday(){ return clamp(intVal(getKey('mm.dailyStarExp.' + todayKey(), '0'), 0), 0, STAR_DAILY_EXP); }
+function starExpLeft(){ return Math.max(0, STAR_DAILY_EXP - starExpUsedToday()); }
+function jumpRewardsToday(){ return clamp(intVal(getKey('mm.dailyJumpN.' + todayKey(), '0'), 0), 0, JUMP_DAILY_N); }
+function jumpRewardsLeft(){ return Math.max(0, JUMP_DAILY_N - jumpRewardsToday()); }
+/* EXP를 주고, 100이 차면 자동 레벨 업(여러 번 가능) + 해금·새 친구·마일스톤까지 한 번에 처리 */
+function expReward(f, n){
+  n = Math.max(0, Math.round(n));
+  const prevLv = friendLv(f);
+  let exp = expOf(f) + n, gained = 0;
+  while(exp >= EXP_PER_LV){ exp -= EXP_PER_LV; gained++; }
+  if(n > 0) saveKey('mm.exp.' + f, String(exp));
+  if(gained > 0) saveKey('mm.explv.' + f, String(expLvOf(f) + gained));
+  const newLv = friendLv(f);
+  let unlocked = [], newFr = [], ms = [];
+  if(gained > 0){
+    unlocked = newUnlocks(f, prevLv, newLv); markUnlocks(f, unlocked);
+    newFr = newFriendsAt(maxFriendLv()); newFr.forEach(id => saveKey('mm.fu.' + id, '1'));
+    ms = milestoneLines(f, prevLv, newLv);
+  }
+  return { got:n, levels:gained, expNow:exp, need:EXP_PER_LV, prevLv:prevLv, newLv:newLv, unlocked:unlocked, newFr:newFr, ms:ms };
+}
+function towerCapMsg(){ return '📋 오늘 일일미션 레벨은 5까지 다 채웠어요! 내일 또 오르자! (미니게임·밥 주기·씻기기, 친구 초대·교환은 계속 할 수 있어 ♪)'; }
+function jumpCapMsg(){ return '✨ 오늘 점프게임 보상(하루 2번)은 다 받았어요! 연습은 계속 할 수 있어 ♪'; }
 function towerHeld(f, tw){ return getKey(twKey(f, tw, 'held'), '') === '1'; }
 function jumpLvOf(f){ return Math.max(0, intVal(getKey('mm.jt.lv.' + f, '0'), 0)); }
-/* 레벨 = 클리어한 탑 수 + 하루 돌보기 보상 + 일일 선물 보너스 (친구마다 따로 저장) + 높은 타워 */
+/* 레벨 = 일일미션 완료 수 + 하루 돌보기 보상 + 일일 선물 보너스 + 미니게임 EXP 레벨 (친구마다 따로 저장, 옛 점프 레벨도 유지) */
 function dailyLv(f){ return Math.max(0, intVal(getKey('mm.day.' + f + '.lv', '0'), 0)); }
 function bonusLv(f){ return Math.max(0, intVal(getKey('mm.day.' + f + '.bonus', '0'), 0)); }
-function friendLv(f){ let n = dailyLv(f) + bonusLv(f) + jumpLvOf(f); for(const t of TOWER_ORDER){ if(towerCleared(f, t) && !towerHeld(f, t)) n++; } return n; }
+function friendLv(f){ let n = dailyLv(f) + bonusLv(f) + jumpLvOf(f) + expLvOf(f); for(const t of TOWER_ORDER){ if(towerCleared(f, t) && !towerHeld(f, t)) n++; } return n; }
 /* 하루 상한에 걸려 내일로 미뤄 둔 레벨을 다음 날 차례대로 올려 줌 */
 function grantHeldLevels(){
   const out = [];
@@ -1933,7 +2042,7 @@ function grantHeldLevels(){
       jumpCapUse(1); heldJ--;
       saveKey('mm.jt.lv.' + f, String(jumpLvOf(f) + 1));
       if(heldJ === 0) removeKey('mm.jt.held.' + f); else saveKey('mm.jt.held.' + f, String(heldJ));
-      out.push('🎉 ' + fname(f) + ' · 높은 타워 레벨 +1!');
+      out.push('🎉 ' + fname(f) + ' · 점프게임 레벨 +1!');
     }
   }
   return out;
@@ -1980,8 +2089,8 @@ function claimDailyLevels(f){
   else if(newFr.length) go = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
   else if(prevLv < 10 && lvNow >= 10) go = { label:'🌳 야외 놀러 가기 →', act:'yard' };
   else if(prevLv < 15 && lvNow >= 15) go = { label:'🐕 반려동물 만나러 가기 →', act:'settings' };
-  else if(towerCapLeft() > 0) go = { label:'🏠 다음 탑 도전 →', act:'tower' };
-  else go = { label:'🧗 높은 타워 가기 →', act:'jump' };
+  else if(towerCapLeft() > 0) go = { label:'📋 다음 일일미션 도전 →', act:'tower' };
+  else go = { label:'🎮 미니게임 놀러 가기 →', act:'game' };
   return { title:'🎉 레벨 업! Lv.' + newLv + ' 달성!', lines:lines, ids:unlocked, friend:newFr[0] || null, go:go };
 }
 function friendUnlocked(id){ const F = FRIENDS[id]; if(!F) return false; if(F.gift) return getKey('mm.wk.' + id, '0') === '1'; return !F.unlockLv || getKey('mm.fu.' + id, '0') === '1'; }
@@ -2559,8 +2668,8 @@ function praiseText(f){
   if(s.clean < 30) return N + '가 보송보송하고 싶대! 씻겨 주자!';
   if(s.happy < 30) return N + '가 심심해 보여! 같이 놀아 주자!';
   const lv = friendLv(f);
-  if(lv >= TOWER_ORDER.length) return '모든 탑을 완주했어! ' + N + '는 최고야 ♥';
-  return '다음 탑을 깨면 Lv.' + (lv + 1) + ' 레벨 업! ★';
+  if(lv >= TOWER_ORDER.length) return '모든 일일미션을 완료했어! ' + N + '는 최고야 ♥';
+  return '다음 일일미션을 완료하면 Lv.' + (lv + 1) + ' 레벨 업! ★';
 }
 /* ---------- 3탄: 지금 할 일 / 다음 목표 미니 가이드 칩 (누르면 1탭 이동) ---------- */
 function careTodo(){
@@ -2579,16 +2688,15 @@ function renderGuide(){
   const box = $('#guideChips'); if(!box) return;
   const f = state.current, lv = friendLv(f);
   const td = careTodo();
-  const twU = towerUsedToday(), jtU = jumpUsedToday();
-  const twL = towerCapLeft(), jtL = jumpCapLeft();
+  const twU = towerUsedToday(), twL = towerCapLeft();
   const c1 = td.next
     ? '<button type="button" class="gchip g-care" data-guide="care" data-room="' + td.next.room + '" aria-label="' + td.next.label + ' 하러 가기"><span class="g-ic">' + td.next.emoji + '</span><b>' + td.next.label + '</b><em>돌보기 ' + td.doneN + '/4</em></button>'
-    : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 우리 집 타워로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>내일 +1레벨</em></button>';
-  const c2 = '<button type="button" class="gchip g-tw' + (twL <= 0 ? ' g-done' : '') + '" data-guide="tower" aria-label="우리 집 타워 열기 (오늘 ' + twU + '/5)"><span class="g-ic">🏠</span><b>우리 집 타워</b><em>' + twU + '/5' + (twL <= 0 ? ' 완료' : '') + '</em></button>';
-  const c3 = '<button type="button" class="gchip g-jt' + (jtL <= 0 ? ' g-done' : '') + '" data-guide="jump" aria-label="높은 타워 열기 (오늘 ' + jtU + '/10)"><span class="g-ic">🧗</span><b>높은 타워</b><em>' + jtU + '/10' + (jtL <= 0 ? ' 완료' : '') + '</em></button>';
+    : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>내일 +1레벨</em></button>';
+  const c2 = '<button type="button" class="gchip g-tw' + (twL <= 0 ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (오늘 ' + twU + '/5)"><span class="g-ic">📋</span><b>일일미션</b><em>' + twU + '/5' + (twL <= 0 ? ' 완료' : '') + '</em></button>';
+  const c3 = '<button type="button" class="gchip g-jt" data-guide="game" aria-label="미니게임 놀러 가기"><span class="g-ic">🎮</span><b>미니게임</b><em>별 + EXP</em></button>';
   let c4;
   if(lv < 10) c4 = '<button type="button" class="gchip g-goal" data-guide="goal" aria-label="다음 목표: 야외까지 ' + (10 - lv) + '레벨"><span class="g-ic">🌳</span><b>야외까지 ' + (10 - lv) + '</b><em>레벨 남음</em></button>';
-  else if(lv < 15) c4 = '<button type="button" class="gchip g-goal ready" data-guide="deco" aria-label="집 꾸미기 하러 가기 (Lv.15까지 ' + (15 - lv) + '레벨)"><span class="g-ic">🎀</span><b>집 꾸미기</b><em>Lv.15까지 ' + (15 - lv) + '</em></button>';
+  else if(lv < 15) c4 = '<button type="button" class="gchip g-goal ready" data-guide="yard" aria-label="야외 놀러 가기 (Lv.15까지 ' + (15 - lv) + '레벨)"><span class="g-ic">🌳</span><b>야외 가기</b><em>Lv.15까지 ' + (15 - lv) + '</em></button>';
   else c4 = '<button type="button" class="gchip g-goal ready" data-guide="pet" aria-label="반려동물 보러 가기"><span class="g-ic">🐕</span><b>반려동물</b><em>모두 열림 ♥</em></button>';
   box.innerHTML = c1 + c2 + c3 + c4;
   const sub = $('#guideSub');
@@ -2602,7 +2710,8 @@ function guideTap(kind, room){
     enterRoom(room); return;
   }
   if(kind === 'tower'){ openTowerMap(false); return; }
-  if(kind === 'jump'){ jtOpen(); return; }
+  if(kind === 'game'){ switchTab('game'); return; }
+  if(kind === 'yard'){ goRoom('yard'); return; }
   if(kind === 'goal'){ showLockCard('야외', 10); return; }
   if(kind === 'deco'){ switchTab('codi'); setCodiCat('deco'); return; }
   if(kind === 'pet'){ switchTab('care'); openSettings(); return; }
@@ -2620,10 +2729,10 @@ function defaultPopCTA(p){
   }
   if(p && p.friend) return { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
   const lv = friendLv(state.current);
-  if(lv < 10 && towerCapLeft() > 0) return { label:'🏠 다음 탑 도전 →', act:'tower' };
-  if(jumpCapLeft() > 0) return { label:'🧗 높은 타워 가기 →', act:'jump' };
-  if(lv >= 10 && lv < 15) return { label:'🎀 집 꾸미기 하러 가기 →', act:'codi', cat:'deco' };
-  return { label:'⭐ 별똥별 놀러 가기 →', act:'game' };
+  if(lv < 10 && towerCapLeft() > 0) return { label:'📋 다음 일일미션 도전 →', act:'tower' };
+  if(lv >= 10 && lv < 15) return { label:'🌳 야외 놀러 가기 →', act:'yard' };
+  if(towerCapLeft() > 0) return { label:'📋 다음 일일미션 도전 →', act:'tower' };
+  return { label:'🎮 미니게임 놀러 가기 →', act:'game' };
 }
 function runPopGo(go){
   if(!go) return;
@@ -2631,20 +2740,19 @@ function runPopGo(go){
   else if(go.act === 'settings'){ switchTab('care'); openSettings(); }
   else if(go.act === 'yard'){ goRoom('yard'); }
   else if(go.act === 'tower'){ switchTab('care'); openTowerMap(false); }
-  else if(go.act === 'jump'){ jtOpen(); }
+  else if(go.act === 'jump'){ switchTab('game'); }
   else if(go.act === 'game'){ switchTab('game'); }
   else if(go.act === 'gacha'){ switchTab('gacha'); }
   else if(go.act === 'care'){ switchTab('care'); }
 }
 function renderStats(){
   const f = state.current, F = FRIENDS[f], s = state.stats[f];
-  const lv = friendLv(f);
-  const prog = Math.min(100, Math.round(lv / TOWER_ORDER.length * 100));
+  const lv = friendLv(f), ex = expOf(f), pct = expPct(f);
   $('#statsCard').innerHTML =
     '<div class="lv-row">'
     + '<span class="lv-badge">Lv.' + lv + '</span>'
     + '<div class="lv-mid"><div class="lv-name"><b>' + fname(f) + '</b><span>' + F.kind + '</span></div>'
-    + '<div class="lv-bar" role="progressbar" aria-label="탑 클리어 레벨" aria-valuemin="0" aria-valuemax="' + TOWER_ORDER.length + '" aria-valuenow="' + lv + '"><i style="width:' + prog + '%"></i></div></div>'
+    + '<div class="exp-row"><span class="exp-tag">EXP</span><div class="exp-bar" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="' + EXP_PER_LV + '" aria-valuenow="' + ex + '"><i style="width:' + pct + '%"></i></div><b class="exp-num">' + ex + ' / ' + EXP_PER_LV + '</b></div></div>'
     + '<span class="lv-heart">♥ ' + s.aff + '</span>'
     + '</div>'
     + '<div class="bars">'
@@ -2662,13 +2770,11 @@ function renderActions(){
     '<button type="button" class="act act-feed" id="actFeed">' + ic('bowl', 27) + '<span>밥 주기</span></button>'
     + '<button type="button" class="act act-bath" id="actBath">' + ic('bubble', 27) + '<span>씻기기</span></button>'
     + '<button type="button" class="act act-play" id="actPlay">' + ic('ball', 27) + '<span>놀아 주기</span></button>'
-    + '<button type="button" class="act act-sleep" id="actSleep">' + ic('moon', 27) + '<span>재우기</span>' + (state.sleeping ? '<i class="act-zzz" aria-hidden="true">z z</i>' : '') + '</button>'
-    + '<button type="button" class="act act-tower" id="actTower">' + ic('tower', 27) + '<span>타워</span></button>';
+    + '<button type="button" class="act act-sleep" id="actSleep">' + ic('moon', 27) + '<span>재우기</span>' + (state.sleeping ? '<i class="act-zzz" aria-hidden="true">z z</i>' : '') + '</button>';
   $('#actFeed').addEventListener('click', () => enterRoom('kitchen'));
   $('#actBath').addEventListener('click', () => enterRoom('bath'));
   $('#actPlay').addEventListener('click', () => enterRoom('play'));
   $('#actSleep').addEventListener('click', () => enterRoom('bed'));
-  $('#actTower').addEventListener('click', () => { sfx('tap'); openTowerMap(false); });
 }
 
 /* ---------- speech bubble & fx ---------- */
@@ -2735,7 +2841,7 @@ function addStat(f, key, delta){
   state.stats[f][key] = v;
   saveKey('mm.f.' + f + '.' + map[key], Math.round(v));
 }
-/* 레벨은 탑 클리어·하루 돌보기(내일)로만 오른다 */
+/* 레벨은 일일미션 완료·하루 돌보기(내일)·미니게임 EXP로 오른다 */
 let lastPet = 0, petBlushTimer = 0;
 function petFriend(){
   if(state.room){ roomFriendTap(); return; }
@@ -3172,15 +3278,15 @@ function roomSceneHTML(room){
   const art = ROOM_ART[room];
   let props = '', extra = '';
   if(room === 'kitchen'){
-    props = '<button type="button" class="room-hit" id="hitPlate" style="' + rbox(126, 310, 108, 54) + '" aria-label="접시에 간식 놓기"></button>';
+    props = '<button type="button" class="room-hit" id="hitPlate" style="' + rbox(110, 316, 140, 80) + '" aria-label="접시에 간식 놓기"></button>';
   } else if(room === 'bath'){
     props = '<button type="button" class="room-hit" id="hitTub" style="' + rbox(20, 348, 320, 94) + '" aria-label="욕조에서 거품 목욕하기"></button>'
-      + '<button type="button" class="room-prop" id="hitSponge" style="' + rbox(36, 304, 54, 50) + '" aria-label="스폰지로 문질러 주기">' + spongeSVG() + '</button>';
+      + '<button type="button" class="room-prop" id="hitSponge" style="' + rbox(26, 292, 74, 74) + '" aria-label="스폰지로 문질러 주기">' + spongeSVG() + '</button>';
   } else if(room === 'play'){
-    props = '<button type="button" class="room-prop ball-btn" id="hitBall" style="' + rbox(14, 378, 62, 62) + '" aria-label="공 놀기">' + ballSVG() + '</button>'
+    props = '<button type="button" class="room-prop ball-btn" id="hitBall" style="' + rbox(8, 370, 76, 76) + '" aria-label="공 놀기">' + ballSVG() + '</button>'
       + '<button type="button" class="room-prop balloon-btn" id="hitBalloon" style="' + rbox(258, 24, 96, 144) + '" aria-label="풍선 놀기">' + balloonsSVG() + '</button>';
   } else if(room === 'bed'){
-    props = '<button type="button" class="room-prop lamp-btn" id="hitLamp" style="' + rbox(26, 258, 54, 90) + '" aria-label="스탠드 불 켜고 끄기">' + lampSVG() + '</button>';
+    props = '<button type="button" class="room-prop lamp-btn" id="hitLamp" style="' + rbox(16, 250, 76, 100) + '" aria-label="스탠드 불 켜고 끄기">' + lampSVG() + '</button>';
     extra = '<div class="room-veil" aria-hidden="true"></div><div class="zzz room-zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>';
   }
   return '<div class="room-art room-art-back">' + art.back() + '</div>'
@@ -3188,7 +3294,7 @@ function roomSceneHTML(room){
     + '<button type="button" class="room-friend-btn" id="roomFriendBtn" style="' + fstyle + '" aria-label="' + fname(f) + ' 쓰다듬기">' + friendSVG(f, state.wear[f], state.outfit[f], state.shoes[f]) + '</button>'
     + '<div class="room-art room-art-front">' + art.front() + '</div>'
     + props
-    + (petUnlocked() ? '<button type="button" class="room-prop pet-dog-room" id="petDogBtn" style="' + rbox(ROOM_FRIEND[room].cx + ROOM_FRIEND[room].fh * 320 / 370 / 2 - 78, ROOM_FRIEND[room].fy + ROOM_FRIEND[room].fh - 64, 66, 62) + '" aria-label="반려동물 ' + petName() + ' 쓰다듬기">' + petSVG() + '</button>' : '')
+    + (petUnlocked() ? '<button type="button" class="room-prop pet-dog-room" id="petDogBtn" style="' + rbox(ROOM_FRIEND[room].cx + ROOM_FRIEND[room].fh * 320 / 370 / 2 - 83, ROOM_FRIEND[room].fy + ROOM_FRIEND[room].fh - 70, 76, 74) + '" aria-label="반려동물 ' + petName() + ' 쓰다듬기">' + petSVG() + '</button>' : '')
     + '<div class="fx room-fx" id="roomFx"></div>'
     + extra
     + '<div class="bubble room-bubble" id="roomBubble"></div>'
@@ -3215,13 +3321,13 @@ function roomStatsHTML(){
   const f = state.current, s = state.stats[f];
   const lv = friendLv(f);
   const prog = Math.min(100, Math.round(lv / TOWER_ORDER.length * 100));
-  const pill = (icn, color, label, val, pct) =>
-    '<span class="rs-pill"><span class="rs-top"><i class="rs-ic" style="color:' + color + '">' + ic(icn, 14) + '</i>' + label + '</span>'
+  const pill = (icn, color, label, val, pct, aria) =>
+    '<span class="rs-pill" aria-label="' + (aria || (label + ' ' + Math.round(val))) + '"><span class="rs-top"><i class="rs-ic" style="color:' + color + '">' + ic(icn, 14) + '</i>' + label + '</span>'
     + '<span class="rs-val"><b>' + Math.round(val) + '</b><em class="rs-bar"><i style="width:' + pct + '%;background:' + color + '"></i></em></span></span>';
   return pill('bowl', '#E08A2E', '배부름', s.full, Math.round(s.full))
     + pill('heart', '#E4548A', '행복', s.happy, Math.round(s.happy))
     + pill('bubble', '#3B9AD6', '청결', s.clean, Math.round(s.clean))
-    + pill('heart', '#B04A86', 'Lv.' + lv, s.aff, prog);
+    + pill('star', '#7B5BD6', 'EXP', expOf(f), expPct(f), 'EXP ' + expOf(f) + ' / ' + EXP_PER_LV);
 }
 function renderRoomStats(){
   const el = $('#roomStats'); if(!el) return;
@@ -3281,7 +3387,7 @@ function renderRoom(){
   const em = $('#roomEmoji'), nm = $('#roomName'), who = $('#roomWho');
   if(em) em.textContent = R.emoji;
   if(nm) nm.textContent = R.name;
-  if(who) who.innerHTML = avatarSVG(state.current) + '<b>' + fname(state.current) + '</b>';
+  if(who) who.innerHTML = avatarSVG(state.current) + '<b>' + fname(state.current) + '</b><i class="room-lv">Lv.' + friendLv(state.current) + '</i>';
   bindRoom(room);
   renderRoomControls(room);
   renderRoomStats();
@@ -3882,7 +3988,7 @@ function wearTileHTML(type, id, cur, lv){
   const it = ITEMS[id];
   const sel = cur === id;
   const owned = isOwned(id);
-  const lockLabel = it.reward ? '탑 보상' : '뽑기에서';
+  const lockLabel = it.reward ? '일일미션 보상' : '뽑기에서';
   const lvTxt = it.lv > 0 ? 'Lv.' + it.lv + '부터' : 'Lv.0부터';
   if(!owned){
     return '<div class="tile wear-tile locked" aria-label="' + it.name + ' 잠김 · ' + lockLabel + '">'
@@ -3938,11 +4044,12 @@ function renderCodi(){
   const f = state.current, lv = friendLv(f), s = state.stats[f];
   const lvEl = $('#codiLv');
   if(lvEl){
-    const lvN = friendLv(f), prog = Math.round(lvN / TOWER_ORDER.length * 100);
-    const nextLine = lvN >= 15 ? 'Lv.15 달성! 자유 이동·반려동물 ♥' : (lvN >= 10 ? 'Lv.15까지 ' + (15 - lvN) + ' 남았어! (야외·집 꾸미기 열림 ♥)' : '탑을 깨거나 하루 돌보기로 레벨 업! (탑 ' + Math.min(3, lvN) + '/3)');
+    const lvN = friendLv(f), exN = expOf(f), prog = expPct(f);
+    const expTxt = 'EXP ' + exN + '/' + EXP_PER_LV;
+    const nextLine = lvN >= 15 ? 'Lv.15 달성! 자유 이동·반려동물 ♥' : (lvN >= 10 ? 'Lv.15까지 ' + (15 - lvN) + ' 남았어! · ' + expTxt : expTxt + ' · 야외까지 ' + (10 - lvN) + '레벨');
     lvEl.innerHTML = '<span class="clv-av">' + avatarSVG(f) + '</span>'
       + '<span class="clv-tx"><b>' + fname(f) + ' <em>Lv.' + lvN + '</em></b><span>' + nextLine + '</span></span>'
-      + '<span class="clv-bar" aria-hidden="true"><i style="width:' + prog + '%"></i></span>'
+      + '<span class="clv-bar" role="progressbar" aria-label="' + expTxt + '" aria-valuemin="0" aria-valuemax="' + EXP_PER_LV + '" aria-valuenow="' + exN + '"><i style="width:' + prog + '%"></i></span>'
       + '<span class="clv-h">♥ ' + s.aff + '</span>';
   }
   const cats = $('#codiCats');
@@ -4001,7 +4108,7 @@ function revealLvHTML(it){
 function doPull(){
   if(pulling) return;
   if(state.coins < 15){
-    toast('별이 조금 더 필요해! 별똥별 놀이에서 모아 보자 ★', 2300);
+    toast('별이 조금 더 필요해! 미니게임 별모으기에서 모아 보자 ★', 2300);
     sfx('error');
     const m = $('#machine'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
     return;
@@ -4091,11 +4198,11 @@ function renderGacha(){
           const it = ITEMS[id];
           const has = isOwned(id);
           const lvTag = (it.lv > 0 && it.type !== 'prop' && it.type !== 'snack') ? '<span class="ct-lv">Lv.' + it.lv + '</span>' : '';
-          const corner = it.basic ? '<span class="ct-tag">기본</span>' : (it.reward ? '<span class="ct-tag">탑 보상</span>' : '');
+          const corner = it.basic ? '<span class="ct-tag">기본</span>' : (it.reward ? '<span class="ct-tag">일일미션 보상</span>' : '');
           return '<div class="coll-tile ' + (has ? 'has' : 'no') + '" aria-label="' + (has ? it.name + (it.lv > 0 ? ' · Lv.' + it.lv + '부터' : '') : '아직 못 만난 아이템') + '">'
             + lvTag
             + '<div class="ct-art">' + (has ? itemArt(id) : '<span class="qmark">?</span>') + '</div>'
-            + '<span class="ct-name">' + (has ? it.name : (it.reward ? '탑 보상' : '???')) + '</span>'
+            + '<span class="ct-name">' + (has ? it.name : (it.reward ? '일일미션 보상' : '???')) + '</span>'
             + corner + '</div>';
         }).join('') + '</div></div>';
       }).join('');
@@ -4103,12 +4210,12 @@ function renderGacha(){
 }
 
 /* =====================================================================
-   MINI GAME — 별똥별 톡톡 (20초)
+   MINI GAME — 별모으기 (20초)
    ===================================================================== */
 const Game = {
   phase:'idle', running:false, score:0, time:20, countdown:0, cdShown:0, raf:0, lastTs:0,
   items:[], particles:[], popups:[], spawnT:0, nextSpawn:500, combo:0, lastPop:0,
-  W:0, H:0, dpr:1, lastScore:0, isBest:false, comboHide:0,
+  W:0, H:0, dpr:1, lastScore:0, isBest:false, comboHide:0, lastReward:null,
 };
 function resizeCanvas(){
   const box = $('#gameBox'), cv = $('#gameCanvas');
@@ -4137,27 +4244,48 @@ function updateHud(){
   if(tm){ const t = Game.time.toFixed(1); if(tm.textContent !== t) tm.textContent = t; }
   if(bar) bar.style.width = Math.max(0, Math.min(100, Game.time / 20 * 100)).toFixed(1) + '%';
 }
+function expGainHTML(res){
+  if(!res) return '';
+  let h = '';
+  if(res.levels > 0){
+    h += '<div class="lp-sub exp-up">🎉 레벨 업! Lv.' + res.newLv + ' 달성!<br><span>EXP ' + res.expNow + ' / ' + EXP_PER_LV + ' · 넘친 EXP는 다음 레벨로 이월!</span></div>';
+    if(res.unlocked.length) h += '<div class="lp-sub">새로 열렸어요: ' + res.unlocked.map(id => ITEMS[id].name).join(', ') + '</div>';
+    if(res.newFr.length) h += '<div class="lp-sub">🎉 새 친구 ' + res.newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥</div>';
+    res.ms.forEach(l => { h += '<div class="lp-sub">' + l + '</div>'; });
+  } else {
+    h += '<div class="lp-sub exp-left">✨ EXP ' + res.expNow + ' / ' + EXP_PER_LV + ' · 다음 레벨까지 ' + (EXP_PER_LV - res.expNow) + ' 남았어!</div>';
+  }
+  return h;
+}
 function renderGameOverlay(){
   const ov = $('#gameOverlay'); if(!ov) return;
   if(Game.phase === 'play' || Game.phase === 'countdown'){ ov.hidden = true; return; }
   ov.hidden = false;
   if(Game.phase === 'over'){
     const s = Game.lastScore;
+    const rw = Game.lastReward || { stars:s, expGot:0, expWant:0, capped:false, res:null };
     ov.innerHTML = '<div class="go-card">'
       + '<div class="go-title">끝! 짝짝짝</div>'
       + '<div class="go-result">' + starCoin(26) + '<b>' + s + '</b>개 모았어!</div>'
-      + '<p class="go-desc">' + (s > 0 ? '모은 별을 별 코인에 바로 넣어 줬어!' : '다음에는 더 많이 모을 수 있어!') + '</p>'
+      + '<div class="go-rewards"><span class="rw-chip star">⭐ +' + rw.stars + '별</span>'
+      + (rw.expGot > 0 ? '<span class="rw-chip exp">✨ +' + rw.expGot + ' EXP</span>' : '')
+      + (rw.capped ? '<span class="rw-chip cap">오늘 EXP 상한 ' + STAR_DAILY_EXP + '</span>' : '') + '</div>'
+      + '<p class="go-desc">' + (rw.capped ? '오늘 EXP 상한(' + STAR_DAILY_EXP + ')을 다 채웠어! 별은 계속 모을 수 있어 ♥' : (s > 0 ? '모은 별을 바로 넣어 줬어!' : '완주 보너스 EXP +' + STAR_EXP_BASE + ' 받았어! 다음엔 더 많이 모아 보자!')) + '</p>'
+      + (rw.res ? expGainHTML(rw.res) : '')
       + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + state.best + '</b>' + (Game.isBest ? '<span class="new-rec">새 기록!</span>' : '') + '</div>'
-      + '<div class="go-btns"><button type="button" class="btn-primary" id="btnAgain">한 번 더!</button><button type="button" class="btn-ghost" id="btnQuit">그만하기</button></div>'
+      + '<div class="go-btns"><button type="button" class="btn-primary" id="btnAgain">한 번 더!</button><button type="button" class="btn-ghost" id="btnQuit">미니게임으로</button></div>'
       + '</div>';
     const a = $('#btnAgain'), q = $('#btnQuit');
     if(a) a.addEventListener('click', () => { sfx('tap'); startGame(); });
-    if(q) q.addEventListener('click', () => { sfx('tap'); Game.phase = 'idle'; renderGameOverlay(); });
+    if(q) q.addEventListener('click', () => { sfx('tap'); Game.phase = 'idle'; renderGameOverlay(); mgShow('hub'); });
   } else {
     ov.innerHTML = '<div class="go-card">'
-      + '<div class="go-title">별똥별 톡톡!</div>'
+      + '<div class="go-title">⭐ 별모으기!</div>'
       + '<p class="go-desc">20초 동안 하늘에서 떨어지는<br>별 · 딸기 · 하트를 톡톡 눌러 모아 봐!<br><b>황금별</b>은 ★ 5개야!</p>'
+      + '<div class="go-rewards"><span class="rw-chip star">⭐ 모은 별 그대로</span><span class="rw-chip exp">✨ EXP +10 + 모은 별</span></div>'
+      + '<p class="go-desc">✨ 완주 보너스 <b>+10</b> · 모은 별 1개당 <b>+1</b></p>'
       + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + state.best + '</b></div>'
+      + '<p class="go-desc">오늘 EXP ' + starExpUsedToday() + ' / ' + STAR_DAILY_EXP + '</p>'
       + '<button type="button" class="btn-primary" id="btnStart">시작! 20초</button>'
       + '</div>';
     const b = $('#btnStart');
@@ -4187,7 +4315,20 @@ function endGame(aborted){
   setCountText(''); $('#combo').classList.remove('show');
   const earned = Game.score;
   Game.lastScore = earned;
-  if(earned > 0) addCoins(earned);
+  let rw = null;
+  if(!aborted){
+    if(earned > 0) addCoins(earned);
+    rw = { stars:earned, expWant:STAR_EXP_BASE + earned, expGot:0, capped:false, res:null };
+    const f = state.current;
+    const got = Math.min(rw.expWant, starExpLeft());
+    if(got > 0){
+      saveKey('mm.dailyStarExp.' + todayKey(), String(starExpUsedToday() + got));
+      rw.res = expReward(f, got);
+    }
+    rw.expGot = got;
+    rw.capped = got < rw.expWant;
+  }
+  Game.lastReward = aborted ? null : rw;
   const isBest = earned > state.best && earned > 0;
   if(isBest){ state.best = earned; saveKey('mm.best', earned); }
   Game.isBest = isBest;
@@ -4196,8 +4337,7 @@ function endGame(aborted){
   renderGameOverlay();
   if(!aborted) sfx('coin');
   updateCoinUI();
-  renderGacha();
-  renderCodi();
+  renderGacha(); renderCodi(); renderStats(); renderMiniMap(); renderMgHub();
 }
 function spawnItem(){
   const W = Game.W;
@@ -4506,8 +4646,38 @@ function switchTab(name){
   });
   const c = $('#content'); if(c) c.scrollTop = 0;
   if(name === 'codi') renderCodi();
-  if(name === 'game'){ renderGameOverlay(); requestAnimationFrame(resizeCanvas); }
+  if(name === 'game'){ mgShow('hub'); }
   if(name === 'gacha') renderGacha();
+}
+/* ---------- 🎮 미니게임 허브 (허브 ↔ 별모으기) · 점프게임은 허브에서 연다 ---------- */
+function mgShow(view){
+  const hub = $('#mgHub'), star = $('#mgStar'); if(!hub || !star) return;
+  if(view === 'star'){
+    hub.hidden = true; star.hidden = false;
+    const c = $('#content'); if(c) c.scrollTop = 0;
+    renderGameOverlay();
+    requestAnimationFrame(resizeCanvas);
+  } else {
+    if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
+    if(Game.phase === 'over') Game.phase = 'idle';
+    star.hidden = true; hub.hidden = false;
+    renderMgHub();
+    const c = $('#content'); if(c) c.scrollTop = 0;
+  }
+}
+function renderMgHub(){
+  if(!$('#mgHub')) return;
+  const f = state.current, lv = friendLv(f), ex = expOf(f);
+  const sub = $('#mgSub'); if(sub) sub.textContent = fname(f) + ' Lv.' + lv + ' · 별과 EXP를 모아 봐!';
+  const bar = $('#mgExpBar'); if(bar) bar.style.width = expPct(f) + '%';
+  const wrap = $('#mgExpBarWrap'); if(wrap) wrap.setAttribute('aria-valuenow', String(ex));
+  const num = $('#mgExpNum'); if(num) num.textContent = ex + ' / ' + EXP_PER_LV;
+  const sa = $('#mgStarArt'); if(sa) sa.innerHTML = starCoin(46);
+  const ja = $('#mgJumpArt'); if(ja) ja.innerHTML = avatarSVG(f);
+  const sb = $('#hubStarBest'); if(sb) sb.textContent = String(state.best);
+  const st = $('#hubStarToday'); if(st) st.textContent = '오늘 EXP ' + starExpUsedToday() + '/' + STAR_DAILY_EXP + (starExpLeft() <= 0 ? ' · 다 채움' : '');
+  const jb = $('#hubJumpBest'); if(jb) jb.textContent = String(Math.max(0, intVal(getKey('mm.jt.best', '0'), 0)));
+  const jt = $('#hubJumpToday'); if(jt) jt.textContent = '오늘 보상 ' + jumpRewardsToday() + '/' + JUMP_DAILY_N + (jumpRewardsLeft() <= 0 ? ' · 다 받음' : '');
 }
 
 /* =====================================================================
@@ -4550,7 +4720,7 @@ function showLevelPop(title, lines, itemIds, friendId, goCta){
   const chips = (itemIds || []).map(id => {
     const it = ITEMS[id];
     const tag = it.type === 'outfit' ? '👕' : (it.type === 'shoes' ? '👟' : '🎀');
-    return '<span class="lp-chip">' + tag + ' ' + it.name + '<em>' + (it.lv > 0 ? 'Lv.' + it.lv : (it.reward ? '탑 보상' : '보상')) + '</em></span>';
+    return '<span class="lp-chip">' + tag + ' ' + it.name + '<em>' + (it.lv > 0 ? 'Lv.' + it.lv : (it.reward ? '일일미션 보상' : '보상')) + '</em></span>';
   }).join('');
   const fr = friendId ? '<span class="lp-friend">' + avatarSVG(friendId) + '🎉 새 친구 ' + FRIENDS[friendId].name + '가 왔어요!</span>' : '';
   el.innerHTML = '<div class="lp-confetti" aria-hidden="true">' + conf + '</div>'
@@ -4613,7 +4783,7 @@ function chooseFriend(id){
   const room = flow.roomAfterPick; flow.roomAfterPick = null;
   setTimeout(() => {
     if(room){ enterRoom(room); }
-    else if(state.tab === 'care'){ say(F.intro || (F.name + '야, 만나서 반가워! ♥'), 3800); }
+    else if(state.tab === 'care'){ say('안녕! 나는 ' + F.name + '야. 같이 놀자! ♥', 3200); }
   }, 320);
   if(pendingUnlocks){ const p = pendingUnlocks; pendingUnlocks = null; queuePop({ title:'🎉 Lv.' + p.lv + ' 달성!', lines:['새로 열렸어요: ' + p.ids.map(id => ITEMS[id].name).join(', ')], ids:p.ids, friend:null }); }
   setTimeout(() => flushPops(() => setTimeout(maybeDailyGift, 500)), 500);
@@ -4657,7 +4827,7 @@ function renderSettings(){
 }
 function settingsPickFriend(id){
   if(!FRIENDS[id]) return;
-  if(!friendUnlocked(id)){ sfx('error'); toast('🔒 ' + FRIENDS[id].name + '는 Lv.' + FRIENDS[id].unlockLv + '을 달성하면 와! 탑을 깨서 레벨을 올려 봐 ★', 2800); return; }
+  if(!friendUnlocked(id)){ sfx('error'); toast('🔒 ' + FRIENDS[id].name + '는 Lv.' + FRIENDS[id].unlockLv + '을 달성하면 와! 일일미션·미니게임으로 레벨을 올려 봐 ★', 2800); return; }
   if(id === state.current){ sfx('tap'); return; }
   switchFriend(id);
   closeSettings();
@@ -4667,7 +4837,7 @@ function settingsPickFriend(id){
 function miniMapHTML(){
   const cur = state.room || 'living';
   const tw = state.tower, T = towerOf(tw), f = state.current;
-  let h = '<button type="button" class="mm-btn mm-map" id="miniMapOpen" aria-label="타워 지도 열기"><span class="mm-e" aria-hidden="true">🗺️</span><b>지도</b><em>' + T.emoji + ' ' + T.name.replace(' 탑', '') + '</em></button>';
+  let h = '<button type="button" class="mm-btn mm-map" id="miniMapOpen" aria-label="일일미션 지도 열기"><span class="mm-e" aria-hidden="true">📋</span><b>일일미션</b><em>' + T.emoji + ' ' + T.name.replace(' 미션', '') + '</em></button>';
   h += MAP_ROOMS.map(r => {
     const on = cur === r;
     if(r === 'yard' && !yardUnlocked()){
@@ -4698,7 +4868,7 @@ function goRoom(room){
   enterRoom(room);
 }
 
-/* ---------- 타워 지도 (쉬움 · 보통 · 도전 — 같은 5층, 난이도만 다름) ---------- */
+/* ---------- 일일미션 지도 (쉬움 · 중간 · 도전 — 5곳, 난이도만 다름) ---------- */
 function roomThumbSVG(room){ return room === 'living' ? livingBackSVG() : ROOM_ART[room].back(); }
 function towerRoofSVG(){
   return '<svg viewBox="0 0 300 58" aria-hidden="true"><path d="M 12 54 L 150 8 L 288 54 Z" fill="#FF8FB0" stroke="#8E2648" stroke-width="5" stroke-linejoin="round"/>'
@@ -4718,17 +4888,21 @@ function renderTowerMap(){
     let done = 0; TOWER_FLOORS.forEach(r => { if(towerDone(f, id, r)) done++; });
     const sel = id === tw, clr = towerCleared(f, id), tn = tint[id];
     const style = '--tb:' + (sel ? tn[0] : '#FFF9FB') + ';--tbc:' + tn[1] + ';';
-    return '<button type="button" class="tw-tab" data-tw="' + id + '" role="tab" aria-pressed="' + sel + '" style="' + style + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + (clr ? '완주 ✓' : '층 ' + done + '/5') + '</em></button>';
+    return '<button type="button" class="tw-tab" data-tw="' + id + '" role="tab" aria-pressed="' + sel + '" style="' + style + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + (clr ? '완주 ✓' : '미션 ' + done + '/5') + '</em></button>';
   }).join('');
   $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => selectTower(b.dataset.tw)));
-  if(sub) sub.textContent = T.emoji + ' ' + T.name + ' · ' + T.line + (towerCleared(f, tw) ? ' · 이미 완주했어! 🏆' : ' · 5층을 다 깨면 레벨 업!');
+  const titleEl = $('#twTitle');
+  if(titleEl) titleEl.textContent = towerModeTour ? '🏠 우리 집 구경' : '📋 일일미션';
+  if(sub) sub.textContent = towerModeTour
+    ? '🏠 우리 집이야! 방을 눌러 구경하고, 아래 버튼으로 친구를 골라 ♪'
+    : (T.emoji + ' ' + T.name + ' · ' + T.line + (towerCleared(f, tw) ? ' · 이미 완주했어! 🏆' : ' · 5곳 완료 시 레벨 +1!'));
   const cur = state.room || 'living';
   let h = '<div class="tw-roof" aria-hidden="true">' + towerRoofSVG() + '</div>';
   TOWER_FLOORS.forEach(room => {
     const F = T.floors[room], prog = towerProg(f, tw, room), done = prog >= F.goal;
     const floorNum = 5 - TOWER_FLOORS.indexOf(room);
     const here = cur === room;
-    h += '<button type="button" class="tw-floor' + (done ? ' done' : '') + (here ? ' here' : '') + '" data-floor="' + room + '" aria-label="' + floorNum + '층 ' + ROOM_LABEL[room] + ' · ' + F.text + ' ' + prog + '/' + F.goal + (done ? ' 완료' : '') + '">'
+    h += '<button type="button" class="tw-floor' + (done ? ' done' : '') + (here ? ' here' : '') + '" data-floor="' + room + '" aria-label="' + floorNum + 'F ' + ROOM_LABEL[room] + ' · ' + F.text + ' ' + prog + '/' + F.goal + (done ? ' 완료' : '') + '">'
       + '<span class="tw-thumb">' + roomThumbSVG(room) + '</span>'
       + '<span class="tw-info"><span class="tw-fname"><em>' + floorNum + 'F</em> ' + ROOM_EMOJI[room] + ' ' + ROOM_LABEL[room] + (here ? '<i class="tw-here">📍 여기!</i>' : '') + '</span>'
       + '<span class="tw-miss"><span>' + F.text + '</span><b>' + (done ? '완료 ✓' : prog + ' / ' + F.goal) + '</b></span>'
@@ -4779,7 +4953,7 @@ function towerFloorTap(room){
   goRoom(room);
 }
 
-/* ---------- 탑 미션 진행 · 완주 보상 ---------- */
+/* ---------- 일일미션 진행 · 완주 보상 ---------- */
 function towerTick(room){
   const f = state.current, tw = state.tower, T = towerOf(tw);
   if(!T.floors[room] || towerCleared(f, tw)) return;
@@ -4789,7 +4963,7 @@ function towerTick(room){
   saveKey(twKey(f, tw, room), String(nv));
   if(nv >= goal){
     addCoins(T.floorReward);
-    toast('🎉 ' + T.emoji + ' ' + T.name + ' · ' + ROOM_LABEL[room] + ' 미션 완료! ★' + T.floorReward + ' 받았어!', 3000);
+    toast('🎉 ' + T.emoji + ' ' + T.name + ' · ' + ROOM_LABEL[room] + ' 완료! 별 +' + T.floorReward + ' 받았어!', 3000);
     sfx('level');
     if(state.room) fxSparkles(5);
     if(towerAllDone(f, tw)) towerClearBonus(f, tw);
@@ -4823,8 +4997,8 @@ function towerClearBonus(f, tw){
     const lines = ['보상 ★' + T.clearReward + (names.length ? ' · ' + names.join(', ') : '')];
     lines.push(towerCapMsg());
     lines.push('레벨 +1은 내일 다시 열면 올라가 ♪');
-    const ctaCap = jumpCapLeft() > 0 ? { label:'🧗 높은 타워 가기 →', act:'jump' } : { label:'⭐ 별똥별 놀러 가기 →', act:'game' };
-    showLevelPop('🏠 ' + T.emoji + ' ' + T.name + ' 완주!', lines, chips, null, ctaCap);
+    const ctaCap = { label:'🎮 미니게임 놀러 가기 →', act:'game' };
+    showLevelPop('📋 ' + T.emoji + ' ' + T.name + ' 완주!', lines, chips, null, ctaCap);
   } else {
     const lines = [];
     lines.push('보상 ★' + T.clearReward + (names.length ? ' · 새로 열렸어요: ' + names.join(', ') : ' · Lv.' + newLv + ' 아이템을 뽑으면 바로 쓸 수 있어!'));
@@ -4832,14 +5006,14 @@ function towerClearBonus(f, tw){
     lines.push(...ms);
     const left = TOWER_ORDER.length - newLv;
     if(towerCapLeft() <= 0) lines.push(towerCapMsg());
-    else lines.push(left > 0 ? '아직 안 깬 탑이 ' + left + '개! 다음 탑에 도전해 봐 ★' : '모든 탑 완주! 최고야 ♥');
+    else lines.push(left > 0 ? '아직 완료 안 한 일일미션이 ' + left + '개! 다음 일일미션에 도전해 봐 ★' : '모든 일일미션 완주! 최고야 ♥');
     let cta;
     if(unlocked.length){ const it0 = ITEMS[unlocked[0]]; cta = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat: it0.type === 'outfit' ? 'outfit' : (it0.type === 'shoes' ? 'shoes' : 'acc') }; }
     else if(newFr.length) cta = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
     else if(prevLv < 10 && newLv >= 10) cta = { label:'🌳 야외 놀러 가기 →', act:'yard' };
     else if(prevLv < 15 && newLv >= 15) cta = { label:'🐕 반려동물 만나러 가기 →', act:'settings' };
-    else if(towerCapLeft() > 0) cta = { label:'🏠 다음 탑 도전 →', act:'tower' };
-    else cta = { label:'🧗 높은 타워 가기 →', act:'jump' };
+    else if(towerCapLeft() > 0) cta = { label:'📋 다음 일일미션 도전 →', act:'tower' };
+    else cta = { label:'🎮 미니게임 놀러 가기 →', act:'game' };
     showLevelPop('🎉 레벨 업! Lv.' + newLv + ' 달성!', lines, chips, newFr[0] || null, cta);
   }
   sfx('level');
@@ -5096,7 +5270,7 @@ function openTrade(){
 function closeTrade(){ const tb = $('#tradeBack'); if(tb) tb.hidden = true; }
 
 /* =====================================================================
-   높은 타워 — 점프 타워(오비)! 발판을 밟고 꼭대기까지!
+   점프게임 — 오비 점프! 발판을 밟고 꼭대기까지!
    ===================================================================== */
 const JT = {
   open:false, raf:0, lastTs:0, t:0, W:360, H:600, cw:0, ch:0, scale:1, dpr:1,
@@ -5268,7 +5442,7 @@ function jtDraw(){
   }
   const p = JT.p, F = FRIENDS[state.current] || FRIENDS.mong;
   const jx = p.x + p.w / 2, jt = p.y, jw = p.w, jh = p.h;
-  /* 3탄: 점프 타워 미니 친구도 산리오급 — 코코아 라인 · 그라데이션 · 듀얼 캐치라이트 */
+  /* 3탄: 점프게임 미니 친구도 산리오급 — 코코아 라인 · 그라데이션 · 듀얼 캐치라이트 */
   ctx.save();
   ctx.globalAlpha = .18; ctx.fillStyle = F.outline;
   ctx.beginPath(); ctx.ellipse(jx, jt + jh + 1, jw * 0.42, 4, 0, 0, Math.PI * 2); ctx.fill();
@@ -5326,47 +5500,40 @@ function jtClear(){
   jtGoCta = null;
   sfx('level');
   const f = state.current;
-  const prevLv = friendLv(f);
-  const gain = jumpCapUse(JUMP_LV);
-  const capped = gain <= 0;
-  if(capped) saveKey('mm.jt.held.' + f, String(Math.max(0, intVal(getKey('mm.jt.held.' + f, '0'), 0)) + JUMP_LV));
-  else saveKey('mm.jt.lv.' + f, String(jumpLvOf(f) + gain));
-  const newLv = friendLv(f);
-  const firstEver = intVal(getKey('mm.jt.clears', '0'), 0) === 0;
-  const coins = firstEver ? 30 : 10;
-  addCoins(coins);
-  let unlocked = [], newFr = [], ms = [];
-  if(!capped){
-    unlocked = newUnlocks(f, prevLv, newLv); markUnlocks(f, unlocked);
-    newFr = newFriendsAt(maxFriendLv()); newFr.forEach(id => saveKey('mm.fu.' + id, '1'));
-    ms = milestoneLines(f, prevLv, newLv);
+  const usedN = jumpRewardsToday();
+  const canReward = usedN < JUMP_DAILY_N;
+  let stars = 0, expRes = null;
+  if(canReward){
+    saveKey('mm.dailyJumpN.' + todayKey(), String(usedN + 1));
+    stars = JUMP_STARS;
+    addCoins(stars);
+    expRes = expReward(f, JUMP_EXP);
   }
   saveKey('mm.jt.clears', String(intVal(getKey('mm.jt.clears', '0'), 0) + 1));
   saveKey('mm.jt.best', String(JT_FLOORS));
   jtHud();
   const cl = $('#jtClear'); if(!cl) return;
-  cl.innerHTML = '<div class="jt-clear-card" role="dialog" aria-label="높은 타워 클리어">'
-    + '<div class="daily-top">🏆 높은 타워 클리어!</div>'
+  cl.innerHTML = '<div class="jt-clear-card" role="dialog" aria-label="점프게임 클리어">'
+    + '<div class="daily-top">🏆 점프게임 클리어!</div>'
     + '<div class="jt-clear-title">꼭대기 도착!</div>'
     + '<div class="jt-clear-sub">' + fname(f) + '가 5층 꼭대기까지 올라왔어! 대단해 ♥</div>'
-    + (capped
-        ? '<div class="daily-rew coin"><span class="daily-rew-ic">' + starCoin(34) + '</span><b>별사탕 ★' + coins + '!</b><small>' + jumpCapMsg() + '</small></div>'
-          + '<div class="lp-sub">레벨 +2는 내일 다시 열면 올라가 ♪ (하루 높은 타워 레벨은 10까지)</div>'
-        : '<div class="daily-rew lv"><span class="daily-rew-ic">🎉</span><b>레벨 +' + gain + '! Lv.' + newLv + '</b><small>★' + coins + '도 받았어! (오늘 높은 타워 레벨 ' + jumpUsedToday() + '/10)</small></div>'
-          + (jumpCapLeft() <= 0 ? '<div class="lp-sub">' + jumpCapMsg() + '</div>' : ''))
-    + (!capped && unlocked.length ? '<div class="lp-sub">새로 열렸어요: ' + unlocked.map(id => ITEMS[id].name).join(', ') + '</div>' : '')
-    + (newFr.length ? '<div class="lp-sub">🎉 새 친구 ' + newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요!</div>' : '')
-    + ms.map(l => '<div class="lp-sub">' + l + '</div>').join('')
+    + (canReward
+        ? '<div class="go-rewards"><span class="rw-chip star">⭐ +' + stars + '별</span><span class="rw-chip exp">✨ +' + JUMP_EXP + ' EXP</span></div>'
+          + '<div class="daily-rew lv"><span class="daily-rew-ic">🎉</span><b>별 +' + stars + ' · EXP +' + JUMP_EXP + '!</b><small>오늘 점프게임 보상 ' + jumpRewardsToday() + ' / ' + JUMP_DAILY_N + '</small></div>'
+          + expGainHTML(expRes)
+          + (jumpRewardsLeft() <= 0 ? '<div class="lp-sub">' + jumpCapMsg() + '</div>' : '')
+        : '<div class="daily-rew coin"><span class="daily-rew-ic">' + starCoin(34) + '</span><b>오늘 보상은 다 받았어!</b><small>' + jumpCapMsg() + '</small></div>')
     + '<div class="jt-clear-btns"><button type="button" class="btn-primary" id="jtAgain">한 번 더!</button><button type="button" class="btn-ghost" id="jtQuit">나가기</button></div>'
     + (() => {
-        if(capped) return '<button type="button" class="btn-soft jt-go" id="jtGo">🏠 우리 집 타워 가기 →</button>';
+        const r = expRes;
         let g;
-        if(unlocked.length){ const it0 = ITEMS[unlocked[0]]; g = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat: it0.type === 'outfit' ? 'outfit' : (it0.type === 'shoes' ? 'shoes' : 'acc') }; }
-        else if(newFr.length) g = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
-        else if(prevLv < 10 && newLv >= 10) g = { label:'🌳 야외 놀러 가기 →', act:'yard' };
-        else if(prevLv < 15 && newLv >= 15) g = { label:'🐕 반려동물 만나러 가기 →', act:'settings' };
-        else if(towerCapLeft() > 0) g = { label:'🏠 다음 탑 도전 →', act:'tower' };
-        else g = { label:'⭐ 별똥별 놀러 가기 →', act:'game' };
+        if(r && r.unlocked.length){ const it0 = ITEMS[r.unlocked[0]]; g = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat: it0.type === 'outfit' ? 'outfit' : (it0.type === 'shoes' ? 'shoes' : 'acc') }; }
+        else if(r && r.newFr.length) g = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
+        else if(r && r.prevLv < 10 && r.newLv >= 10) g = { label:'🌳 야외 놀러 가기 →', act:'yard' };
+        else if(r && r.prevLv < 15 && r.newLv >= 15) g = { label:'🐕 반려동물 만나러 가기 →', act:'settings' };
+        else if(r && r.levels > 0 && r.newLv >= TOWER_ORDER.length + 1) g = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat:'outfit' };
+        else if(towerCapLeft() > 0) g = { label:'📋 다음 일일미션 도전 →', act:'tower' };
+        else g = { label:'🎮 미니게임으로 돌아가기 →', act:'game' };
         jtGoCta = g;
         return '<button type="button" class="btn-soft jt-go" id="jtGo">' + g.label + '</button>';
       })()
@@ -5375,8 +5542,8 @@ function jtClear(){
   const ag = $('#jtAgain'); if(ag) ag.addEventListener('click', () => { sfx('tap'); jtReset(); });
   const qt = $('#jtQuit'); if(qt) qt.addEventListener('click', () => { sfx('tap'); jtClose(); });
   const jg = $('#jtGo');
-  if(jg) jg.addEventListener('click', () => { const g = jtGoCta || { label:'🏠 우리 집 타워 가기 →', act:'tower' }; sfx('tap'); cl.hidden = true; jtClose(); setTimeout(() => runPopGo(g), 80); });
-  renderStats(); renderMiniMap(); renderCodi(); renderGacha(); if($('#settings') && !$('#settings').hidden) renderSettings();
+  if(jg) jg.addEventListener('click', () => { const g = jtGoCta || { label:'🎮 미니게임으로 돌아가기 →', act:'game' }; sfx('tap'); cl.hidden = true; jtClose(); setTimeout(() => runPopGo(g), 80); });
+  renderStats(); renderMiniMap(); renderCodi(); renderGacha(); renderMgHub(); if($('#settings') && !$('#settings').hidden) renderSettings();
 }
 function jtBind(){
   const hold = (el, key) => {
@@ -5440,7 +5607,7 @@ function showLockCard(name, needLv){
     + '<div class="lock-ic" aria-hidden="true">🔒</div>'
     + '<h2>' + name + ' — Lv.' + needLv + '에 열려요!</h2>'
     + '<p>' + fname(f) + '는 지금 <b>Lv.' + lv + '</b>' + (lv < needLv ? ' · Lv.' + (needLv - lv) + '만 더 올리면 돼!' : '') + '</p>'
-    + '<p class="lock-sub">탑을 깨거나, 하루 돌보기·오늘의 선물로 레벨을 올려 봐 ♥</p>'
+    + '<p class="lock-sub">일일미션·미니게임·하루 돌보기·오늘의 선물로 레벨을 올려 봐 ♥</p>'
     + '<button type="button" class="btn-primary lock-ok" id="lockOk">알겠어!</button></div>';
   lb.hidden = false;
   const ok = $('#lockOk'); if(ok) ok.addEventListener('click', closeLockCard);
@@ -5455,46 +5622,52 @@ function manualHTML(){
     + '<div class="manual-body">'
     + '<h3>🧭 지금 할 일 가이드</h3><ul>'
     + '<li>거실 맨 위 <b>🧭 지금 할 일</b> 칩 4개만 누르면 <b>한 번에</b> 이동해요!</li>'
-    + '<li><b>밥 주기(돌보기 N/4)</b> → 아직 안 한 돌보기 방으로 바로! 다 하면 <b>돌보기 완성</b>으로 바뀌어요.</li>'
-    + '<li><b>우리 집 타워 N/5</b> · <b>높은 타워 N/10</b> → 오늘 받은 레벨을 한눈에 보고 바로 도전!</li>'
-    + '<li><b>다음 목표</b>(예: 🌳 야외까지 N레벨) → 누르면 다음에 열릴 곳을 알려 줘요. Lv.10이 되면 <b>집 꾸미기</b>로 바뀌어요!</li>'
+    + '<li><b>돌보기</b> → 아직 안 한 돌보기 방(밥·씻·놀·재우)으로 바로! 다 하면 <b>돌보기 완성</b>으로 바뀌어요.</li>'
+    + '<li><b>📋 일일미션 N/5</b> → 오늘 완료한 일일미션을 보고 바로 도전! <b>🎮 미니게임</b> → 별모으기·점프게임을 고르는 곳으로!</li>'
+    + '<li><b>다음 목표</b>(예: 🌳 야외까지 N레벨) → 누르면 다음에 열릴 곳을 알려 줘요. Lv.10이 되면 <b>야외 가기</b>로 바뀌어요!</li>'
     + '</ul>'
-    + '<h3>🎡 다섯 가지 놀이가 이렇게 이어져요</h3><ul>'
-    + '<li><b>① 다마고치 돌보기</b> (부엌·욕실·놀이터·침실): 밥·씻·놀·재우를 챙기면 기분이 올라가고 별사탕을 받아요. <b>하루 다 챙기면 다음 날 레벨 +1!</b></li>'
-    + '<li><b>② 미니게임 별똥별 톡톡</b>: 별을 톡톡 치면 <b>별사탕</b>이 차곡차곡 → <b>뽑기</b>(★15)로 옷·액세서리·소품을 뽑아요!</li>'
-    + '<li><b>③ 꾸미기</b>: 뽑은 옷·신발·액세서리를 친구에게 입히고, 방 테마·소품으로 거실을 꾸며요.</li>'
-    + '<li><b>④ 우리 집 타워</b>(클리어 +1, 하루 5까지) · <b>⑤ 높은 점프 타워</b>(클리어 +2, 하루 10까지): 레벨이 오르면 새 친구·옷·<b>Lv.10 야외·집 꾸미기</b>·<b>Lv.15 자유 이동·반려동물</b>이 차례로 열려요!</li>'
-    + '<li>레벨업 축하 카드가 뜨면 <b>“새로 열린 것”</b>과 함께 <b>“바로 가기 →”</b> 버튼이 나와요. 누르면 꾸미기·새 친구·다음 탑·야외로 <b>끊김 없이</b> 이어져요 ♪</li>'
+    + '<h3>🎡 이렇게 이어져요 (핵심 루프)</h3><ul>'
+    + '<li><b>① 돌보기</b> (부엌·욕실·놀이터·침실): 밥·씻·놀·재우를 챙기면 기분이 올라요. <b>하루 다 챙기면 다음 날 레벨 +1!</b></li>'
+    + '<li><b>② 📋 일일미션</b> (쉬운·중간·도전): 우리 집 5곳 미션을 완료하면 <b>레벨 +1</b> (하루 5레벨까지, 미션마다 1번)!</li>'
+    + '<li><b>③ 🎮 미니게임</b> — <b>⭐ 별모으기</b>와 <b>🏃 점프게임</b>으로 <b>별(⭐) + EXP(✨)</b>를 모아요!</li>'
+    + '<li><b>④ 뽑기·꾸미기</b>: 모은 별 ★15개로 뽑기! 옷·신발·액세서리·방 소품으로 꾸며요.</li>'
+    + '<li><b>⑤ 레벨 업</b>: <b>EXP 100</b>이 차면 자동 레벨 업! 새 친구·<b>Lv.10 야외·집 꾸미기</b>·<b>Lv.15 자유 이동·반려동물</b>이 차례로 열려요.</li>'
     + '</ul>'
-    + '<h3>🏠 노는 방법</h3><ul>'
-    + '<li>처음에는 <b>타워 지도</b>로 집을 구경하고 <b>세 친구 중 한 명</b>을 골라요.</li>'
-    + '<li><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>를 누르면 각자 자기 방으로 이동해요! 옆의 지도로도 이동!</li>'
-    + '<li>거실 아래 <b>타워</b> 버튼이나 🗺️ 지도로 타워(쉬움·중간·도전)에 들어가 5층 미션을 깨요.</li>'
+    + '<h3>🎮 미니게임 보상 (⭐ 별 + ✨ EXP)</h3><ul>'
+    + '<li><b>⭐ 별모으기</b> (20초): 모은 별을 <b>그대로</b> 받아요! + <b>✨ EXP = 완주 보너스 10 + 모은 별 1개당 1</b> (하루 <b>40 EXP</b>까지)</li>'
+    + '<li><b>🏃 점프게임</b> (5층 꼭대기): 클리어하면 <b>⭐ 별 +20 · ✨ EXP +60</b>! 하루 <b>2번</b>까지 보상 (하루 최대 ⭐40별 · EXP 120)</li>'
+    + '<li>하루 상한을 채워도 <b>놀이는 계속</b> 할 수 있어요! (상한 뒤에는 별·EXP 없이 연습만!)</li>'
+    + '<li>모은 ✨ EXP가 100이 되면 <b>자동 레벨 업</b>! 넘친 EXP는 <b>다음 레벨로 이월</b>돼요.</li>'
+    + '</ul>'
+    + '<h3>📋 일일미션</h3><ul>'
+    + '<li>거실·부엌·욕실·놀이터·침실 <b>5곳 미션</b>을 완료하면 <b>레벨 +1</b>! 쉬운·중간·도전 미션 모두 똑같이 +1, 미션마다 1번만!</li>'
+    + '<li>방마다 미션을 하나씩 완료할 때마다 <b>별(⭐)</b>도 받고, 5곳을 다 하면 <b>완주 보상</b>과 <b>일일미션 보상 아이템</b>이 열려요!</li>'
+    + '<li><b>하루 레벨 상한</b>: 일일미션은 <b>하루에 5레벨까지</b>! 상한을 다 채우면 그날은 일일미션 레벨이 안 올라요. 못 받은 레벨은 <b>다음 날</b> 차례로 올라가요!</li>'
+    + '<li>상한에 걸려도 다른 놀이는 다 돼요! 미니게임(별·EXP), 밥 주기·씻기기 같은 돌보기, 친구 초대·교환, 집 꾸미기, 야외 산책, 자유 이동, 반려동물 — 전부 그대로 할 수 있어!</li>'
     + '</ul>'
     + '<h3>⭐ 레벨 오르는 법</h3><ul>'
-    + '<li><b>타워 1개를 깨면 레벨 +1</b>! 쉬운·중간·도전 탑 모두 똑같이 +1, 탑마다 1번만!</li>'
-    + '<li>밥·씻·놀·재우 <b>하루 돌보기</b>를 다 챙기면 <b>다음 날 열었을 때 레벨 +1</b>!</li>'
-    + '<li>같은 돌보기를 여러 번 해도 레벨은 안 올라요. 레벨은 Lv.0부터, 친구마다 따로 저장!</li>'
-    + '<li><b>하루 레벨 상한</b>: 우리 집 타워는 <b>하루에 5레벨까지</b>, 높은 타워는 <b>하루에 10레벨까지</b>! 두 상한은 따로따로예요.</li>'
-    + '<li>상한을 다 채우면 그날은 그 타워 레벨이 안 올라요. 못 받은 레벨은 <b>다음 날</b> 차례로 올라가요!</li>'
-    + '<li><b>상한에 걸려도 다른 놀이는 다 돼요!</b> 밥 주기·씻기기 같은 돌보기, 높은 타워 놀이, 친구 초대·교환, 집 꾸미기, 야외 산책, 자유 이동, 반려동물 — 전부 그대로 할 수 있어!</li>'
+    + '<li>레벨은 Lv.0부터, 친구마다 따로 저장돼요.</li>'
+    + '<li><b>일일미션 완료</b> → 레벨 +1 (하루 5레벨까지)</li>'
+    + '<li><b>하루 돌보기</b>를 다 챙기면 <b>다음 날</b> 열었을 때 레벨 +1!</li>'
+    + '<li><b>미니게임 EXP</b> 100을 모으면 자동 레벨 업! (별모으기·점프게임)</li>'
+    + '<li><b>오늘의 선물</b>: 하루 한 번 별 ★10개, 가끔 레벨 +1! <b>출석 50일</b>이면 레벨 +5 보너스!!</li>'
+    + '</ul>'
+    + '<h3>🏠 노는 방법</h3><ul>'
+    + '<li>처음에는 <b>우리 집 구경</b> 화면에서 집을 둘러보고 <b>세 친구 중 한 명</b>을 골라요.</li>'
+    + '<li><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>를 누르면 각자 자기 방으로 이동해요! 방 안에서도 옆의 지도로 이동!</li>'
+    + '<li>거실 아래 <b>📋 일일미션</b> 칩으로 미션 지도(쉬운·중간·도전)를 열어 5곳 미션을 완료해요.</li>'
     + '</ul>'
     + '<h3>🗺️ 레벨 해금 로드맵</h3><ul>'
     + '<li><b>Lv.1 · 2 · 3</b>: 새 친구 <b>삐약이(1) · 몽실이(2) · 별콩이(3)</b>가 와요! (설정에서 만나기)</li>'
     + '<li><b>Lv.10</b>: <b>야외</b>(공원 산책·간식)와 <b>집 꾸미기</b>(방마다 가구 놓기)가 열려요!</li>'
     + '<li><b>Lv.15</b>: <b>자유 이동</b>과 <b>선택형 반려동물</b>(강아지·고양이·햄스터·병아리 중 고르기·이름 짓기)이 열려요!</li>'
     + '<li><b>7일 선물</b>: 7일마다 새 친구가 한 명씩 — 별찌 · 달곰이 · 몽실방울 · 노을이! (뽑기 화면에서 남은 날짜 확인)</li>'
-    + '<li><b>하루 상한</b>: 우리 집 타워 5 / 높은 타워 10 (따로따로, 다음 날 다시 회복)</li>'
     + '</ul>'
-    + '<h3>🎁 매일 오늘의 선물</h3><ul>'
-    + '<li><b>하루에 한 번</b> 받을 수 있어요: 별사탕 ★10개, 가끔 <b>레벨 +1</b>!</li>'
-    + '<li><b>출석 50일</b>을 채우면 <b>레벨 +5</b> 보너스!!</li>'
-    + '</ul>'
-    + '<h3>🧗 높은 타워 가기</h3><ul>'
-    + '<li>거실 화면 왼쪽 위 <b>🧗 높은 타워 가기</b>를 누르면 로블록스처럼 <b>점프해서 층층이 올라가는 점프 타워</b>가 열려요!</li>'
+    + '<h3>🏃 점프게임 가는 법</h3><ul>'
+    + '<li>아래 <b>🎮 미니게임</b> 탭 → <b>🏃 점프게임</b> 카드를 누르면 열려요!</li>'
     + '<li>아래 <b>◀ · 점프 · ▶</b> 버튼으로 발판과 움직이는 발판을 밟고 5층 꼭대기까지 올라가면 클리어!</li>'
-    + '<li>떨어지면 조금 밑으로 다시 올라가요. 꼭대기에 도착하면 <b>레벨 +2</b>! (처음엔 별사탕 ★30, 또 올라오면 ★10도 줘요!)</li>'
-    + '<li>높은 타워 레벨은 <b>하루에 10레벨까지</b>! 다 채워도 놀이는 계속 할 수 있고, 레벨은 다음 날 올라가요 ♪</li>'
+    + '<li>떨어지면 조금 밑으로 다시 올라가요. 꼭대기에 도착하면 <b>⭐ 별 +20 · ✨ EXP +60</b>! (하루 2번 보상)</li>'
+    + '<li>하루 보상을 다 받아도 <b>연습은 계속</b> 할 수 있어요 ♪</li>'
     + '</ul>'
     + '<h3>🎁 7일 선물 친구</h3><ul>'
     + '<li><b>7일마다</b> 새 선물 친구가 한 명씩 찾아와요: 별찌 · 달곰이 · 몽실방울 · 노을이 (모두 4명)!</li>'
@@ -5578,7 +5751,7 @@ function claimDailyGift(force){
     html += '<div class="daily-rew lv"><span class="daily-rew-ic">🎉</span><b>레벨 +1!</b><small>' + fname(f) + '가 Lv.' + newLv + '이 됐어!</small></div>';
   } else {
     addCoins(10);
-    html += '<div class="daily-rew coin"><span class="daily-rew-ic">' + starCoin(36) + '</span><b>별사탕 ★ 10개!</b><small>별 코인에 쏙 넣어 줬어!</small></div>';
+    html += '<div class="daily-rew coin"><span class="daily-rew-ic">' + starCoin(36) + '</span><b>별 ★ 10개!</b><small>별을 쏙 넣어 줬어!</small></div>';
   }
   if(n >= 50 && getKey('mm.att.50', '') !== '1'){
     saveKey('mm.att.50', '1');
@@ -5890,6 +6063,7 @@ function init(){
   renderCodi();
   renderGacha();
   renderGameOverlay();
+  renderMgHub();
 
   $$('#tabbar .tabbtn').forEach(b => b.addEventListener('click', () => {
     if(b.dataset.tab === 'settings'){ sfx('tap'); openSettings(); return; }
@@ -5898,8 +6072,9 @@ function init(){
   $('#btnSettings').addEventListener('click', openSettings);
   $('#setClose').addEventListener('click', () => { sfx('tap'); closeSettings(); });
   $('#settings').addEventListener('click', e => { if(e.target === $('#settings')) closeSettings(); });
-  const dockTw = $('#dockTower'); if(dockTw) dockTw.addEventListener('click', () => { sfx('tap'); openTowerMap(false); });
-  const dockJt = $('#dockJump'); if(dockJt) dockJt.addEventListener('click', () => { openJumpTower(); });
+  const mgStarBtn = $('#mgGoStar'); if(mgStarBtn) mgStarBtn.addEventListener('click', () => { sfx('tap'); mgShow('star'); });
+  const mgJumpBtn = $('#mgGoJump'); if(mgJumpBtn) mgJumpBtn.addEventListener('click', () => { sfx('tap'); jtOpen(); });
+  const mgBackBtn = $('#mgBack'); if(mgBackBtn) mgBackBtn.addEventListener('click', () => { sfx('tap'); mgShow('hub'); });
   const setWk = $('#setWeekly'); if(setWk) setWk.addEventListener('click', () => { sfx('tap'); closeSettings(); if(wkPending() > 0) openWeeklyGift(); else { switchTab('gacha'); const p = $('#weeklyPanel'); if(p && p.scrollIntoView) p.scrollIntoView({ block:'start' }); } });
   const setTr = $('#setTrade'); if(setTr) setTr.addEventListener('click', () => { closeSettings(); openTrade(); });
   const tradeBack = $('#tradeBack'); if(tradeBack) tradeBack.addEventListener('click', e => { if(e.target === tradeBack) closeTrade(); });
@@ -5977,7 +6152,7 @@ function init(){
   state.tab = null;
   switchTab(TABS.indexOf(tab) >= 0 ? tab : 'care');
 
-  /* 첫 진입 흐름: 웰컴 카드 → 타워 지도(집 둘러보기) → 친구 고르기 → 거실 */
+  /* 첫 진입 흐름: 웰컴 카드 → 우리 집 구경(일일미션 지도) → 친구 고르기 → 거실 */
   const chosen = hasChosenFriend();
   flow.tour = getKey('mm.tour', '0') !== '1';
   flow.picker = !chosen;
@@ -6094,6 +6269,8 @@ window.MM = {
   milestoneLines: milestoneLines, dailyFragmentDummy: 0,
   weekly: { start: wkEnsureStart, days: wkDays, earned: wkEarned, granted: wkGranted, pending: wkPending, owned: id => getKey('mm.wk.' + id, '0') === '1', ownedN: wkOwnedN, next: wkNextChar, daysToNext: wkDaysToNext, open: openWeeklyGift, claim: claimWeeklyGift, close: closeWeeklyGift, openNow: () => !!(($('#wkBack')) && !$('#wkBack').hidden) },
   cap: { towerUsed: towerUsedToday, towerLeft: towerCapLeft, jumpUsed: jumpUsedToday, jumpLeft: jumpCapLeft, towerHeld: towerHeld, jumpLv: jumpLvOf, grantHeld: grantHeldLevels },
+  exp: { get: expOf, need: EXP_PER_LV, lv: expLvOf, add: expReward, starUsed: starExpUsedToday, starLeft: starExpLeft, jumpUsedN: jumpRewardsToday, jumpLeftN: jumpRewardsLeft, consts: { starDaily: STAR_DAILY_EXP, starBase: STAR_EXP_BASE, jumpStars: JUMP_STARS, jumpExp: JUMP_EXP, jumpDailyN: JUMP_DAILY_N } },
+  mgShow: mgShow, renderMgHub: renderMgHub,
   trade: { open: openTrade, close: closeTrade, create: tradeCreate, redeem: tradeRedeem, active: tradeActiveCode, hist: tradeHist, sel: id => { tradeSel = id; renderTrade(); }, openNow: () => !!(($('#tradeBack')) && !$('#tradeBack').hidden), render: renderTrade },
   jump: {
     open: jtOpen, close: jtClose, reset: jtReset, openNow: () => !!JT.open,
