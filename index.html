@@ -820,6 +820,13 @@ a.btn-primary{ text-decoration:none; }
 .tw-tab em{ font-style:normal; font-size:10.5px; color:var(--ink2); }
 .tw-tab[aria-pressed="true"]{ box-shadow:0 4px 0 var(--tbc, #E58FB2); transform:translateY(-1px); }
 .tw-tab:active{ transform:scale(.96); }
+/* 완료·오늘 한도 소진한 난이도 카드: 은은한 완료 톤 + 비활성 */
+.tw-tab:disabled{ cursor:not-allowed; box-shadow:none; transform:none; }
+.tw-tab:disabled:active{ transform:none; }
+.tw-tab.done{ background:#F1FBF3; border-color:#9FD4AC; color:#356A46; opacity:.88; }
+.tw-tab.done em{ color:#2F7A4A; font-weight:700; }
+.tw-tab.tw-cap{ background:#F4F0EE; border-color:#D9CFC8; color:#796C67; opacity:.78; filter:grayscale(.55); }
+.tw-tab.tw-cap em{ color:#75675F; font-weight:700; }
 .tw-sub{ font-size:12px; color:var(--ink2); text-align:center; line-height:1.3; min-height:16px; }
 .tw-scroll{ flex:1; min-height:0; overflow-y:auto; padding:2px 2px 6px; }
 .tw-tower{ display:flex; flex-direction:column; align-items:stretch; gap:5px; width:100%; max-width:300px; margin:0 auto; }
@@ -1354,6 +1361,14 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .mg-note{ font-size:12px; color:var(--ink2); text-align:center; line-height:1.45; padding:2px 6px 0; word-break:keep-all; }
 .mg-note b{ color:#4A3A8A; }
 .mg-star-view{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.song-bar{ display:flex; justify-content:center; min-width:0; }
+.song-badge{
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; max-width:100%; min-height:28px; padding:2px 12px;
+  border-radius:999px; background:#FFF3F8; border:2px solid #F2BFD3; box-shadow:0 2px 0 #F7D3E1;
+  font-family:var(--f-title); font-size:13.5px; line-height:1.2; color:#9A3263;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.song-badge b{ font-weight:400; color:#B7376B; }
 .mg-bar{ display:flex; align-items:center; gap:6px; min-width:0; }
 .mg-title{ flex:1; min-width:0; font-family:var(--f-title); font-weight:400; font-size:19px; color:var(--ink); white-space:nowrap; text-align:center; }
 .mg-back{ padding:0 12px 0 8px; font-size:14px; }
@@ -1906,7 +1921,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mg-art" id="mgStarArt" aria-hidden="true"></span>
           <span class="mg-tx">
             <b class="mg-name">⭐ 별모으기 <em class="mg-name-sub">피아노</em></b>
-            <span class="mg-desc" id="mgStarDesc">피아노 리듬처럼 내려오는 별을 톡톡!</span>
+            <span class="mg-desc" id="mgStarDesc">별 타일을 톡톡! 🎵 6가지 동요가 랜덤으로 흘러나와요</span>
             <span class="mg-rewards"><em class="mg-badge star">⭐ PERFECT +2 · GOOD +1</em><em class="mg-badge exp">✨ 완주 +10~</em><em class="mg-badge cap">하루 3번</em></span>
             <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 <b id="hubStarBest">0</b>점</span><span class="mg-today" id="hubStarToday">오늘 0/3</span><span class="mg-today alt" id="hubStarExp">✨ EXP 0/40</span></span>
           </span>
@@ -1956,6 +1971,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <h2 class="mg-title">🎹 별모으기 피아노</h2>
           <span class="best-chip"><span id="bestStar" aria-hidden="true"></span>최고 <b id="bestNum">0</b></span>
         </div>
+        <div class="song-bar"><span class="song-badge" id="songBadge">🎵 6가지 동요가 랜덤으로 흘러나와요!</span></div>
         <div class="game-box" id="gameBox">
           <canvas id="gameCanvas" aria-label="별모으기 피아노 놀이 화면"></canvas>
           <div class="game-hud" id="gameHud" hidden>
@@ -1967,7 +1983,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <div class="game-count" id="gameCount" aria-hidden="true"></div>
           <div class="game-overlay" id="gameOverlay"></div>
         </div>
-        <p class="game-tips">🎹 위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡! 4개의 건반을 누르면 <b>반짝반짝 작은 별</b> 멜로디가 흘러나와요 ♪<br><b>PERFECT ⭐+2</b> · <b>GOOD ⭐+1</b> · ✨ EXP = 완주 10 + 별의 절반 (하루 40까지) · 하루 3번 보상!</p>
+        <p class="game-tips">🎹 위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡! 4개의 건반을 누르면 <b>6가지 동요가 랜덤으로 흘러나와요</b> ♪<br><b>PERFECT ⭐+2</b> · <b>GOOD ⭐+1</b> · ✨ EXP = 완주 10 + 별의 절반 (하루 40까지) · 하루 3번 보상!</p>
       </div>
       <div class="mg-star-view" id="mgBomb" hidden>
         <div class="mg-bar">
@@ -2877,6 +2893,7 @@ function towerProg(f, tw, room){ const T = towerOf(tw); return clamp(intVal(getK
 function towerDone(f, tw, room){ return towerProg(f, tw, room) >= towerOf(tw).floors[room].goal; }
 function towerCleared(f, tw){ return getKey(twKey(f, tw, 'clear'), '') === '1'; }
 function towerAllDone(f, tw){ return TOWER_FLOORS.every(r => towerDone(f, tw, r)); }
+function towerFinished(f, tw){ return towerCleared(f, tw) || towerAllDone(f, tw); }
 /* 하루 레벨 상한 — 일일미션은 하루 5레벨까지 (예전 점프 레벨 상한 기록은 저장값 호환용으로만 유지) */
 const TOWER_DAILY_CAP = 5, JUMP_DAILY_CAP = 10, JUMP_LV = 2;
 function towerUsedToday(){ return Math.max(0, intVal(getKey('mm.dailyTower.' + todayKey(), '0'), 0)); }
@@ -6226,22 +6243,43 @@ function engFinish(){
 }
 
 /* =====================================================================
-   MINI GAME — ⭐ 별모으기 🎹 피아노 타일 (4레인 · 반짝반짝 작은 별 · 하루 3회 보상)
+   MINI GAME — ⭐ 별모으기 🎹 피아노 타일 (4레인 · 6가지 동요 랜덤 · 하루 3회 보상)
    ===================================================================== */
-const STAR_BEAT = 60 / 84;           /* 1박자(초) — 반짝반짝 작은 별 멜로디 */
+const STAR_BEAT = 60 / 84;           /* 기본 1박자(초) — 곡마다 bpm으로 조절 */
 const STAR_LEAD = 2.2;               /* 첫 별 타일이 판정선까지 내려오는 시간(초) */
 const STAR_TAIL = 0.85;              /* 마지막 노트 뒤 여유 */
 const STAR_PERFECT_W = 0.085;        /* PERFECT 판정 범위(초) */
 const STAR_GOOD_W = 0.19;            /* GOOD 판정 범위(초) */
-const STAR_NOTE_FREQ = { C:523.25, D:587.33, E:659.25, F:698.46, G:783.99, A:880.00 };
-const STAR_LANE_OF = { C:0, D:1, E:2, F:3, G:1, A:2 };
-const STAR_SONG = 'CCGGAAGFFEEDDCGGFFEEDGGFFEED'.split('');
+/* 6곡 랜덤 동요 — 모두 전통·퍼블릭 도메인 멜로디 (가사 없음).
+   C D E F G A = 도레미파솔라(4옥타브) · c d = 윗옥타브 도레 · g = 아래옥타브 솔
+   길이 24~30노트, 플레이 시간 약 20~24초로 비슷하게 맞춤. */
+const STAR_SONGS = [
+  { id:'twinkle',   name:'반짝반짝 작은 별', notes:'CCGGAAGFFEEDDCGGFFEEDGGFFEED',       bpm:84 },
+  { id:'airplane',  name:'비행기',           notes:'EDCDEEEDDDEGGEDCDEEEDDEDC',           bpm:84 },
+  { id:'butterfly', name:'나비야',           notes:'GEEFDDCDEFGGGGEEEFDDCEGGEEE',         bpm:84 },
+  { id:'london',    name:'런던 브리지',       notes:'GAGFEFGDEFEFGGAGFEFGDGEC',            bpm:78 },
+  { id:'jingle',    name:'징글벨',           notes:'EEEEEEEGcdEFFFFFEEEEEDDEDg',          bpm:84 },
+  { id:'joy',       name:'환희의 송가',       notes:'EEFGGFEDCCDEEDDEEFGGFEDCCDEDCC',      bpm:84 },
+];
+const STAR_NOTE_FREQ = { g:196.00, C:523.25, D:587.33, E:659.25, F:698.46, G:783.99, A:880.00, c:1046.50, d:1174.66 };
+const STAR_LANE_OF = { g:1, C:0, D:1, E:2, F:3, G:1, A:2, c:0, d:1 };
+/* 직전 곡 기억 — 같은 곡이 연달아 나오지 않게 (탭을 새로 열어도 sessionStorage로 유지) */
+let starLastSongId = '';
+try{ starLastSongId = sessionStorage.getItem('mm.lastSong') || ''; }catch(e){}
+function pickStarSong(){
+  const pool = STAR_SONGS.filter(s => s.id !== starLastSongId);
+  const s = pool[Math.floor(Math.random() * pool.length)] || STAR_SONGS[0];
+  starLastSongId = s.id;
+  try{ sessionStorage.setItem('mm.lastSong', s.id); }catch(e){}
+  return s;
+}
+function setSongBadge(t){ const el = $('#songBadge'); if(el && el.textContent !== t) el.textContent = t; }
 const STAR_LANE_STYLE = [ ['#FFD1E2','#FF86AC','#B7376B'], ['#FFE9A8','#E0B454','#A8731E'], ['#C6F0DC','#56A886','#2F7758'], ['#D6EFFF','#5FA9D8','#2E6E9E'] ];
 
 const Game = {
   phase:'idle', running:false, score:0, songT:0, songLen:0, lastNoteT:0, countdown:0, cdShown:0, raf:0, lastTs:0,
   notes:[], particles:[], popups:[], combo:0, maxCombo:0, perfect:0, good:0, miss:0,
-  W:0, H:0, dpr:1, lastScore:0, isBest:false, lastReward:null,
+  W:0, H:0, dpr:1, lastScore:0, isBest:false, lastReward:null, song:null, beat:STAR_BEAT,
   laneFlash:[0,0,0,0], laneNudge:[0,0,0,0],
 };
 function resizeCanvas(){
@@ -6311,7 +6349,7 @@ function renderGameOverlay(){
     const rw = Game.lastReward || { stars:s, perfect:0, good:0, miss:0, maxCombo:0, expGot:0, capped:false, res:null, limited:false };
     const gotAll = left <= 0;
     ov.innerHTML = '<div class="go-card">'
-      + '<div class="go-title">' + (rw.limited ? '🎵 별모으기 완주!' : '🎵 반짝반짝 작은 별 완주!') + '</div>'
+      + '<div class="go-title">' + (rw.songName ? ('🎵 ' + rw.songName + ' 완주!') : '🎵 별모으기 완주!') + '</div>'
       + (rw.limited
           ? '<p class="go-desc">이번 곡도 멋지게 완주했어! 그렇지만 오늘 별모으기 <b>3번</b>을 다 놀아서 지금은 <b>보상이 없어요</b>.</p>'
           : '<div class="go-result">' + starCoin(26) + '<b>' + rw.stars + '</b>개 모았어!</div>'
@@ -6336,14 +6374,15 @@ function renderGameOverlay(){
     if(q) q.addEventListener('click', () => { sfx('tap'); Game.phase = 'idle'; renderGameOverlay(); mgShow('hub'); });
     bindEngCta(ov);
   } else {
+    setSongBadge('🎵 6가지 동요가 랜덤으로 흘러나와요!');
     ov.innerHTML = '<div class="go-card">'
       + '<div class="go-title">🎹 별모으기 피아노!</div>'
-      + '<p class="go-desc">위에서 내려오는 <b>⭐ 별 타일</b>을 아래 판정선에 맞춰 톡톡!<br>4개의 건반(레인)을 누르면 <b>반짝반짝 작은 별</b> 멜로디가 흘러나와요 ♪</p>'
+      + '<p class="go-desc">위에서 내려오는 <b>⭐ 별 타일</b>을 아래 판정선에 맞춰 톡톡!<br>4개의 건반(레인)을 누르면 <b>6가지 동요가 랜덤으로 흘러나와요</b> ♪</p>'
       + '<div class="go-rewards"><span class="rw-chip star">⭐ PERFECT +2 · GOOD +1</span><span class="rw-chip exp">✨ 완주 +10 + 별의 절반</span><span class="rw-chip cap">하루 3번</span></div>'
       + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + state.best + '</b>점</div>'
       + '<p class="go-desc">오늘 보상 <b>' + playUsedToday('star') + '/3</b>' + (left > 0 ? '' : ' · 오늘 완료 ✓') + '</p>'
       + (left > 0
-          ? '<button type="button" class="btn-primary" id="btnStart">시작! 반짝반짝 작은 별 🎹</button>'
+          ? '<button type="button" class="btn-primary" id="btnStart">시작! 🎹 동요 랜덤!</button>'
           : '<div class="go-guide"><b>오늘 완료 3/3 ✓ · 내일 다시 열려요!</b><span>오늘 3번 다 놀았어요! 대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</span></div>' + engCtaHTML('btnGoEng2', false))
       + '</div>';
     const b = $('#btnStart');
@@ -6361,8 +6400,13 @@ function startGame(){
   audioCtx();
   Game.phase = 'countdown'; Game.running = true; Game.score = 0;
   Game.countdown = 3.0; Game.cdShown = 3;
-  Game.notes = STAR_SONG.map((n, i) => ({ t: i * STAR_BEAT, lane: STAR_LANE_OF[n], freq: STAR_NOTE_FREQ[n], hit:false, miss:false }));
-  Game.lastNoteT = (STAR_SONG.length - 1) * STAR_BEAT;
+  /* 매 판 6곡 중 랜덤 선택 — 직전 곡과는 다른 곡이 나와요 */
+  const song = pickStarSong();
+  const beat = 60 / song.bpm;
+  Game.song = song; Game.beat = beat;
+  setSongBadge('🎵 ' + song.name);
+  Game.notes = song.notes.split('').map((n, i) => ({ t: i * beat, lane: STAR_LANE_OF[n], freq: STAR_NOTE_FREQ[n], hit:false, miss:false }));
+  Game.lastNoteT = (song.notes.length - 1) * beat;
   Game.songLen = STAR_LEAD + Game.lastNoteT + STAR_TAIL;
   Game.songT = -STAR_LEAD;
   Game.particles = []; Game.popups = [];
@@ -6390,9 +6434,10 @@ function endGame(aborted){
   let rw = null;
   if(!aborted){
     const can = playUse('star');
+    const songName = Game.song ? Game.song.name : '';
     if(can){
       if(earned > 0) addCoins(earned);
-      rw = { stars:earned, perfect:Game.perfect, good:Game.good, miss:Game.miss, maxCombo:Game.maxCombo, expWant:STAR_EXP_BASE + Math.round(earned / 2), expGot:0, capped:false, res:null, limited:false };
+      rw = { stars:earned, perfect:Game.perfect, good:Game.good, miss:Game.miss, maxCombo:Game.maxCombo, expWant:STAR_EXP_BASE + Math.round(earned / 2), expGot:0, capped:false, res:null, limited:false, songName:songName };
       const f = state.current;
       const got = Math.min(rw.expWant, starExpLeft());
       if(got > 0){
@@ -6402,7 +6447,7 @@ function endGame(aborted){
       rw.expGot = got;
       rw.capped = got < rw.expWant;
     } else {
-      rw = { stars:0, perfect:Game.perfect, good:Game.good, miss:Game.miss, maxCombo:Game.maxCombo, expWant:0, expGot:0, capped:false, res:null, limited:true };
+      rw = { stars:0, perfect:Game.perfect, good:Game.good, miss:Game.miss, maxCombo:Game.maxCombo, expWant:0, expGot:0, capped:false, res:null, limited:true, songName:songName };
     }
   }
   Game.lastReward = aborted ? null : rw;
@@ -7521,21 +7566,29 @@ function renderTowerMap(){
   const box = $('#twTower'), tabs = $('#twTabs'), sub = $('#twSub'), go = $('#twGo');
   if(!box || !tabs) return;
   const tw = state.tower, T = towerOf(tw), f = state.current;
+  const capLeft = towerCapLeft(), capOut = capLeft <= 0, twFin = towerFinished(f, tw);
   const tint = { easy:['#E7FBEC','#74BE7C'], mid:['#FFF7DD','#E0B454'], hard:['#FFE9E4','#E07A63'] };
   tabs.innerHTML = TOWER_ORDER.map(id => {
     const t = towerOf(id);
     let done = 0; TOWER_FLOORS.forEach(r => { if(towerDone(f, id, r)) done++; });
-    const sel = id === tw, clr = towerCleared(f, id), tn = tint[id];
+    const sel = id === tw, clr = towerFinished(f, id), tn = tint[id];
+    const capped = !clr && capOut;
     const style = '--tb:' + (sel ? tn[0] : '#FFF9FB') + ';--tbc:' + tn[1] + ';';
-    return '<button type="button" class="tw-tab" data-tw="' + id + '" role="tab" aria-pressed="' + sel + '" style="' + style + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + (clr ? '완주 ✓' : '미션 ' + done + '/5') + '</em></button>';
+    /* 완료한 난이도·오늘 한도를 다 채운 난이도는 비활성(disabled) + 완료 톤 */
+    const stateTxt = clr ? '완료 ✓' : (capped ? '오늘 완료' : '미션 ' + done + '/5');
+    return '<button type="button" class="tw-tab' + (clr ? ' done' : '') + (capped ? ' tw-cap' : '') + '" data-tw="' + id + '" role="tab" aria-pressed="' + sel + '"' + ((clr || capped) ? ' disabled aria-disabled="true"' : '') + ' style="' + style + '" aria-label="' + t.emoji + ' ' + t.name + ' · ' + (clr ? '완료' : (capped ? '오늘 보상 완료 · 내일 다시 열려요' : '미션 ' + done + '/5')) + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + stateTxt + '</em></button>';
   }).join('');
-  $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => selectTower(b.dataset.tw)));
+  $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => { if(b.disabled) return; selectTower(b.dataset.tw); }));
   const titleEl = $('#twTitle');
   if(titleEl) titleEl.textContent = towerModeTour ? '🏠 우리 집 구경' : '📋 일일미션';
   const nextIdHere = nextTowerId(tw), nextHere = nextIdHere ? towerOf(nextIdHere) : null;
   if(sub) sub.textContent = towerModeTour
     ? '🏠 우리 집이야! 방을 눌러 구경하고, 아래 버튼으로 친구를 골라 ♪'
-    : (T.emoji + ' ' + T.name + ' · ' + T.line + (towerCleared(f, tw) ? (' · 완주했어! 🏆 · ' + (nextHere ? '다음은 ' + nextHere.emoji + ' ' + nextHere.name + '!' : '모든 난이도 완주! ♥')) : ' · 5곳 완료 시 레벨 +1!'));
+    : (capOut
+        ? ('📋 오늘 일일미션 ' + towerUsedToday() + '/' + TOWER_DAILY_CAP + ' 완료 ✓ · 내일 다시 열려요 ♪')
+        : (twFin
+            ? (T.emoji + ' ' + T.name + ' · 완료 ✓ · ' + (nextHere ? ('다음은 ' + nextHere.emoji + ' ' + nextHere.name + '에 도전해 봐!') : '모든 난이도 완료! 🏆'))
+            : (T.emoji + ' ' + T.name + ' · ' + T.line + ' · 5곳 완료 시 레벨 +1!')));
   const cur = state.room || 'living';
   let h = '<div class="tw-roof" aria-hidden="true">' + towerRoofSVG() + '</div>';
   TOWER_FLOORS.forEach(room => {
@@ -7557,7 +7610,7 @@ function renderTowerMap(){
   }
   const nx = $('#twNext');
   if(nx){
-    if(!towerModeTour && towerCleared(f, tw) && nextHere){
+    if(!towerModeTour && !capOut && twFin && nextHere){
       nx.hidden = false;
       nx.textContent = '📋 ' + nextHere.emoji + ' ' + nextHere.name + ' 도전 →';
       nx.onclick = () => { sfx('tap'); selectTower(nextIdHere); };
@@ -7569,6 +7622,11 @@ function renderTowerMap(){
 }
 function selectTower(id){
   if(!TOWERS[id]) return;
+  const f = state.current;
+  /* 이미 완료한 난이도는 비활성 — 다시 선택·시작되지 않아요 */
+  if(towerFinished(f, id)){ sfx('error'); return; }
+  /* 오늘 일일미션 레벨 한도(5/5)를 다 채웠으면 내일 다시 */
+  if(towerCapLeft() <= 0){ sfx('error'); toast('📋 오늘 일일미션 ' + towerUsedToday() + '/' + TOWER_DAILY_CAP + ' 완료 ✓ · 내일 다시 열려요 ♪', 2400); return; }
   state.tower = id;
   saveKey('mm.tower', id);
   sfx('tap');
@@ -7654,7 +7712,7 @@ function towerClearBonus(f, tw){
     lines.push(nextCapT ? ('🎉 ' + T.name + ' 5/5 완주! 다음은 ' + nextCapT.emoji + ' ' + nextCapT.name + '에 도전해 봐 ★') : '🏆 모든 난이도 미션 완주! 정말 최고야 ♥');
     lines.push('레벨 +1은 내일 다시 열면 올라가 ♪');
     const nextCapId = nextTowerId(tw), nextCapT = nextCapId ? towerOf(nextCapId) : null;
-    const ctaCap = nextCapId ? { label:'📋 ' + nextCapT.emoji + ' ' + nextCapT.name + ' 도전 →', act:'towerNext', next:nextCapId } : { label:'🎮 미니게임 놀러 가기 →', act:'game' };
+    const ctaCap = { label:'🎮 미니게임 놀러 가기 →', act:'game' };
     showLevelPop('📋 ' + T.emoji + ' ' + T.name + ' 완주!', lines, chips, null, ctaCap);
   } else {
     const lines = [];
@@ -8440,7 +8498,7 @@ function manualHTML(){
     + '<li><b>⑤ 레벨 업</b>: <b>EXP 100</b>이 차면 자동 레벨 업! 새 친구·<b>Lv.10 야외·집 꾸미기</b>·<b>Lv.15 자유 이동·반려동물</b>이 차례로 열려요. <b>Lv.5 ✨ 반짝 · Lv.12 👼 구름 요정 · Lv.20 👑 전설 구름</b>으로 <b>진화</b>해요!</li>'
     + '</ul>'
     + '<h3>🎮 미니게임 보상 (⭐ 별 + ✨ EXP)</h3><ul>'
-    + '<li><b>🎹 별모으기 피아노</b> (4레인 리듬 · 약 23초): 위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡! 4개의 건반(레인)을 누르면 <b>반짝반짝 작은 별</b> 멜로디(도도솔솔라라솔…)가 맑은 오르골·피아노 소리로 흘러나와요 ♪ <b>PERFECT ⭐+2</b> · <b>GOOD ⭐+1</b> · 아쉬워도 콤보만 초기화! ✨ EXP = 완주 10 + 별의 절반 (하루 40까지)</li>'
+    + '<li><b>🎹 별모으기 피아노</b> (4레인 리듬 · 약 20~24초): 위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡! 4개의 건반(레인)을 누르면 <b>반짝반짝 작은 별 · 비행기 · 나비야 · 런던 브리지 · 징글벨 · 환희의 송가</b> <b>6가지 동요가 랜덤으로 흘러나와요</b> ♪ (매 판 직전 곡과 다른 곡!) 맑은 오르골·피아노 소리로 흘러나와요 ♪ <b>PERFECT ⭐+2</b> · <b>GOOD ⭐+1</b> · 아쉬워도 콤보만 초기화! ✨ EXP = 완주 10 + 별의 절반 (하루 40까지)</li>'
     + '<li><b>🏃‍♀️ 구름 런</b> (300m · 약 23초): 파스텔 구름 길을 자동으로 달려요! 화면을 <b>톡</b>(또는 큰 점프 버튼) → 점프, 공중에서 한 번 더 <b>톡</b> → <b>2단 점프!</b> <b>💖 하트 3개</b>로 가시 구름·꼬깔을 넘고 <b>⭐ 별 +2 · 🍓 딸기 젤리 +5</b>를 모아요. 300m 완주 보너스 ⭐+10 · ✨ EXP 완주 +60 (하트를 다 쓰면 +30)</li>'
     + '<li><b>💣 폭탄 피하기</b> (20초): ◀ ▶ 버튼이나 드래그로 움직여 떨어지는 폭탄을 피해요! <b>💖 목숨은 딱 1개 — 한 번 맞으면 바로 끝!</b> ⭐ 별 ★1 · 💖 하트 ★2 · 완주 보너스 ⭐+10! ✨ EXP = 완주 +30 + 최대 +20 (하루 100까지)</li>'
     + '<li><b>하루 3번 보상!</b> 🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기는 각각 <b>하루 3번</b>까지 보상(⭐·EXP)을 받아요. <b>3번을 다 놀면 그 카드는 비활성(오늘 완료 3/3 ✓ · 내일 다시 열려요!)</b>되고 다음 날 다시 열려요!</li>'
@@ -9718,7 +9776,11 @@ window.MM = {
     abort: () => endGame(true),
     tap: lane => starTapLane(lane),
     notes: () => Game.notes.map(n => ({ t:n.t, lane:n.lane, freq:n.freq, hit:n.hit, miss:n.miss })),
-    judge: () => ({ combo:Game.combo, maxCombo:Game.maxCombo, perfect:Game.perfect, good:Game.good, miss:Game.miss, songT:Game.songT, songLen:Game.songLen, lastNoteT:Game.lastNoteT, lead:STAR_LEAD, beat:STAR_BEAT, perfectW:STAR_PERFECT_W, goodW:STAR_GOOD_W, songLenN:STAR_SONG.length }),
+    judge: () => ({ combo:Game.combo, maxCombo:Game.maxCombo, perfect:Game.perfect, good:Game.good, miss:Game.miss, songT:Game.songT, songLen:Game.songLen, lastNoteT:Game.lastNoteT, lead:STAR_LEAD, beat:(Game.beat || STAR_BEAT), perfectW:STAR_PERFECT_W, goodW:STAR_GOOD_W, songLenN:Game.notes.length, songName:Game.song ? Game.song.name : '', songId:Game.song ? Game.song.id : '' }),
+    songName: () => (Game.song ? Game.song.name : ''),
+    songId: () => (Game.song ? Game.song.id : ''),
+    songs: () => STAR_SONGS.map(s => ({ id:s.id, name:s.name, n:s.notes.length, bpm:s.bpm, sec:+(STAR_LEAD + (s.notes.length - 1) * 60 / s.bpm + STAR_TAIL).toFixed(1) })),
+    badge: () => { const el = document.getElementById('songBadge'); return el ? el.textContent : ''; },
     skipCountdown: () => { if(Game.phase === 'countdown') Game.countdown = 0.01; },
     lastReward: () => Game.lastReward,
     overlayText: () => { const o = $('#gameOverlay'); return o ? o.innerText : ''; },
