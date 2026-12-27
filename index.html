@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFEAF1">
 <title>구름빵 쪼꼬미</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="구름빵 쪼꼬미 — 지유가 만든 귀여운 친구 키우기">
+<meta property="og:description" content="몽글이·복실이·포근이를 돌보고 일일미션·미니게임·뽑기로 꾸며 봐! ☁️🍓">
+<meta property="og:url" content="https://leekyuho12.github.io/cloudbread-jjokkomi/">
+<meta name="description" content="몽글이·복실이·포근이를 돌보고 일일미션·미니게임·뽑기로 꾸며 봐! ☁️🍓">
 <style>
 /* own-look — '구름빵 쪼꼬미' (지유가 직접 지은 이름)
    이 페이지가 될 수 있었던 세 가지:
@@ -830,6 +835,7 @@ a.btn-primary{ text-decoration:none; }
 .tw-state{ flex:none; width:30px; text-align:center; font-family:var(--f-title); font-size:18px; color:#B7376B; }
 .tw-floor.done .tw-state{ color:#3C8A55; }
 .tw-go{ width:100%; min-height:52px; flex:none; }
+.tw-next{ width:100%; min-height:48px; flex:none; font-size:15px; }
 .tw-foot{ font-size:11.5px; color:var(--ink2); text-align:center; }
 
 /* ---------- settings ---------- */
@@ -1081,7 +1087,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
   .reveal-card.opened .rays{ animation:none !important; }
 }
 
-/* ============ v3: 점프게임 · 7일 선물 친구 · 친구와 교환 ============ */
+/* ============ v3: 점프게임 · 7일 선물 친구 ============ */
 .care-home{ position:relative; }
 .stage-dock{ position:absolute; left:10px; top:10px; z-index:9; display:flex; gap:5px; max-width:calc(100% - 68px); }
 .dock-btn{ min-height:44px; padding:0 10px; border-radius:15px; display:inline-flex; align-items:center; justify-content:center; gap:3px; font-family:var(--f-title); font-size:12.5px; white-space:nowrap; box-shadow:0 3px 0 var(--dc); border:2px solid var(--db); transition:transform .08s, box-shadow .08s; }
@@ -1351,6 +1357,129 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .exp-up span{ font-size:11.5px; color:var(--ink2); font-weight:400; }
 .exp-left{ color:#4A3A8A; font-weight:700; }
 @media (max-height:740px){ .room-scene{ width:min(100%, calc(min(42vh, 560px) * 360 / 460)); } }
+
+/* =====================================================================
+   R5 — 일일미션 탭 · 파트별 진행 배지 · 전설 의상 · 바로 공유하기
+   ===================================================================== */
+.tabbtn .tb-badge{ position:absolute; top:3px; right:4px; min-width:20px; height:15px; padding:0 5px; border-radius:999px; background:#FFF3C9; border:1.5px solid #E0B454; color:#7A4A0E; font-style:normal; font-family:var(--f-title); font-size:9.5px; line-height:12px; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; box-shadow:0 1px 0 rgba(176,122,28,.22); }
+.tabbtn .tb-badge.done{ background:#DDF7EA; border-color:#7CCFA4; color:#1F6A47; }
+.tabbtn.tab-mission{ color:#7A4A0E; }
+.tabbtn.tab-mission .ic{ color:#B07A1C; }
+.tabbtn.tab-mission.m-open{ background:#FFF3C9; box-shadow:inset 0 0 0 2px #E9C46B; color:#5A3A0E; }
+
+.act-miss{ position:absolute; top:4px; left:4px; height:18px; padding:0 5px; border-radius:999px; background:#FFFFFF; border:1.5px solid var(--bc, #F19AB8); color:#6B3E52; font-style:normal; font-family:var(--f-title); font-size:10px; line-height:15px; display:inline-flex; align-items:center; justify-content:center; letter-spacing:-.2px; white-space:nowrap; box-shadow:0 1px 0 rgba(140,90,110,.12); }
+.act.m-done{ box-shadow:0 4px 0 var(--bc), inset 0 0 0 2.5px #8FDDB4; }
+.act.m-done .act-miss{ background:#DDF7EA; border-color:#7CCFA4; color:#1F6A47; }
+.rbtn .act-miss{ top:3px; left:3px; font-size:9.5px; height:17px; line-height:14px; padding:0 4px; }
+.rbtn.m-done{ box-shadow:0 4px 0 var(--bc), inset 0 0 0 2.5px #8FDDB4; }
+.rbtn.m-done .act-miss{ background:#DDF7EA; border-color:#7CCFA4; color:#1F6A47; }
+.room-bigbtn{ position:relative; }
+.room-bigbtn .act-miss{ top:6px; left:10px; font-size:10px; height:18px; line-height:15px; }
+
+.miss-chip{ position:absolute; left:8px; top:8px; z-index:8; pointer-events:none; display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.95); border:2px solid #F2C77E; color:#7A4A0E; font-family:var(--f-title); font-size:12.5px; line-height:24px; box-shadow:0 2px 6px rgba(120,70,40,.14); white-space:nowrap; }
+.miss-chip b{ font-weight:400; font-variant-numeric:tabular-nums; }
+.miss-chip.done{ background:#E4F9EE; border-color:#8FDDB4; color:#1F6A47; }
+.stage-wrap > .miss-chip{ top:auto; bottom:8px; left:8px; z-index:8; }
+.room-scene > .miss-chip{ z-index:7; top:8px; left:8px; }
+
+.rate-box{ width:100%; display:flex; flex-direction:column; gap:5px; background:#FFF7E3; border:2px solid #F2D28E; border-radius:18px; padding:8px 10px 9px; }
+.rate-title{ display:flex; align-items:center; justify-content:space-between; gap:6px; font-family:var(--f-title); font-size:12.5px; color:#7A4A0E; }
+.rate-title .rate-star{ font-size:11.5px; color:#A8731E; }
+.rate-pills{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; }
+.rate-pill{ display:flex; flex-direction:column; align-items:center; gap:1px; border-radius:12px; padding:4px 2px; border:1.5px solid; line-height:1.25; }
+.rate-pill b{ font-family:var(--f-title); font-weight:400; font-size:12.5px; }
+.rate-pill small{ font-size:9px; color:#7A5A5E; white-space:nowrap; letter-spacing:-.2px; }
+.rate-pill.common{ background:#F3F8FF; border-color:#B7D6F2; color:#2E5E8E; }
+.rate-pill.rare{ background:#F3EEFF; border-color:#C6B4F5; color:#5A44B0; }
+.rate-pill.legend{ background:linear-gradient(180deg,#FFF3C2,#FFE1EE); border-color:#E8C05A; color:#8A4A0E; }
+.rate-note{ font-size:10.5px; color:#8A5E3E; line-height:1.35; text-align:center; word-break:keep-all; }
+.rate-note b{ color:#B7376B; }
+
+.tile.wear-tile.legend{ background:linear-gradient(180deg,#FFFBEA,#FFF0F8); border-color:#E8C05A; box-shadow:0 3px 0 #E8C05A; }
+.tile.wear-tile.legend.sel{ border-color:#D99B2B; box-shadow:0 3px 0 #D99B2B; }
+.tile-badge-legend{ position:absolute; top:4px; left:4px; font-family:var(--f-title); font-size:9.5px; padding:1px 6px; border-radius:999px; background:linear-gradient(90deg,#FFE38A,#FFC94E); border:1.5px solid #C99A2E; color:#5A3608; line-height:1.25; white-space:nowrap; }
+.tile.wear-tile.locked .tile-art .ghost-art{ opacity:.26; }
+
+.legend-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+.legend-card{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 5px 8px; border-radius:18px; border:2px solid #E8C05A; background:linear-gradient(180deg,#FFFBEA,#FFF0F8); text-align:center; min-width:0; box-shadow:0 3px 0 #F0DCB0; }
+.legend-card.no{ background:#FBF5E8; border-style:dashed; box-shadow:none; }
+.legend-card .lc-art{ width:100%; height:78px; display:flex; align-items:center; justify-content:center; }
+.legend-card .lc-art svg{ max-width:100%; max-height:100%; width:auto; height:100%; display:block; }
+.legend-card.no .lc-art svg{ filter:brightness(0) saturate(0); opacity:.2; }
+.legend-card .lc-tag{ font-family:var(--f-title); font-size:9.5px; padding:1px 7px; border-radius:999px; background:linear-gradient(90deg,#FFE38A,#FFC94E); border:1.5px solid #C99A2E; color:#5A3608; line-height:1.25; }
+.legend-card.no .lc-tag{ background:#F0E6CC; border-color:#D9C89A; color:#8A7550; }
+.legend-card .lc-name{ font-family:var(--f-title); font-size:12px; line-height:1.18; color:#7A4A0E; word-break:keep-all; }
+.legend-card.no .lc-name{ color:#A08B5E; }
+.legend-card .lc-desc{ font-size:9.5px; line-height:1.3; color:#8A6A5E; word-break:keep-all; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.legend-card .lc-owned{ position:absolute; top:4px; right:6px; width:18px; height:18px; border-radius:50%; background:#DDF7EA; border:1.5px solid #7CCFA4; color:#1F6A47; font-size:11px; display:inline-flex; align-items:center; justify-content:center; font-family:var(--f-title); }
+
+.reveal-card.legend{ border-color:#E8B93E; background:linear-gradient(160deg,#FFF9E0 0%,#FFE9F3 48%,#EDE4FF 100%); box-shadow:0 24px 60px rgba(120,70,20,.4), 0 0 0 4px rgba(255,224,138,.55); overflow:hidden; }
+.reveal-card.legend .rays{ background:repeating-conic-gradient(from 0deg, rgba(255,214,80,.9) 0 9deg, rgba(255,255,255,0) 9deg 18deg, rgba(255,182,220,.75) 18deg 26deg, rgba(255,255,255,0) 26deg 36deg); }
+.reveal-card.legend.opened .rays{ opacity:.95; }
+.reveal-card.legend::before{ content:""; position:absolute; inset:-45%; z-index:0; background:linear-gradient(115deg, transparent 36%, rgba(255,255,255,.8) 47%, rgba(255,236,170,.7) 52%, transparent 63%); animation:legendShine 3.2s linear infinite; pointer-events:none; }
+@keyframes legendShine{ 0%{ transform:translateX(-55%); } 100%{ transform:translateX(55%); } }
+.reveal-card.legend .reveal-stage{ z-index:1; }
+.reveal-card.legend .rev-info{ position:relative; z-index:1; }
+.legend-sparks{ position:absolute; inset:0; pointer-events:none; z-index:2; }
+.legend-sparks i{ position:absolute; background:radial-gradient(circle, #FFFBE6 0 26%, #FFD45E 28% 56%, transparent 58%); clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation:sparkTwinkle 1.5s ease-in-out infinite; }
+@keyframes sparkTwinkle{ 0%,100%{ transform:scale(.45) rotate(0deg); opacity:.3; } 50%{ transform:scale(1.15) rotate(45deg); opacity:1; } }
+.rev-badge.legend{ background:linear-gradient(90deg,#FFF1B8,#FFD9E8,#E3D6FF); color:#7A4A0E; border-color:#E0B454; font-size:14.5px; box-shadow:0 2px 0 rgba(176,122,28,.28); }
+.reveal-card.legend .rev-info h2{ color:#8A4A0E; }
+.rev-btns{ display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:5px; }
+.btn-legend{ background:linear-gradient(180deg,#FFE38A,#FFC94E); border-color:#C99A2E; box-shadow:0 4px 0 #B8842A; color:#5A3608; min-height:50px; padding:0 18px; font-size:16.5px; }
+.btn-legend:active{ transform:translateY(2px); box-shadow:0 2px 0 #B8842A; }
+.rev-btns .btn-ghost{ min-height:50px; }
+
+/* ---------- 바로 공유하기 (공유 모달) ---------- */
+.share-btns{ display:flex; flex-direction:column; gap:8px; }
+.share-act{ display:flex; align-items:center; gap:10px; width:100%; min-height:58px; padding:8px 12px; border-radius:20px; border:2.5px solid; text-align:left; transition:transform .08s, box-shadow .08s; }
+.share-act:active{ transform:translateY(3px); box-shadow:none !important; }
+.share-act .sa-ic{ flex:none; width:38px; height:38px; border-radius:50%; background:#fff; border:2px solid currentColor; display:inline-flex; align-items:center; justify-content:center; font-size:19px; }
+.share-act .sa-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.share-act b{ display:block; font-family:var(--f-title); font-weight:400; font-size:16px; line-height:1.2; }
+.share-act small{ display:block; font-size:11.5px; color:var(--ink2); line-height:1.3; }
+.share-act-send{ background:linear-gradient(180deg,#FFE1EA,#FFC6D9); border-color:#E97BA6; box-shadow:0 4px 0 #E97BA6; color:#5A1A38; }
+.share-act-send .sa-ic{ color:#C2427A; }
+.share-act-copy{ background:#FFF6D8; border-color:#F2C55E; box-shadow:0 4px 0 #E9C57A; color:#7A4A0E; }
+.share-act-copy .sa-ic{ color:#B07A1C; }
+.share-act-copy.copied{ background:linear-gradient(180deg,#E4F9EE,#C8F0DC); border-color:#7CCFA4; box-shadow:0 4px 0 #7CCFA4; color:#1F6A47; }
+.share-act-copy.copied .sa-ic{ color:#2E8A5E; }
+.share-link{ display:flex; flex-direction:column; gap:2px; background:#FFF9FB; border:2px dashed #E7B7C8; border-radius:16px; padding:6px 10px 7px; }
+.share-link label{ font-family:var(--f-title); font-size:11px; color:#8A5E74; }
+.share-link input{ width:100%; border:0; background:transparent; font-family:var(--f-body); font-size:12.5px; color:#5A3347; padding:1px 0; outline:none; -webkit-user-select:text; user-select:text; text-overflow:ellipsis; }
+
+/* ---------- 💣 폭탄 피하기 (R5) ---------- */
+.mg-bomb{ --mbg:#FFEEF4; --mbc:#E79AB4; }
+.bomb-pad{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 2px 0; }
+.bpad-btn{ flex:none; width:68px; height:56px; border-radius:18px; border:2.5px solid #E79AB4; background:#FFEFF4; box-shadow:0 4px 0 #E79AB4; font-family:var(--f-title); font-size:21px; color:#8E2648; display:inline-flex; align-items:center; justify-content:center; touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform .08s, box-shadow .08s; }
+.bpad-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #E79AB4; }
+.bpad-hint{ flex:1; min-width:0; text-align:center; font-size:11.5px; color:var(--ink2); line-height:1.35; word-break:keep-all; }
+.gh-life{ border-color:#F2A9C3; padding:0 10px 0 8px; }
+#bombCanvas{ position:absolute; inset:0; display:block; touch-action:none; user-select:none; -webkit-user-select:none; }
+#bombBox.hit-shake{ animation:hitShake .42s ease; }
+@keyframes hitShake{ 0%,100%{ transform:translate(0,0); } 20%{ transform:translate(-6px,2px) rotate(-.6deg); } 40%{ transform:translate(6px,-2px) rotate(.6deg); } 60%{ transform:translate(-4px,1px); } 80%{ transform:translate(4px,-1px); } }
+.rw-chip.time{ color:#7A4A0E; background:#FFF6E0; border-color:#F2C77E; }
+#bombCount{ z-index:6; }
+
+/* ---------- R5: 짧은 화면 웰컴 카드 컴팩트 (375×667에서도 한 화면에) ---------- */
+@media (max-height:710px){
+  .welcome{ padding:10px; }
+  .welcome-card{ max-height:calc(100dvh - 12px); padding:12px 16px 12px; gap:6px; }
+  .w-mascots{ height:70px; margin-top:0; }
+  .w-mascot{ width:62px; height:62px; }
+  .w-mascot:nth-child(2){ width:74px; height:74px; }
+  .w-logo{ font-size:27px; margin-top:0; }
+  .w-sub{ font-size:15.5px; line-height:1.2; }
+  .w-credit{ padding:5px 14px 5px; border-radius:18px; }
+  .w-credit-main{ font-size:16.5px; }
+  .w-credit-sub{ font-size:12px; }
+  .w-how{ padding:6px 10px 7px; gap:3px; border-radius:15px; }
+  .w-how-title{ font-size:12.5px; }
+  .w-how-list{ gap:2.5px; }
+  .w-how-list li{ font-size:11px; line-height:1.28; gap:5px; }
+  .w-how-list li i{ width:16px; height:16px; font-size:10px; }
+  .w-go{ min-height:46px; font-size:18px; margin-top:1px; }
+}
 </style>
 </head>
 <body>
@@ -1390,6 +1519,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
         </div>
         <div class="stage-wrap">
           <div class="stage theme-strawberry" id="stage"></div>
+          <div class="miss-chip" id="stageMiss" aria-live="polite"></div>
         </div>
         <div class="actions" id="actions" role="group" aria-label="돌보기"></div>
         <div class="stats-card" id="statsCard"></div>
@@ -1488,6 +1618,16 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
+        <button type="button" class="mg-card mg-bomb" id="mgGoBomb" aria-label="💣 폭탄 피하기 놀러 가기">
+          <span class="mg-art" id="mgBombArt" aria-hidden="true"></span>
+          <span class="mg-tx">
+            <b class="mg-name">💣 폭탄 피하기</b>
+            <span class="mg-desc">◀ ▶·드래그로 움직여 20초 동안 폭탄을 피해! 목숨은 딱 1개!</span>
+            <span class="mg-rewards"><em class="mg-badge star">⭐ 완주 +10별</em><em class="mg-badge exp">✨ EXP +30~50</em><em class="mg-badge cap">하루 EXP 100</em></span>
+            <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 기록 <b id="hubBombBest">0</b></span><span class="mg-today" id="hubBombToday">오늘 EXP 0/100</span></span>
+          </span>
+          <span class="mg-go" aria-hidden="true">›</span>
+        </button>
         <p class="mg-note">✨ EXP <b>100</b>을 모으면 자동 <b>레벨 업!</b><br>하루 보상을 다 받아도 놀이는 계속 할 수 있어 ♪</p>
         <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
       </div>
@@ -1510,14 +1650,39 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
         </div>
         <p class="game-tips">별 ★1 · 딸기 ★2 · 하트 ★1 · <b>황금별 ★5</b> — 연달아 톡톡 치면 콤보!<br>모은 별은 그대로! ✨ EXP = 완주 보너스 10 + 모은 별 1개당 1 (하루 40까지)</p>
       </div>
+      <div class="mg-star-view" id="mgBomb" hidden>
+        <div class="mg-bar">
+          <button type="button" class="room-back mg-back" id="bombBack" aria-label="미니게임으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>미니게임</span></button>
+          <h2 class="mg-title">💣 폭탄 피하기</h2>
+          <span class="best-chip"><span aria-hidden="true">🏆</span>최고 <b id="bombBestNum">0</b></span>
+        </div>
+        <div class="game-box" id="bombBox">
+          <canvas id="bombCanvas" aria-label="폭탄 피하기 놀이 화면"></canvas>
+          <div class="game-hud" id="bombHud" hidden>
+            <div class="gh-chip"><span id="bombHudStar" aria-hidden="true"></span><b id="bScore">0</b></div>
+            <div class="gh-chip gh-life" id="bombLife" aria-label="목숨 1개"><span aria-hidden="true">💖</span><b>1</b></div>
+            <div class="gh-time"><i id="bTimeBar"></i></div>
+            <div class="gh-chip gh-clock" id="bombHudClock"></div>
+          </div>
+          <div class="game-count" id="bombCount" aria-hidden="true"></div>
+          <div class="game-overlay" id="bombOverlay"></div>
+        </div>
+        <div class="bomb-pad" id="bombPad" aria-label="이동 버튼">
+          <button type="button" class="bpad-btn" id="bombLeft" aria-label="왼쪽으로 이동">◀</button>
+          <span class="bpad-hint">◀ ▶ 버튼을 꾹 누르거나<br>화면을 드래그해서 피해!</span>
+          <button type="button" class="bpad-btn" id="bombRight" aria-label="오른쪽으로 이동">▶</button>
+        </div>
+        <p class="game-tips">💣 폭탄에 <b>한 번만 맞아도 끝!</b> (목숨 💖 1개) · 20초 동안 피하면 완주!<br>⭐ 별 ★1 · 💖 하트 ★2 · 완주 보너스 ⭐+10 · ✨ EXP = 완주 +30 + 보너스 최대 +20 (하루 100까지)</p>
+      </div>
     </section>
 
     <!-- TAB 4 : 뽑기 & 도감 -->
     <section class="tab" id="tab-gacha" aria-label="뽑기와 수집 도감" hidden>
       <div class="gacha-card">
         <div class="gacha-machine" id="machine"></div>
-        <button type="button" class="btn-primary" id="btnPull"><span class="inl-star" id="pullStar" aria-hidden="true"></span>15개로 뽑기!</button>
+        <button type="button" class="btn-primary" id="btnPull"><span class="inl-star" id="pullStar" aria-hidden="true"></span>50개로 뽑기!</button>
         <p class="gacha-hint">새 옷·신발·액세서리·방 소품·특별 간식이 나와!<br>이미 가진 게 나오면 <b>★ 5개</b>를 돌려줘!</p>
+        <div class="rate-box" id="gachaRates"></div>
       </div>
       <section class="panel" id="weeklyPanel"></section>
       <section class="panel" id="collection"></section>
@@ -1531,7 +1696,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
     <button type="button" class="tabbtn" data-tab="game" role="tab" aria-selected="false"><span class="tb-ic" data-ic="game"></span><span>미니게임</span></button>
     <button type="button" class="tabbtn active" data-tab="care" role="tab" aria-selected="true"><span class="tb-ic" data-ic="home"></span><span>키우기</span></button>
     <button type="button" class="tabbtn" data-tab="gacha" role="tab" aria-selected="false"><span class="tb-ic" data-ic="gift"></span><span>뽑기</span></button>
-    <button type="button" class="tabbtn" data-tab="settings" role="tab" aria-selected="false"><span class="tb-ic" data-ic="gear"></span><span>설정</span></button>
+    <button type="button" class="tabbtn tab-mission" data-tab="mission" id="tabMission" aria-haspopup="dialog" aria-label="일일미션 열기"><span class="tb-ic" data-ic="clip"></span><span>일일미션</span><i class="tb-badge" id="tabMissionBadge">0/5</i></button>
   </nav>
 </div>
 
@@ -1551,9 +1716,9 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <ul class="w-how-list">
         <li><i>1</i><span>우리 집을 구경하고 <b>셋 중에 친구를 골라요</b></span></li>
         <li><i>2</i><span><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>로 돌봐 줘! 하루 다 챙기면 <b>다음 날 레벨 +1</b></span></li>
-        <li><i>3</i><span><b>📋 일일미션</b>을 완료하면 <b>레벨 +1</b> (하루 5까지)</span></li>
-        <li><i>4</i><span><b>🎮 미니게임</b> — <b>별모으기·점프게임</b>으로 <b>⭐ 별 + ✨ EXP</b>를 모아요! EXP 100이 차면 <b>레벨 업!</b></span></li>
-        <li><i>5</i><span>모은 별로 <b>뽑기</b>·<b>꾸미기</b>! 레벨이 되면 <b>야외·반려동물</b>이 열려요 (자세한 건 <b>📖 설명서</b>)</span></li>
+        <li><i>3</i><span><b>📋 일일미션</b> — 버튼마다 보이는 <b>미션 배지(n/m)</b>를 보고 우리 집 5곳을 완료하면 <b>레벨 +1</b> (하루 5까지)</span></li>
+        <li><i>4</i><span><b>🎮 미니게임</b> — <b>별모으기 · 점프게임 · 폭탄 피하기</b>(목숨 1개!)로 <b>⭐ 별 + ✨ EXP</b>를 모아요! EXP 100이 차면 <b>레벨 업!</b></span></li>
+        <li><i>5</i><span>모은 별로 <b>뽑기·꾸미기</b>! 낮은 확률로 <b>👑 공주·왕자·군인 등 전설 의상</b>도 나와요! (자세한 건 <b>📖 설명서</b>)</span></li>
       </ul>
     </div>
     <button type="button" class="btn-primary w-go" id="welcomeGo">놀러 가기!</button>
@@ -1583,6 +1748,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
     <div class="tw-scroll" id="twScroll">
       <div class="tw-tower" id="twTower"></div>
     </div>
+    <button type="button" class="btn-soft tw-next" id="twNext" hidden></button>
     <button type="button" class="btn-primary tw-go" id="twGo">친구 고르기 →</button>
   </div>
 </div>
@@ -1609,7 +1775,6 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
     </section>
     <section class="set-sec">
       <button type="button" class="set-row" id="setWeekly"><span>🎁 7일 선물 친구</span><b id="setWeeklyVal">열기</b></button>
-      <button type="button" class="set-row" id="setTrade"><span>🔄 친구와 교환</span><b>열기</b></button>
       <button type="button" class="set-row" id="setManual"><span>📖 설명서 다시 보기</span><b>열기</b></button>
       <button type="button" class="set-row" id="setSound"><span id="setSoundLabel">🔊 효과음</span><b id="setSoundVal">켜짐</b></button>
     </section>
@@ -1666,6 +1831,14 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <h2>공유하기 📤</h2>
       <button type="button" class="icon-btn" id="shareClose" aria-label="닫기"></button>
     </div>
+    <div class="share-btns">
+      <button type="button" class="share-act share-act-send" id="shareSend"><span class="sa-ic" aria-hidden="true">📤</span><span class="sa-tx"><b>친구한테 바로 공유하기</b><small>카톡·문자로 바로 보내기</small></span></button>
+      <button type="button" class="share-act share-act-copy" id="shareCopy"><span class="sa-ic" aria-hidden="true">📋</span><span class="sa-tx"><b>링크 복사하기</b><small>주소를 복사해서 붙여넣기</small></span></button>
+    </div>
+    <div class="share-link">
+      <label for="shareUrlInput">구름빵 쪼꼬미 주소</label>
+      <input type="text" id="shareUrlInput" readonly value="https://leekyuho12.github.io/cloudbread-jjokkomi/" enterkeyhint="done">
+    </div>
     <button type="button" class="share-opt" id="sharePhoto">
       <span class="share-ic" aria-hidden="true">📸</span>
       <span class="share-tx"><b>내 친구 사진 자랑하기</b><small>오늘의 귀여운 사진을 저장하거나 공유해!</small></span>
@@ -1675,7 +1848,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <span class="share-ic" aria-hidden="true">💌</span>
       <div class="share-tx">
         <b>친구에게 같이 보여 주기</b>
-        <p>주소창의 링크를 복사하거나, 휴대폰 브라우저의 <em>공유</em> 버튼으로 친구한테 보내 봐!</p>
+        <p>위의 <em>📤 친구한테 바로 공유하기</em>나 <em>📋 링크 복사하기</em>를 눌러도 돼! 주소창의 링크를 복사해서 보내도 열려요.</p>
         <ul>
           <li><b>카톡으로 보내기</b> — 링크를 누르면 폰에서 바로 열려요</li>
           <li><b>저장은 따로따로</b> — 보는 사람마다 자기 폰에 저장돼요</li>
@@ -1692,9 +1865,6 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 
 <!-- 7일 선물 친구 카드 -->
 <div class="note-back" id="wkBack" hidden></div>
-
-<!-- 친구와 교환 -->
-<div class="note-back trade-back" id="tradeBack" hidden></div>
 
 <!-- 점프게임 -->
 <div class="jt" id="jumpTower" role="dialog" aria-modal="true" aria-label="점프게임" hidden>
@@ -1764,6 +1934,7 @@ const ICON = {
   jump:'<path d="M12 20V6"/><path d="M6.5 11.5 12 6l5.5 5.5"/><path d="M5 20h14"/>',
   game:'<rect x="2.8" y="7.5" width="18.4" height="10.5" rx="5.2"/><path d="M7.6 10.9v4.2M5.5 13h4.2"/><circle cx="15.5" cy="11.7" r="1.05" fill="currentColor" stroke="none"/><circle cx="18" cy="13.9" r="1.05" fill="currentColor" stroke="none"/>',
   tower:'<path d="M7 21V8h10v13"/><path d="M5 8l3-2.5 4 3 4-3 3 2.5"/><path d="M4 21h16"/><path d="M10.5 21v-4.5h3V21"/><path d="M12 3v2.5"/><path d="M15 3.5l3-.8"/>',
+  clip:'<rect x="5" y="4.5" width="14" height="16" rx="3.2"/><path d="M9 4.5V3.5h6v1"/><path d="M8.8 12.8l2.3 2.3 4.2-4.6"/>',
   gear:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
 };
 function ic(name, size=24, cls=''){
@@ -1862,6 +2033,13 @@ const ITEMS = {
   out_hoodie: { type:'outfit', name:'민트 후드', desc:'후드도 달린 말랑민트 후드티!', lv:2 },
   out_pajama: { type:'outfit', name:'별잠옷', desc:'별이 총총~ 보들보들 잠옷!', lv:3 },
   out_raincoat: { type:'outfit', name:'노란 우비', desc:'비 오는 날에도 신 나는 노란 우비!', lv:3 },
+  /* ✨ 전설(초희귀) 의상 — 뽑기 5% */
+  leg_princess: { type:'outfit', name:'별빛 공주 드레스', desc:'파스텔 핑크 프릴 드레스와 황금 티아라! 별빛처럼 반짝이는 전설의 공주님 ♥', lv:0, rarity:'legend' },
+  leg_prince:   { type:'outfit', name:'구름 왕자 예복', desc:'로열 네이비 망토 예복과 황금 견장, 작은 황금 왕관! 구름 위의 왕자님 ♥', lv:0, rarity:'legend' },
+  leg_soldier:  { type:'outfit', name:'용감한 군인 제복', desc:'금장 단추와 훈장, 파란 베레모까지! 씩씩한 용감한 군인 제복 ♥', lv:0, rarity:'legend' },
+  leg_fairy:    { type:'outfit', name:'꽃잎 요정 드레스', desc:'반짝이는 요정 날개와 꽃잎 스커트, 꽃 왕관까지! 꽃밭에서 태어난 꽃잎 요정 ♥', lv:0, rarity:'legend' },
+  leg_space:    { type:'outfit', name:'별나라 우주비행사', desc:'파스텔 블루 우주복과 둥근 헬멧 바이저, 별 배지까지! 별나라로 출발 ♥', lv:0, rarity:'legend' },
+  leg_magician: { type:'outfit', name:'달빛 마술사 망토', desc:'별무늬 딥퍼플 망토와 미니 실크햇! 달빛 마법을 부리는 마술사 ♥', lv:0, rarity:'legend' },
   /* 신발 */
   shoe_sneaker: { type:'shoes', name:'하양 운동화', desc:'폴짝폴짝 달리기 좋은 운동화!', basic:true, lv:0 },
   shoe_boots: { type:'shoes', name:'노란 장화', desc:'물처럼 톡톡 튀는 노란 장화!', lv:1 },
@@ -1909,6 +2087,30 @@ const ACC_POS = {
   acc_rainbow_crown: { y:-14, s:0.9 },
 };
 const GACHA_POOL = Object.keys(ITEMS).filter(id => !ITEMS[id].basic && !ITEMS[id].reward);
+const GACHA_COST = 50;
+const GACHA_RATES = { common:0.60, rare:0.35, legend:0.05 };
+const LEGEND_IDS = ['leg_princess','leg_prince','leg_soldier','leg_fairy','leg_space','leg_magician'];
+function isLegend(id){ return !!(ITEMS[id] && ITEMS[id].rarity === 'legend'); }
+function gachaTier(id){
+  const it = ITEMS[id]; if(!it) return 'common';
+  if(it.rarity === 'legend') return 'legend';
+  return (it.lv || 0) >= 2 ? 'rare' : 'common';
+}
+function gachaPools(){ const out = { common:[], rare:[], legend:[] }; GACHA_POOL.forEach(id => out[gachaTier(id)].push(id)); return out; }
+function gachaRatesList(){
+  const p = gachaPools();
+  return [
+    { id:'common', label:'일반', rate:GACHA_RATES.common, n:p.common.length },
+    { id:'rare', label:'희귀', rate:GACHA_RATES.rare, n:p.rare.length },
+    { id:'legend', label:'전설', rate:GACHA_RATES.legend, n:p.legend.length },
+  ];
+}
+function rollGachaId(){
+  const p = gachaPools(); const r = Math.random();
+  if(r < GACHA_RATES.common) return pick(p.common);
+  if(r < GACHA_RATES.common + GACHA_RATES.rare) return pick(p.rare);
+  return pick(p.legend);
+}
 const TABS = ['care','codi','game','gacha'];
 const PET_LINES = ['히히~ 간지러워!', '쓰담쓰담 기분 좋아 ♪', '또 쓰다듬어 줘~ ♥', '한 번 더! 한 번 더!', '복실복실 폭신폭신~'];
 
@@ -2021,7 +2223,7 @@ function expReward(f, n){
   }
   return { got:n, levels:gained, expNow:exp, need:EXP_PER_LV, prevLv:prevLv, newLv:newLv, unlocked:unlocked, newFr:newFr, ms:ms };
 }
-function towerCapMsg(){ return '📋 오늘 일일미션 레벨은 5까지 다 채웠어요! 내일 또 오르자! (미니게임·밥 주기·씻기기, 친구 초대·교환은 계속 할 수 있어 ♪)'; }
+function towerCapMsg(){ return '📋 오늘 일일미션 레벨은 5까지 다 채웠어요! 내일 또 오르자! (미니게임·밥 주기·씻기기, 꾸미기·뽑기는 계속 할 수 있어 ♪)'; }
 function jumpCapMsg(){ return '✨ 오늘 점프게임 보상(하루 2번)은 다 받았어요! 연습은 계속 할 수 있어 ♪'; }
 function towerHeld(f, tw){ return getKey(twKey(f, tw, 'held'), '') === '1'; }
 function jumpLvOf(f){ return Math.max(0, intVal(getKey('mm.jt.lv.' + f, '0'), 0)); }
@@ -2227,6 +2429,7 @@ function outfitInner(id){
   const sleeve = (fill, stroke) =>
     '<ellipse cx="94" cy="264" rx="19" ry="23" fill="' + fill + '" stroke="' + stroke + '" stroke-width="4.5"/>'
     + '<ellipse cx="226" cy="264" rx="19" ry="23" fill="' + fill + '" stroke="' + stroke + '" stroke-width="4.5"/>';
+  if(isLegend(id)) return legendOutfitInner(id);
   switch(id){
     case 'out_tee':
       return sleeve('#FFE082', '#B7852E')
@@ -2281,6 +2484,247 @@ function outfitInner(id){
   }
   return '';
 }
+/* =====================================================================
+   ✨ 전설(초희귀) 의상 아트 — 공주 · 왕자 · 군인 · 요정 · 우주비행사 · 마술사
+   (친구 좌표 320×370: 머리 cx160 cy170 rx92 ry84 · 몸통 cx160 cy282 rx60 ry50)
+   ===================================================================== */
+function legendHeadEl(id, fid){
+  if(id === 'leg_space') return '<g class="leg-head" transform="translate(160 170) scale(0.96)">' + legendHeadInner(id) + '</g>';
+  const f = FRIENDS[fid || state.current] || FRIENDS.mong;
+  const a = ((f && f.anchor) || 82) - 8;
+  return '<g class="leg-head" transform="translate(160 ' + a + ') scale(0.94)">' + legendHeadInner(id) + '</g>';
+}
+function legendFullSVG(id){
+  return '<svg viewBox="20 12 280 356" aria-hidden="true">'
+    + '<ellipse cx="160" cy="196" rx="128" ry="150" fill="#FFF6D8" opacity=".75"/>'
+    + legendBackInner(id)
+    + '<ellipse cx="160" cy="170" rx="82" ry="74" fill="#FFF9F4" stroke="#E3C4B4" stroke-width="4"/>'
+    + '<ellipse cx="160" cy="286" rx="60" ry="50" fill="#FFF3F7"/>'
+    + legendOutfitInner(id)
+    + legendFrontInner(id)
+    + legendHeadEl(id)
+    + '</svg>';
+}
+function legendBackInner(id){
+  switch(id){
+    case 'leg_prince':
+      return '<path d="M 112 246 Q 160 220 208 246 L 258 344 Q 218 334 186 352 Q 152 332 62 344 Z" fill="#4266B8" stroke="#243A6E" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 72 336 Q 114 324 152 340 Q 190 324 248 336" fill="none" stroke="#FFD45E" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<path d="M 92 262 Q 84 292 76 318" fill="none" stroke="#6C8FD8" stroke-width="4" stroke-linecap="round" opacity=".8"/>'
+        + spark4(86, 312, 6, '#FFF6C8', '#D9A93E') + spark4(236, 310, 5, '#FFF6C8', '#D9A93E');
+    case 'leg_fairy':
+      return '<g opacity=".95">'
+        + '<path d="M 146 250 C 92 238 36 198 24 126 C 84 110 136 160 152 234 Z" fill="#CFF7E9" stroke="#5FB5A0" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 174 250 C 228 238 284 198 296 126 C 236 110 184 160 168 234 Z" fill="#CFF7E9" stroke="#5FB5A0" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 148 262 C 100 266 52 300 42 344 C 98 344 142 316 158 276 Z" fill="#FFD9EE" stroke="#D07BAA" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 172 262 C 220 266 268 300 278 344 C 222 344 178 316 162 276 Z" fill="#FFD9EE" stroke="#D07BAA" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 140 238 C 100 218 66 184 46 150 M 132 214 C 96 196 70 168 62 142" fill="none" stroke="#8ED9C6" stroke-width="3.5" stroke-linecap="round"/>'
+        + '<path d="M 180 238 C 220 218 254 184 274 150 M 188 214 C 224 196 250 168 258 142" fill="none" stroke="#8ED9C6" stroke-width="3.5" stroke-linecap="round"/>'
+        + '<path d="M 140 286 C 104 302 78 320 66 338 M 180 286 C 216 302 242 320 254 338" fill="none" stroke="#EBA8CC" stroke-width="3.5" stroke-linecap="round"/>'
+        + spark4(42, 150, 7, '#FFF6C8', '#D9A93E') + spark4(278, 150, 7, '#FFF6C8', '#D9A93E') + spark4(62, 324, 6, '#FFF6C8', '#D9A93E') + spark4(258, 324, 6, '#FFF6C8', '#D9A93E')
+        + '</g>';
+    case 'leg_space':
+      return '<rect x="80" y="252" width="24" height="60" rx="12" fill="#D8EBFF" stroke="#4F6BA6" stroke-width="4.5"/>'
+        + '<rect x="216" y="252" width="24" height="60" rx="12" fill="#D8EBFF" stroke="#4F6BA6" stroke-width="4.5"/>'
+        + '<path d="M 84 268 H 100 M 84 282 H 100 M 220 268 H 236 M 220 282 H 236" stroke="#8FB8EE" stroke-width="4" stroke-linecap="round"/>'
+        + '<circle cx="90" cy="320" r="8" fill="#FFD45E" stroke="#D9A93E" stroke-width="3"/>'
+        + '<circle cx="230" cy="320" r="8" fill="#FFD45E" stroke="#D9A93E" stroke-width="3"/>'
+        + '<circle cx="84" cy="335" r="6" fill="#FFB1D2" stroke="#D07BAA" stroke-width="2.5"/><circle cx="236" cy="335" r="6" fill="#FFB1D2" stroke="#D07BAA" stroke-width="2.5"/>';
+    case 'leg_magician':
+      return '<path d="M 110 246 Q 160 220 210 246 L 258 348 Q 218 336 186 354 Q 152 334 62 348 Z" fill="#4A3390" stroke="#2A1C5E" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 70 344 Q 112 330 152 347 Q 190 330 250 344" fill="none" stroke="#FFD45E" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<path d="' + starD(88, 322, 8, 3.6) + '" fill="#FFE082"/><path d="' + starD(234, 320, 7, 3.2) + '" fill="#FFE082"/><path d="' + starD(112, 338, 5, 2.4) + '" fill="#FFF1B8"/><path d="' + starD(204, 338, 6, 2.8) + '" fill="#FFF1B8"/>'
+        + '<path d="M 54 262 A 14 14 0 1 0 74 282 A 11 11 0 1 1 54 262 Z" fill="#FFE082" stroke="#D9A93E" stroke-width="2"/>';
+  }
+  return '';
+}
+function legendOutfitInner(id){
+  switch(id){
+    case 'leg_princess':
+      return ''
+        + '<ellipse cx="98" cy="258" rx="24" ry="19" fill="#FFC4E0" stroke="#9E3E72" stroke-width="4.5"/>'
+        + '<ellipse cx="222" cy="258" rx="24" ry="19" fill="#FFC4E0" stroke="#9E3E72" stroke-width="4.5"/>'
+        + '<path d="M 80 266 q 9 9 18 2 M 240 266 q -9 9 -18 2" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>'
+        + '<path d="M 118 246 Q 160 226 202 246 L 190 292 H 130 Z" fill="#FF9BCB" stroke="#9E3E72" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 128 244 Q 140 258 152 248 Q 160 258 168 248 Q 180 258 192 244" fill="#FFF2FA" stroke="#9E3E72" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 132 262 Q 160 272 188 262" fill="none" stroke="#FFD1E8" stroke-width="3.5" stroke-linecap="round"/>'
+        + '<g fill="#FFFFFF" stroke="#C99AB8" stroke-width="1.6"><circle cx="140" cy="252" r="3.2"/><circle cx="150" cy="256" r="3.2"/><circle cx="160" cy="258" r="3.4"/><circle cx="170" cy="256" r="3.2"/><circle cx="180" cy="252" r="3.2"/></g>'
+        + '<path d="M 128 286 H 192 Q 190 296 160 296 Q 130 296 128 286 Z" fill="#FFE082" stroke="#A8731E" stroke-width="4" stroke-linejoin="round"/>'
+        + '<path d="M 160 290 L 128 276 Q 118 292 132 300 Z" fill="#FFE38A" stroke="#A8731E" stroke-width="4" stroke-linejoin="round"/>'
+        + '<path d="M 160 290 L 192 276 Q 202 292 188 300 Z" fill="#FFE38A" stroke="#A8731E" stroke-width="4" stroke-linejoin="round"/>'
+        + '<path d="M 158 296 L 142 324 L 154 320 L 160 300 M 162 296 L 178 324 L 166 320 L 160 300" fill="#FFE38A" stroke="#A8731E" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<circle cx="160" cy="290" r="8" fill="#FF9BCB" stroke="#9E3E72" stroke-width="3.5"/>'
+        + spark4(160, 290, 5, '#FFF6C8', '#D9A93E');
+    case 'leg_prince':
+      return ''
+        + '<ellipse cx="95" cy="262" rx="19" ry="24" fill="#3B5CAD" stroke="#243A6E" stroke-width="4.5"/>'
+        + '<ellipse cx="225" cy="262" rx="19" ry="24" fill="#3B5CAD" stroke="#243A6E" stroke-width="4.5"/>'
+        + '<path d="M 80 278 q 15 8 30 0 M 210 278 q 15 8 30 0" fill="none" stroke="#FFD45E" stroke-width="5" stroke-linecap="round"/>'
+        + '<g transform="translate(106 242)"><path d="M -12 8 v 8 M -4 9 v 8 M 4 9 v 8 M 12 8 v 8" stroke="#FFD45E" stroke-width="3.5" stroke-linecap="round"/><rect x="-17" y="-8" width="34" height="15" rx="7" fill="#FFD45E" stroke="#A8731E" stroke-width="4"/><circle cx="0" cy="0" r="3.2" fill="#FF9BCB"/></g>'
+        + '<g transform="translate(214 242)"><path d="M -12 8 v 8 M -4 9 v 8 M 4 9 v 8 M 12 8 v 8" stroke="#FFD45E" stroke-width="3.5" stroke-linecap="round"/><rect x="-17" y="-8" width="34" height="15" rx="7" fill="#FFD45E" stroke="#A8731E" stroke-width="4"/><circle cx="0" cy="0" r="3.2" fill="#FF9BCB"/></g>'
+        + '<path d="M 114 246 Q 160 226 206 246 L 222 332 Q 160 346 98 332 Z" fill="#3E62B3" stroke="#243A6E" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 150 246 H 170 L 176 340 H 144 Z" fill="#FFFFFF" stroke="#243A6E" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 128 244 L 150 246 L 152 266 L 132 274 L 120 254 Z" fill="#FFFFFF" stroke="#243A6E" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 192 244 L 170 246 L 168 266 L 188 274 L 200 254 Z" fill="#FFFFFF" stroke="#243A6E" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<g fill="#FFD45E" stroke="#A8731E" stroke-width="2.5"><circle cx="160" cy="268" r="4.4"/><circle cx="160" cy="288" r="4.4"/><circle cx="160" cy="308" r="4.4"/><circle cx="160" cy="326" r="4.4"/></g>'
+        + '<circle cx="131" cy="288" r="9" fill="#FF8FB0" stroke="#8E2648" stroke-width="3"/><circle cx="131" cy="288" r="3.6" fill="#FFD45E"/>'
+        + '<path d="M 124 296 L 118 318 L 128 314 L 133 322 L 138 298 Z" fill="#9AD4FF" stroke="#243A6E" stroke-width="3" stroke-linejoin="round"/>'
+        + '<path d="M 108 314 Q 160 328 212 314" fill="none" stroke="#FFD45E" stroke-width="7" stroke-linecap="round"/>'
+        + '<rect x="151" y="313" width="18" height="14" rx="4" fill="#FFD45E" stroke="#A8731E" stroke-width="3.5"/>'
+        + '<path d="M 100 329 Q 160 342 220 329" fill="none" stroke="#FFD45E" stroke-width="4.5" stroke-linecap="round"/>'
+        + spark4(196, 298, 5, '#FFF6C8', '#D9A93E');
+    case 'leg_soldier':
+      return ''
+        + '<ellipse cx="95" cy="262" rx="19" ry="24" fill="#BCC58F" stroke="#5C673A" stroke-width="4.5"/>'
+        + '<ellipse cx="225" cy="262" rx="19" ry="24" fill="#BCC58F" stroke="#5C673A" stroke-width="4.5"/>'
+        + '<path d="M 80 277 q 15 8 30 0 M 210 277 q 15 8 30 0" fill="none" stroke="#3E4E7A" stroke-width="5" stroke-linecap="round"/>'
+        + '<rect x="90" y="238" width="26" height="11" rx="5" fill="#3E4E7A" stroke="#24305A" stroke-width="3.5"/><rect x="204" y="238" width="26" height="11" rx="5" fill="#3E4E7A" stroke="#24305A" stroke-width="3.5"/>'
+        + '<path d="M 114 246 Q 160 226 206 246 L 220 332 Q 160 346 100 332 Z" fill="#C3CC96" stroke="#5C673A" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 134 242 L 160 268 L 186 242 L 176 236 L 160 254 L 144 236 Z" fill="#B3BD86" stroke="#5C673A" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 160 266 V 340" stroke="#5C673A" stroke-width="3.5" stroke-linecap="round"/>'
+        + '<g fill="#FFD45E" stroke="#A8731E" stroke-width="2.5"><circle cx="160" cy="280" r="4.2"/><circle cx="160" cy="298" r="4.2"/><circle cx="160" cy="316" r="4.2"/></g>'
+        + '<g fill="#B3BD86" stroke="#5C673A" stroke-width="3.5"><rect x="118" y="296" width="28" height="20" rx="5"/><rect x="174" y="296" width="28" height="20" rx="5"/></g>'
+        + '<circle cx="128" cy="302" r="2.8" fill="#FFD45E" stroke="#A8731E" stroke-width="2"/><circle cx="184" cy="302" r="2.8" fill="#FFD45E" stroke="#A8731E" stroke-width="2"/>'
+        + '<path d="M 104 322 Q 160 336 216 322" fill="none" stroke="#3E4E7A" stroke-width="8" stroke-linecap="round"/>'
+        + '<rect x="150" y="322" width="20" height="15" rx="4" fill="#FFD45E" stroke="#A8731E" stroke-width="3.5"/>'
+        + '<path d="M 184 266 L 200 266 L 199 290 L 192 286 L 185 290 Z" fill="#FF6F8F" stroke="#9E2B4C" stroke-width="3" stroke-linejoin="round"/>'
+        + '<path d="M 190 266 H 194 V 288 H 190 Z" fill="#FFFFFF"/>'
+        + '<path d="' + starD(192, 298, 11, 5) + '" fill="#FFD45E" stroke="#A8731E" stroke-width="3" stroke-linejoin="round"/>'
+        + '<path d="' + starD(128, 262, 8, 3.6) + '" fill="#FFD45E" stroke="#A8731E" stroke-width="2.5" stroke-linejoin="round"/>';
+    case 'leg_fairy':
+      return ''
+        + '<ellipse cx="98" cy="258" rx="22" ry="17" transform="rotate(-18 98 258)" fill="#BDF3DC" stroke="#3F8F78" stroke-width="4.5"/>'
+        + '<ellipse cx="222" cy="258" rx="22" ry="17" transform="rotate(18 222 258)" fill="#BDF3DC" stroke="#3F8F78" stroke-width="4.5"/>'
+        + '<path d="M 122 244 Q 160 228 198 244 L 188 292 H 132 Z" fill="#B8F2D9" stroke="#3F8F78" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 136 244 Q 160 262 184 244" fill="none" stroke="#3F8F78" stroke-width="3.5" stroke-linecap="round"/>'
+        + '<path d="M 160 256 V 288 M 148 266 q 6 8 12 0 M 172 266 q -6 8 -12 0" fill="none" stroke="#6BBFA4" stroke-width="3" stroke-linecap="round"/>'
+        + '<path d="M 130 290 Q 160 300 190 290" fill="none" stroke="#3F8F78" stroke-width="4" stroke-linecap="round"/>'
+        + '<circle cx="146" cy="292" r="7" fill="#FFB1D2" stroke="#C46A9C" stroke-width="2.5"/><circle cx="146" cy="292" r="2.6" fill="#FFE082"/>'
+        + '<circle cx="174" cy="292" r="7" fill="#FFB1D2" stroke="#C46A9C" stroke-width="2.5"/><circle cx="174" cy="292" r="2.6" fill="#FFE082"/>'
+        + '<circle cx="160" cy="296" r="8" fill="#FFFFFF" stroke="#C46A9C" stroke-width="2.5"/><circle cx="160" cy="296" r="3" fill="#FFE082"/>';
+    case 'leg_space':
+      return ''
+        + '<ellipse cx="94" cy="260" rx="24" ry="21" fill="#F7FBFF" stroke="#4F6BA6" stroke-width="4.5"/>'
+        + '<ellipse cx="226" cy="260" rx="24" ry="21" fill="#F7FBFF" stroke="#4F6BA6" stroke-width="4.5"/>'
+        + '<path d="M 80 276 q 14 9 28 2 M 212 278 q 14 7 28 -2" fill="none" stroke="#8FB8EE" stroke-width="5" stroke-linecap="round"/>'
+        + '<path d="M 112 246 Q 160 226 208 246 L 226 326 Q 160 346 94 326 Z" fill="#F7FBFF" stroke="#4F6BA6" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 124 244 Q 160 262 196 244" fill="none" stroke="#8FB8EE" stroke-width="7" stroke-linecap="round"/>'
+        + '<rect x="140" y="268" width="40" height="30" rx="7" fill="#BFE3FF" stroke="#4F6BA6" stroke-width="3.5"/>'
+        + '<circle cx="150" cy="278" r="4" fill="#FF8FB0" stroke="#8E2648" stroke-width="2"/><circle cx="162" cy="278" r="4" fill="#FFD45E" stroke="#A8731E" stroke-width="2"/><circle cx="174" cy="278" r="4" fill="#7FDDA8" stroke="#2E7A52" stroke-width="2"/>'
+        + '<path d="M 148 290 H 172" stroke="#4F6BA6" stroke-width="3.5" stroke-linecap="round"/>'
+        + '<path d="' + starD(122, 286, 10, 4.4) + '" fill="#FFD45E" stroke="#A8731E" stroke-width="3" stroke-linejoin="round"/>'
+        + '<path d="M 104 318 Q 160 332 216 318" fill="none" stroke="#8FB8EE" stroke-width="7" stroke-linecap="round"/>'
+        + '<rect x="150" y="317" width="20" height="14" rx="4" fill="#FFFFFF" stroke="#4F6BA6" stroke-width="3.5"/>'
+        + '<path d="M 108 298 Q 118 318 112 326 M 212 298 Q 202 318 208 326" fill="none" stroke="#BFE3FF" stroke-width="5" stroke-linecap="round"/>'
+        + spark4(192, 302, 6, '#FFF6C8', '#D9A93E') + spark4(132, 310, 5, '#FFFFFF', '#8FB8EE');
+    case 'leg_magician':
+      return ''
+        + '<ellipse cx="95" cy="262" rx="20" ry="24" fill="#5E42AA" stroke="#2A1C5E" stroke-width="4.5"/>'
+        + '<ellipse cx="225" cy="262" rx="20" ry="24" fill="#5E42AA" stroke="#2A1C5E" stroke-width="4.5"/>'
+        + '<path d="M 79 277 q 16 8 32 0 M 209 277 q 16 8 32 0" fill="none" stroke="#FFD45E" stroke-width="5" stroke-linecap="round"/>'
+        + '<path d="M 118 248 Q 160 228 202 248 L 218 332 Q 160 348 102 332 Z" fill="#6A4CB8" stroke="#2A1C5E" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 146 248 H 174 L 166 312 L 160 324 L 154 312 Z" fill="#FFF7EC" stroke="#2A1C5E" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 124 250 Q 140 274 152 312 M 196 250 Q 180 274 168 312" fill="none" stroke="#FFD45E" stroke-width="5" stroke-linecap="round"/>'
+        + '<path d="M 160 254 L 142 244 Q 136 256 146 262 Z" fill="#FFD45E" stroke="#A8731E" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 160 254 L 178 244 Q 184 256 174 262 Z" fill="#FFD45E" stroke="#A8731E" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<circle cx="160" cy="254" r="5" fill="#FF8FB0" stroke="#8E2648" stroke-width="2.5"/>'
+        + '<path d="M 108 318 Q 160 332 212 318" fill="none" stroke="#FFD45E" stroke-width="6" stroke-linecap="round"/>'
+        + '<rect x="151" y="316" width="18" height="14" rx="4" fill="#FFD45E" stroke="#A8731E" stroke-width="3.5"/>'
+        + '<path d="' + starD(130, 292, 8, 3.6) + '" fill="#FFF1B8"/><path d="' + starD(190, 290, 7, 3.2) + '" fill="#FFF1B8"/>'
+        + '<circle cx="140" cy="308" r="2.6" fill="#FFE082"/><circle cx="182" cy="306" r="2.6" fill="#FFE082"/>'
+        + spark4(160, 286, 8, '#FFF6C8', '#D9A93E') + spark4(204, 262, 6, '#FFF6C8', '#D9A93E');
+  }
+  return '';
+}
+function legendFrontInner(id){
+  switch(id){
+    case 'leg_princess':
+      return ''
+        + '<path d="M 130 290 H 190 L 240 342 Q 160 362 80 342 Z" fill="#FFB7DA" stroke="#9E3E72" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 148 290 H 172 L 190 350 Q 160 358 130 350 Z" fill="#E6D2FF" stroke="#8E62BF" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 160 298 V 348" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>'
+        + '<path d="M 114 302 Q 106 322 98 338 M 206 302 Q 214 322 222 338" fill="none" stroke="#E77BAE" stroke-width="4" stroke-linecap="round"/>'
+        + '<path d="M 92 342 Q 160 360 228 342" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>'
+        + '<g fill="#FFFFFF" stroke="#9E3E72" stroke-width="3"><circle cx="88" cy="345" r="6.5"/><circle cx="106" cy="350" r="7"/><circle cx="127" cy="353" r="7"/><circle cx="149" cy="355" r="7"/><circle cx="171" cy="355" r="7"/><circle cx="193" cy="353" r="7"/><circle cx="214" cy="350" r="7"/><circle cx="232" cy="345" r="6.5"/></g>'
+        + spark4(112, 318, 7, '#FFF6C8', '#D9A93E') + spark4(210, 316, 6, '#FFF6C8', '#D9A93E') + spark4(158, 336, 6, '#FFFFFF', '#C9A6E8')
+        + '<circle cx="138" cy="326" r="3" fill="#FFF6C8"/><circle cx="184" cy="334" r="3" fill="#FFF6C8"/><circle cx="122" cy="338" r="2.6" fill="#FFFFFF"/><circle cx="198" cy="340" r="2.6" fill="#FFFFFF"/>';
+    case 'leg_fairy':
+      return ''
+        + '<path d="M 132 290 H 188 L 238 342 Q 160 364 82 342 Z" fill="#FFD0E8" stroke="#C46A9C" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '<path d="M 138 292 Q 100 312 86 342 Q 122 350 148 318 Z" fill="#FFE3F2" stroke="#C46A9C" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 182 292 Q 220 312 234 342 Q 198 350 172 318 Z" fill="#FFE3F2" stroke="#C46A9C" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 150 292 Q 132 326 128 354 Q 156 356 160 320 Z" fill="#FFD9EE" stroke="#C46A9C" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 170 292 Q 188 326 192 354 Q 164 356 160 320 Z" fill="#FFD9EE" stroke="#C46A9C" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 152 292 Q 160 330 160 362 Q 168 330 168 292 Z" fill="#FFF0F8" stroke="#C46A9C" stroke-width="3.5" stroke-linejoin="round"/>'
+        + '<path d="M 96 344 q -10 -12 -2 -20 q 12 4 12 16 Z" fill="#A8E6B8" stroke="#3F8F78" stroke-width="3" stroke-linejoin="round"/>'
+        + '<path d="M 224 344 q 10 -12 2 -20 q -12 4 -12 16 Z" fill="#A8E6B8" stroke="#3F8F78" stroke-width="3" stroke-linejoin="round"/>'
+        + spark4(112, 322, 6, '#FFF6C8', '#D9A93E') + spark4(208, 322, 6, '#FFF6C8', '#D9A93E') + spark4(160, 340, 5, '#FFFFFF', '#D9A93E');
+  }
+  return '';
+}
+function legendHeadInner(id){
+  switch(id){
+    case 'leg_princess':
+      return ''
+        + '<path d="M -54 14 Q -50 -10 -36 -6 Q -24 -30 -10 -14 Q 0 -42 10 -14 Q 24 -30 36 -6 Q 50 -10 54 14 Z" fill="#FFE07A" stroke="#A8731E" stroke-width="5" stroke-linejoin="round"/>'
+        + '<rect x="-54" y="8" width="108" height="16" rx="8" fill="#FFD45E" stroke="#A8731E" stroke-width="5"/>'
+        + '<circle cx="0" cy="-26" r="7" fill="#FF8FB0" stroke="#B7376B" stroke-width="3"/>'
+        + '<circle cx="-30" cy="-4" r="5" fill="#9AD4FF" stroke="#3C79B0" stroke-width="2.5"/><circle cx="30" cy="-4" r="5" fill="#C6B4FF" stroke="#6A55B8" stroke-width="2.5"/>'
+        + '<path d="M -38 16 H 38" stroke="#FFF6D6" stroke-width="4" stroke-linecap="round" opacity=".85"/>'
+        + spark4(-62, -18, 7, '#FFF6C8', '#D9A93E') + spark4(62, -22, 6, '#FFF6C8', '#D9A93E') + spark4(-28, -36, 5, '#FFFFFF', '#D9A93E');
+    case 'leg_prince':
+      return ''
+        + '<path d="M -32 12 L -38 -16 L -16 -2 L 0 -28 L 16 -2 L 38 -16 L 32 12 Z" fill="#FFE07A" stroke="#A8731E" stroke-width="5" stroke-linejoin="round"/>'
+        + '<rect x="-32" y="6" width="64" height="14" rx="7" fill="#FFD45E" stroke="#A8731E" stroke-width="5"/>'
+        + '<circle cx="0" cy="-14" r="5.5" fill="#6FA8FF" stroke="#243A6E" stroke-width="2.5"/>'
+        + '<path d="M -22 16 H 22" stroke="#FFF6D6" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>'
+        + spark4(-50, -18, 6, '#FFF6C8', '#D9A93E') + spark4(50, -20, 6, '#FFF6C8', '#D9A93E');
+    case 'leg_soldier':
+      return '<g transform="rotate(-9 0 0)">'
+        + '<ellipse cx="6" cy="-10" rx="56" ry="27" fill="#3E5386" stroke="#24305A" stroke-width="5"/>'
+        + '<path d="M -46 2 Q 0 16 52 0 L 50 10 Q 0 26 -48 12 Z" fill="#2F406E" stroke="#24305A" stroke-width="4" stroke-linejoin="round"/>'
+        + '<path d="M -30 -22 Q 4 -38 38 -24" fill="none" stroke="#6E86BE" stroke-width="4" stroke-linecap="round" opacity=".8"/>'
+        + '<circle cx="50" cy="-22" r="7" fill="#FFD45E" stroke="#A8731E" stroke-width="3"/>'
+        + '<path d="M 54 -28 q 8 -8 14 -4" fill="none" stroke="#24305A" stroke-width="4" stroke-linecap="round"/>'
+        + '<path d="' + starD(-18, -8, 10, 4.4) + '" fill="#FFD45E" stroke="#A8731E" stroke-width="3" stroke-linejoin="round"/>'
+        + '</g>';
+    case 'leg_fairy': {
+      const fl = (x, y, r, c, c2) => {
+        let out = '';
+        for(let i = 0; i < 5; i++){
+          const a = (-90 + i * 72) * Math.PI / 180;
+          out += '<circle cx="' + (x + Math.cos(a) * r).toFixed(1) + '" cy="' + (y + Math.sin(a) * r).toFixed(1) + '" r="' + (r * 0.78).toFixed(1) + '" fill="' + c + '" stroke="' + c2 + '" stroke-width="3"/>';
+        }
+        return out + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.62).toFixed(1) + '" fill="#FFE082" stroke="#C99A2E" stroke-width="2.4"/>';
+      };
+      return '<path d="M -54 6 Q 0 -26 54 6" fill="none" stroke="#5FB58E" stroke-width="5" stroke-linecap="round"/>'
+        + '<path d="M -40 2 q -10 -14 -22 -12 q 2 14 16 18 Z" fill="#A8E6B8" stroke="#3F8F78" stroke-width="3" stroke-linejoin="round"/>'
+        + '<path d="M 40 2 q 10 -14 22 -12 q -2 14 -16 18 Z" fill="#A8E6B8" stroke="#3F8F78" stroke-width="3" stroke-linejoin="round"/>'
+        + fl(-44, 4, 8, '#FFC2E0', '#C46A9C') + fl(-22, -10, 8, '#FFFFFF', '#C46A9C') + fl(0, -16, 10, '#FFB1D2', '#C46A9C') + fl(22, -10, 8, '#FFFFFF', '#C46A9C') + fl(44, 4, 8, '#CFF7E9', '#3F8F78')
+        + spark4(-66, -14, 6, '#FFF6C8', '#D9A93E') + spark4(66, -14, 6, '#FFF6C8', '#D9A93E');
+    }
+    case 'leg_space':
+      return ''
+        + '<path d="M 0 -104 V -124" stroke="#4F6BA6" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<circle cx="0" cy="-132" r="7.5" fill="#FF8FB0" stroke="#8E2648" stroke-width="3.5"/>'
+        + '<circle cx="0" cy="0" r="104" fill="#CFEBFF" fill-opacity=".24" stroke="#5F82C4" stroke-width="5.5"/>'
+        + '<circle cx="0" cy="0" r="97" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".65"/>'
+        + '<path d="M -76 -24 C -64 -58 -32 -80 2 -84" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".85"/>'
+        + '<path d="M -60 -36 C -52 -52 -40 -64 -26 -70" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>'
+        + '<ellipse cx="0" cy="80" rx="54" ry="13" fill="#D8EBFF" stroke="#4F6BA6" stroke-width="4.5"/>'
+        + spark4(-76, -46, 7, '#FFF6C8', '#D9A93E') + spark4(76, -54, 6, '#FFFFFF', '#8FB8EE');
+    case 'leg_magician':
+      return '<g transform="rotate(-10 0 0)">'
+        + '<ellipse cx="0" cy="0" rx="52" ry="13" fill="#3B2A7A" stroke="#22174E" stroke-width="5"/>'
+        + '<path d="M -32 0 L -36 -44 Q 0 -52 36 -44 L 32 0 Z" fill="#4A3390" stroke="#22174E" stroke-width="5" stroke-linejoin="round"/>'
+        + '<path d="M -33 -12 L -35 -30 Q 0 -38 35 -30 L 33 -12 Q 0 -20 -33 -12 Z" fill="#FFD45E" stroke="#A8731E" stroke-width="4" stroke-linejoin="round"/>'
+        + '<path d="' + starD(0, -21, 8, 3.4) + '" fill="#FFF1B8" stroke="#A8731E" stroke-width="2"/>'
+        + '<path d="M -22 -40 Q -8 -46 8 -46" fill="none" stroke="#8E78D8" stroke-width="4" stroke-linecap="round" opacity=".85"/>'
+        + '</g>'
+        + spark4(-58, -30, 7, '#FFF6C8', '#D9A93E') + spark4(58, -36, 6, '#FFF6C8', '#D9A93E') + spark4(64, -4, 5, '#FFFFFF', '#D9A93E');
+  }
+  return '';
+}
 function shoeInner(id){
   const pair = inner => '<g transform="translate(126 0)">' + inner + '</g><g transform="translate(194 0)">' + inner + '</g>';
   switch(id){
@@ -2316,6 +2760,7 @@ function shoeInner(id){
 function wearTileSVG(id){
   const it = ITEMS[id]; if(!it) return '';
   if(it.type === 'acc') return accTileSVG(id);
+  if(it.type === 'outfit' && isLegend(id)) return legendFullSVG(id);
   if(it.type === 'outfit') return '<svg viewBox="78 228 164 126" aria-hidden="true"><ellipse cx="160" cy="286" rx="60" ry="50" fill="#FFF3F7"/>' + outfitInner(id) + '</svg>';
   if(it.type === 'shoes') return '<svg viewBox="94 300 132 52" aria-hidden="true">' + shoeInner(id) + '</svg>';
   return '';
@@ -2330,6 +2775,10 @@ function starD(cx, cy, R, r, rot){
     d += (i===0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
   }
   return d + 'Z';
+}
+function spark4(cx, cy, R, fill, stroke){
+  const k = +(R * 0.26).toFixed(1);
+  return '<path d="M ' + cx + ' ' + (cy - R) + ' L ' + (cx + k) + ' ' + (cy - k) + ' L ' + (cx + R) + ' ' + cy + ' L ' + (cx + k) + ' ' + (cy + k) + ' L ' + cx + ' ' + (cy + R) + ' L ' + (cx - k) + ' ' + (cy + k) + ' L ' + (cx - R) + ' ' + cy + ' L ' + (cx - k) + ' ' + (cy - k) + ' Z" fill="' + (fill || '#FFF6C8') + '" stroke="' + (stroke || '#D9A93E') + '" stroke-width="2.4" stroke-linejoin="round"/>';
 }
 function propSVG(id){
   switch(id){
@@ -2499,6 +2948,9 @@ function friendSVG(id, wearId, outfitId, shoesId){
   const IF = 'url(#fi' + u + ')';
   const st = f.outline, sw = 4.8;
   const outfitEl = (outfitId && ITEMS[outfitId] && ITEMS[outfitId].type === 'outfit') ? outfitInner(outfitId) : '';
+  const outfitBackEl = (outfitId && isLegend(outfitId)) ? legendBackInner(outfitId) : '';
+  const outfitFrontEl = (outfitId && isLegend(outfitId)) ? legendFrontInner(outfitId) : '';
+  const outfitHeadEl = (outfitId && isLegend(outfitId)) ? legendHeadEl(outfitId, id) : '';
   const shoesEl = (shoesId && ITEMS[shoesId] && ITEMS[shoesId].type === 'shoes') ? shoeInner(shoesId) : '';
   let ears = '', mark = '', tail = '', whisk = '';
   if(id === 'mong' || id === 'dalgomi'){
@@ -2558,6 +3010,7 @@ function friendSVG(id, wearId, outfitId, shoesId){
     +   '</linearGradient>'
     + '</defs>'
     + '<g class="bodywrap" stroke-linejoin="round" stroke-linecap="round">'
+    + outfitBackEl
     + tail
     + '<ellipse cx="94" cy="270" rx="16" ry="27" transform="rotate(24 94 270)" fill="' + BF + '" stroke="' + st + '" stroke-width="' + sw + '"/>'
     + '<ellipse cx="226" cy="270" rx="16" ry="27" transform="rotate(-24 226 270)" fill="' + BF + '" stroke="' + st + '" stroke-width="' + sw + '"/>'
@@ -2569,6 +3022,7 @@ function friendSVG(id, wearId, outfitId, shoesId){
     + '<ellipse cx="194" cy="332" rx="22" ry="12" fill="' + BF + '" stroke="' + st + '" stroke-width="' + sw + '"/>'
     + '<ellipse cx="126" cy="336" rx="10" ry="4" fill="' + f.shade + '" opacity=".32"/><ellipse cx="194" cy="336" rx="10" ry="4" fill="' + f.shade + '" opacity=".32"/>'
     + shoesEl
+    + outfitFrontEl
     + accBack
     + ears
     + '<ellipse cx="160" cy="170" rx="92" ry="84" fill="' + BF + '" stroke="' + st + '" stroke-width="' + sw + '"/>'
@@ -2584,6 +3038,7 @@ function friendSVG(id, wearId, outfitId, shoesId){
     + '</g>'
     + '<g class="eye-closed"><path d="M 116 172 q 10 9 20 0 M 184 172 q 10 9 20 0" fill="none" stroke="' + st + '" stroke-width="5"/></g>'
     + (f.beak ? '' : '<ellipse cx="160" cy="181.5" rx="4.3" ry="3.2" fill="' + f.nose + '"/><path class="mouth" d="M 149 190 q 5.5 10 11 0 q 5.5 10 11 0" fill="none" stroke="' + st + '" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>')
+    + outfitHeadEl
     + accFront
     + '</g></svg>';
 }
@@ -2688,11 +3143,13 @@ function renderGuide(){
   const box = $('#guideChips'); if(!box) return;
   const f = state.current, lv = friendLv(f);
   const td = careTodo();
-  const twU = towerUsedToday(), twL = towerCapLeft();
+  const T = towerOf(state.tower);
+  const mDone = missionDoneToday(), mAll = mDone >= TOWER_FLOORS.length;
+  const nextTwId = mAll ? nextTowerId(state.tower) : null, nextTw = nextTwId ? towerOf(nextTwId) : null;
   const c1 = td.next
     ? '<button type="button" class="gchip g-care" data-guide="care" data-room="' + td.next.room + '" aria-label="' + td.next.label + ' 하러 가기"><span class="g-ic">' + td.next.emoji + '</span><b>' + td.next.label + '</b><em>돌보기 ' + td.doneN + '/4</em></button>'
     : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>내일 +1레벨</em></button>';
-  const c2 = '<button type="button" class="gchip g-tw' + (twL <= 0 ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (오늘 ' + twU + '/5)"><span class="g-ic">📋</span><b>일일미션</b><em>' + twU + '/5' + (twL <= 0 ? ' 완료' : '') + '</em></button>';
+  const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (' + T.emoji + ' ' + T.name + ' · 오늘 ' + mDone + '/5' + (mAll ? ' 완료' : '') + ')"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
   const c3 = '<button type="button" class="gchip g-jt" data-guide="game" aria-label="미니게임 놀러 가기"><span class="g-ic">🎮</span><b>미니게임</b><em>별 + EXP</em></button>';
   let c4;
   if(lv < 10) c4 = '<button type="button" class="gchip g-goal" data-guide="goal" aria-label="다음 목표: 야외까지 ' + (10 - lv) + '레벨"><span class="g-ic">🌳</span><b>야외까지 ' + (10 - lv) + '</b><em>레벨 남음</em></button>';
@@ -2740,6 +3197,7 @@ function runPopGo(go){
   else if(go.act === 'settings'){ switchTab('care'); openSettings(); }
   else if(go.act === 'yard'){ goRoom('yard'); }
   else if(go.act === 'tower'){ switchTab('care'); openTowerMap(false); }
+  else if(go.act === 'towerNext'){ if(go.next) selectTower(go.next); switchTab('care'); openTowerMap(false); }
   else if(go.act === 'jump'){ switchTab('game'); }
   else if(go.act === 'game'){ switchTab('game'); }
   else if(go.act === 'gacha'){ switchTab('gacha'); }
@@ -2766,15 +3224,18 @@ function renderStats(){
 }
 function renderActions(){
   const box = $('#actions');
+  const mBadge = r => { const b = missionBadge(r); if(!b) return ''; return '<i class="act-miss' + (b.done ? ' done' : '') + '" data-miss="' + r + '">' + missBadgeText(b) + '</i>'; };
+  const mDone = r => { const b = missionBadge(r); return (b && b.done) ? ' m-done' : ''; };
   box.innerHTML =
-    '<button type="button" class="act act-feed" id="actFeed">' + ic('bowl', 27) + '<span>밥 주기</span></button>'
-    + '<button type="button" class="act act-bath" id="actBath">' + ic('bubble', 27) + '<span>씻기기</span></button>'
-    + '<button type="button" class="act act-play" id="actPlay">' + ic('ball', 27) + '<span>놀아 주기</span></button>'
-    + '<button type="button" class="act act-sleep" id="actSleep">' + ic('moon', 27) + '<span>재우기</span>' + (state.sleeping ? '<i class="act-zzz" aria-hidden="true">z z</i>' : '') + '</button>';
+    '<button type="button" class="act act-feed' + mDone('kitchen') + '" id="actFeed">' + mBadge('kitchen') + ic('bowl', 27) + '<span>밥 주기</span></button>'
+    + '<button type="button" class="act act-bath' + mDone('bath') + '" id="actBath">' + mBadge('bath') + ic('bubble', 27) + '<span>씻기기</span></button>'
+    + '<button type="button" class="act act-play' + mDone('play') + '" id="actPlay">' + mBadge('play') + ic('ball', 27) + '<span>놀아 주기</span></button>'
+    + '<button type="button" class="act act-sleep' + mDone('bed') + '" id="actSleep">' + mBadge('bed') + ic('moon', 27) + '<span>재우기</span>' + (state.sleeping ? '<i class="act-zzz" aria-hidden="true">z z</i>' : '') + '</button>';
   $('#actFeed').addEventListener('click', () => enterRoom('kitchen'));
   $('#actBath').addEventListener('click', () => enterRoom('bath'));
   $('#actPlay').addEventListener('click', () => enterRoom('play'));
   $('#actSleep').addEventListener('click', () => enterRoom('bed'));
+  renderMissionBadges();
 }
 
 /* ---------- speech bubble & fx ---------- */
@@ -3384,6 +3845,7 @@ function renderRoom(){
   const asleep = room === 'bed' && state.sleeping;
   scene.className = 'room-scene room-' + room + (asleep ? ' asleep' : '');
   scene.innerHTML = roomSceneHTML(room);
+  scene.insertAdjacentHTML('beforeend', '<div class="miss-chip" id="roomMiss" aria-live="polite"></div>');
   const em = $('#roomEmoji'), nm = $('#roomName'), who = $('#roomWho');
   if(em) em.textContent = R.emoji;
   if(nm) nm.textContent = R.name;
@@ -3391,6 +3853,7 @@ function renderRoom(){
   bindRoom(room);
   renderRoomControls(room);
   renderRoomStats();
+  renderMissionBadges();
 }
 function enterRoom(id, auto){
   if(!ROOMS[id]) return;
@@ -3416,6 +3879,7 @@ function enterRoom(id, auto){
 function exitRoom(silent){
   if(!state.room) return;
   state.room = null;
+  if(state.sleeping) wakeUp(true);
   closeRoomSnack();
   clearTimeout(sayTimer);
   if(sayEl && sayEl.classList) sayEl.classList.remove('show');
@@ -3988,12 +4452,13 @@ function wearTileHTML(type, id, cur, lv){
   const it = ITEMS[id];
   const sel = cur === id;
   const owned = isOwned(id);
-  const lockLabel = it.reward ? '일일미션 보상' : '뽑기에서';
+  const lg = isLegend(id);
+  const lockLabel = it.reward ? '일일미션 보상' : (lg ? '전설 뽑기' : '뽑기에서');
   const lvTxt = it.lv > 0 ? 'Lv.' + it.lv + '부터' : 'Lv.0부터';
   if(!owned){
-    return '<div class="tile wear-tile locked" aria-label="' + it.name + ' 잠김 · ' + lockLabel + '">'
+    return '<div class="tile wear-tile locked' + (lg ? ' legend' : '') + '" aria-label="' + it.name + ' 잠김 · ' + lockLabel + '">'
       + '<span class="tile-art"><span class="ghost-art">' + wearTileSVG(id) + '</span></span>'
-      + '<span class="tile-name">???</span>'
+      + '<span class="tile-name">' + (lg ? '??? 전설 의상' : '???') + '</span>'
       + '<span class="tile-lock">' + ic('lock', 12) + ' ' + lockLabel + '</span>'
       + (it.lv > 0 ? '<span class="tile-lv">' + lvTxt + '</span>' : '') + '</div>';
   }
@@ -4005,10 +4470,11 @@ function wearTileHTML(type, id, cur, lv){
   }
   const selWord = type === 'outfit' ? '입는 중' : (type === 'shoes' ? '신는 중' : '착용 중');
   const actWord = type === 'outfit' ? '입어 보기' : (type === 'shoes' ? '신어 보기' : '착용하기');
-  return '<button type="button" class="tile wear-tile ' + (sel ? 'sel' : '') + '" data-wear="' + id + '" data-type="' + type + '" aria-pressed="' + sel + '" aria-label="' + it.name + ' · ' + lvTxt + '">'
+  return '<button type="button" class="tile wear-tile ' + (sel ? 'sel' : '') + (lg ? ' legend' : '') + '" data-wear="' + id + '" data-type="' + type + '" aria-pressed="' + sel + '" aria-label="' + it.name + (lg ? ' · 전설 의상' : ' · ' + lvTxt) + '">'
+    + (lg ? '<span class="tile-badge-legend">👑 전설</span>' : '')
     + '<span class="tile-art">' + wearTileSVG(id) + '</span><span class="tile-name">' + it.name + '</span>'
     + (sel ? '<span class="tile-check">' + ic('check', 12) + ' ' + selWord + '</span>' : '<span class="tile-check muted">' + actWord + '</span>')
-    + '<span class="tile-lv">' + lvTxt + '</span></button>';
+    + (lg ? '' : '<span class="tile-lv">' + lvTxt + '</span>') + '</button>';
 }
 function renderCodiRoom(){
   const themeGrid = $('#themeGrid');
@@ -4094,6 +4560,7 @@ function itemArt(id){
 }
 function revealItemArt(id){
   const it = ITEMS[id]; if(it.type === 'acc') return accRevealSVG(id);
+  if(isLegend(id)) return legendFullSVG(id);
   if(it.type === 'outfit' || it.type === 'shoes') return '<svg viewBox="78 228 164 126" aria-hidden="true">' + (it.type === 'outfit' ? outfitInner(id) : '') + (it.type === 'shoes' ? shoeInner(id) : '') + '</svg>';
   return itemArt(id);
 }
@@ -4107,18 +4574,18 @@ function revealLvHTML(it){
 }
 function doPull(){
   if(pulling) return;
-  if(state.coins < 15){
-    toast('별이 조금 더 필요해! 미니게임 별모으기에서 모아 보자 ★', 2300);
+  if(state.coins < GACHA_COST){
+    toast('별이 조금 더 필요해! 뽑기 1번에 ★' + GACHA_COST + '개가 필요해 ★ 미니게임에서 모아 보자!', 2500);
     sfx('error');
     const m = $('#machine'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
     return;
   }
   pulling = true;
-  addCoins(-15);
+  addCoins(-GACHA_COST);
   sfx('pull');
   const m = $('#machine'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
   setTimeout(() => {
-    const id = pick(GACHA_POOL);
+    const id = rollGachaId();
     const isNew = !state.owned[id];
     if(isNew){ state.owned[id] = true; saveKey('mm.own.' + id, '1'); }
     else { addCoins(5); }
@@ -4131,21 +4598,30 @@ function doPull(){
 }
 function showReveal(id, isNew){
   const it = ITEMS[id];
+  const lg = isLegend(id);
   const rv = $('#reveal');
+  const sparks = lg ? '<div class="legend-sparks" aria-hidden="true">' + [[8,16,16],[82,10,13],[74,68,11],[12,72,12],[50,6,10],[91,42,9],[5,44,9],[58,86,10]].map((sp,i) => '<i style="left:' + sp[0] + '%;top:' + sp[1] + '%;width:' + sp[2] + 'px;height:' + sp[2] + 'px;animation-delay:' + (i * 0.2).toFixed(2) + 's"></i>').join('') + '</div>' : '';
+  const badge = lg
+    ? '<span class="rev-badge legend">✨ 전설 획득!' + (isNew ? '' : ' · 중복') + '</span>'
+    : '<span class="rev-badge ' + (isNew ? '' : 'dup') + '">' + (isNew ? 'NEW · 새 아이템!' : '+ 별 5개 환급') + '</span>';
+  const btns = lg
+    ? '<div class="rev-btns"><button type="button" class="btn-primary btn-legend" id="revealWear">✨ 바로 입어보기</button><button type="button" class="btn-ghost" id="revealOk">확인</button></div>'
+    : '<button type="button" class="btn-primary" id="revealOk">좋아! 확인</button>';
   rv.innerHTML =
-    '<div class="reveal-card" id="revCard" role="dialog" aria-label="뽑기 결과">'
+    '<div class="reveal-card' + (lg ? ' legend' : '') + '" id="revCard" role="dialog" aria-label="뽑기 결과">'
+    + sparks
     + '<div class="reveal-stage">'
     +   '<div class="rays" aria-hidden="true"></div>'
     +   '<div class="capsule-big" id="capsuleBig"><div class="cap-bottom"></div><div class="cap-top"></div><div class="cap-item">' + revealItemArt(id) + '</div></div>'
     +   '<div class="confetti" id="confetti" aria-hidden="true"></div>'
     + '</div>'
     + '<div class="rev-info" id="revInfo">'
-    +   '<span class="rev-badge ' + (isNew ? '' : 'dup') + '">' + (isNew ? 'NEW · 새 아이템!' : '+ 별 5개 환급') + '</span>'
+    +   badge
     +   '<h2>' + it.name + '</h2>'
     +   '<p>' + it.desc + '</p>'
     +   (isNew ? revealLvHTML(it) : '')
-    +   '<p class="rev-extra">' + (isNew ? typeTag(it) : '이미 가진 아이템이라 별 5개를 돌려줬어!') + '</p>'
-    +   '<button type="button" class="btn-primary" id="revealOk">좋아! 확인</button>'
+    +   '<p class="rev-extra">' + (lg ? (isNew ? '전설 의상 획득! 꾸미기에서 언제든 입고 벗을 수 있어 ♥' : '이미 가진 전설 의상이라 별 5개를 돌려줬어!') : (isNew ? typeTag(it) : '이미 가진 아이템이라 별 5개를 돌려줬어!')) + '</p>'
+    +   btns
     + '</div></div>';
   rv.hidden = false;
   rv.classList.remove('show');
@@ -4154,19 +4630,22 @@ function showReveal(id, isNew){
     const cap = $('#capsuleBig'); const card = $('#revCard');
     if(cap) cap.classList.add('open');
     if(card) card.classList.add('opened');
-    if(isNew){ sfx('revealNew'); confettiBurst(); } else sfx('revealDup');
+    if(isNew){ sfx('revealNew'); if(lg) sfx('level'); confettiBurst(lg); } else sfx('revealDup');
   }, 460);
   setTimeout(() => { const info = $('#revInfo'); if(info) info.classList.add('show'); }, 760);
   const ok = $('#revealOk');
   if(ok) ok.addEventListener('click', closeReveal);
+  const wearBtn = $('#revealWear');
+  if(wearBtn) wearBtn.addEventListener('click', () => { sfx('tap'); wearFromReveal(id); });
 }
-function confettiBurst(){
+function confettiBurst(big){
   const c = $('#confetti'); if(!c) return;
-  const cols = ['#FF86AC','#FFD45E','#9AD4FF','#A7E3A0','#C6B4FF','#FFB7CD'];
+  const cols = big ? ['#FFD45E','#FFE9A8','#FF9FB8','#C6B4FF','#9AD4FF','#FFFFFF','#FFB7CD'] : ['#FF86AC','#FFD45E','#9AD4FF','#A7E3A0','#C6B4FF','#FFB7CD'];
+  const n = big ? 30 : 20;
   let html = '';
-  for(let i=0;i<20;i++){
-    const a = (Math.random()*2-1) * 150, b = -150 + Math.random()*220;
-    html += '<i style="background:' + cols[i%cols.length] + '; --cx:' + a.toFixed(0) + 'px; --cy:' + b.toFixed(0) + 'px; --cr:' + ((Math.random()*2-1)*360).toFixed(0) + 'deg; animation-delay:' + (i*18) + 'ms"></i>';
+  for(let i=0;i<n;i++){
+    const a = (Math.random()*2-1) * (big ? 170 : 150), b = -150 + Math.random()*(big ? 250 : 220);
+    html += '<i style="background:' + cols[i%cols.length] + '; --cx:' + a.toFixed(0) + 'px; --cy:' + b.toFixed(0) + 'px; --cr:' + ((Math.random()*2-1)*360).toFixed(0) + 'deg; animation-delay:' + (i*(big ? 14 : 18)) + 'ms"></i>';
   }
   c.innerHTML = html;
 }
@@ -4175,6 +4654,42 @@ function closeReveal(){
   rv.classList.remove('show');
   setTimeout(() => { rv.hidden = true; rv.innerHTML = ''; }, 180);
   sfx('tap');
+}
+function wearFromReveal(id){
+  const f = state.current, it = ITEMS[id];
+  if(!it || it.type !== 'outfit' || !isOwned(id)) return;
+  if(wornOf(f, 'outfit') !== id) setWorn(f, 'outfit', id);
+  renderStage();
+  closeReveal();
+  sfx('level');
+  switchTab('codi');
+  setCodiCat('outfit');
+  toast('✨ ' + it.name + ' 입었어! ' + fname(f) + '가 최고로 반짝반짝 ♥', 2400);
+}
+function pctStr(v){
+  const p = v * 100;
+  return (Math.abs(p - Math.round(p)) < 0.05 ? String(Math.round(p)) : p.toFixed(1)) + '%';
+}
+function gachaRatesHTML(){
+  const list = gachaRatesList();
+  const pills = list.map(r => '<span class="rate-pill ' + r.id + '"><b>' + r.label + ' ' + pctStr(r.rate) + '</b><small>' + (r.id === 'legend' ? '초희귀·' : '') + r.n + '종·각 ' + pctStr(r.rate / r.n) + '</small></span>').join('');
+  return '<div class="rate-title"><span>🎲 뽑기 확률 (정직 공개!)</span><span class="rate-star">★' + GACHA_COST + ' / 1회</span></div>'
+    + '<div class="rate-pills">' + pills + '</div>'
+    + '<p class="rate-note">✨ <b>전설 의상</b>은 낮은 확률 <b>' + Math.round(GACHA_RATES.legend * 100) + '%</b>로 나와요! 이미 가진 게 나오면 <b>★5 환급</b></p>';
+}
+function renderGachaRates(){ const el = $('#gachaRates'); if(el) el.innerHTML = gachaRatesHTML(); }
+function legendShowcaseHTML(){
+  const own = LEGEND_IDS.filter(id => isOwned(id)).length;
+  return '<div class="coll-group legend-group"><h3>✨ 전설 의상 <small>' + own + '/' + LEGEND_IDS.length + '</small></h3>'
+    + '<div class="legend-grid">' + LEGEND_IDS.map(id => {
+        const it = ITEMS[id], has = isOwned(id);
+        return '<div class="legend-card ' + (has ? 'has' : 'no') + '" aria-label="' + (has ? it.name + ' · 보유' : '아직 못 만난 전설 의상') + '" title="' + it.desc + '">'
+          + (has ? '<span class="lc-owned" aria-hidden="true">✓</span>' : '')
+          + '<span class="lc-art">' + wearTileSVG(id) + '</span>'
+          + '<span class="lc-tag">✨ 전설</span>'
+          + '<span class="lc-name">' + (has ? it.name : '???') + '</span>'
+          + '<span class="lc-desc">' + (has ? it.desc : '뽑기 ' + Math.round(GACHA_RATES.legend * 100) + '% · 아직 못 만났어!') + '</span></div>';
+      }).join('') + '</div></div>';
 }
 function renderGacha(){
   const total = Object.keys(ITEMS).length;
@@ -4191,8 +4706,9 @@ function renderGacha(){
     '<div class="coll-head"><h2>수집 도감</h2><span class="coll-count">' + ownTotal + ' / ' + total + '</span></div>'
     + '<div class="coll-bar" role="progressbar" aria-label="도감 수집률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>'
     + '<p class="coll-sub">모은 아이템 ' + pct + '%' + (ownTotal === total ? ' · 전부 모았어! 최고야 ★' : '') + '</p>'
+    + legendShowcaseHTML()
     + groups.map(g => {
-        const ids = Object.keys(ITEMS).filter(id => ITEMS[id].type === g.type);
+        const ids = Object.keys(ITEMS).filter(id => ITEMS[id].type === g.type && !isLegend(id));
         const ownedN = ids.filter(id => isOwned(id)).length;
         return '<div class="coll-group"><h3>' + g.label + ' <small>' + ownedN + '/' + ids.length + '</small></h3><div class="coll-grid">' + ids.map(id => {
           const it = ITEMS[id];
@@ -4207,6 +4723,7 @@ function renderGacha(){
         }).join('') + '</div></div>';
       }).join('');
   renderWeeklyPanel();
+  renderGachaRates();
 }
 
 /* =====================================================================
@@ -4533,6 +5050,361 @@ function loop(ts){
 }
 
 /* =====================================================================
+   💣 폭탄 피하기 (20초 · 목숨 1개 · ⭐별/💖하트 보너스 · 하루 EXP 100 상한)
+   ===================================================================== */
+const BOMB_TIME = 20, BOMB_DAILY_EXP = 100, BOMB_SURVIVE_STARS = 10, BOMB_SURVIVE_EXP = 30, BOMB_BONUS_EXP_MAX = 20;
+const Bomb = {
+  phase:'idle', running:false, raf:0, lastTs:0, W:0, H:0, dpr:1,
+  time:BOMB_TIME, countdown:0, cdShown:0, spawnT:0, nextSpawn:560,
+  points:0, stars:0, hearts:0, items:[], parts:[], pops:[],
+  px:0.5, target:0.5, keys:{ left:false, right:false }, dragging:false,
+  flash:0, lastReward:null, lastHit:false, lastTime:0, lastPoints:0, isBest:false,
+  img:null, imgFor:'',
+};
+function bombExpUsedToday(){ return clamp(intVal(getKey('mm.dailyBombExp.' + todayKey(), '0'), 0), 0, BOMB_DAILY_EXP); }
+function bombExpLeft(){ return Math.max(0, BOMB_DAILY_EXP - bombExpUsedToday()); }
+function bombIconSVG(){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'
+    + '<circle cx="46" cy="62" r="31" fill="#5B4C6B" stroke="#2E2536" stroke-width="5"/>'
+    + '<ellipse cx="35" cy="50" rx="9" ry="6" transform="rotate(-30 35 50)" fill="#FFFFFF" opacity=".55"/>'
+    + '<rect x="38" y="28" width="16" height="10" rx="4" fill="#9A85B8" stroke="#2E2536" stroke-width="4"/>'
+    + '<path d="M 50 30 Q 62 18 56 9" fill="none" stroke="#C99A2E" stroke-width="5" stroke-linecap="round"/>'
+    + '<circle cx="56" cy="9" r="7.5" fill="#FFB347" stroke="#D9822B" stroke-width="3"/><circle cx="56" cy="9" r="3" fill="#FFF6C8"/>'
+    + '<circle cx="36" cy="62" r="4.2" fill="#FFF4FA"/><circle cx="56" cy="62" r="4.2" fill="#FFF4FA"/>'
+    + '<path d="M 40 72 q 6 5 12 0" fill="none" stroke="#FFF4FA" stroke-width="3.5" stroke-linecap="round"/>'
+    + '<ellipse cx="28" cy="72" rx="6" ry="3.6" fill="#FF9FB8" opacity=".85"/><ellipse cx="64" cy="72" rx="6" ry="3.6" fill="#FF9FB8" opacity=".85"/>'
+    + '<circle cx="78" cy="32" r="8" fill="#FF5C7C" stroke="#FFFFFF" stroke-width="2.5"/>'
+    + '<path d="M 78 27.5 V 33.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><circle cx="78" cy="36.6" r="1.3" fill="#FFFFFF"/>'
+    + '</svg>';
+}
+function resizeBombCanvas(){
+  const box = $('#bombBox'), cv = $('#bombCanvas'); if(!box || !cv) return;
+  const r = box.getBoundingClientRect(); if(r.width < 10 || r.height < 10) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  Bomb.W = r.width; Bomb.H = r.height; Bomb.dpr = dpr;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+  const ctx = cv.getContext('2d'); if(!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if(Bomb.phase === 'play' || Bomb.phase === 'countdown') drawBombFrame();
+  else ctx.clearRect(0, 0, Bomb.W, Bomb.H);
+}
+function bombCountText(t){
+  const el = $('#bombCount'); if(!el) return;
+  el.textContent = t || '';
+  el.classList.remove('show');
+  if(t){ void el.offsetWidth; el.classList.add('show'); }
+}
+function updateBombHud(){
+  const sc = $('#bScore'); if(sc) sc.textContent = String(Bomb.points);
+  const bar = $('#bTimeBar'); if(bar) bar.style.width = Math.max(0, Math.min(100, Bomb.time / BOMB_TIME * 100)).toFixed(1) + '%';
+  const ck = $('#bClock'); if(ck) ck.textContent = Math.max(0, Bomb.time).toFixed(1);
+}
+function bombPush(kind, nx, ny){
+  const r = kind === 'bomb' ? 19 : (kind === 'heart' ? 16 : 15);
+  let x;
+  if(nx === undefined || nx === null) x = r + 16 + Math.random() * Math.max(10, Bomb.W - (r + 16) * 2);
+  else x = Math.max(r + 10, Math.min(Bomb.W - r - 10, nx * Bomb.W));
+  const y = (ny === undefined || ny === null) ? (-r - 8) : (ny * Bomb.H);
+  const t = Math.max(0, Math.min(1, (BOMB_TIME - Bomb.time) / BOMB_TIME));
+  const base = kind === 'bomb' ? 165 : 145;
+  const vy = base + Math.random() * 50 + t * 100;
+  Bomb.items.push({ kind:kind, r:r, x:x, y:y, vy:vy, vx:(Math.random() * 2 - 1) * 12, t:0, seed:Math.random() * 10, dead:false });
+}
+function bombSpawn(){
+  const t = Math.max(0, Math.min(1, (BOMB_TIME - Bomb.time) / BOMB_TIME));
+  const roll = Math.random();
+  const bombP = 0.46 + t * 0.16;
+  const kind = roll < bombP ? 'bomb' : (roll < bombP + 0.3 ? 'star' : 'heart');
+  bombPush(kind);
+}
+function bombStart(){
+  audioCtx();
+  Bomb.phase = 'countdown'; Bomb.running = true; Bomb.time = BOMB_TIME; Bomb.countdown = 3.0; Bomb.cdShown = 3;
+  Bomb.spawnT = 0; Bomb.nextSpawn = 520; Bomb.points = 0; Bomb.stars = 0; Bomb.hearts = 0;
+  Bomb.items = []; Bomb.parts = []; Bomb.pops = []; Bomb.px = 0.5; Bomb.target = 0.5;
+  Bomb.keys.left = false; Bomb.keys.right = false; Bomb.dragging = false;
+  Bomb.lastHit = false; Bomb.lastReward = null; Bomb.lastTime = 0; Bomb.lastPoints = 0; Bomb.flash = 0; Bomb.isBest = false;
+  const box = $('#bombBox'); if(box) box.classList.remove('hit-shake');
+  try{
+    if(Bomb.imgFor !== state.current){
+      const img = new Image();
+      img.onload = () => { Bomb.img = img; if(Bomb.running) drawBombFrame(); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(avatarSVG(state.current).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+      Bomb.imgFor = state.current; Bomb.img = null;
+    }
+  }catch(e){ Bomb.img = null; }
+  const hud = $('#bombHud'); if(hud) hud.hidden = false;
+  const ov = $('#bombOverlay'); if(ov) ov.hidden = true;
+  resizeBombCanvas();
+  bombCountText('3'); sfx('tick'); updateBombHud();
+  cancelAnimationFrame(Bomb.raf);
+  Bomb.lastTs = performance.now();
+  Bomb.raf = requestAnimationFrame(bombLoop);
+}
+function bombHit(){
+  if(Bomb.phase !== 'play') return;
+  Bomb.lastHit = true; Bomb.flash = 0.32;
+  const box = $('#bombBox');
+  if(box){ box.classList.remove('hit-shake'); void box.offsetWidth; box.classList.add('hit-shake'); }
+  sfx('error'); boing(320, 90, 0.28, 0.08);
+  const pxx = Bomb.px * Bomb.W, pyy = Bomb.H - 46;
+  for(let i=0;i<16;i++){ const a = Math.random() * Math.PI * 2, spd = 90 + Math.random() * 170; Bomb.parts.push({ x:pxx, y:pyy, vx:Math.cos(a) * spd, vy:Math.sin(a) * spd - 50, life:0.5 + Math.random() * 0.25, max:0.75, r:3 + Math.random() * 4, color: i % 3 === 0 ? '#FF9FB8' : (i % 3 === 1 ? '#FFD45E' : '#C6B4FF') }); }
+  drawBombFrame();
+  bombEnd(false, true);
+}
+function bombEnd(aborted, hit){
+  if(Bomb.phase !== 'play' && Bomb.phase !== 'countdown') return;
+  Bomb.running = false; cancelAnimationFrame(Bomb.raf);
+  bombCountText('');
+  const elapsed = Math.max(0, Math.min(BOMB_TIME, BOMB_TIME - Bomb.time));
+  const survived = !aborted && !hit && Bomb.time <= 0.001;
+  Bomb.lastTime = elapsed; Bomb.lastPoints = Bomb.points; Bomb.lastHit = !!hit;
+  let rw = null;
+  if(!aborted){
+    const points = Bomb.points;
+    const starWant = points + (survived ? BOMB_SURVIVE_STARS : 0);
+    const expWant = (survived ? BOMB_SURVIVE_EXP : 0) + Math.min(BOMB_BONUS_EXP_MAX, points);
+    if(starWant > 0) addCoins(starWant);
+    const got = Math.min(expWant, bombExpLeft());
+    let res = null;
+    if(got > 0){
+      saveKey('mm.dailyBombExp.' + todayKey(), String(bombExpUsedToday() + got));
+      res = expReward(state.current, got);
+    }
+    rw = { points:points, stars:starWant, bonus:survived ? BOMB_SURVIVE_STARS : 0, expWant:expWant, expGot:got, capped:got < expWant, res:res, survived:survived, hit:!!hit, time:elapsed };
+    const best = Math.max(0, intVal(getKey('mm.bestBomb', '0'), 0));
+    Bomb.isBest = starWant > best;
+    if(Bomb.isBest) saveKey('mm.bestBomb', String(starWant));
+  } else Bomb.isBest = false;
+  Bomb.lastReward = rw;
+  Bomb.phase = aborted ? 'idle' : 'over';
+  const hud = $('#bombHud'); if(hud) hud.hidden = true;
+  if(!aborted) sfx(survived ? 'level' : 'coin');
+  renderBombOverlay();
+  updateCoinUI();
+  renderGacha(); renderCodi(); renderStats(); renderMiniMap(); renderMgHub();
+}
+function bombClose(){
+  if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
+  Bomb.phase = 'idle';
+  mgShow('hub');
+}
+function bombLoop(ts){
+  if(!Bomb.running) return;
+  const dt = Math.min(0.05, Math.max(0, (ts - Bomb.lastTs) / 1000 || 0));
+  Bomb.lastTs = ts;
+  if(Bomb.phase === 'countdown'){
+    Bomb.countdown -= dt;
+    const n = Math.ceil(Bomb.countdown);
+    if(n !== Bomb.cdShown){ Bomb.cdShown = n; if(n > 0) bombCountText(String(n)); }
+    if(Bomb.countdown <= 0){
+      Bomb.phase = 'play'; Bomb.time = BOMB_TIME; Bomb.spawnT = 0; Bomb.nextSpawn = 520; Bomb.lastTs = ts;
+      bombCountText('출발!'); sfx('go');
+      setTimeout(() => { if(Bomb.phase === 'play') bombCountText(''); }, 520);
+    }
+    drawBombFrame(); updateBombHud();
+    Bomb.raf = requestAnimationFrame(bombLoop);
+    return;
+  }
+  if(Bomb.phase !== 'play') return;
+  const W = Bomb.W, H = Bomb.H;
+  if(Bomb.keys.left) Bomb.target -= 1.7 * dt;
+  if(Bomb.keys.right) Bomb.target += 1.7 * dt;
+  Bomb.target = Math.max(0.07, Math.min(0.93, Bomb.target));
+  Bomb.px += (Bomb.target - Bomb.px) * Math.min(1, dt * 16);
+  Bomb.time -= dt;
+  if(Bomb.flash > 0) Bomb.flash = Math.max(0, Bomb.flash - dt);
+  Bomb.spawnT += dt * 1000;
+  if(Bomb.spawnT >= Bomb.nextSpawn){
+    Bomb.spawnT = 0; bombSpawn();
+    Bomb.nextSpawn = Math.max(330, 590 - (BOMB_TIME - Bomb.time) * 12);
+  }
+  const sp = 1 + (BOMB_TIME - Bomb.time) * 0.016;
+  const pxx = Bomb.px * W, pyy = H - 46, pr = 27;
+  for(const it of Bomb.items){
+    if(it.dead) continue;
+    it.t += dt;
+    it.y += it.vy * sp * dt;
+    it.x += it.vx * dt;
+    const dx = it.x - pxx, dy = it.y - pyy, rr = it.r + pr;
+    if(dx * dx + dy * dy < rr * rr){
+      if(it.kind === 'bomb'){ it.dead = true; bombHit(); return; }
+      it.dead = true;
+      const pts = it.kind === 'heart' ? 2 : 1;
+      if(it.kind === 'heart') Bomb.hearts++; else Bomb.stars++;
+      Bomb.points += pts;
+      Bomb.pops.push({ x:it.x, y:it.y - 8, text:'+' + pts, t:0, buy:it.kind === 'heart' });
+      beep(it.kind === 'heart' ? 880 : 660, 0.07, 'triangle', 0.05);
+      if(it.kind === 'heart') sfx('coin');
+      for(let i=0;i<8;i++){ const a = Math.random() * Math.PI * 2, spd = 70 + Math.random() * 110; Bomb.parts.push({ x:it.x, y:it.y, vx:Math.cos(a) * spd, vy:Math.sin(a) * spd - 40, life:0.45 + Math.random() * 0.2, max:0.65, r:2.5 + Math.random() * 3, color: it.kind === 'heart' ? (i % 2 ? '#FF8FB0' : '#FFD1E0') : (i % 2 ? '#FFD45E' : '#FFF1B8') }); }
+    }
+  }
+  Bomb.items = Bomb.items.filter(it => !it.dead && it.y - it.r < H + 30);
+  for(const p of Bomb.parts){ p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt; }
+  Bomb.parts = Bomb.parts.filter(p => p.life > 0);
+  for(const t of Bomb.pops){ t.t += dt; t.y -= 44 * dt; }
+  Bomb.pops = Bomb.pops.filter(t => t.t < 0.75);
+  if(Bomb.time <= 0){ Bomb.time = 0; drawBombFrame(); updateBombHud(); bombEnd(false, false); return; }
+  drawBombFrame(); updateBombHud();
+  Bomb.raf = requestAnimationFrame(bombLoop);
+}
+function drawBombHeart(ctx, r){
+  ctx.beginPath();
+  ctx.moveTo(0, r * 0.85);
+  ctx.bezierCurveTo(-r * 1.05, r * 0.15, -r * 0.95, -r * 0.75, -r * 0.38, -r * 0.72);
+  ctx.bezierCurveTo(-r * 0.12, -r * 0.7, 0, -r * 0.5, 0, -r * 0.38);
+  ctx.bezierCurveTo(0, -r * 0.5, r * 0.12, -r * 0.7, r * 0.38, -r * 0.72);
+  ctx.bezierCurveTo(r * 0.95, -r * 0.75, r * 1.05, r * 0.15, 0, r * 0.85);
+  ctx.closePath();
+  ctx.fillStyle = '#FF8FB0'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#B7376B'; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(-r * 0.42, -r * 0.22, r * 0.26, Math.PI * 1.05, Math.PI * 1.55); ctx.stroke();
+}
+function drawBombItem(ctx, it){
+  if(it.dead) return;
+  const r = it.r;
+  ctx.save();
+  ctx.translate(it.x, it.y);
+  if(it.kind === 'bomb'){
+    const pulse = 0.5 + 0.5 * Math.sin(it.t * 11 + it.seed);
+    ctx.save();
+    ctx.rotate(Math.sin(it.t * 3 + it.seed) * 0.14);
+    ctx.beginPath(); ctx.arc(0, 0, r + 5 + pulse * 4, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,99,120,' + (0.25 + pulse * 0.5).toFixed(2) + ')'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#5B4C6B'; ctx.fill(); ctx.lineWidth = 3.4; ctx.strokeStyle = '#2E2536'; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-r * 0.36, -r * 0.4, r * 0.24, r * 0.14, -0.55, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+    ctx.fillStyle = '#9A85B8'; ctx.fillRect(-r * 0.22, -r * 1.02, r * 0.44, r * 0.28);
+    ctx.beginPath(); ctx.moveTo(0, -r * 1.0); ctx.quadraticCurveTo(r * 0.42, -r * 1.4, r * 0.14, -r * 1.68); ctx.strokeStyle = '#C99A2E'; ctx.lineWidth = 3.2; ctx.lineCap = 'round'; ctx.stroke();
+    if(pulse > 0.3){ ctx.beginPath(); ctx.arc(r * 0.14, -r * 1.7, r * 0.22 + pulse * 2.4, 0, Math.PI * 2); ctx.fillStyle = '#FFB347'; ctx.fill(); ctx.beginPath(); ctx.arc(r * 0.14, -r * 1.7, r * 0.11, 0, Math.PI * 2); ctx.fillStyle = '#FFF6C8'; ctx.fill(); }
+    ctx.strokeStyle = '#FFF4FA'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-r * 0.46, -r * 0.26); ctx.lineTo(-r * 0.2, -r * 0.14); ctx.moveTo(r * 0.46, -r * 0.26); ctx.lineTo(r * 0.2, -r * 0.14); ctx.stroke();
+    ctx.fillStyle = '#FFF4FA';
+    ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.04, r * 0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(r * 0.3, -r * 0.04, r * 0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, r * 0.34, r * 0.26, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = '#FFF4FA'; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(r * 0.9, -r * 0.9, 8.5, 0, Math.PI * 2); ctx.fillStyle = '#FF5C7C'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 12px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', r * 0.9, -r * 0.86);
+    ctx.restore();
+  } else if(it.kind === 'star'){
+    ctx.rotate(Math.sin(it.t * 3 + it.seed) * 0.16);
+    pathStar(ctx, r, r * 0.52);
+    ctx.fillStyle = '#FFD45E'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#A8731E'; ctx.lineJoin = 'round'; ctx.stroke();
+    drawFace(ctx, r, '#6B3E22');
+  } else {
+    ctx.rotate(Math.sin(it.t * 3 + it.seed) * 0.12);
+    drawBombHeart(ctx, r);
+  }
+  ctx.restore();
+}
+function drawBombPlayer(ctx){
+  const W = Bomb.W, H = Bomb.H, r = 33, x = Bomb.px * W, y = H - 46;
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(x, H - 12, r * 0.95, 8, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(120,80,110,.16)'; ctx.fill();
+  if(Bomb.img && Bomb.img.complete && Bomb.img.naturalWidth){
+    ctx.drawImage(Bomb.img, x - r, y - r, r * 2, r * 2);
+  } else {
+    const f = FRIENDS[state.current] || FRIENDS.mong;
+    ctx.beginPath(); ctx.arc(x, y, r * 0.82, 0, Math.PI * 2); ctx.fillStyle = f.body; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = f.outline; ctx.stroke();
+    ctx.fillStyle = f.eye; ctx.beginPath(); ctx.arc(x - 10, y - 3, 4, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(x + 10, y - 3, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBombFrame(){
+  const cv = $('#bombCanvas'); if(!cv) return;
+  const ctx = cv.getContext('2d'); if(!ctx) return;
+  ctx.clearRect(0, 0, Bomb.W, Bomb.H);
+  for(const it of Bomb.items) drawBombItem(ctx, it);
+  drawBombPlayer(ctx);
+  for(const p of Bomb.parts){
+    const a = Math.max(0, p.life / (p.max || 0.65));
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  for(const t of Bomb.pops){
+    const a = 1 - t.t / 0.75;
+    ctx.save(); ctx.globalAlpha = Math.max(0, a);
+    ctx.font = '700 21px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineJoin = 'round';
+    ctx.strokeText(t.text, t.x, t.y); ctx.fillStyle = t.buy ? '#D23A78' : '#A8731E'; ctx.fillText(t.text, t.x, t.y);
+    ctx.restore();
+  }
+  if(Bomb.flash > 0){ ctx.fillStyle = 'rgba(255,80,110,' + Math.min(0.5, Bomb.flash * 1.2).toFixed(2) + ')'; ctx.fillRect(0, 0, Bomb.W, Bomb.H); }
+}
+function renderBombOverlay(){
+  const ov = $('#bombOverlay'); if(!ov) return;
+  if(Bomb.phase === 'play' || Bomb.phase === 'countdown'){ ov.hidden = true; return; }
+  ov.hidden = false;
+  const best = Math.max(0, intVal(getKey('mm.bestBomb', '0'), 0));
+  const bn = $('#bombBestNum'); if(bn) bn.textContent = String(best);
+  if(Bomb.phase === 'over'){
+    const rw = Bomb.lastReward || { points:0, stars:0, bonus:0, expWant:0, expGot:0, capped:false, res:null, survived:false, hit:false, time:0 };
+    ov.innerHTML = '<div class="go-card">'
+      + '<div class="go-title">' + (rw.survived ? '🎉 20초 완주!' : '💥 폭탄에 맞았어!') + '</div>'
+      + '<div class="go-result">' + starCoin(26) + '<b>' + rw.stars + '</b>개 모았어!</div>'
+      + '<div class="go-rewards">'
+      +   '<span class="rw-chip star">⭐ +' + rw.stars + '별' + (rw.bonus ? ' (완주 +' + rw.bonus + ')' : '') + '</span>'
+      +   (rw.expGot > 0 ? '<span class="rw-chip exp">✨ +' + rw.expGot + ' EXP</span>' : '')
+      +   '<span class="rw-chip time">⏱ 버틴 시간 ' + rw.time.toFixed(1) + '초</span>'
+      +   (rw.capped ? '<span class="rw-chip cap">오늘 EXP 상한 ' + BOMB_DAILY_EXP + '</span>' : '')
+      + '</div>'
+      + '<p class="go-desc">' + (rw.capped
+            ? '오늘 폭탄 피하기 EXP 상한(' + BOMB_DAILY_EXP + ')을 다 채웠어! 별은 계속 모을 수 있어 ♥'
+            : (rw.survived ? '완주 보너스 ⭐ +' + BOMB_SURVIVE_STARS + '을 받았어! 모은 별·하트도 그대로 넣어 줬어 ♥'
+                           : '목숨은 딱 1개! 폭탄에 한 번 맞으면 끝이야. 여기까지 모은 별은 그대로 넣어 줬어 ♥')) + '</p>'
+      + (rw.res ? expGainHTML(rw.res) : '')
+      + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + best + '</b>' + (Bomb.isBest ? '<span class="new-rec">새 기록!</span>' : '') + '</div>'
+      + '<div class="go-btns"><button type="button" class="btn-primary" id="bombAgain">한 번 더!</button><button type="button" class="btn-ghost" id="bombQuit">미니게임으로</button></div>'
+      + '</div>';
+    const a = $('#bombAgain'), q = $('#bombQuit');
+    if(a) a.addEventListener('click', () => { sfx('tap'); bombStart(); });
+    if(q) q.addEventListener('click', () => { sfx('tap'); bombClose(); });
+  } else {
+    ov.innerHTML = '<div class="go-card">'
+      + '<div class="go-title">💣 폭탄 피하기!</div>'
+      + '<p class="go-desc">20초 동안 하늘에서 떨어지는 <b>폭탄</b>을 피해 봐!<br><b>⭐ 별</b>·<b>💖 하트</b>는 먹으면 보너스!<br><b>💖 목숨은 딱 1개</b> — 한 번 맞으면 끝이야!</p>'
+      + '<div class="go-rewards"><span class="rw-chip star">⭐ 완주 보너스 +10별</span><span class="rw-chip exp">✨ 완주 +30 · 최대 +50 EXP</span></div>'
+      + '<p class="go-desc">◀ ▶ 버튼을 꾹 누르거나 화면을 <b>드래그</b>해서 움직여!<br>⭐ 별 +1 · 💖 하트 +2</p>'
+      + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + best + '</b></div>'
+      + '<p class="go-desc">오늘 EXP ' + bombExpUsedToday() + ' / ' + BOMB_DAILY_EXP + '</p>'
+      + '<button type="button" class="btn-primary" id="bombStart">시작! 20초</button>'
+      + '</div>';
+    const b = $('#bombStart');
+    if(b) b.addEventListener('click', () => { sfx('tap'); bombStart(); });
+  }
+}
+function bombBind(){
+  const cv = $('#bombCanvas');
+  if(cv){
+    const setFromEvent = e => {
+      if(Bomb.phase !== 'play') return;
+      const r = cv.getBoundingClientRect(); if(!r.width) return;
+      Bomb.target = Math.max(0.07, Math.min(0.93, (e.clientX - r.left) / r.width));
+    };
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); Bomb.dragging = true; try{ cv.setPointerCapture(e.pointerId); }catch(err){} setFromEvent(e); });
+    cv.addEventListener('pointermove', e => { if(Bomb.dragging){ e.preventDefault(); setFromEvent(e); } });
+    cv.addEventListener('pointerup', () => { Bomb.dragging = false; });
+    cv.addEventListener('pointercancel', () => { Bomb.dragging = false; });
+    cv.addEventListener('touchmove', e => { if(Bomb.phase === 'play') e.preventDefault(); }, { passive:false });
+  }
+  const hold = (btn, key) => {
+    if(!btn) return;
+    const on = e => { e.preventDefault(); Bomb.keys[key] = true; };
+    const off = () => { Bomb.keys[key] = false; };
+    btn.addEventListener('pointerdown', on);
+    btn.addEventListener('pointerup', off);
+    btn.addEventListener('pointerleave', off);
+    btn.addEventListener('pointercancel', off);
+    btn.addEventListener('blur', off);
+  };
+  hold($('#bombLeft'), 'left');
+  hold($('#bombRight'), 'right');
+  const bd = $('#bombBack'); if(bd) bd.addEventListener('click', () => { sfx('tap'); bombClose(); });
+  window.addEventListener('resize', () => { if(Bomb.phase === 'play' || Bomb.phase === 'countdown') resizeBombCanvas(); });
+  window.addEventListener('keyup', e => { if(e.key === 'ArrowLeft') Bomb.keys.left = false; else if(e.key === 'ArrowRight') Bomb.keys.right = false; });
+}
+
+/* =====================================================================
    SOUND (WebAudio — AudioContext 존재 여부 체크, 음소거 토글)
    ===================================================================== */
 let actx = null;
@@ -4635,6 +5507,7 @@ function switchTab(name){
   if(state.room && name !== 'care') exitRoom(true);
   if(state.tab === 'game' && name !== 'game'){
     if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
+    if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
   }
   state.tab = name;
   try{ sessionStorage.setItem('mm.tab', name); }catch(e){}
@@ -4651,16 +5524,31 @@ function switchTab(name){
 }
 /* ---------- 🎮 미니게임 허브 (허브 ↔ 별모으기) · 점프게임은 허브에서 연다 ---------- */
 function mgShow(view){
-  const hub = $('#mgHub'), star = $('#mgStar'); if(!hub || !star) return;
+  const hub = $('#mgHub'), star = $('#mgStar'), bomb = $('#mgBomb'); if(!hub || !star) return;
   if(view === 'star'){
+    if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
+    if(Bomb.phase === 'over') Bomb.phase = 'idle';
+    if(bomb) bomb.hidden = true;
     hub.hidden = true; star.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     renderGameOverlay();
     requestAnimationFrame(resizeCanvas);
+  } else if(view === 'bomb' && bomb){
+    if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
+    if(Game.phase === 'over') Game.phase = 'idle';
+    if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
+    Bomb.phase = 'idle';
+    hub.hidden = true; star.hidden = true; bomb.hidden = false;
+    const c = $('#content'); if(c) c.scrollTop = 0;
+    renderBombOverlay();
+    requestAnimationFrame(resizeBombCanvas);
+    requestAnimationFrame(() => { resizeBombCanvas(); drawBombFrame(); });
   } else {
     if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
     if(Game.phase === 'over') Game.phase = 'idle';
-    star.hidden = true; hub.hidden = false;
+    if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
+    if(Bomb.phase === 'over') Bomb.phase = 'idle';
+    star.hidden = true; if(bomb) bomb.hidden = true; hub.hidden = false;
     renderMgHub();
     const c = $('#content'); if(c) c.scrollTop = 0;
   }
@@ -4678,6 +5566,9 @@ function renderMgHub(){
   const st = $('#hubStarToday'); if(st) st.textContent = '오늘 EXP ' + starExpUsedToday() + '/' + STAR_DAILY_EXP + (starExpLeft() <= 0 ? ' · 다 채움' : '');
   const jb = $('#hubJumpBest'); if(jb) jb.textContent = String(Math.max(0, intVal(getKey('mm.jt.best', '0'), 0)));
   const jt = $('#hubJumpToday'); if(jt) jt.textContent = '오늘 보상 ' + jumpRewardsToday() + '/' + JUMP_DAILY_N + (jumpRewardsLeft() <= 0 ? ' · 다 받음' : '');
+  const bm = $('#mgBombArt'); if(bm) bm.innerHTML = bombIconSVG();
+  const bb = $('#hubBombBest'); if(bb) bb.textContent = String(Math.max(0, intVal(getKey('mm.bestBomb', '0'), 0)));
+  const bt = $('#hubBombToday'); if(bt) bt.textContent = '오늘 EXP ' + bombExpUsedToday() + '/' + BOMB_DAILY_EXP + (bombExpLeft() <= 0 ? ' · 다 채움' : '');
 }
 
 /* =====================================================================
@@ -4833,6 +5724,62 @@ function settingsPickFriend(id){
   closeSettings();
 }
 
+/* ---------- R5: 일일미션 진행 배지 (탭 · 돌보기 버튼 · 방 · 거실) ---------- */
+function missionBadge(room){
+  const f = state.current, tw = state.tower, T = towerOf(tw), F = T.floors[room];
+  if(!F) return null;
+  const prog = towerProg(f, tw, room), goal = F.goal;
+  return { room:room, text:F.text, prog:prog, goal:goal, done:prog >= goal };
+}
+function missBadgeText(b){ return b.done ? (b.goal + '/' + b.goal + ' ✓') : (b.prog + '/' + b.goal); }
+function missionDoneToday(){ let n = 0; TOWER_FLOORS.forEach(r => { if(towerDone(state.current, state.tower, r)) n++; }); return n; }
+function towerDoneCount(f, tw){ let n = 0; TOWER_FLOORS.forEach(r => { if(towerDone(f, tw, r)) n++; }); return n; }
+function nextTowerId(fromId){
+  const f = state.current; const order = (fromId && TOWER_ORDER.indexOf(fromId) >= 0) ? TOWER_ORDER.slice(TOWER_ORDER.indexOf(fromId) + 1).concat(TOWER_ORDER.slice(0, TOWER_ORDER.indexOf(fromId))) : TOWER_ORDER;
+  for(const id of order){ if(!towerCleared(f, id)) return id; }
+  return null;
+}
+function renderMissionBadges(){
+  const f = state.current, tw = state.tower, T = towerOf(tw), N = fname(f);
+  const doneN = missionDoneToday();
+  const tabB = $('#tabMissionBadge'), tab = $('#tabMission');
+  if(tabB){ tabB.textContent = doneN >= 5 ? '5/5 ✓' : doneN + '/5'; tabB.classList.toggle('done', doneN >= 5); }
+  if(tab) tab.setAttribute('aria-label', '일일미션 열기 (' + T.emoji + ' ' + T.name + ' · 오늘 ' + doneN + '/5' + (doneN >= 5 ? ' 완료' : '') + ')');
+  const put = (btn, b) => {
+    btn.classList.toggle('m-done', b.done);
+    let el = btn.querySelector('.act-miss');
+    if(!el){ el = document.createElement('i'); el.className = 'act-miss'; btn.appendChild(el); }
+    el.className = 'act-miss' + (b.done ? ' done' : '');
+    el.textContent = missBadgeText(b);
+  };
+  const map = { kitchen:'#actFeed', bath:'#actBath', play:'#actPlay', bed:'#actSleep' };
+  Object.keys(map).forEach(r => {
+    const btn = $(map[r]); if(!btn) return;
+    const b = missionBadge(r); if(!b) return;
+    put(btn, b);
+    btn.setAttribute('aria-label', b.text + ' 미션 ' + b.prog + '/' + b.goal + (b.done ? ' 완료' : ''));
+  });
+  const box = $('#roomControls');
+  if(box && state.room && T.floors[state.room]){
+    const b = missionBadge(state.room);
+    $$('button', box).forEach(btn => {
+      if(btn.classList.contains('rbtn') || btn.classList.contains('room-bigbtn')) put(btn, b);
+    });
+  }
+  const chip = (el, room) => {
+    if(!el) return;
+    const b = missionBadge(room);
+    if(!b){ el.style.display = 'none'; return; }
+    el.style.display = '';
+    el.className = 'miss-chip' + (b.done ? ' done' : '');
+    el.innerHTML = '<span aria-hidden="true">' + (b.done ? '✅' : '📋') + '</span>' + (b.done ? '<b>' + b.text + ' 완료</b>' : '<b>' + b.text + ' ' + b.prog + '/' + b.goal + '</b>');
+    el.setAttribute('aria-label', '오늘 미션 · ' + b.text + ' ' + b.prog + '/' + b.goal + (b.done ? ' 완료' : ''));
+  };
+  chip($('#stageMiss'), 'living');
+  chip($('#roomMiss'), state.room || 'living');
+  if($('#guideChips')) renderGuide();
+}
+
 /* ---------- 미니 맵 (방 안에서도 계속 보임) ---------- */
 function miniMapHTML(){
   const cur = state.room || 'living';
@@ -4844,9 +5791,9 @@ function miniMapHTML(){
       return '<button type="button" class="mm-btn locked" data-lock="10" data-map="yard" aria-label="야외 · Lv.10에 열려요"><span class="mm-e" aria-hidden="true">🔒</span><b>야외</b><em>Lv.10</em></button>';
     }
     let badge = '';
-    if(r !== 'living' && r !== 'yard'){
-      const p = towerProg(f, tw, r), g = T.floors[r].goal;
-      badge = towerDone(f, tw, r) ? '✓ 완료' : (p > 0 ? p + '/' + g : '');
+    if(r !== 'yard'){
+      const mb = missionBadge(r);
+      badge = mb ? (mb.done ? '✓ 완료' : mb.prog + '/' + mb.goal) : '';
     }
     return '<button type="button" class="mm-btn' + (on ? ' on' : '') + '" data-map="' + r + '"' + (on ? ' aria-current="true"' : '') + ' aria-label="' + ROOM_LABEL[r] + '로 이동"><span class="mm-e" aria-hidden="true">' + ROOM_EMOJI[r] + '</span><b>' + ROOM_LABEL[r] + '</b><em' + (badge ? '' : ' class="mm-dim"') + '>' + (on ? '여기!' : (badge || '·')) + '</em></button>';
   }).join('');
@@ -4862,6 +5809,7 @@ function renderMiniMap(){
       sfx('tap'); goRoom(b.dataset.map);
     }));
   });
+  renderMissionBadges();
 }
 function goRoom(room){
   if(!ROOMS[room]){ exitRoom(false); return; }
@@ -4893,9 +5841,10 @@ function renderTowerMap(){
   $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => selectTower(b.dataset.tw)));
   const titleEl = $('#twTitle');
   if(titleEl) titleEl.textContent = towerModeTour ? '🏠 우리 집 구경' : '📋 일일미션';
+  const nextIdHere = nextTowerId(tw), nextHere = nextIdHere ? towerOf(nextIdHere) : null;
   if(sub) sub.textContent = towerModeTour
     ? '🏠 우리 집이야! 방을 눌러 구경하고, 아래 버튼으로 친구를 골라 ♪'
-    : (T.emoji + ' ' + T.name + ' · ' + T.line + (towerCleared(f, tw) ? ' · 이미 완주했어! 🏆' : ' · 5곳 완료 시 레벨 +1!'));
+    : (T.emoji + ' ' + T.name + ' · ' + T.line + (towerCleared(f, tw) ? (' · 완주했어! 🏆 · ' + (nextHere ? '다음은 ' + nextHere.emoji + ' ' + nextHere.name + '!' : '모든 난이도 완주! ♥')) : ' · 5곳 완료 시 레벨 +1!'));
   const cur = state.room || 'living';
   let h = '<div class="tw-roof" aria-hidden="true">' + towerRoofSVG() + '</div>';
   TOWER_FLOORS.forEach(room => {
@@ -4915,6 +5864,17 @@ function renderTowerMap(){
     go.textContent = towerModeTour ? (flow.picker || !hasChosenFriend() ? '친구 고르기 →' : '거실로 출발! →') : '지도 닫기';
     go.onclick = () => { sfx('tap'); if(towerModeTour) closeTour(); else hideTowerMap(); };
   }
+  const nx = $('#twNext');
+  if(nx){
+    if(!towerModeTour && towerCleared(f, tw) && nextHere){
+      nx.hidden = false;
+      nx.textContent = '📋 ' + nextHere.emoji + ' ' + nextHere.name + ' 도전 →';
+      nx.onclick = () => { sfx('tap'); selectTower(nextIdHere); };
+    } else {
+      nx.hidden = true;
+      nx.onclick = null;
+    }
+  }
 }
 function selectTower(id){
   if(!TOWERS[id]) return;
@@ -4928,12 +5888,14 @@ function openTowerMap(tour){
   const m = $('#towerMap'); if(!m) return;
   renderTowerMap();
   m.hidden = false;
+  const tm = $('#tabMission'); if(tm) tm.classList.add('m-open');
   const sc = $('#twScroll'); if(sc) sc.scrollTop = 0;
   sfx('tap');
 }
 function hideTowerMap(){
   const m = $('#towerMap'); if(m) m.hidden = true;
   towerModeTour = false;
+  const tm = $('#tabMission'); if(tm) tm.classList.remove('m-open');
   renderMiniMap();
 }
 function closeTour(){
@@ -4996,23 +5958,25 @@ function towerClearBonus(f, tw){
   if(capped){
     const lines = ['보상 ★' + T.clearReward + (names.length ? ' · ' + names.join(', ') : '')];
     lines.push(towerCapMsg());
+    lines.push(nextCapT ? ('🎉 ' + T.name + ' 5/5 완주! 다음은 ' + nextCapT.emoji + ' ' + nextCapT.name + '에 도전해 봐 ★') : '🏆 모든 난이도 미션 완주! 정말 최고야 ♥');
     lines.push('레벨 +1은 내일 다시 열면 올라가 ♪');
-    const ctaCap = { label:'🎮 미니게임 놀러 가기 →', act:'game' };
+    const nextCapId = nextTowerId(tw), nextCapT = nextCapId ? towerOf(nextCapId) : null;
+    const ctaCap = nextCapId ? { label:'📋 ' + nextCapT.emoji + ' ' + nextCapT.name + ' 도전 →', act:'towerNext', next:nextCapId } : { label:'🎮 미니게임 놀러 가기 →', act:'game' };
     showLevelPop('📋 ' + T.emoji + ' ' + T.name + ' 완주!', lines, chips, null, ctaCap);
   } else {
     const lines = [];
     lines.push('보상 ★' + T.clearReward + (names.length ? ' · 새로 열렸어요: ' + names.join(', ') : ' · Lv.' + newLv + ' 아이템을 뽑으면 바로 쓸 수 있어!'));
     if(newFr.length) lines.push('🎉 새 친구 ' + newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥');
     lines.push(...ms);
-    const left = TOWER_ORDER.length - newLv;
+    const nextId2 = nextTowerId(tw), nextT2 = nextId2 ? towerOf(nextId2) : null;
+    lines.push(nextT2 ? ('🎉 ' + T.name + ' 5/5 완주! 다음은 ' + nextT2.emoji + ' ' + nextT2.name + '에 도전해 봐 ★') : '🏆 모든 난이도 미션 완주! 정말 최고야 ♥');
     if(towerCapLeft() <= 0) lines.push(towerCapMsg());
-    else lines.push(left > 0 ? '아직 완료 안 한 일일미션이 ' + left + '개! 다음 일일미션에 도전해 봐 ★' : '모든 일일미션 완주! 최고야 ♥');
     let cta;
     if(unlocked.length){ const it0 = ITEMS[unlocked[0]]; cta = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat: it0.type === 'outfit' ? 'outfit' : (it0.type === 'shoes' ? 'shoes' : 'acc') }; }
     else if(newFr.length) cta = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
     else if(prevLv < 10 && newLv >= 10) cta = { label:'🌳 야외 놀러 가기 →', act:'yard' };
     else if(prevLv < 15 && newLv >= 15) cta = { label:'🐕 반려동물 만나러 가기 →', act:'settings' };
-    else if(towerCapLeft() > 0) cta = { label:'📋 다음 일일미션 도전 →', act:'tower' };
+    else if(nextId2) cta = { label:'📋 ' + nextT2.emoji + ' ' + nextT2.name + ' 도전 →', act:'towerNext', next:nextId2 };
     else cta = { label:'🎮 미니게임 놀러 가기 →', act:'game' };
     showLevelPop('🎉 레벨 업! Lv.' + newLv + ' 달성!', lines, chips, newFr[0] || null, cta);
   }
@@ -5113,10 +6077,8 @@ function renderWeeklyPanel(){
   box.innerHTML = '<div class="panel-head"><h2>🎁 7일 선물 친구</h2><span class="panel-sub">7일마다 한 명씩!</span></div>'
     + '<p class="wk-prog">' + prog + ' <span>· ' + own + '/' + GIFT_ORDER.length + '명 · ' + days + '일째</span></p>'
     + '<div class="wk-grid">' + cards + '</div>'
-    + (pend > 0 ? '<button type="button" class="btn-primary wk-claim" id="wkClaimBtn">🎁 새 친구 받기!</button>' : '')
-    + '<button type="button" class="btn-soft wk-trade-btn" id="wkTradeBtn">🔄 친구와 교환하기</button>';
+    + (pend > 0 ? '<button type="button" class="btn-primary wk-claim" id="wkClaimBtn">🎁 새 친구 받기!</button>' : '');
   const cb = $('#wkClaimBtn'); if(cb) cb.addEventListener('click', () => { sfx('tap'); openWeeklyGift(); });
-  const tb = $('#wkTradeBtn'); if(tb) tb.addEventListener('click', () => { openTrade(); });
   $$('#weeklyPanel .wk-card').forEach(b => b.addEventListener('click', () => {
     if(b.disabled) return;
     const id = b.dataset.wk;
@@ -5125,149 +6087,6 @@ function renderWeeklyPanel(){
   }));
 }
 
-/* ---------- 친구와 교환 (1회용 교환 코드) ---------- */
-const TRADE_WORDS = ['별','달','구름','몽글','복숭아','딸기','하늘','노을','꿈','솜','반짝','포근','사탕','구슬'];
-let tradeSel = '', tradeMsg = null, tradeInputVal = '';
-function tradeCodeKey(code){ return 'mm.trade.code.' + code; }
-function tradeKind(id){ return FRIENDS[id] ? 'char' : (ITEMS[id] ? 'item' : null); }
-function tradeName(id){ return FRIENDS[id] ? FRIENDS[id].name : (ITEMS[id] ? ITEMS[id].name : id); }
-function tradeOwned(id){
-  if(FRIENDS[id]) return FRIENDS[id].gift ? (getKey('mm.wk.' + id, '0') === '1') : friendUnlocked(id);
-  return isOwned(id);
-}
-function tradeArt(id){
-  if(FRIENDS[id]) return '<span class="tr-av">' + avatarSVG(id) + '</span>';
-  return '<span class="tr-art">' + itemArt(id) + '</span>';
-}
-function tradeHist(){
-  try{ const a = JSON.parse(getKey('mm.trade.hist', '[]')); return Array.isArray(a) ? a : []; }catch(e){ return []; }
-}
-function tradePushHist(e){ const a = tradeHist(); a.unshift(e); saveKey('mm.trade.hist', JSON.stringify(a.slice(0, 30))); }
-function newTradeCode(){
-  for(let i = 0; i < 120; i++){
-    const c = pick(TRADE_WORDS) + (1 + Math.floor(Math.random() * 9)) + '-' + pick(TRADE_WORDS) + (1 + Math.floor(Math.random() * 9)) + '-' + pick(TRADE_WORDS) + (1 + Math.floor(Math.random() * 9));
-    if(getKey(tradeCodeKey(c), '') === '') return c;
-  }
-  return pick(TRADE_WORDS) + (10 + Math.floor(Math.random() * 89)) + '-' + pick(TRADE_WORDS) + (10 + Math.floor(Math.random() * 89)) + '-' + pick(TRADE_WORDS) + (10 + Math.floor(Math.random() * 89));
-}
-function tradeCreate(itemId){
-  if(!itemId || !tradeKind(itemId) || !tradeOwned(itemId)) return null;
-  const code = newTradeCode();
-  saveKey(tradeCodeKey(code), JSON.stringify({ item: itemId, at: Date.now(), used: '0' }));
-  saveKey('mm.trade.active', code);
-  tradePushHist({ dir: 'give', code: code, item: itemId, at: Date.now() });
-  return code;
-}
-function tradeActiveCode(){
-  const c = getKey('mm.trade.active', ''); if(!c) return null;
-  const raw = getKey(tradeCodeKey(c), ''); if(!raw) return null;
-  try{ const o = JSON.parse(raw); o.code = c; return o; }catch(e){ return null; }
-}
-function tradeRedeem(input){
-  const code = String(input || '').trim().replace(/\s+/g, '');
-  if(!code) return { ok:false, msg:'교환 코드를 넣어 줘!' };
-  const raw = getKey(tradeCodeKey(code), '');
-  if(!raw) return { ok:false, msg:'이 휴대폰에서 만든 코드가 아니야! 같은 휴대폰에서 만든 교환 코드인지 확인해 줘 ♡' };
-  let o; try{ o = JSON.parse(raw); }catch(e){ return { ok:false, msg:'코드를 읽을 수 없어!' }; }
-  if(o.used === '1') return { ok:false, msg:'이미 사용한 1회용 코드야! 다른 코드를 받아 와 ♪' };
-  const item = o.item;
-  if(!tradeKind(item)) return { ok:false, msg:'이 코드의 선물을 찾을 수 없어!' };
-  o.used = '1'; o.usedAt = Date.now();
-  saveKey(tradeCodeKey(code), JSON.stringify(o));
-  if(FRIENDS[item]) saveKey(FRIENDS[item].gift ? ('mm.wk.' + item) : ('mm.fu.' + item), '1');
-  else { state.owned[item] = true; saveKey('mm.own.' + item, '1'); }
-  tradePushHist({ dir: 'got', code: code, item: item, at: Date.now() });
-  renderGacha(); renderCodi(); renderWeeklyPanel(); if($('#settings') && !$('#settings').hidden) renderSettings();
-  return { ok:true, item: item, name: tradeName(item), msg:'🎉 ' + tradeName(item) + ' 받았어! 내 컬렉션에 쏙 추가됐어 ♡' };
-}
-function copyTradeText(txt){
-  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(() => {}); return true; } }catch(e){}
-  try{ const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.fontSize = '16px'; document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); const ok = document.execCommand('copy'); ta.remove(); return !!ok; }catch(e){ return false; }
-}
-function tradeCopyTap(txt){
-  if(copyTradeText(txt)) toast('📋 교환 코드를 복사했어! 친구에게 보여 줘 ♡');
-  else toast('📋 코드를 꾹 눌러서 길게 선택해 복사해 줘! ♡', 2600);
-}
-function tradeHistTime(at){
-  const d = new Date(at); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-}
-function tradeSubmit(){
-  const inp = $('#trInput'); const val = inp ? inp.value : tradeInputVal;
-  const res = tradeRedeem(val);
-  tradeMsg = { ok: !!res.ok, msg: res.msg };
-  if(res.ok){ tradeInputVal = ''; sfx('level'); } else { sfx('error'); }
-  renderTrade();
-}
-function renderTrade(){
-  const tb = $('#tradeBack'); if(!tb) return;
-  const sc = tb.scrollTop;
-  const act = tradeActiveCode();
-  const chars = Object.keys(FRIENDS).filter(id => tradeOwned(id));
-  const items = Object.keys(ITEMS).filter(id => ['acc','outfit','shoes'].indexOf(ITEMS[id].type) >= 0 && isOwned(id));
-  let top;
-  if(act && act.used !== '1' && tradeKind(act.item)){
-    top = '<div class="tr-top-lb">📮 내 교환 코드</div>'
-      + '<button type="button" class="tr-code-big" id="trCodeBig" aria-label="내 교환 코드 복사하기">' + act.code + '</button>'
-      + '<div class="tr-top-sub">줄 선물 ' + tradeArt(act.item) + '<b>' + tradeName(act.item) + '</b></div>'
-      + '<button type="button" class="btn-soft tr-copy" id="trCopy">📋 코드 복사하기</button>'
-      + '<div class="tr-top-sub" style="font-size:11.5px;color:#A8731E">코드를 꾹 누르면 길게 선택해서 복사할 수 있어!</div>';
-  } else if(act && act.used === '1'){
-    top = '<div class="tr-top-lb">📮 내 교환 코드</div>'
-      + '<div class="tr-code-empty">코드 <b>' + act.code + '</b> 는 친구가 받아 갔어! ♡<br>또 주고 싶으면 아래에서 새 코드를 만들어!</div>';
-  } else {
-    top = '<div class="tr-top-lb">📮 내 교환 코드</div>'
-      + '<div class="tr-code-empty">아직 만든 코드가 없어!<br>아래에서 줄 선물을 골라 코드를 만들어 봐 ♪</div>';
-  }
-  const tiles = chars.concat(items).map(id =>
-    '<button type="button" class="tr-tile' + (tradeSel === id ? ' sel' : '') + '" data-tr="' + id + '" aria-pressed="' + (tradeSel === id) + '" aria-label="' + tradeName(id) + ' 고르기">' + tradeArt(id) + '<span class="tr-nm">' + tradeName(id) + '</span></button>'
-  ).join('');
-  const hist = tradeHist();
-  const histHTML = hist.length ? hist.map(e =>
-    '<div class="tr-hitem">' + tradeArt(e.item) + '<span class="tr-tx"><b>' + tradeName(e.item) + '</b><small>' + e.code + ' · ' + tradeHistTime(e.at) + '</small></span><em>' + (e.dir === 'got' ? '받았어' : '코드 만들기') + '</em></div>'
-  ).join('') : '<div class="tr-empty">아직 교환한 적 없어! 첫 교환을 해 봐 ♪</div>';
-  const msg = tradeMsg ? '<div id="trMsg" class="tr-msg ' + (tradeMsg.ok ? 'ok' : 'no') + '" role="status">' + tradeMsg.msg + '</div>' : '';
-  tb.innerHTML = '<div class="trade-card" role="dialog" aria-label="친구와 교환">'
-    + '<div class="trade-head"><h2>🔄 친구와 교환</h2><button type="button" class="icon-btn" id="tradeClose" aria-label="교환 닫기">' + ic('close', 22) + '</button></div>'
-    + '<div class="tr-top">' + top + '</div>'
-    + '<div class="tr-sec"><h3>① 내가 줄 선물 고르기</h3><div class="tr-grid">' + tiles + '</div>'
-    + '<button type="button" class="btn-primary tr-make" id="trMake">✨ 이 선물로 교환 코드 만들기!</button></div>'
-    + '<div class="tr-sec"><h3>② 친구 코드 받기</h3><div class="tr-redeem"><input id="trInput" type="text" maxlength="24" placeholder="예: 별6-몽2-구름9" autocomplete="off" enterkeyhint="done" aria-label="친구 교환 코드"><button type="button" class="btn-primary tr-go" id="trGo">받기!</button></div>' + msg + '</div>'
-    + '<div class="tr-sec"><h3>③ 교환 내역</h3><div class="tr-hist">' + histHTML + '</div></div>'
-    + '<div class="tr-guide"><b>친구에게 코드 주기 🎀</b>'
-    + '<ol><li>코드를 복사해서 친구에게 보여 줘!</li><li>친구가 자기 앱의 <b>🔄 친구와 교환 → ② 친구 코드 받기</b>에 넣으면 선물을 받아!</li><li>코드는 <b>1번만</b> 쓸 수 있어!</li></ol>'
-    + '<p style="margin:5px 0 0">진짜 친구와 하려면: 코드를 복사해서 <b>같은 휴대폰</b>에서 이 웹주소를 연 친구가 <b>② 친구 코드 받기</b>에 넣어 봐! (다른 휴대폰끼리는 아직 코드가 서로 만나지 않고, 인터넷 실시간 거래도 아니야!)</p></div>'
-    + '</div>';
-  const cl = $('#tradeClose'); if(cl) cl.addEventListener('click', closeTrade);
-  const big = $('#trCodeBig');
-  if(big && act) big.addEventListener('click', () => { tradeCopyTap(act.code); });
-  const cp = $('#trCopy');
-  if(cp && act) cp.addEventListener('click', () => { tradeCopyTap(act.code); });
-  $$('.tr-tile', tb).forEach(b => b.addEventListener('click', () => { tradeSel = b.dataset.tr; tradeMsg = null; renderTrade(); }));
-  const mk = $('#trMake');
-  if(mk) mk.addEventListener('click', () => {
-    if(!tradeSel){ tradeMsg = { ok:false, msg:'먼저 줄 선물을 골라 줘!' }; renderTrade(); return; }
-    const c = tradeCreate(tradeSel);
-    if(!c){ tradeMsg = { ok:false, msg:'지금은 이 선물을 줄 수 없어!' }; renderTrade(); return; }
-    tradeMsg = { ok:true, msg:'✨ 교환 코드 완성! 맨 위에 크게 나왔어. 눌러서 복사해!' };
-    sfx('level'); renderTrade(); tb.scrollTop = 0;
-  });
-  const go = $('#trGo'); if(go) go.addEventListener('click', tradeSubmit);
-  const inp = $('#trInput');
-  if(inp){
-    inp.value = tradeInputVal;
-    inp.addEventListener('input', () => { tradeInputVal = inp.value; });
-    inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); tradeSubmit(); } });
-  }
-  tb.scrollTop = sc;
-}
-function openTrade(){
-  tradeMsg = null;
-  renderTrade();
-  const tb = $('#tradeBack'); if(!tb) return;
-  tb.hidden = false; tb.scrollTop = 0;
-  sfx('tap');
-}
-function closeTrade(){ const tb = $('#tradeBack'); if(tb) tb.hidden = true; }
 
 /* =====================================================================
    점프게임 — 오비 점프! 발판을 밟고 꼭대기까지!
@@ -5572,8 +6391,68 @@ function jtBind(){
 }
 
 /* ---------- 공유 안내 시트 ---------- */
-function openShare(){ const s = $('#shareSheet'); if(!s) return; s.hidden = false; sfx('tap'); }
+const SHARE_URL = 'https://leekyuho12.github.io/cloudbread-jjokkomi/';
+const SHARE_TITLE = '구름빵 쪼꼬미';
+const SHARE_TEXT = '지유가 만든 구름빵 쪼꼬미 놀러 와! ☁️🍓';
+function resetShareCopyBtn(){
+  const b = $('#shareCopy'); if(!b) return;
+  b.classList.remove('copied');
+  const t = b.querySelector('b'), sm = b.querySelector('small');
+  if(t) t.textContent = '링크 복사하기';
+  if(sm) sm.textContent = '주소를 복사해서 붙여넣기';
+}
+function openShare(){
+  const s = $('#shareSheet'); if(!s) return;
+  const inp = $('#shareUrlInput'); if(inp) inp.value = SHARE_URL;
+  resetShareCopyBtn();
+  s.hidden = false; sfx('tap');
+}
 function closeShare(){ const s = $('#shareSheet'); if(s) s.hidden = true; }
+function legacyCopyShare(){
+  const ta = document.createElement('textarea');
+  ta.value = SHARE_URL; ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+  document.body.appendChild(ta);
+  let ok = false;
+  try{ ta.select(); ta.setSelectionRange(0, SHARE_URL.length); ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  ta.remove();
+  return ok;
+}
+function copyShareLink(msg){
+  const done = ok => {
+    if(ok){
+      sfx('coin');
+      const b = $('#shareCopy');
+      if(b){
+        b.classList.add('copied');
+        const t = b.querySelector('b'), sm = b.querySelector('small');
+        if(t) t.textContent = '링크 복사 완료! ✨';
+        if(sm) sm.textContent = '카톡에 붙여넣기 하세요';
+      }
+      toast(msg || '링크 복사 완료! 카톡에 붙여넣기 하세요 ✨', 2600);
+    } else {
+      const inp = $('#shareUrlInput');
+      if(inp){ inp.focus(); inp.select(); try{ inp.setSelectionRange(0, inp.value.length); }catch(e){} }
+      toast('복사가 안 됐어! 위 주소를 길게 눌러 직접 복사해 줘 ♪', 3200);
+    }
+  };
+  let p = null;
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) p = navigator.clipboard.writeText(SHARE_URL); }catch(e){ p = null; }
+  if(p && p.then) p.then(() => done(true)).catch(() => done(legacyCopyShare()));
+  else done(legacyCopyShare());
+}
+function shareNow(){
+  if(navigator.share){
+    try{
+      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).then(() => { sfx('coin'); }).catch(err => {
+        if(err && err.name === 'AbortError') return;
+        copyShareLink('자동으로 링크를 복사했어! 카톡에 붙여넣기 하세요 ✨');
+      });
+      return;
+    }catch(e){}
+  }
+  copyShareLink('공유 버튼이 없는 브라우저라 링크를 복사했어! 카톡에 붙여넣기 하세요 ✨');
+}
 
 /* =====================================================================
    DAILY GIFT · LEVEL MILESTONES (Lv.10 야외/집꾸미기 · Lv.15 자유이동/반려견) · MANUAL
@@ -5629,13 +6508,14 @@ function manualHTML(){
     + '<h3>🎡 이렇게 이어져요 (핵심 루프)</h3><ul>'
     + '<li><b>① 돌보기</b> (부엌·욕실·놀이터·침실): 밥·씻·놀·재우를 챙기면 기분이 올라요. <b>하루 다 챙기면 다음 날 레벨 +1!</b></li>'
     + '<li><b>② 📋 일일미션</b> (쉬운·중간·도전): 우리 집 5곳 미션을 완료하면 <b>레벨 +1</b> (하루 5레벨까지, 미션마다 1번)!</li>'
-    + '<li><b>③ 🎮 미니게임</b> — <b>⭐ 별모으기</b>와 <b>🏃 점프게임</b>으로 <b>별(⭐) + EXP(✨)</b>를 모아요!</li>'
-    + '<li><b>④ 뽑기·꾸미기</b>: 모은 별 ★15개로 뽑기! 옷·신발·액세서리·방 소품으로 꾸며요.</li>'
+    + '<li><b>③ 🎮 미니게임</b> — <b>⭐ 별모으기</b> · <b>🏃 점프게임</b> · <b>💣 폭탄 피하기</b>로 <b>별(⭐) + EXP(✨)</b>를 모아요!</li>'
+    + '<li><b>④ 뽑기·꾸미기</b>: 모은 별 ★50개로 뽑기! 옷·신발·액세서리·방 소품으로 꾸며요. <b>✨ 전설 의상</b>(공주·왕자·군인·요정·우주비행사·마술사)은 낮은 확률 <b>5%</b>로 나와요!</li>'
     + '<li><b>⑤ 레벨 업</b>: <b>EXP 100</b>이 차면 자동 레벨 업! 새 친구·<b>Lv.10 야외·집 꾸미기</b>·<b>Lv.15 자유 이동·반려동물</b>이 차례로 열려요.</li>'
     + '</ul>'
     + '<h3>🎮 미니게임 보상 (⭐ 별 + ✨ EXP)</h3><ul>'
     + '<li><b>⭐ 별모으기</b> (20초): 모은 별을 <b>그대로</b> 받아요! + <b>✨ EXP = 완주 보너스 10 + 모은 별 1개당 1</b> (하루 <b>40 EXP</b>까지)</li>'
     + '<li><b>🏃 점프게임</b> (5층 꼭대기): 클리어하면 <b>⭐ 별 +20 · ✨ EXP +60</b>! 하루 <b>2번</b>까지 보상 (하루 최대 ⭐40별 · EXP 120)</li>'
+    + '<li><b>💣 폭탄 피하기</b> (20초): ◀ ▶ 버튼이나 드래그로 움직여 떨어지는 폭탄을 피해요! <b>💖 목숨은 딱 1개 — 한 번 맞으면 바로 끝!</b> ⭐ 별 ★1 · 💖 하트 ★2 · 완주 보너스 ⭐+10! ✨ EXP = 완주 +30 + 보너스 최대 +20(하루 100까지, 상한 뒤에도 별은 계속!)</li>'
     + '<li>하루 상한을 채워도 <b>놀이는 계속</b> 할 수 있어요! (상한 뒤에는 별·EXP 없이 연습만!)</li>'
     + '<li>모은 ✨ EXP가 100이 되면 <b>자동 레벨 업</b>! 넘친 EXP는 <b>다음 레벨로 이월</b>돼요.</li>'
     + '</ul>'
@@ -5643,7 +6523,8 @@ function manualHTML(){
     + '<li>거실·부엌·욕실·놀이터·침실 <b>5곳 미션</b>을 완료하면 <b>레벨 +1</b>! 쉬운·중간·도전 미션 모두 똑같이 +1, 미션마다 1번만!</li>'
     + '<li>방마다 미션을 하나씩 완료할 때마다 <b>별(⭐)</b>도 받고, 5곳을 다 하면 <b>완주 보상</b>과 <b>일일미션 보상 아이템</b>이 열려요!</li>'
     + '<li><b>하루 레벨 상한</b>: 일일미션은 <b>하루에 5레벨까지</b>! 상한을 다 채우면 그날은 일일미션 레벨이 안 올라요. 못 받은 레벨은 <b>다음 날</b> 차례로 올라가요!</li>'
-    + '<li>상한에 걸려도 다른 놀이는 다 돼요! 미니게임(별·EXP), 밥 주기·씻기기 같은 돌보기, 친구 초대·교환, 집 꾸미기, 야외 산책, 자유 이동, 반려동물 — 전부 그대로 할 수 있어!</li>'
+    + '<li>상한에 걸려도 다른 놀이는 다 돼요! 미니게임(별·EXP), 밥 주기·씻기기 같은 돌보기, 집 꾸미기, 야외 산책, 자유 이동, 반려동물 — 전부 그대로 할 수 있어!</li>'
+    + '<li>아래 <b>📋 일일미션</b> 탭을 누르면 어디서든 미션 지도가 열려요! 돌보기 버튼(밥·씻·놀·재우)과 방 안 버튼, 거실 쓰다듬기 칩에도 <b>0/2 같은 진행 배지</b>가 실시간으로 보여요.</li>'
     + '</ul>'
     + '<h3>⭐ 레벨 오르는 법</h3><ul>'
     + '<li>레벨은 Lv.0부터, 친구마다 따로 저장돼요.</li>'
@@ -5674,11 +6555,6 @@ function manualHTML(){
     + '<li>뽑기 화면의 <b>🎁 7일 선물 친구</b>에서 <b>남은 날짜(🎁 새 친구까지 N일)</b>를 볼 수 있어요. 앱을 안 열었던 날도 그만큼 차곡차곡!</li>'
     + '<li>받은 선물 친구는 컬렉션에 쏙! 카드를 누르면 그 친구랑 같이 놀 수 있어요.</li>'
     + '</ul>'
-    + '<h3>🔄 친구와 교환</h3><ul>'
-    + '<li><b>설정 → 🔄 친구와 교환</b> 또는 뽑기 화면에서 열면, 맨 위에 <b>내 교환 코드</b>가 크게 나와요 (눌러서 복사!).</li>'
-    + '<li>내가 가진 <b>캐릭터 · 옷 · 액세서리</b>를 골라 <b>교환 코드</b>(예: <b>별6-몽2-구름9</b>)를 만들고, 친구가 <b>② 친구 코드 받기</b>에 넣으면 선물을 받아요!</li>'
-    + '<li>코드는 <b>1번만</b> 쓸 수 있고, 교환 내역은 ③에 차곡차곡 남아요.</li>'
-    + '<li>진짜 친구와 주고받으려면 <b>같은 휴대폰</b>에서 이 웹주소를 연 친구와 교환 코드를 주고받아요. (다른 휴대폰끼리는 아직 안 되고, 인터넷 실시간 거래도 아니에요!)</li>'
     + '</ul>'
     + '<h3>🌳 Lv.10에 열려요</h3><ul>'
     + '<li><b>야외</b>(공원)에서 산책·간식 주기!</li>'
@@ -6045,6 +6921,8 @@ function init(){
   $('#hudStar').innerHTML = starCoin(18);
   $('#noteBtnIcon').innerHTML = heartMini(18);
   $('#hudClock').innerHTML = ic('clock', 16) + '<b id="gTime">20.0</b>';
+  $('#bombHudClock').innerHTML = ic('clock', 16) + '<b id="bClock">20.0</b>';
+  $('#bombHudStar').innerHTML = starCoin(18);
   $('#sheetClose').innerHTML = ic('close', 22);
   $('#roomSnackClose').innerHTML = ic('close', 22);
   $('#shareClose').innerHTML = ic('close', 22);
@@ -6066,7 +6944,7 @@ function init(){
   renderMgHub();
 
   $$('#tabbar .tabbtn').forEach(b => b.addEventListener('click', () => {
-    if(b.dataset.tab === 'settings'){ sfx('tap'); openSettings(); return; }
+    if(b.dataset.tab === 'mission'){ sfx('tap'); openTowerMap(false); return; }
     sfx('tap'); switchTab(b.dataset.tab);
   }));
   $('#btnSettings').addEventListener('click', openSettings);
@@ -6074,10 +6952,10 @@ function init(){
   $('#settings').addEventListener('click', e => { if(e.target === $('#settings')) closeSettings(); });
   const mgStarBtn = $('#mgGoStar'); if(mgStarBtn) mgStarBtn.addEventListener('click', () => { sfx('tap'); mgShow('star'); });
   const mgJumpBtn = $('#mgGoJump'); if(mgJumpBtn) mgJumpBtn.addEventListener('click', () => { sfx('tap'); jtOpen(); });
+  const mgBombBtn = $('#mgGoBomb'); if(mgBombBtn) mgBombBtn.addEventListener('click', () => { sfx('tap'); mgShow('bomb'); });
+  bombBind();
   const mgBackBtn = $('#mgBack'); if(mgBackBtn) mgBackBtn.addEventListener('click', () => { sfx('tap'); mgShow('hub'); });
   const setWk = $('#setWeekly'); if(setWk) setWk.addEventListener('click', () => { sfx('tap'); closeSettings(); if(wkPending() > 0) openWeeklyGift(); else { switchTab('gacha'); const p = $('#weeklyPanel'); if(p && p.scrollIntoView) p.scrollIntoView({ block:'start' }); } });
-  const setTr = $('#setTrade'); if(setTr) setTr.addEventListener('click', () => { closeSettings(); openTrade(); });
-  const tradeBack = $('#tradeBack'); if(tradeBack) tradeBack.addEventListener('click', e => { if(e.target === tradeBack) closeTrade(); });
   jtBind();
   $('#setSound').addEventListener('click', toggleSound);
   $('#btnShare').addEventListener('click', openShare);
@@ -6085,6 +6963,9 @@ function init(){
   $('#shareClose2').addEventListener('click', () => { sfx('tap'); closeShare(); });
   $('#shareSheet').addEventListener('click', e => { if(e.target === $('#shareSheet')) closeShare(); });
   $('#sharePhoto').addEventListener('click', () => { closeShare(); openPhotoModal(); });
+  $('#shareSend').addEventListener('click', () => { sfx('tap'); shareNow(); });
+  $('#shareCopy').addEventListener('click', () => { sfx('tap'); copyShareLink(); });
+  $('#shareUrlInput').addEventListener('focus', e => { try{ e.target.select(); }catch(err){} });
   $('#roomBack').addEventListener('click', () => { sfx('tap'); exitRoom(false); });
   $('#roomSnackClose').addEventListener('click', closeRoomSnack);
   $('#roomSnackSheet').addEventListener('click', e => { if(e.target === $('#roomSnackSheet')) closeRoomSnack(); });
@@ -6102,6 +6983,7 @@ function init(){
   if(window.ResizeObserver){ try{ new ResizeObserver(() => resizeCanvas()).observe($('#gameBox')); }catch(e){} }
   document.addEventListener('visibilitychange', () => {
     if(document.hidden && (Game.phase === 'play' || Game.phase === 'countdown')) endGame(true);
+    if(document.hidden && (Bomb.phase === 'play' || Bomb.phase === 'countdown')) bombEnd(true, false);
   });
   document.addEventListener('keydown', e => {
     if(JT.open){
@@ -6111,9 +6993,14 @@ function init(){
       else if(e.key === 'Escape'){ e.preventDefault(); jtClose(); }
       return;
     }
+    if(Bomb.phase === 'play' || Bomb.phase === 'countdown'){
+      if(e.key === 'ArrowLeft'){ Bomb.keys.left = true; e.preventDefault(); }
+      else if(e.key === 'ArrowRight'){ Bomb.keys.right = true; e.preventDefault(); }
+      else if(e.key === 'Escape'){ bombEnd(true, false); e.preventDefault(); }
+      return;
+    }
     if(e.key === 'Escape'){
-      if($('#tradeBack') && !$('#tradeBack').hidden) closeTrade();
-      else if($('#wkBack') && !$('#wkBack').hidden && !$('#wkClaim') && !$('#wkOk')) closeWeeklyGift();
+      if($('#wkBack') && !$('#wkBack').hidden && !$('#wkClaim') && !$('#wkOk')) closeWeeklyGift();
       else if(welcomeOpen()) closeWelcome();
       else if($('#manualBack') && !$('#manualBack').hidden) closeManual();
       else if($('#lockBack') && !$('#lockBack').hidden) closeLockCard();
@@ -6255,6 +7142,10 @@ window.MM = {
   towerProg: towerProg, towerDone: towerDone, towerCleared: towerCleared, towerTick: towerTick, towerClearBonus: towerClearBonus,
   towerList: TOWER_ORDER, towerFloors: TOWER_FLOORS, friendUnlocked: friendUnlocked, hideLevelPop: hideLevelPop,
   showReveal: showReveal, closeReveal: closeReveal, renderCodi: renderCodi, renderGacha: renderGacha,
+  rollGacha: rollGachaId, gachaPools: gachaPools, gachaRatesList: gachaRatesList, legendIds: LEGEND_IDS, isLegend: isLegend,
+  wearFromReveal: wearFromReveal, renderMissionBadges: renderMissionBadges, missionBadge: missionBadge, missionDoneToday: missionDoneToday,
+  towerDoneCount: towerDoneCount, nextTowerId: nextTowerId, towerUsedToday: towerUsedToday,
+  share: { url: SHARE_URL, text: SHARE_TEXT, send: shareNow, copy: copyShareLink },
   lvlPopOpen: () => !!(($('#lvlPop')) && !$('#lvlPop').hidden),
   careTick: careTick, claimDailyLevels: claimDailyLevels, todayKey: todayKey, attendance: attendanceCount,
   openDailyGift: openDailyGift, claimDailyGift: claimDailyGift, closeDailyGift: closeDailyGift,
@@ -6271,7 +7162,18 @@ window.MM = {
   cap: { towerUsed: towerUsedToday, towerLeft: towerCapLeft, jumpUsed: jumpUsedToday, jumpLeft: jumpCapLeft, towerHeld: towerHeld, jumpLv: jumpLvOf, grantHeld: grantHeldLevels },
   exp: { get: expOf, need: EXP_PER_LV, lv: expLvOf, add: expReward, starUsed: starExpUsedToday, starLeft: starExpLeft, jumpUsedN: jumpRewardsToday, jumpLeftN: jumpRewardsLeft, consts: { starDaily: STAR_DAILY_EXP, starBase: STAR_EXP_BASE, jumpStars: JUMP_STARS, jumpExp: JUMP_EXP, jumpDailyN: JUMP_DAILY_N } },
   mgShow: mgShow, renderMgHub: renderMgHub,
-  trade: { open: openTrade, close: closeTrade, create: tradeCreate, redeem: tradeRedeem, active: tradeActiveCode, hist: tradeHist, sel: id => { tradeSel = id; renderTrade(); }, openNow: () => !!(($('#tradeBack')) && !$('#tradeBack').hidden), render: renderTrade },
+  bomb: {
+    open: () => mgShow('bomb'), close: bombClose, start: bombStart, end: () => bombEnd(false, false), hit: bombHit,
+    state: () => ({ phase:Bomb.phase, time:Bomb.time, countdown:Bomb.countdown, points:Bomb.points, stars:Bomb.stars, hearts:Bomb.hearts, px:Bomb.px, target:Bomb.target, W:Bomb.W, H:Bomb.H, running:Bomb.running, items:Bomb.items.filter(i => !i.dead).map(i => ({ x:i.x, y:i.y, r:i.r, kind:i.kind })), best:Math.max(0, intVal(getKey('mm.bestBomb', '0'), 0)), lastReward:Bomb.lastReward }),
+    left: on => { Bomb.keys.left = !!on; }, right: on => { Bomb.keys.right = !!on; },
+    point: nx => { const v = Math.max(0.07, Math.min(0.93, nx)); Bomb.target = v; Bomb.px = v; },
+    spawnAt: (kind, nx, ny) => bombPush(kind, nx, ny),
+    clearItems: () => { Bomb.items = []; },
+    setTime: t => { Bomb.time = t; },
+    skipCountdown: () => { if(Bomb.phase === 'countdown') Bomb.countdown = 0.01; },
+    overlay: () => { const o = $('#bombOverlay'); return o ? o.innerText : ''; },
+    expUsed: bombExpUsedToday, expLeft: bombExpLeft,
+  },
   jump: {
     open: jtOpen, close: jtClose, reset: jtReset, openNow: () => !!JT.open,
     state: () => ({ open:JT.open, floor:JT.floor, cleared:JT.cleared, x:JT.p.x, y:JT.p.y, vy:JT.p.vy, grounded:JT.p.grounded, safe:JT.safe, cam:JT.cam, H:JT.H, goal: JT.goal ? { x:JT.goal.curX, y:JT.goal.y, w:JT.goal.w } : null, plats: JT.plats.map(p => ({ x:Math.round(p.curX), y:p.y, w:p.w, kind:p.kind, fl:p.fl })) }),
