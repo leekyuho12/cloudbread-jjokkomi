@@ -892,12 +892,13 @@ a.btn-primary{ text-decoration:none; }
 
 /* ---------- minimap ---------- */
 .minimap{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:5px; min-width:0; }
-.mm-btn{ position:relative; min-height:54px; min-width:0; padding:4px 2px 5px; border-radius:16px; border:2px solid var(--line); background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; font-family:var(--f-title); color:var(--ink2); box-shadow:0 3px 0 #F8DCE6; transition:transform .08s, box-shadow .08s; line-height:1.15; }
+.mm-btn{ position:relative; min-height:54px; min-width:0; padding:4px 1px 5px; border-radius:16px; border:2px solid var(--line); background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; font-family:var(--f-title); color:var(--ink2); box-shadow:0 3px 0 #F8DCE6; transition:transform .08s, box-shadow .08s; line-height:1.15; }
 .mm-btn:active{ transform:translateY(2px); box-shadow:none; }
 .mm-btn .mm-e{ font-size:16px; line-height:1; }
 .mm-btn b{ font-weight:400; font-size:11.5px; white-space:nowrap; }
-.mm-btn em{ font-style:normal; font-size:9.5px; color:#B7376B; height:12px; line-height:12px; white-space:nowrap; }
+.mm-btn em{ font-style:normal; font-size:9.5px; letter-spacing:-.2px; color:#B7376B; height:12px; line-height:12px; white-space:nowrap; }
 .mm-btn em.mm-dim{ color:#D9B6C6; }
+.mm-btn .mm-here{ position:absolute; top:-7px; left:50%; transform:translateX(-50%); font-style:normal; font-family:var(--f-title); font-weight:400; font-size:8px; line-height:1; padding:2px 5px; border-radius:99px; background:#EF7FA6; color:#fff; box-shadow:0 0 0 1.5px #fff; white-space:nowrap; z-index:2; }
 .mm-btn.on{ background:#FFE9F1; border-color:#EF7FA6; color:var(--ink); box-shadow:0 3px 0 #F5B6CB; }
 .mm-btn.mm-map{ background:#FFF6D8; border-color:#F2C77E; color:#7A4A0E; box-shadow:0 3px 0 #F2D9A8; }
 .mm-btn.mm-map em{ color:#A8731E; }
@@ -1001,6 +1002,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .minimap{ grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
 .mm-btn b{ font-size:11px; }
 .mm-btn.mm-map b{ font-size:10px; }
+.mm-btn.mm-map em{ font-size:9px; }
 .mm-btn.locked{ background:#F7F1F4; border-style:dashed; color:#8A5E74; }
 .mm-btn.locked em{ color:#8A5E74; }
 .codi-cats{ grid-template-columns:repeat(5, minmax(0,1fr)); gap:4px; }
@@ -6744,18 +6746,24 @@ function renderMissionBadges(){
 function miniMapHTML(){
   const cur = state.room || 'living';
   const tw = state.tower, T = towerOf(tw), f = state.current;
-  let h = '<button type="button" class="mm-btn mm-map" id="miniMapOpen" aria-label="일일미션 지도 열기"><span class="mm-e" aria-hidden="true">📋</span><b>일일미션</b><em>' + T.emoji + ' ' + T.name.replace(' 미션', '') + '</em></button>';
+  const allN = TOWER_FLOORS.length, doneN = missionDoneToday(), allDone = doneN >= allN;
+  let h = '<button type="button" class="mm-btn mm-map" id="miniMapOpen" aria-label="일일미션 지도 열기 · ' + T.emoji + ' ' + T.name + ' · 오늘 ' + doneN + '/' + allN + (allDone ? ' 완료' : '') + '"><span class="mm-e" aria-hidden="true">📋</span><b>일일미션</b><em>' + T.emoji + ' ' + doneN + '/' + allN + (allDone ? ' ✓' : '') + '</em></button>';
   h += MAP_ROOMS.map(r => {
     const on = cur === r;
     if(r === 'yard' && !yardUnlocked()){
       return '<button type="button" class="mm-btn locked" data-lock="10" data-map="yard" aria-label="야외 · Lv.10에 열려요"><span class="mm-e" aria-hidden="true">🔒</span><b>야외</b><em>Lv.10</em></button>';
     }
-    let badge = '';
-    if(r !== 'yard'){
+    let badge = '', note = '';
+    if(r === 'yard'){
+      const n = Math.min(YARD_DAILY_N, yardFoundToday()), full = n >= YARD_DAILY_N;
+      badge = n + '/' + YARD_DAILY_N + (full ? ' ✓' : '');
+      note = '오늘 보물찾기 ' + n + '/' + YARD_DAILY_N + (full ? ' 완료' : '');
+    } else {
       const mb = missionBadge(r);
-      badge = mb ? (mb.done ? '✓ 완료' : mb.prog + '/' + mb.goal) : '';
+      if(mb){ badge = missBadgeText(mb); note = '오늘 미션 ' + mb.prog + '/' + mb.goal + (mb.done ? ' 완료' : ''); }
     }
-    return '<button type="button" class="mm-btn' + (on ? ' on' : '') + '" data-map="' + r + '"' + (on ? ' aria-current="true"' : '') + ' aria-label="' + ROOM_LABEL[r] + '로 이동"><span class="mm-e" aria-hidden="true">' + ROOM_EMOJI[r] + '</span><b>' + ROOM_LABEL[r] + '</b><em' + (badge ? '' : ' class="mm-dim"') + '>' + (on ? '여기!' : (badge || '·')) + '</em></button>';
+    const aria = (on ? (ROOM_LABEL[r] + ' · 지금 있는 방') : (ROOM_LABEL[r] + '로 이동')) + (note ? ' · ' + note : '');
+    return '<button type="button" class="mm-btn' + (on ? ' on' : '') + '" data-map="' + r + '"' + (on ? ' aria-current="true"' : '') + ' aria-label="' + aria + '"><span class="mm-e" aria-hidden="true">' + ROOM_EMOJI[r] + '</span><b>' + ROOM_LABEL[r] + '</b><em' + (badge ? '' : ' class="mm-dim"') + '>' + (badge || '·') + '</em>' + (on ? '<i class="mm-here" aria-hidden="true">여기</i>' : '') + '</button>';
   }).join('');
   return h;
 }
