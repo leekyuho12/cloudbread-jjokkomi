@@ -815,18 +815,33 @@ a.btn-primary{ text-decoration:none; }
 .twmap-box{ width:min(100%, 420px); max-height:100%; display:flex; flex-direction:column; gap:7px; background:#FFF9FC; border:3px solid #F0A9C2; border-radius:28px; padding:12px 12px 12px; box-shadow:0 24px 60px rgba(120,60,100,.3); animation:welPop .45s cubic-bezier(.2,1.35,.4,1); }
 .twmap-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .twmap-head h2{ font-family:var(--f-title); font-weight:400; font-size:20px; color:var(--ink); }
-.tw-tabs{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
-.tw-tab{ min-height:54px; padding:5px 4px; border-radius:16px; border:2.5px solid var(--tbc, #F2C2D4); background:var(--tb, #fff); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-family:var(--f-title); font-size:13px; color:var(--ink); line-height:1.1; transition:transform .08s; min-width:0; }
-.tw-tab em{ font-style:normal; font-size:10.5px; color:var(--ink2); }
-.tw-tab[aria-pressed="true"]{ box-shadow:0 4px 0 var(--tbc, #E58FB2); transform:translateY(-1px); }
+.tw-tabs{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.tw-tab{ min-height:58px; padding:6px 4px; border-radius:18px; border:2.5px solid var(--tbc, #F2C2D4); background:var(--tb, #fff); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-family:var(--f-title); font-size:15px; color:var(--ink); line-height:1.15; transition:transform .08s; min-width:0; }
+.tw-tab span{ white-space:nowrap; overflow:hidden; text-overflow:clip; max-width:100%; }
+.tw-tab em{ font-style:normal; font-size:12px; color:var(--ink2); }
+.tw-tab[aria-pressed="true"]{ background:#FFF1F7; border-color:#E58FB2; box-shadow:0 4px 0 #E58FB2; transform:translateY(-1px); }
 .tw-tab:active{ transform:scale(.96); }
-/* 완료·오늘 한도 소진한 난이도 카드: 은은한 완료 톤 + 비활성 */
-.tw-tab:disabled{ cursor:not-allowed; box-shadow:none; transform:none; }
-.tw-tab:disabled:active{ transform:none; }
-.tw-tab.done{ background:#F1FBF3; border-color:#9FD4AC; color:#356A46; opacity:.88; }
+/* 완료 카드: 은은한 완료 톤 */
+.tw-tab.done{ background:#F1FBF3; border-color:#9FD4AC; color:#356A46; }
 .tw-tab.done em{ color:#2F7A4A; font-weight:700; }
-.tw-tab.tw-cap{ background:#F4F0EE; border-color:#D9CFC8; color:#796C67; opacity:.78; filter:grayscale(.55); }
-.tw-tab.tw-cap em{ color:#75675F; font-weight:700; }
+.tw-tab.done[aria-pressed="true"]{ box-shadow:0 4px 0 #9FD4AC; }
+/* R9: 🎮 미니게임 미션 카드 */
+.tw-mg-note{ font-size:11.5px; color:var(--ink2); text-align:center; line-height:1.4; margin:2px 2px 4px; word-break:keep-all; }
+.tw-mg-note b{ color:#B7376B; }
+.tw-mg{ display:flex; align-items:center; gap:9px; width:100%; min-height:78px; padding:8px 9px; border-radius:18px; border:2.5px solid #E7B7C8; background:#fff; box-shadow:0 3px 0 #F4C6D6; text-align:left; transition:transform .08s, box-shadow .08s; }
+.tw-mg:active{ transform:translateY(2px); box-shadow:none; }
+.tw-mg.done{ background:#F2FFF6; border-color:#8FD3A0; box-shadow:0 3px 0 #B9E6C4; }
+.tw-mg-ic{ flex:none; width:46px; height:46px; border-radius:14px; background:#FFF3F8; border:2px solid #F4C0D2; display:inline-flex; align-items:center; justify-content:center; font-size:24px; }
+.tw-mg.done .tw-mg-ic{ background:#EAF9EF; border-color:#9FD4AC; }
+.tw-mg-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.tw-mg-name{ font-family:var(--f-title); font-size:16px; color:var(--ink); line-height:1.15; }
+.tw-mg-sub{ font-size:11.5px; color:var(--ink2); }
+.tw-mg-num{ flex:none; font-family:var(--f-title); font-size:14px; color:#B7376B; white-space:nowrap; }
+.tw-mg.done .tw-mg-num{ color:#2F7A4A; }
+.tw-mg.done .tw-state{ color:#3C8A55; }
+.tw-bonus{ width:100%; min-height:52px; flex:none; }
+.tw-bonus:disabled{ filter:grayscale(.35); opacity:.72; }
+.tw-bonus.got{ background:linear-gradient(180deg,#E4F9EE,#C8F0DC); border-color:#7CCFA4; color:#1F6A47; box-shadow:0 4px 0 #7CCFA4; }
 .tw-sub{ font-size:12px; color:var(--ink2); text-align:center; line-height:1.3; min-height:16px; }
 .tw-scroll{ flex:1; min-height:0; overflow-y:auto; padding:2px 2px 6px; }
 .tw-tower{ display:flex; flex-direction:column; align-items:stretch; gap:5px; width:100%; max-width:300px; margin:0 auto; }
@@ -1054,6 +1069,38 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .manual-body li::before{ content:'•'; position:absolute; left:2px; color:#E4548A; }
 .manual-body b{ color:#7A3E58; }
 .manual-ok{ width:100%; min-height:52px; }
+/* ---------- R9: 설명서 카드형 (한눈에 읽는 짧은 카드) ---------- */
+.manual-body.m2{ gap:8px; }
+.m2-hero{ background:linear-gradient(180deg,#FFF6E0,#FFEAF3); border:2px solid #F2C55E; border-radius:20px; padding:9px 9px 10px; display:flex; flex-direction:column; gap:7px; }
+.m2-hero-t{ font-family:var(--f-title); font-size:15.5px; color:#A02E63; text-align:center; }
+.m2-routine{ display:flex; flex-direction:column; gap:5px; }
+.m2-r{ display:flex; align-items:center; gap:6px; background:#fff; border:1.5px solid #F4C6D6; border-radius:14px; padding:6px 8px; }
+.m2-ri{ flex:none; font-size:18px; }
+.m2-r b{ flex:none; font-family:var(--f-title); font-weight:400; font-size:13.5px; color:var(--ink); }
+.m2-r em{ flex:1; min-width:0; font-style:normal; font-size:11px; color:#7A3E58; text-align:right; line-height:1.3; }
+.m2-r em b{ font-family:inherit; font-size:11px; color:#B7376B; font-weight:700; }
+.m2-sec{ font-family:var(--f-title); font-size:15px; color:#A02E63; margin-top:3px; }
+.m2-games{ display:flex; flex-direction:column; gap:6px; }
+.m2-game{ display:flex; align-items:center; gap:8px; background:#fff; border:2px solid #F4D2E0; border-radius:16px; padding:7px 9px; }
+.m2-ge{ flex:none; width:36px; height:36px; border-radius:12px; background:#FFF3F8; border:1.5px solid #F4C0D2; display:inline-flex; align-items:center; justify-content:center; font-size:19px; }
+.m2-gt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.m2-gt b{ font-family:var(--f-title); font-weight:400; font-size:14px; color:var(--ink); }
+.m2-gt small{ font-size:11px; color:var(--ink2); line-height:1.35; word-break:keep-all; }
+.m2-gt small b{ font-family:inherit; font-size:11px; color:#B7376B; font-weight:700; }
+.m2-tag{ flex:none; font-family:var(--f-title); font-size:10.5px; color:#A02E63; background:#FFE4EE; border:1.5px solid #F2A9C3; border-radius:999px; padding:2px 7px; white-space:nowrap; }
+.m2-tag.free{ color:#1F6A46; background:#E4F9EE; border-color:#8FD3A0; }
+.m2-engrow{ display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+.m2-engrow span{ font-size:10.5px; padding:2px 7px; border-radius:999px; border:1.5px solid; background:#fff; }
+.m2-engrow .e0{ color:#2F7A4A; border-color:#9FD4AC; background:#F1FBF3; }
+.m2-engrow .e1{ color:#7A530E; border-color:#E9C46B; background:#FFF9E6; }
+.m2-engrow .e2{ color:#A02E63; border-color:#F19AB8; background:#FFEFF5; }
+.m2-cards{ display:flex; flex-direction:column; gap:6px; }
+.m2-card{ background:#fff; border:2px solid #F4D2E0; border-radius:16px; padding:8px 10px; display:flex; flex-direction:column; gap:3px; }
+.m2-card b{ font-family:var(--f-title); font-weight:400; font-size:13.5px; color:#7A3E58; }
+.m2-card span{ font-size:11.5px; color:var(--ink2); line-height:1.45; word-break:keep-all; }
+.m2-card span b{ color:#B7376B; }
+.m2-tip{ background:#EAF7FF; border:1.5px solid #9FD0F0; border-radius:16px; padding:8px 10px; font-size:11.5px; color:#1E5E8A; line-height:1.5; word-break:keep-all; }
+.m2-tip b{ color:#16507A; }
 
 /* ---------- settings extras ---------- */
 .set-att{ font-family:var(--f-title); font-size:12.5px; color:#7A4A0E; background:#FFF6D8; border:1.5px solid #F2C77E; border-radius:12px; padding:5px 9px; }
@@ -1710,6 +1757,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .eng-today-chip{ flex:none; font-family:var(--f-title); font-size:11.5px; color:#1F6A46; background:#E4F8EC; border:1.5px solid #8FD3A6; border-radius:999px; padding:3px 8px; white-space:nowrap; }
 .eng-intro p{ font-size:12.5px; color:var(--ink2); line-height:1.5; text-align:center; padding:2px 8px 0; word-break:keep-all; }
 .eng-intro b{ color:#1F6A46; }
+.eng-total{ display:inline-block; margin-bottom:4px; padding:2px 10px; border-radius:999px; background:#EAF7FF; border:1.5px solid #9FD0F0; color:#1E5E8A; font-size:12px; line-height:1.5; }
+.eng-total b{ color:#16507A; }
 .eng-levels{ display:flex; flex-direction:column; gap:8px; }
 .eng-lv-btn{ display:flex; align-items:center; gap:9px; width:100%; min-height:76px; padding:9px 10px; border-radius:20px; border:2.5px solid var(--elc,#8FD3A6); background:var(--elbg,#F2FCF5); box-shadow:0 4px 0 var(--elc,#8FD3A6); text-align:left; font-family:var(--f-title); color:var(--ink); }
 .eng-lv-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--elc,#8FD3A6); }
@@ -1921,7 +1970,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mg-art" id="mgStarArt" aria-hidden="true"></span>
           <span class="mg-tx">
             <b class="mg-name">⭐ 별모으기 <em class="mg-name-sub">피아노</em></b>
-            <span class="mg-desc" id="mgStarDesc">별 타일을 톡톡! 🎵 6가지 동요가 랜덤으로 흘러나와요</span>
+            <span class="mg-desc" id="mgStarDesc">별 타일을 톡톡! 🎵 동요 6곡 + 매번 새 랜덤 오르골!</span>
             <span class="mg-rewards"><em class="mg-badge star">⭐ PERFECT +2 · GOOD +1</em><em class="mg-badge exp">✨ 완주 +10~</em><em class="mg-badge cap">하루 3번</em></span>
             <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 <b id="hubStarBest">0</b>점</span><span class="mg-today" id="hubStarToday">오늘 0/3</span><span class="mg-today alt" id="hubStarExp">✨ EXP 0/40</span></span>
           </span>
@@ -1951,8 +2000,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mg-art mg-eng-art" aria-hidden="true">🔤</span>
           <span class="mg-tx">
             <b class="mg-name">🔤 영어단어 퀴즈</b>
-            <span class="mg-desc">영어 → 한글 뜻, 가끔 한글 → 영어! 3가지 난이도</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ 만점 13·28·50</em><em class="mg-badge exp">✨ EXP +10~30</em><em class="mg-badge free">♾ 무한 플레이</em></span>
+            <span class="mg-desc">영어 → 한글 뜻, 가끔 한글 → 영어! 총 1,500단어 · 3가지 난이도</span>
+            <span class="mg-rewards"><em class="mg-badge star">⭐ 만점 80·160·280</em><em class="mg-badge exp">✨ EXP +40~100</em><em class="mg-badge free">♾ 무한 플레이</em></span>
             <span class="mg-meta"><span class="mg-today" id="hubEngToday">오늘 맞힌 단어 0개</span><span class="mg-today alt">하루 제한 없음 ♾</span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
@@ -1962,7 +2011,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mdg-tx"><b>오늘 3번 다 놀았어요!</b><small>대신 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</small></span>
           <span class="mdg-go" aria-hidden="true">›</span>
         </button>
-        <p class="mg-note">✨ EXP <b>100</b>을 모으면 자동 <b>레벨 업!</b><br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈</b>는 <b>하루 제한 없이 무한!</b> ♾</p>
+        <p class="mg-note">✨ EXP <b>100</b>을 모으면 자동 <b>레벨 업!</b> · <b>🎮 미니게임 미션</b> 4개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈</b>는 <b>하루 제한 없이 무한!</b> ♾ (총 1,500단어 · 30문제)</p>
         <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
       </div>
       <div class="mg-star-view" id="mgStar" hidden>
@@ -1971,7 +2020,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <h2 class="mg-title">🎹 별모으기 피아노</h2>
           <span class="best-chip"><span id="bestStar" aria-hidden="true"></span>최고 <b id="bestNum">0</b></span>
         </div>
-        <div class="song-bar"><span class="song-badge" id="songBadge">🎵 6가지 동요가 랜덤으로 흘러나와요!</span></div>
+        <div class="song-bar"><span class="song-badge" id="songBadge">🎵 동요 6곡 + 매번 새 랜덤 오르골!</span></div>
         <div class="game-box" id="gameBox">
           <canvas id="gameCanvas" aria-label="별모으기 피아노 놀이 화면"></canvas>
           <div class="game-hud" id="gameHud" hidden>
@@ -1983,7 +2032,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <div class="game-count" id="gameCount" aria-hidden="true"></div>
           <div class="game-overlay" id="gameOverlay"></div>
         </div>
-        <p class="game-tips">🎹 위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡! 4개의 건반을 누르면 <b>6가지 동요가 랜덤으로 흘러나와요</b> ♪<br><b>PERFECT ⭐+2</b> · <b>GOOD ⭐+1</b> · ✨ EXP = 완주 10 + 별의 절반 (하루 40까지) · 하루 3번 보상!</p>
+        <p class="game-tips">🎹 위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡! 4개의 건반을 누르면 <b>동요 6곡 + 매번 새로 만드는 랜덤 오르골 곡</b>이 흘러나와요 ♪<br><b>PERFECT ⭐+2</b> · <b>GOOD ⭐+1</b> · ✨ EXP = 완주 10 + 별의 절반 (하루 40까지) · 하루 3번 보상!</p>
       </div>
       <div class="mg-star-view" id="mgBomb" hidden>
         <div class="mg-bar">
@@ -2016,7 +2065,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="eng-today-chip" id="engTodayChip">오늘 맞힌 단어 0개</span>
         </div>
         <div class="mg-eng-body" id="engBody"></div>
-        <p class="game-tips">🔤 영어 → 한글 뜻, 가끔 <b>한글 → 영어</b>! 정답을 맞히면 <b>⭐ 별</b>을 바로 받고, 5문제를 다 풀면 <b>완주 보너스 ⭐ + ✨ EXP</b>!<br><b>하루 제한 없이 무한</b>으로 별을 모을 수 있어요 ♾ (난이도가 높을수록 별이 더 많이!)</p>
+        <p class="game-tips">🔤 영어 → 한글 뜻, 가끔 <b>한글 → 영어</b>! 정답을 맞히면 <b>⭐ 별</b>을 바로 받고, 30문제를 다 풀면 <b>완주 보너스 ⭐ + ✨ EXP</b>!<br><b>하루 제한 없이 무한</b>으로 별을 모을 수 있어요 ♾ (난이도가 높을수록 별이 더 많이!)</p>
       </div>
     </section>
 
@@ -2060,7 +2109,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <ul class="w-how-list">
         <li><i>1</i><span>우리 집을 구경하고 <b>셋 중에 친구를 골라요</b></span></li>
         <li><i>2</i><span><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>로 돌봐 줘! 하루 다 챙기면 <b>다음 날 레벨 +1</b></span></li>
-        <li><i>3</i><span><b>📋 일일미션</b> — 버튼마다 보이는 <b>미션 배지(n/m)</b>를 보고 우리 집 5곳을 완료하면 <b>레벨 +1</b> (하루 5까지)</span></li>
+        <li><i>3</i><span><b>📋 일일미션</b> — <b>🏠 돌보기 미션</b>(우리 집 5곳 완료 → <b>레벨 +1</b>)과 <b>🎮 미니게임 미션</b>(4개 완료 → <b>⭐+30 · ✨+50</b>)이 매일 새로 시작돼요!</span></li>
         <li><i>4</i><span><b>🎮 미니게임</b> — <b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>로 <b>⭐ 별 + ✨ EXP</b>! 셋 다 <b>하루 3번</b>이고, 다 놀면 내일 다시 열려요. <b>🔤 영어단어 퀴즈</b>는 <b>무한!</b> EXP 100이 차면 <b>레벨 업!</b></span></li>
         <li><i>5</i><span>모은 별로 <b>뽑기·꾸미기</b>! <b>Lv.5·12·20</b>이 되면 쪼꼬미가 <b>✨🐣→✨반짝→👼구름 요정→👑전설 구름</b>으로 <b>진화</b>해요! 낮은 확률로 <b>👑 전설 의상</b>도 나와요! (자세한 건 <b>📖 설명서</b>)</span></li>
       </ul>
@@ -2087,11 +2136,12 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <h2 id="twTitle">📋 일일미션</h2>
       <button type="button" class="icon-btn" id="twClose" aria-label="일일미션 닫기"></button>
     </div>
-    <div class="tw-tabs" id="twTabs" role="tablist" aria-label="일일미션 난이도"></div>
+    <div class="tw-tabs" id="twTabs" role="tablist" aria-label="일일미션 종류"></div>
     <p class="tw-sub" id="twSub"></p>
     <div class="tw-scroll" id="twScroll">
       <div class="tw-tower" id="twTower"></div>
     </div>
+    <button type="button" class="btn-primary tw-bonus" id="twBonus" hidden></button>
     <button type="button" class="btn-soft tw-next" id="twNext" hidden></button>
     <button type="button" class="btn-primary tw-go" id="twGo">친구 고르기 →</button>
   </div>
@@ -2342,6 +2392,35 @@ const TOWER_FLOORS = ['bed','bath','play','kitchen','living'];
 const ROOM_LABEL = { living:'거실', kitchen:'부엌', bath:'욕실', play:'놀이터', bed:'침실', yard:'야외' };
 const ROOM_EMOJI = { living:'🛋️', kitchen:'🍽️', bath:'🛁', play:'🛝', bed:'🌙', yard:'🌳' };
 const MAP_ROOMS = ['living','kitchen','bath','play','bed','yard'];
+/* =====================================================================
+   R9: 일일미션 2탭 — 🏠 돌보기 미션 · 🎮 미니게임 미션 (매일 자정에 새로 시작!)
+   - 돌보기: 거실·부엌·욕실·놀이터·침실 5곳을 오늘 하나씩 완료 → 5곳 모두 완료 시 레벨 +1 (하루 1번)
+   - 미니게임: 별모으기 3판 · 구름 런 3판 · 폭탄 피하기 3판 · 영어단어 10개 → 4개 모두 완료 시 ⭐+30 · ✨+50
+   - 날짜별 키라 자정이 지나면 자연히 새로 시작돼요. 기존 mm.tw.* 등 저장값은 지우지 않고 그대로 보존!
+   ===================================================================== */
+const CARE_MISSION_ROOMS = ['bed','bath','play','kitchen','living'];   /* 5F → 1F */
+const CARE_MISSION_TEXT = { living:'친구 쓰다듬기', kitchen:'밥 주기', bath:'씻기기', play:'놀아 주기', bed:'재우기' };
+const MG_MISSION_ITEMS = [
+  { key:'star', emoji:'🎹', name:'별모으기 피아노', goal:3,  sub:'오늘 3판 놀기' },
+  { key:'jump', emoji:'🏃‍♀️', name:'구름 런',       goal:3,  sub:'오늘 3판 놀기' },
+  { key:'bomb', emoji:'💣', name:'폭탄 피하기',     goal:3,  sub:'오늘 3판 놀기' },
+  { key:'eng',  emoji:'🔤', name:'영어단어 퀴즈',   goal:10, sub:'오늘 맞힌 단어 10개' },
+];
+const MG_BONUS_STARS = 30, MG_BONUS_EXP = 50;
+let missionTab = 'care';   /* 'care' | 'mini' */
+function careMissKey(day, room){ return 'mm.dailyCareMission.' + day + '.' + room; }
+function careMissDone(room){ return getKey(careMissKey(todayKey(), room), '') === '1'; }
+function careMissCount(){ let n = 0; for(const r of CARE_MISSION_ROOMS){ if(careMissDone(r)) n++; } return n; }
+function careMissAllDone(){ return CARE_MISSION_ROOMS.every(r => careMissDone(r)); }
+function careClaimDone(){ return getKey('mm.dailyCareClaim.' + todayKey(), '') !== ''; }
+function mgMissCount(it){
+  if(it.key === 'eng') return Math.min(it.goal, Math.max(0, engTodayN()));
+  return Math.min(it.goal, playUsedToday(it.key));
+}
+function mgMissDone(it){ return mgMissCount(it) >= it.goal; }
+function mgMissDoneCount(){ let n = 0; for(const it of MG_MISSION_ITEMS){ if(mgMissDone(it)) n++; } return n; }
+function mgMissAllDone(){ return MG_MISSION_ITEMS.every(mgMissDone); }
+function mgBonusClaimed(){ return getKey('mm.dailyMgMissionClaim.' + todayKey(), '') === '1'; }
 const THEMES = {
   strawberry: { name:'딸기우유', sw:'linear-gradient(180deg,#FFD6E4 0 62%, #FFF4E4 62% 100%)' },
   cloud:      { name:'하늘구름', sw:'linear-gradient(180deg,#C6E5FF 0 62%, #FFFFFF 62% 100%)' },
@@ -2698,7 +2777,7 @@ const ITEMS = {
   out_sailor:        { type:'outfit', name:'세일러복', desc:'하얀 깃과 빨간 리본! 반짝 세일러복', lv:6, grade:'rare' },
   out_check_dress:   { type:'outfit', name:'체크 원피스', desc:'딸기체크 무늬에 프릴까지! 사랑스러운 원피스', lv:7, grade:'rare' },
   out_ribbon_jumper: { type:'outfit', name:'리본 프릴 점퍼', desc:'큰 리본과 층층 프릴이 달린 특별한 점퍼', lv:8, grade:'rare' },
-  /* ✨ 전설(초희귀) 의상 — 뽑기 5% · 레벨 구간 15~19(구름 요정) / 20+(전설 구름) */
+  /* ✨ 전설(초희귀) 의상 — 뽑기 1% · 레벨 구간 15~19(구름 요정) / 20+(전설 구름) */
   leg_cake:      { type:'outfit', name:'딸기 케이크 파티복', desc:'생크림 프릴과 딸기 토핑이 가득한 케이크 파티복! 달콤한 축제의 주인공 ♥', lv:12, rarity:'legend' },
   leg_princess: { type:'outfit', name:'별빛 공주 드레스', desc:'파스텔 핑크 프릴 드레스와 황금 티아라! 별빛처럼 반짝이는 전설의 공주님 ♥', lv:15, rarity:'legend' },
   leg_prince:   { type:'outfit', name:'구름 왕자 예복', desc:'로열 네이비 망토 예복과 황금 견장, 작은 황금 왕관! 구름 위의 왕자님 ♥', lv:15, rarity:'legend' },
@@ -2776,7 +2855,7 @@ const ACC_POS = {
 };
 const GACHA_POOL = Object.keys(ITEMS).filter(id => !ITEMS[id].basic && !ITEMS[id].reward);
 const GACHA_COST = 50;
-const GACHA_RATES = { common:0.60, rare:0.35, legend:0.05 };
+const GACHA_RATES = { common:0.64, rare:0.35, legend:0.01 };   /* R9: 일반 64% · 희귀 35% · 전설 1% (합계 100%) */
 const LEGEND_IDS = ['leg_princess','leg_prince','leg_soldier','leg_fairy','leg_space','leg_magician','leg_angel','leg_cake','leg_mermaid','leg_butterfly'];
 function isLegend(id){ return !!(ITEMS[id] && ITEMS[id].rarity === 'legend'); }
 /* ── R6 등급 체계: 모든 아이템(기존+신규)에 일반 / 희귀 / 전설 ── */
@@ -3045,6 +3124,8 @@ function renderEvoSettings(){
 function grantHeldLevels(){
   const out = [];
   for(const f of Object.keys(FRIENDS)){
+    /* R9: 하루 상한(5)에 걸려 미뤄 둔 돌보기 미션 레벨 +1 */
+    if(towerCapLeft() > 0 && getKey('mm.careHeld.' + f, '') === '1'){ removeKey('mm.careHeld.' + f); towerCapUse(1); saveKey('mm.day.' + f + '.lv', String(dailyLv(f) + 1)); out.push('🎉 ' + fname(f) + ' · 어제 돌보기 미션 레벨 +1!'); }
     for(const t of TOWER_ORDER){
       if(towerCapLeft() <= 0) break;
       if(towerCleared(f, t) && towerHeld(f, t)){ removeKey(twKey(f, t, 'held')); towerCapUse(1); out.push('🎉 ' + fname(f) + ' · ' + towerOf(t).name + ' 레벨 +1!'); }
@@ -3062,19 +3143,11 @@ function grantHeldLevels(){
 function attendanceCount(){ return Math.max(0, intVal(getKey('mm.att.n', '0'), 0)); }
 function todayKey(){ const d = new Date(); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
 const CARE_KINDS = ['kitchen','bath','play','bed'];
-/* 오늘의 돌보기(밥·씻·놀·재우) — 반복해도 레벨은 안 오르고, 하루 다 챙기면 내일 +1 */
+/* 오늘의 돌보기(밥·씻·놀·재우) — 기록용 키만 남기고, 레벨 보상은 R9부터 '돌보기 미션 5곳 완료'에서 한 번만(중복 지급 방지) */
 function careTick(kind){
   const f = state.current, day = todayKey();
   if(CARE_KINDS.indexOf(kind) < 0) return;
   saveKey('mm.day.' + f + '.' + day + '.' + kind, '1');
-  const all = CARE_KINDS.every(k => getKey('mm.day.' + f + '.' + day + '.' + k, '') === '1');
-  if(!all) return;
-  const prev = getKey('mm.day.' + f + '.done', '');
-  if(prev !== day && getKey('mm.day.' + f + '.got', '') !== day){
-    saveKey('mm.day.' + f + '.done', day);
-    toast('🌟 오늘의 돌보기 완성! 내일 다시 만나면 Lv.UP! ★', 2800);
-    sfx('level');
-  }
 }
 /* 날짜가 바뀐 뒤 열면 완료한 돌보기 하루당 레벨 +1 (하루 최대 1번, 날짜별 기록으로 중복 방지) */
 function claimDailyLevels(f){
@@ -4371,33 +4444,26 @@ function praiseText(f){
   if(s.clean < 30) return N + '가 보송보송하고 싶대! 씻겨 주자!';
   if(s.happy < 30) return N + '가 심심해 보여! 같이 놀아 주자!';
   const lv = friendLv(f);
-  if(lv >= TOWER_ORDER.length) return '모든 일일미션을 완료했어! ' + N + '는 최고야 ♥';
-  return '다음 일일미션을 완료하면 Lv.' + (lv + 1) + ' 레벨 업! ★';
+  if(careMissAllDone() && careClaimDone()) return '오늘 일일미션을 완료했어! ' + N + '는 최고야 ♥';
+  return '돌보기 미션을 완료하면 Lv.' + (lv + 1) + ' 레벨 업! ★';
 }
 /* ---------- 3탄: 지금 할 일 / 다음 목표 미니 가이드 칩 (누르면 1탭 이동) ---------- */
 function careTodo(){
-  const f = state.current, day = todayKey();
-  const items = [
-    { k:'kitchen', label:'밥 주기', emoji:'🍽️', room:'kitchen' },
-    { k:'bath', label:'씻기기', emoji:'🛁', room:'bath' },
-    { k:'play', label:'놀아 주기', emoji:'🛝', room:'play' },
-    { k:'bed', label:'재우기', emoji:'🌙', room:'bed' },
-  ];
-  const next = items.find(it => getKey('mm.day.' + f + '.' + day + '.' + it.k, '') !== '1') || null;
-  const doneN = items.filter(it => getKey('mm.day.' + f + '.' + day + '.' + it.k, '') === '1').length;
-  return { next: next, doneN: doneN, total: 4 };
+  /* R9: 돌보기 미션 5곳(거실 쓰다듬기 포함)과 같은 기준 — 매일 새로 시작 */
+  const items = CARE_MISSION_ROOMS.map(r => ({ k:r, label:CARE_MISSION_TEXT[r], emoji:ROOM_EMOJI[r], room:r }));
+  const next = items.find(it => !careMissDone(it.k)) || null;
+  const doneN = careMissCount();
+  return { next: next, doneN: doneN, total: CARE_MISSION_ROOMS.length };
 }
 function renderGuide(){
   const box = $('#guideChips'); if(!box) return;
   const f = state.current, lv = friendLv(f);
   const td = careTodo();
-  const T = towerOf(state.tower);
-  const mDone = missionDoneToday(), mAll = mDone >= TOWER_FLOORS.length;
-  const nextTwId = mAll ? nextTowerId(state.tower) : null, nextTw = nextTwId ? towerOf(nextTwId) : null;
+  const mDone = missionDoneToday(), mAll = mDone >= CARE_MISSION_ROOMS.length;
   const c1 = td.next
-    ? '<button type="button" class="gchip g-care" data-guide="care" data-room="' + td.next.room + '" aria-label="' + td.next.label + ' 하러 가기"><span class="g-ic">' + td.next.emoji + '</span><b>' + td.next.label + '</b><em>돌보기 ' + td.doneN + '/4</em></button>'
-    : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>내일 +1레벨</em></button>';
-  const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (' + T.emoji + ' ' + T.name + ' · 오늘 ' + mDone + '/5' + (mAll ? ' 완료' : '') + ')"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
+    ? '<button type="button" class="gchip g-care" data-guide="care" data-room="' + td.next.room + '" aria-label="' + td.next.label + ' 하러 가기"><span class="g-ic">' + td.next.emoji + '</span><b>' + td.next.label + '</b><em>돌보기 ' + td.doneN + '/' + td.total + '</em></button>'
+    : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>오늘 +1레벨</em></button>';
+  const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (🏠 돌보기 ' + mDone + '/5 · 🎮 미니게임 ' + mgMissDoneCount() + '/4)"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
   const c3 = '<button type="button" class="gchip g-jt" data-guide="game" aria-label="미니게임 놀러 가기"><span class="g-ic">🎮</span><b>미니게임</b><em>별 + EXP</em></button>';
   let c4;
   if(lv < 10) c4 = '<button type="button" class="gchip g-goal" data-guide="goal" aria-label="다음 목표: 야외까지 ' + (10 - lv) + '레벨"><span class="g-ic">🌳</span><b>야외까지 ' + (10 - lv) + '</b><em>레벨 남음</em></button>';
@@ -6075,39 +6141,27 @@ function renderGacha(){
 }
 
 /* =====================================================================
-   🔤 영어단어 퀴즈 (3난이도 · 5문제 × 1세트 · 하루 제한 없음 = 무한!)
+   🔤 영어단어 퀴즈 (3난이도 · 30문제 × 1세트 · 하루 제한 없음 = 무한! · 총 1,500단어)
    ===================================================================== */
-const ENG_QN = 5;
+const ENG_QN = 30;
+/* R9: 총 1,500단어(쉬움 500 · 보통 500 · 도전 500) — 'english|한글뜻' 파이프 구분 압축 문자열로 넣어 용량을 최소화
+   (파싱: engParseWords → [['apple','사과'], ...]). 기존 106개 단어는 전부 그대로 유지하고 확장했어요. */
+const ENG_WORDS = {
+  easy: 'apple|사과,cat|고양이,dog|강아지,sun|해,book|책,happy|행복한,milk|우유,star|별,cloud|구름,bear|곰,red|빨간색,blue|파란색,fish|물고기,bird|새,cake|케이크,egg|달걀,hat|모자,cup|컵,tree|나무,moon|달,rain|비,snow|눈,bus|버스,bed|침대,pen|펜,box|상자,leg|다리,hand|손,face|얼굴,smile|미소,water|물,fire|불,door|문,shoe|신발,car|자동차,rice|밥,pig|돼지,cow|소,sheep|양,duck|오리,chicken|닭,horse|말,lion|사자,mouse|쥐,frog|개구리,bee|꿀벌,ant|개미,fox|여우,wolf|늑대,deer|사슴,snake|뱀,turtle|거북,seal|물개,whale|고래,dolphin|돌고래,shark|상어,crab|게,octopus|문어,snail|달팽이,spider|거미,owl|올빼미,eagle|독수리,chick|병아리,goat|염소,zebra|얼룩말,giraffe|기린,panda|판다,koala|코알라,camel|낙타,squirrel|다람쥐,hedgehog|고슴도치,goldfish|금붕어,dragonfly|잠자리,grasshopper|메뚜기,ladybug|무당벌레,parrot|앵무새,bat|박쥐,hippo|하마,worm|지렁이,swan|백조,rooster|수탉,calf|송아지,hamster|햄스터,black|검은색,white|흰색,green|초록색,pink|분홍색,brown|갈색,gray|회색,gold|금색,dark|어두운,bright|밝은,round|둥근,square|네모난,circle|동그라미,line|선,dot|점,heart|심장,big|큰,small|작은,long|긴,short|짧은,tall|키 큰,high|높은,thick|두꺼운,heavy|무거운,light|가벼운,fast|빠른,slow|느린,hot|뜨거운,cold|차가운,warm|따뜻한,new|새로운,old|오래된,young|어린,cute|귀여운,pretty|예쁜,clean|깨끗한,dirty|더러운,good|좋은,bad|나쁜,easy|쉬운,hard|어려운,soft|부드러운,strong|힘센,full|가득한,empty|빈,open|열린,one|하나,two|둘,three|셋,four|넷,five|다섯,six|여섯,seven|일곱,eight|여덟,nine|아홉,ten|열,twenty|스물,hundred|백,first|첫째,many|많은,few|적은,all|모두,half|반,number|숫자,more|더,mom|엄마,dad|아빠,mother|어머니,father|아버지,grandma|할머니,grandpa|할아버지,baby|아기,boy|남자아이,girl|여자아이,man|남자,woman|여자,son|아들,daughter|딸,uncle|삼촌,aunt|이모,cousin|사촌,parents|부모님,child|아이,teacher|선생님,student|학생,people|사람들,name|이름,bread|빵,jam|잼,soup|수프,salad|샐러드,noodle|국수,meat|고기,pork|돼지고기,beef|소고기,ham|햄,sausage|소시지,sandwich|샌드위치,hamburger|햄버거,hotdog|핫도그,potato|감자,tomato|토마토,carrot|당근,onion|양파,corn|옥수수,bean|콩,grape|포도,peach|복숭아,pear|배(과일),cherry|체리,lemon|레몬,melon|멜론,watermelon|수박,pineapple|파인애플,juice|주스,tea|차,coffee|커피,candy|사탕,ice|얼음,sugar|설탕,salt|소금,oil|기름,honey|꿀,flour|밀가루,donut|도넛,pie|파이,pancake|팬케이크,popcorn|팝콘,snack|간식,lunch|점심,dinner|저녁 식사,food|음식,meal|식사,seafood|해산물,head|머리,hair|머리카락,ear|귀,eye|눈(얼굴),nose|코,mouth|입,tooth|이,neck|목,shoulder|어깨,arm|팔,finger|손가락,knee|무릎,foot|발,back|등,belly|배(몸통),skin|피부,bone|뼈,blood|피,brain|뇌,voice|목소리,body|몸,sick|아픈,tired|피곤한,sleepy|졸린,hungry|배고픈,thirsty|목마른,healthy|건강한,medicine|약,cough|기침,fever|고열,wind|바람,storm|폭풍,fog|안개,sky|하늘,sea|바다,river|강,lake|호수,pond|연못,hill|언덕,beach|해변,island|섬,forest|숲,field|들판,grass|풀,leaf|잎,branch|가지,root|뿌리,seed|씨앗,soil|흙,rock|바위,sand|모래,sunny|맑은,cloudy|흐린,spring|봄,autumn|가을,season|계절,weather|날씨,earth|지구,world|세계,nature|자연,air|공기,sunlight|햇빛,morning|아침,night|밤,day|낮,house|집,room|방,wall|벽,floor|바닥,roof|지붕,stairs|계단,chair|의자,table|탁자,sofa|소파,lamp|램프,clock|시계,phone|전화기,radio|라디오,fridge|냉장고,spoon|숟가락,fork|포크,knife|칼,plate|접시,bowl|그릇,pot|냄비,bottle|병,glass|유리잔,towel|수건,soap|비누,comb|빗,shampoo|샴푸,toothbrush|칫솔,toothpaste|치약,toilet|변기,bathtub|욕조,shower|샤워기,sink|세면대,blanket|담요,curtain|커튼,shelf|선반,drawer|서랍,closet|옷장,basket|바구니,bag|가방,key|열쇠,fence|울타리,gate|대문,bathroom|화장실,yard|마당,garage|차고,paper|종이,card|카드,letter|편지,map|지도,picture|그림,photo|사진,toy|장난감,doll|인형,ball|공,balloon|풍선,kite|연,robot|로봇,blocks|블록,puzzle|퍼즐,drum|드럼,bell|종,coin|동전,money|돈,gift|선물,button|단추,scissors|가위,class|학급,classroom|교실,lesson|수업,homework|숙제,test|시험,question|질문,answer|대답,story|이야기,song|노래,game|놀이,art|미술,math|수학,science|과학,english|영어,crayon|크레용,paint|물감,eraser|지우개,notebook|공책,chalkboard|칠판,word|단어,shirt|셔츠,pants|바지,skirt|치마,dress|드레스,coat|코트,jacket|재킷,sweater|스웨터,socks|양말,glove|장갑,scarf|목도리,pocket|주머니,watch|손목시계,ring|반지,glasses|안경,go|가다,come|오다,run|달리다,walk|걷다,jump|뛰어오르다,sit|앉다,stand|서다,sleep|자다,eat|먹다,drink|마시다,sing|노래하다,dance|춤추다,play|놀다,read|읽다,write|쓰다,draw|그리다,swim|수영하다,fly|날다,climb|오르다,close|닫다,push|밀다,pull|당기다,throw|던지다,catch|잡다,give|주다,take|가져가다,get|얻다,make|만들다,help|돕다,love|사랑하다,like|좋아하다,want|원하다,need|필요하다,know|알다,think|생각하다,see|보다,look|쳐다보다,listen|듣다,speak|말하다,talk|이야기 나누다,wash|씻다,wake|깨다,cry|울다,laugh|웃다,kiss|뽀뽀하다,hug|안아 주다,touch|만지다,smell|냄새 맡다,taste|맛보다,cook|요리하다,bake|굽다,cut|자르다,fold|접다,buy|사다,sell|팔다,wait|기다리다,find|찾다,lose|잃어버리다,win|이기다,try|해 보다,stop|멈추다,start|시작하다,finish|끝내다,live|살다,grow|자라다,change|바꾸다,fix|고치다,build|짓다,dig|파다,plant|심다,dry|말리다,count|세다,show|보여 주다,ride|타다,drive|운전하다,follow|따라가다,turn|돌다,park|공원,zoo|동물원,shop|가게,market|시장,bank|은행,farm|농장,pool|수영장,cafe|카페,bakery|빵집,station|역,airport|공항,city|도시,town|마을,street|거리,road|도로,path|오솔길,playground|놀이터,country|나라,tower|탑,desert|사막,monday|월요일,tuesday|화요일,wednesday|수요일,thursday|목요일,friday|금요일,saturday|토요일,sunday|일요일,today|오늘,hour|시,minute|분,early|일찍,late|늦게,always|항상,again|다시,last|마지막,next|다음,before|전에,after|후에,now|지금,time|시간,week|주,dream|꿈',
+  mid: 'rabbit|토끼,banana|바나나,orange|오렌지,window|창문,school|학교,pencil|연필,flower|꽃,cookie|쿠키,sister|언니,brother|오빠,summer|여름,winter|겨울,yellow|노란색,purple|보라색,friend|친구,family|가족,music|음악,soccer|축구,doctor|의사,police|경찰,butter|버터,cheese|치즈,garden|정원,bridge|다리(강 위),mirror|거울,pillow|베개,bubble|비눗방울,ribbon|리본,castle|성,planet|행성,kitchen|부엌,tiger|호랑이,monkey|원숭이,desk|책상,pizza|피자,nurse|간호사,farmer|농부,pilot|조종사,chef|셰프,singer|가수,dancer|무용가,artist|화가,writer|작가,actor|배우,driver|운전기사,sailor|선원,baker|제빵사,firefighter|소방관,dentist|치과 의사,scientist|과학자,engineer|기술자,lawyer|변호사,reporter|기자,postman|집배원,waiter|웨이터,carpenter|목수,gardener|정원사,librarian|사서,fisherman|어부,soldier|군인,guard|경비원,king|왕,queen|여왕,prince|왕자,knight|기사(옛날),wizard|마법사,clown|광대,coach|코치,player|선수,judge|판사,vet|수의사,barber|이발사,tailor|재봉사,mechanic|정비사,architect|건축가,cashier|계산원,museum|박물관,cinema|영화관,theater|극장,bookstore|서점,supermarket|슈퍼마켓,mall|쇼핑몰,hotel|호텔,restaurant|식당,temple|절,palace|궁궐,church|교회,stadium|경기장,gym|체육관,factory|공장,office|사무실,balcony|발코니,hallway|복도,lobby|로비,apartment|아파트,village|마을,harbor|항구,crosswalk|횡단보도,sidewalk|인도,highway|고속도로,tunnel|터널,aquarium|수족관,space|우주,angry|화난,sad|슬픈,excited|신난,bored|지루한,scared|무서운,brave|용감한,shy|수줍은,proud|자랑스러운,sorry|미안한,glad|기쁜,worried|걱정되는,lonely|외로운,calm|차분한,surprised|놀란,curious|호기심 많은,kind|친절한,friendly|다정한,polite|예의 바른,honest|정직한,smart|똑똑한,funny|웃긴,quiet|조용한,noisy|시끄러운,busy|바쁜,patient|참을성 있는,careful|조심성 있는,cheerful|쾌활한,gentle|온화한,lovely|사랑스러운,relaxed|편안한,upset|속상한,baseball|야구,basketball|농구,volleyball|배구,tennis|테니스,badminton|배드민턴,swimming|수영,running|달리기,camping|캠핑,fishing|낚시,hiking|등산,skating|스케이트,skiing|스키,bowling|볼링,golf|골프,taekwondo|태권도,judo|유도,chess|체스,painting|그림 그리기,singing|노래 부르기,dancing|춤추기,cooking|요리,baking|베이킹,reading|독서,writing|글쓰기,gardening|정원 가꾸기,collecting|수집,magic|마술,puppet|인형극,picnic|소풍,yoga|요가,boxing|권투,hobby|취미,sport|운동,team|팀,match|경기,race|경주,medal|메달,trophy|트로피,helmet|헬멧,racket|라켓,net|그물,goal|골대,score|점수,rule|규칙,prize|상,train|기차,subway|지하철,boat|보트,taxi|택시,truck|트럭,van|밴,bike|자전거,motorcycle|오토바이,scooter|스쿠터,helicopter|헬리콥터,rocket|로켓,ticket|표,passport|여권,suitcase|여행 가방,trip|여행,tour|관광,travel|여행하다,arrive|도착하다,leave|떠나다,wheel|바퀴,engine|엔진,seat|좌석,traffic|교통,signal|신호,rainy|비 오는,snowy|눈 오는,windy|바람 부는,sunshine|햇살,snowman|눈사람,temperature|온도,forecast|예보,climate|기후,breeze|산들바람,typhoon|태풍,flood|홍수,earthquake|지진,sunrise|일출,sunset|일몰,melt|녹다,freeze|얼다,shine|빛나다,blow|불다,brush|솔질하다,wear|입다,hang|걸다,pick|줍다,clap|손뼉 치다,wave|손 흔들다,point|가리키다,blink|깜빡이다,yawn|하품하다,stretch|기지개 켜다,breathe|숨 쉬다,cheer|응원하다,share|나눠 주다,borrow|빌리다,lend|빌려주다,return|돌려주다,send|보내다,bring|가져오다,keep|간직하다,save|아끼다,spend|돈을 쓰다,choose|고르다,decide|정하다,plan|계획하다,prepare|준비하다,practice|연습하다,learn|배우다,teach|가르치다,study|공부하다,check|확인하다,promise|약속하다,invite|초대하다,introduce|소개하다,apologize|사과하다,thank|감사하다,greet|인사하다,welcome|환영하다,forgive|용서하다,believe|믿다,hope|바라다,wish|소원을 빌다,imagine|상상하다,wonder|궁금해하다,guess|짐작하다,agree|동의하다,refuse|거절하다,allow|허락하다,order|주문하다,repair|고치다,decorate|꾸미다,arrange|정리하다,tidy|깔끔히 하다,sweep|쓸다,wipe|닦다,boil|끓이다,fry|튀기다,serve|차려 주다,bite|물다,hurry|서두르다,rest|쉬다,nap|낮잠 자다,shout|소리치다,whisper|속삭이다,slide|미끄러지다,swing|그네 타다,bounce|통통 튀다,roll|구르다,float|둥둥 뜨다,purse|손지갑,wallet|지갑,backpack|책가방,boots|장화,sneakers|운동화,raincoat|우비,swimsuit|수영복,uniform|교복,jeans|청바지,shorts|반바지,blouse|블라우스,sunglasses|선글라스,bracelet|팔찌,crown|왕관,zipper|지퍼,flashlight|손전등,battery|건전지,screen|화면,camera|카메라,television|텔레비전,speaker|스피커,microphone|마이크,headphones|헤드폰,tablet|태블릿,laptop|노트북,printer|프린터,keyboard|키보드,switch|스위치,newspaper|신문,magazine|잡지,album|앨범,vase|꽃병,pan|프라이팬,kettle|주전자,jar|단지,napkin|냅킨,tissue|휴지,trash|쓰레기,broom|빗자루,laundry|빨래,machine|기계,tool|도구,hammer|망치,nail|못,stamp|우표,envelope|봉투,flag|깃발,poster|포스터,rose|장미,tulip|튤립,daisy|데이지,lily|백합,sunflower|해바라기,sprout|새싹,stem|줄기,petal|꽃잎,pollen|꽃가루,vine|덩굴,bamboo|대나무,pine|소나무,maple|단풍나무,cactus|선인장,mushroom|버섯,coral|산호,shell|조개껍데기,insect|곤충,cricket|귀뚜라미,mosquito|모기,caterpillar|애벌레,pony|조랑말,flamingo|홍학,seagull|갈매기,crow|까마귀,salmon|연어,shrimp|새우,squid|오징어,jellyfish|해파리,starfish|불가사리,monster|괴물,fairy|요정,witch|마녀,pirate|해적,spaghetti|스파게티,pasta|파스타,curry|카레,sushi|초밥,dumpling|만두,omelet|오믈렛,yogurt|요거트,pudding|푸딩,jelly|젤리,waffle|와플,cream|크림,sauce|소스,ketchup|케첩,garlic|마늘,cabbage|양배추,lettuce|상추,spinach|시금치,broccoli|브로콜리,pumpkin|호박,cucumber|오이,eggplant|가지(채소),peanut|땅콩,almond|아몬드,walnut|호두,steak|스테이크,tasty|맛있는,sweet|달콤한,sour|신,bitter|쓴,spicy|매운,salty|짠,fresh|신선한,stale|상한,ripe|익은,raw|날것의,juicy|즙 많은,smooth|매끄러운,sharp|날카로운,fluffy|폭신한,shiny|반짝이는,colorful|알록달록한,crowded|붐비는,narrow|좁은,deep|깊은,flat|평평한,straight|곧은,modern|현대의,ancient|아주 오래된,famous|유명한,special|특별한,perfect|완벽한,useful|쓸모 있는,helpful|도움이 되는,dangerous|위험한,safe|안전한,lucky|운이 좋은,boring|따분한,amazing|놀라운,fantastic|환상적인,tiny|아주 작은,huge|거대한,enough|충분한,same|같은,different|다른,correct|맞는,wrong|틀린,direction|방향,north|북쪽,south|남쪽,east|동쪽,west|서쪽,left|왼쪽,right|오른쪽,up|위로,down|아래로,inside|안쪽,outside|바깥쪽,front|앞,between|사이에,near|가까이,far|멀리,above|위에,below|아래에,center|가운데,top|꼭대기,bottom|맨 아래,middle|중간,weekend|주말,vacation|방학,beginning|시작,end|끝,future|미래,later|나중에,often|자주,sometimes|가끔,usually|보통,idea|아이디어,problem|문제,reason|이유,result|결과,chance|기회,choice|선택,mistake|실수,secret|비밀,truth|진실,lie|거짓말,joke|농담,courage|용기,memory|기억,mind|마음,feeling|느낌,life|삶,language|언어,message|메시지,news|소식,information|정보,tale|옛날이야기,comic|만화,movie|영화,grade|성적,report|보고서,group|모둠,leader|반장,customer|손님,stranger|낯선 사람,enemy|적,partner|짝꿍,crowd|군중,public|대중',
+  hard: 'butterfly|나비,strawberry|딸기,chocolate|초콜릿,umbrella|우산,dinosaur|공룡,elephant|코끼리,kangaroo|캥거루,hospital|병원,library|도서관,airplane|비행기,computer|컴퓨터,birthday|생일,favorite|가장 좋아하는,delicious|맛있는,beautiful|아름다운,tomorrow|내일,remember|기억하다,together|함께,adventure|모험,treasure|보물,princess|공주,kingdom|왕국,rainbow|무지개,calendar|달력,vegetable|채소,breakfast|아침 식사,afternoon|오후,wonderful|멋진,important|중요한,surprise|놀람,mountain|산,penguin|펭귄,festival|축제,champion|챔피언,discover|발견하다,freedom|자유,justice|정의,peace|평화,honesty|정직,kindness|친절,friendship|우정,relationship|관계,responsibility|책임,respect|존경,trust|신뢰,patience|인내,confidence|자신감,experience|경험,wisdom|지혜,culture|문화,society|사회,community|공동체,government|정부,nation|국가,citizen|시민,law|법,duty|의무,vote|투표,election|선거,history|역사,challenge|도전,difficulty|어려움,opportunity|좋은 기회,method|방법,process|과정,purpose|목적,target|목표,effect|효과,cause|원인,meaning|의미,value|가치,quality|품질,price|가격,income|소득,economy|경제,industry|산업,business|사업,company|회사,research|연구,experiment|실험,theory|이론,evidence|증거,invention|발명,opinion|의견,discussion|토론,advantage|장점,disadvantage|단점,difference|차이,connection|연결,situation|상황,environment|환경,population|인구,tradition|전통,imagination|상상력,creativity|창의력,ability|능력,success|성공,failure|실패,progress|발전,victory|승리,safety|안전,health|건강,disease|질병,exercise|운동하기,habit|습관,attitude|태도,emotion|감정,fear|두려움,joy|기쁨,schedule|일정,decision|결정,conclusion|결론,summary|요약,pattern|무늬,distance|거리,technology|기술,energy|에너지,power|힘,familiar|익숙한,strange|이상한,simple|간단한,difficult|어려운,possible|가능한,impossible|불가능한,necessary|필요한,comfortable|편안한,uncomfortable|불편한,convenient|편리한,expensive|비싼,cheap|싼,valuable|소중한,rare|희귀한,common|흔한,unique|독특한,various|다양한,responsible|책임감 있는,reliable|믿을 만한,independent|독립적인,confident|자신 있는,creative|창의적인,logical|논리적인,scientific|과학적인,natural|자연스러운,positive|긍정적인,negative|부정적인,active|활동적인,official|공식적인,personal|개인적인,social|사회의,political|정치의,economic|경제의,cultural|문화의,historical|역사의,national|국가의,international|국제적인,global|세계적인,sudden|갑작스러운,final|마지막의,main|주요한,major|중대한,basic|기본적인,professional|전문적인,successful|성공한,peaceful|평화로운,powerful|강력한,grateful|감사하는,wise|현명한,foolish|어리석은,clever|영리한,brilliant|훌륭한,excellent|뛰어난,normal|정상적인,silent|침묵하는,embarrassed|창피한,disappointed|실망한,satisfied|만족한,optimistic|낙관적인,pessimistic|비관적인,sensitive|민감한,achieve|이루다,advise|충고하다,announce|발표하다,appear|나타나다,apply|신청하다,avoid|피하다,behave|행동하다,celebrate|축하하다,communicate|소통하다,compare|비교하다,complete|완성하다,connect|연결하다,consider|고려하다,contain|담고 있다,continue|계속하다,contribute|기여하다,control|조절하다,convince|납득시키다,create|창조하다,damage|손상시키다,defend|지키다,deliver|배달하다,depend|의존하다,describe|묘사하다,design|설계하다,destroy|파괴하다,develop|개발하다,discuss|토론하다,doubt|의심하다,earn|벌다,educate|교육하다,encourage|격려하다,escape|탈출하다,examine|조사하다,expect|기대하다,explain|설명하다,explore|탐험하다,express|표현하다,focus|집중하다,gather|모으다,ignore|무시하다,improve|향상시키다,include|포함하다,increase|증가하다,influence|영향을 미치다,inform|알리다,inspire|영감을 주다,install|설치하다,intend|의도하다,interpret|해석하다,invent|발명하다,involve|관련되다,justify|정당화하다,launch|출시하다,manage|관리하다,measure|측정하다,mention|언급하다,observe|관찰하다,obtain|획득하다,occur|일어나다,offer|제의하다,operate|작동하다,oppose|반대하다,organize|조직하다,overcome|극복하다,participate|참여하다,perform|공연하다,persuade|설득하다,predict|예측하다,prefer|선호하다,prevent|예방하다,produce|생산하다,protect|보호하다,prove|증명하다,provide|제공하다,publish|출판하다,punish|벌하다,pursue|추구하다,realize|깨닫다,recognize|알아보다,recommend|추천하다,reduce|줄이다,reflect|반영하다,regret|후회하다,reject|거부하다,relate|관련짓다,release|풀어 주다,rely|의지하다,remain|남아 있다,remind|생각나게 하다,remove|제거하다,repeat|반복하다,replace|교체하다,represent|대표하다,require|요구하다,rescue|구조하다,respond|응답하다,reveal|드러내다,review|검토하다,reward|보상하다,satisfy|만족시키다,select|선택하다,separate|분리하다,settle|해결하다,solve|풀다,spread|퍼뜨리다,struggle|애쓰다,succeed|성공하다,suffer|고통받다,suggest|제안하다,supply|공급하다,support|지지하다,suppose|가정하다,surround|둘러싸다,survive|살아남다,sustain|유지하다,transform|변화시키다,translate|번역하다,treat|대하다,unite|하나로 모으다,urge|촉구하다,vary|달라지다,verify|검증하다,warn|경고하다,waste|낭비하다,witness|목격하다,gravity|중력,electricity|전기,atom|원자,molecule|분자,cell|세포,organ|기관(신체),muscle|근육,skeleton|골격,oxygen|산소,hydrogen|수소,carbon|탄소,gas|기체,liquid|액체,solid|고체,matter|물질,shadow|그림자,universe|온 우주,galaxy|은하,orbit|궤도,satellite|위성,comet|혜성,ecosystem|생태계,pollution|오염,recycle|재활용,resource|자원,fuel|연료,mineral|광물,metal|금속,crystal|수정,fossil|화석,extinct|멸종한,species|종(생물),habitat|서식지,glacier|빙하,eruption|분출,tide|조수,canyon|협곡,valley|계곡,plateau|고원,peninsula|반도,continent|대륙,ocean|대양,coast|해안,germ|세균,virus|바이러스,vaccine|백신,nerve|신경,lung|폐,stomach|위(장기),gene|유전자,jungle|정글,century|세기,empire|제국,emperor|황제,dynasty|왕조,revolution|혁명,independence|독립,democracy|민주주의,president|대통령,capital|수도,border|국경,colony|식민지,ancestor|조상,descendant|후손,heritage|유산,monument|기념비,statue|동상,ruin|폐허,artifact|유물,civilization|문명,agriculture|농업,commerce|상업,currency|화폐,tax|세금,treaty|조약,alliance|동맹,conflict|갈등,war|전쟁,battle|전투,weapon|무기,army|군대,navy|해군,strategy|전략,diplomacy|외교,geography|지리,equator|적도,latitude|위도,knowledge|지식,education|교육,subject|학과목,semester|학기,assignment|과제,lecture|강의,textbook|교과서,dictionary|사전,encyclopedia|백과사전,chapter|장(책),paragraph|문단,sentence|문장,grammar|문법,vocabulary|어휘,pronunciation|발음,spelling|철자,essay|에세이,presentation|발표,diploma|졸업장,graduation|졸업,scholarship|장학금,campus|캠퍼스,professor|교수,principal|교장,attendance|출석,timetable|시간표,device|장치,digital|디지털의,internet|인터넷,website|웹사이트,network|네트워크,software|소프트웨어,hardware|하드웨어,program|프로그램,password|비밀번호,account|계정,email|이메일,file|파일,folder|폴더,document|문서,electric|전기의,electronic|전자의,automatic|자동의,manual|손으로 하는,finance|재정,loan|대출,interest|관심,budget|예산,salary|월급,career|진로,interview|인터뷰,consumer|소비자,product|제품,service|서비스,delivery|배달,payment|결제,receipt|영수증,discount|할인,advertisement|광고,transport|운송,vehicle|탈것,route|경로,destination|목적지,passenger|승객,license|면허,however|그러나,therefore|따라서,moreover|게다가,although|비록 ~일지라도,unless|~하지 않으면,whereas|반면에,besides|그 밖에,meanwhile|한편,otherwise|그렇지 않으면,instead|대신에,perhaps|아마도,probably|아마,certainly|확실히,definitely|분명히,especially|특히,exactly|정확히,actually|사실은,recently|최근에,eventually|결국,finally|마침내,immediately|즉시,suddenly|갑자기,carefully|조심스럽게,quietly|조용히,loudly|크게,politely|공손하게,bravely|용감하게,honestly|솔직히,basically|기본적으로,generally|일반적으로,apparently|보아하니,fortunately|다행히,unfortunately|불행히도,completely|완전히,partly|부분적으로,mostly|대부분,nearly|거의,hardly|거의 ~않다,merely|단지,simply|단순히,truly|진정으로,slightly|약간,extremely|극도로',
+};
+function engParseWords(s){
+  if(!s) return [];
+  return s.split(',').map(t => { const i = t.indexOf('|'); return [t.slice(0, i), t.slice(i + 1)]; });
+}
 const ENG_LEVELS = [
-  { id:'easy', name:'쉬움', emoji:'🌱', star:2, bonusStar:3, exp:10, desc:'초등 기초 단어', max:13,
-    words:[
-      ['apple','사과'],['cat','고양이'],['dog','강아지'],['sun','해'],['book','책'],['happy','행복한'],
-      ['milk','우유'],['star','별'],['cloud','구름'],['bear','곰'],['red','빨간색'],['blue','파란색'],
-      ['fish','물고기'],['bird','새'],['cake','케이크'],['egg','달걀'],['hat','모자'],['cup','컵'],
-      ['tree','나무'],['moon','달'],['rain','비'],['snow','눈'],['bus','버스'],['bed','침대'],
-      ['pen','펜'],['box','상자'],['leg','다리'],['hand','손'],['face','얼굴'],['smile','미소'],
-      ['water','물'],['fire','불'],['door','문'],['shoe','신발'],['car','자동차'],['rice','밥'],
-    ] },
-  { id:'mid', name:'보통', emoji:'⭐', star:4, bonusStar:8, exp:18, desc:'초등 2학년 확장 단어', max:28,
-    words:[
-      ['rabbit','토끼'],['banana','바나나'],['orange','오렌지'],['window','창문'],['school','학교'],
-      ['pencil','연필'],['flower','꽃'],['cookie','쿠키'],['sister','언니'],['brother','오빠'],
-      ['summer','여름'],['winter','겨울'],['yellow','노란색'],['purple','보라색'],['friend','친구'],
-      ['family','가족'],['music','음악'],['soccer','축구'],['doctor','의사'],['police','경찰'],
-      ['butter','버터'],['cheese','치즈'],['garden','정원'],['bridge','다리(강 위)'],['mirror','거울'],
-      ['pillow','베개'],['bubble','비눗방울'],['ribbon','리본'],['castle','성'],['planet','행성'],
-      ['kitchen','부엌'],['tiger','호랑이'],['monkey','원숭이'],['desk','책상'],['pizza','피자'],
-    ] },
-  { id:'hard', name:'도전', emoji:'🔥', star:7, bonusStar:15, exp:30, desc:'조금 긴 응용 단어', max:50,
-    words:[
-      ['butterfly','나비'],['strawberry','딸기'],['chocolate','초콜릿'],['umbrella','우산'],['dinosaur','공룡'],
-      ['elephant','코끼리'],['kangaroo','캥거루'],['hospital','병원'],['library','도서관'],['airplane','비행기'],
-      ['computer','컴퓨터'],['birthday','생일'],['favorite','가장 좋아하는'],['delicious','맛있는'],['beautiful','아름다운'],
-      ['tomorrow','내일'],['remember','기억하다'],['together','함께'],['adventure','모험'],['treasure','보물'],
-      ['princess','공주'],['kingdom','왕국'],['rainbow','무지개'],['calendar','달력'],['vegetable','채소'],
-      ['breakfast','아침 식사'],['afternoon','오후'],['wonderful','멋진'],['important','중요한'],['surprise','놀람'],
-      ['mountain','산'],['penguin','펭귄'],['festival','축제'],['champion','챔피언'],['discover','발견하다'],
-    ] },
+  { id:'easy', name:'쉬움', emoji:'🌱', star:2, bonusStar:20, exp:40, desc:'초등 기초·생활 필수 단어', max:80,
+    words: engParseWords(ENG_WORDS.easy) },
+  { id:'mid', name:'보통', emoji:'⭐', star:4, bonusStar:40, exp:60, desc:'초등 2~4학년 확장 어휘', max:160,
+    words: engParseWords(ENG_WORDS.mid) },
+  { id:'hard', name:'도전', emoji:'🔥', star:7, bonusStar:70, exp:100, desc:'초등 고학년~중학 기초 어휘', max:280,
+    words: engParseWords(ENG_WORDS.hard) },
 ];
 function engLevel(id){ for(const l of ENG_LEVELS){ if(l.id === id) return l; } return null; }
 function engTodayN(){ return Math.max(0, intVal(getKey('mm.dailyEngN.' + todayKey(), '0'), 0)); }
@@ -6129,15 +6183,61 @@ function engShuffle(arr){
   for(let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
   return r;
 }
+/* R9: 최근 출제 단어 큐 — 기기별(sessionStorage)로 최근 50단어를 기억해 두고 다시 내지 않아 계속 새 단어가 나와요 */
+const ENG_RECENT_MAX = 90, ENG_RECENT_KEY = 'mm.engRecent';
+let engRecent = { easy:[], mid:[], hard:[] };
+try{
+  const r = JSON.parse(sessionStorage.getItem(ENG_RECENT_KEY) || '{}');
+  for(const k of ['easy','mid','hard']){ if(r && Array.isArray(r[k])) engRecent[k] = r[k].filter(x => typeof x === 'string').slice(-ENG_RECENT_MAX); }
+}catch(e){}
+function engSaveRecent(){ try{ sessionStorage.setItem(ENG_RECENT_KEY, JSON.stringify(engRecent)); }catch(e){} }
+function engPickWords(lv, n){
+  const rec = engRecent[lv.id] || (engRecent[lv.id] = []);
+  const recSet = new Set(rec);
+  let cand = lv.words.filter(w => !recSet.has(w[0]));
+  if(cand.length < n) cand = lv.words.slice();      /* 한 바퀴를 다 돌면 처음부터 다시 */
+  const picked = engShuffle(cand).slice(0, n);
+  for(const w of picked) rec.push(w[0]);
+  while(rec.length > ENG_RECENT_MAX) rec.shift();
+  engSaveRecent();
+  return picked;
+}
+/* R9: 오답 보기 3개는 같은 난이도 안에서 '뜻이 겹치지 않는' 서로 다른 단어에서만 뽑아요
+   (괄호 속 설명은 빼고 낱말 토큰이 하나라도 겹치면 뜻이 겹치는 것으로 봐요. 예: 눈(얼굴) vs 눈) */
+function engMeaningTokens(w){
+  const raw = String(w[1] || '').replace(/\([^)]*\)/g, ' ').replace(/[\/·~]/g, ' ');
+  const keys = raw.split(/\s+/).filter(Boolean);
+  const full = String(w[1] || '').replace(/\s+/g, '');
+  if(full && keys.indexOf(full) < 0) keys.push(full);
+  return keys;
+}
+function engMeaningOverlap(a, b){
+  if(a[0] === b[0]) return true;
+  const ka = engMeaningTokens(a), kb = engMeaningTokens(b);
+  for(const x of ka){ if(kb.indexOf(x) >= 0) return true; }
+  return false;
+}
+function engPickDistractors(lv, w, n){
+  const pool = engShuffle(lv.words), out = [];
+  for(const x of pool){
+    if(out.length >= n) break;
+    if(engMeaningOverlap(w, x)) continue;
+    if(out.some(o => engMeaningOverlap(o, x))) continue;
+    out.push(x);
+  }
+  if(out.length < n){ for(const x of pool){ if(out.length >= n) break; if(x[0] !== w[0] && out.indexOf(x) < 0) out.push(x); } }
+  return out;
+}
 function engMakeQs(lv){
-  const pool = engShuffle(lv.words).slice(0, ENG_QN);
+  const pool = engPickWords(lv, ENG_QN);
   return pool.map(w => {
     const ko2en = Math.random() < 0.28;
-    const others = engShuffle(lv.words.filter(x => x[0] !== w[0])).slice(0, 3);
+    const others = engPickDistractors(lv, w, 3);
     const opts = engShuffle([w].concat(others));
     return { w:w, mode: ko2en ? 'ko2en' : 'en2ko', opts:opts, ans:opts.indexOf(w) };
   });
 }
+
 function engRenderTodayChip(){
   const t = '오늘 맞힌 단어 ' + engTodayN() + '개';
   const a = $('#engTodayChip'); if(a) a.textContent = t;
@@ -6146,7 +6246,7 @@ function engRenderTodayChip(){
 function renderEngPick(){
   const b = $('#engBody'); if(!b) return;
   const speechNote = engSpeechOK() ? '' : ' · 🔊 듣기는 이 기기에서 안 돼요';
-  b.innerHTML = '<div class="eng-intro"><p>영어 → 한글 뜻, 가끔 <b>한글 → 영어</b>!<br>5문제를 다 풀면 <b>⭐ 별 + ✨ EXP</b> — 난이도가 높을수록 보너스가 커요! <b>하루 제한 없이 무한!</b> ♾</p></div>'
+  b.innerHTML = '<div class="eng-intro"><p><span class="eng-total">📚 총 <b>1,500단어!</b> (쉬움 500 · 보통 500 · 도전 500)</span><br>영어 → 한글 뜻, 가끔 <b>한글 → 영어</b>!<br>30문제를 다 풀면 <b>⭐ 별 + ✨ EXP</b> — 난이도가 높을수록 보너스가 커요! <b>하루 제한 없이 무한!</b> ♾</p></div>'
     + '<div class="eng-levels">' + ENG_LEVELS.map(l =>
         '<button type="button" class="eng-lv-btn el-' + l.id + '" data-eng-lv="' + l.id + '" aria-label="' + l.name + ' 난이도 시작 · 만점 별 ' + l.max + '개">'
         + '<span class="elv-emoji" aria-hidden="true">' + l.emoji + '</span>'
@@ -6233,7 +6333,7 @@ function engFinish(){
     + '<div class="eng-done-score"><b>' + Eng.correct + '</b> / ' + ENG_QN + ' 맞혔어!</div>'
     + '<div class="go-rewards"><span class="rw-chip star">⭐ +' + Eng.lastStars + '별 (정답 ' + Eng.correct + '×' + lv.star + ' + 완주 ' + bonusStar + ')</span><span class="rw-chip exp">✨ +' + exp + ' EXP</span></div>'
     + (res ? expGainHTML(res) : '')
-    + '<p class="eng-done-msg">' + (Eng.correct === ENG_QN ? '다 맞혔어! 완벽해 ♥' : (Eng.correct >= 3 ? '잘했어! 다음엔 더 많이 맞혀 보자 ♥' : '도전해 줘서 고마워! 틀려도 괜찮아, 하나씩 배우면 돼 ♥')) + '</p>'
+    + '<p class="eng-done-msg">' + (Eng.correct === ENG_QN ? '다 맞혔어! 완벽해 ♥' : (Eng.correct >= Math.ceil(ENG_QN * 0.6) ? '잘했어! 다음엔 더 많이 맞혀 보자 ♥' : '도전해 줘서 고마워! 틀려도 괜찮아, 하나씩 배우면 돼 ♥')) + '</p>'
     + '<p class="eng-today-line">오늘 맞힌 단어 <b>' + engTodayN() + '개</b> · ♾ 무한으로 계속 할 수 있어!</p>'
     + '<div class="eng-done-btns"><button type="button" class="btn-primary" id="engAgain">한 세트 더!</button><button type="button" class="btn-ghost" id="engPick">다른 난이도</button></div>'
     + '</div>';
@@ -6243,7 +6343,7 @@ function engFinish(){
 }
 
 /* =====================================================================
-   MINI GAME — ⭐ 별모으기 🎹 피아노 타일 (4레인 · 6가지 동요 랜덤 · 하루 3회 보상)
+   MINI GAME — ⭐ 별모으기 🎹 피아노 타일 (4레인 · 동요 6곡 + 랜덤 오르골 · 하루 3회 보상)
    ===================================================================== */
 const STAR_BEAT = 60 / 84;           /* 기본 1박자(초) — 곡마다 bpm으로 조절 */
 const STAR_LEAD = 2.2;               /* 첫 별 타일이 판정선까지 내려오는 시간(초) */
@@ -6266,12 +6366,63 @@ const STAR_LANE_OF = { g:1, C:0, D:1, E:2, F:3, G:1, A:2, c:0, d:1 };
 /* 직전 곡 기억 — 같은 곡이 연달아 나오지 않게 (탭을 새로 열어도 sessionStorage로 유지) */
 let starLastSongId = '';
 try{ starLastSongId = sessionStorage.getItem('mm.lastSong') || ''; }catch(e){}
+/* R9: 매 판 50% 확률로 기존 동요 6곡 중 1곡(직전 곡 제외), 50% 확률로 매번 새로 만드는 랜덤 오르골 곡 */
 function pickStarSong(){
+  if(Math.random() < 0.5){
+    const c = composeStarSong();
+    starLastSongId = c.id; starLastSongName = c.name;
+    try{ sessionStorage.setItem('mm.lastSong', c.id); sessionStorage.setItem('mm.lastSongName', c.name); }catch(e){}
+    return c;
+  }
   const pool = STAR_SONGS.filter(s => s.id !== starLastSongId);
   const s = pool[Math.floor(Math.random() * pool.length)] || STAR_SONGS[0];
-  starLastSongId = s.id;
-  try{ sessionStorage.setItem('mm.lastSong', s.id); }catch(e){}
+  starLastSongId = s.id; starLastSongName = s.name;
+  try{ sessionStorage.setItem('mm.lastSong', s.id); sessionStorage.setItem('mm.lastSongName', s.name); }catch(e){}
   return s;
+}
+/* R9: 무한 랜덤 작곡 오르골 — C메이저 펜타토닉(도레미솔라)만 써서 불협화음 없이 밝고 귀여운 멜로디를 매 판 새로 만들어요.
+   구조 A → A'(한 음 변주·끝음 C↔G) → B(높은 구절 대비) → A(처음 구절로 마무리), 24~28노트, 첫·끝 음은 도(C)/솔(G), BPM 80~92. */
+const STAR_PENTA = ['C','D','E','G','A','c','d'];   /* 4~5옥타브 도·레·미·솔·라 */
+const STAR_NAME_A = ['구름','별빛','딸기','무지개','쪼꼬미','솜사탕','하늘','꽃잎','레몬','복숭아','달빛','사과','반짝','포근','몽글'];
+const STAR_NAME_B = ['오르골','자장가','멜로디','산책','행진곡','왈츠','노래','세레나데','춤곡','요정곡','노래방울','하모니'];
+let starLastSongName = '';
+try{ starLastSongName = sessionStorage.getItem('mm.lastSongName') || ''; }catch(e){}
+function starComposeName(){
+  for(let i = 0; i < 8; i++){
+    const n = STAR_NAME_A[Math.floor(Math.random() * STAR_NAME_A.length)] + ' ' + STAR_NAME_B[Math.floor(Math.random() * STAR_NAME_B.length)];
+    if(n !== starLastSongName) return n;
+  }
+  return '반짝 오르골';
+}
+function starComposePhrase(len, startIdx, endNote){
+  const notes = [];
+  let idx = clamp(startIdx, 0, STAR_PENTA.length - 1);
+  for(let i = 0; i < len; i++){
+    if(i > 0){
+      /* 대부분 한 칸 옆(2도)으로 걷고, 가끔 두 칸(4도 도약)·같은 음 반복 — 펜타토닉이라 어디로 가도 예뻐요 */
+      const r = Math.random();
+      const step = r < 0.12 ? 0 : (r < 0.56 ? (Math.random() < 0.5 ? -1 : 1) : (Math.random() < 0.5 ? -2 : 2));
+      idx = clamp(idx + step, 0, STAR_PENTA.length - 1);
+    }
+    notes.push(STAR_PENTA[idx]);
+  }
+  if(endNote) notes[notes.length - 1] = endNote;
+  return notes;
+}
+function composeStarSong(){
+  const bpm = 80 + Math.floor(Math.random() * 13);              /* 80~92 */
+  const aLen = 6 + Math.floor(Math.random() * 2);               /* 6~7 */
+  const bLen = 6 + Math.floor(Math.random() * 2);               /* 6~7 → 합계 24~28노트 */
+  const aEnd = Math.random() < 0.5 ? 'C' : 'G';
+  const a = starComposePhrase(aLen, Math.random() < 0.5 ? 0 : 3, aEnd);   /* 도(C) 또는 솔(G)로 시작 */
+  const aVar = a.slice();
+  const midI = 1 + Math.floor(Math.random() * Math.max(1, aLen - 2));
+  const curI = STAR_PENTA.indexOf(aVar[midI]);
+  aVar[midI] = STAR_PENTA[clamp(curI + (Math.random() < 0.5 ? 1 : -1), 0, STAR_PENTA.length - 1)];
+  aVar[aLen - 1] = (aEnd === 'C') ? 'G' : 'C';                  /* A' 끝음은 반대 화음음 */
+  const b = starComposePhrase(bLen, 3 + Math.floor(Math.random() * 2), Math.random() < 0.6 ? 'G' : 'C');  /* 높은 구절 */
+  const notes = a.concat(aVar, b, a).join('');
+  return { id:'orbergel-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), name: starComposeName(), notes: notes, bpm: bpm, composed: true };
 }
 function setSongBadge(t){ const el = $('#songBadge'); if(el && el.textContent !== t) el.textContent = t; }
 const STAR_LANE_STYLE = [ ['#FFD1E2','#FF86AC','#B7376B'], ['#FFE9A8','#E0B454','#A8731E'], ['#C6F0DC','#56A886','#2F7758'], ['#D6EFFF','#5FA9D8','#2E6E9E'] ];
@@ -6374,10 +6525,10 @@ function renderGameOverlay(){
     if(q) q.addEventListener('click', () => { sfx('tap'); Game.phase = 'idle'; renderGameOverlay(); mgShow('hub'); });
     bindEngCta(ov);
   } else {
-    setSongBadge('🎵 6가지 동요가 랜덤으로 흘러나와요!');
+    setSongBadge('🎵 동요 6곡 + 매번 새 랜덤 오르골!');
     ov.innerHTML = '<div class="go-card">'
       + '<div class="go-title">🎹 별모으기 피아노!</div>'
-      + '<p class="go-desc">위에서 내려오는 <b>⭐ 별 타일</b>을 아래 판정선에 맞춰 톡톡!<br>4개의 건반(레인)을 누르면 <b>6가지 동요가 랜덤으로 흘러나와요</b> ♪</p>'
+      + '<p class="go-desc">위에서 내려오는 <b>⭐ 별 타일</b>을 아래 판정선에 맞춰 톡톡!<br>4개의 건반(레인)을 누르면 <b>동요 6곡 + 매번 새로 만드는 랜덤 오르골 곡</b>이 흘러나와요 ♪</p>'
       + '<div class="go-rewards"><span class="rw-chip star">⭐ PERFECT +2 · GOOD +1</span><span class="rw-chip exp">✨ 완주 +10 + 별의 절반</span><span class="rw-chip cap">하루 3번</span></div>'
       + '<div class="go-best">' + starCoin(16) + '최고 기록 <b>' + state.best + '</b>점</div>'
       + '<p class="go-desc">오늘 보상 <b>' + playUsedToday('star') + '/3</b>' + (left > 0 ? '' : ' · 오늘 완료 ✓') + '</p>'
@@ -6400,7 +6551,7 @@ function startGame(){
   audioCtx();
   Game.phase = 'countdown'; Game.running = true; Game.score = 0;
   Game.countdown = 3.0; Game.cdShown = 3;
-  /* 매 판 6곡 중 랜덤 선택 — 직전 곡과는 다른 곡이 나와요 */
+  /* 매 판 동요 6곡 또는 랜덤 오르골 곡 — 직전 곡과는 다른 곡이 나와요 */
   const song = pickStarSong();
   const beat = 60 / song.bpm;
   Game.song = song; Game.beat = beat;
@@ -6875,7 +7026,7 @@ function bombLoop(ts){
       bombCountText('출발!'); sfx('go');
       setTimeout(() => { if(Bomb.phase === 'play') bombCountText(''); }, 520);
     }
-    drawBombFrame(); updateBombHud();
+    bombDrawSafe(); updateBombHud();
     Bomb.raf = requestAnimationFrame(bombLoop);
     return;
   }
@@ -6917,9 +7068,14 @@ function bombLoop(ts){
   Bomb.parts = Bomb.parts.filter(p => p.life > 0);
   for(const t of Bomb.pops){ t.t += dt; t.y -= 44 * dt; }
   Bomb.pops = Bomb.pops.filter(t => t.t < 0.75);
-  if(Bomb.time <= 0){ Bomb.time = 0; drawBombFrame(); updateBombHud(); bombEnd(false, false); return; }
-  drawBombFrame(); updateBombHud();
+  if(Bomb.time <= 0){ Bomb.time = 0; bombDrawSafe(); updateBombHud(); bombEnd(false, false); return; }
+  bombDrawSafe(); updateBombHud();
   Bomb.raf = requestAnimationFrame(bombLoop);
+}
+/* 한 프레임 그리기 오류로 게임 루프(rAF)가 통째로 멈추지 않도록 방어 */
+function bombDrawSafe(){
+  try{ drawBombFrame(); }
+  catch(e){ if(!bombDrawSafe.warned){ bombDrawSafe.warned = true; try{ console.warn('bomb draw error', e); }catch(_e){} } }
 }
 function drawBombHeart(ctx, r){
   ctx.beginPath();
@@ -6932,6 +7088,21 @@ function drawBombHeart(ctx, r){
   ctx.fillStyle = '#FF8FB0'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#B7376B'; ctx.lineJoin = 'round'; ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.arc(-r * 0.42, -r * 0.22, r * 0.26, Math.PI * 1.05, Math.PI * 1.55); ctx.stroke();
+}
+/* R9 긴급 수정: 별 아이템 얼굴 — R5부터 drawFace 호출만 있고 정의가 없어 star가 그려지는 순간 ReferenceError로 게임 루프가 멈추고(캔버스 clear 뒤라 플레이어까지 사라짐) 폭탄 피하기가 멈췄음 */
+function drawFace(ctx, r, col){
+  const eye = Math.max(1.5, r * 0.11), hl = Math.max(0.7, r * 0.045);
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.arc(-r * 0.27, -r * 0.05, eye, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(r * 0.27, -r * 0.05, eye, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.1, hl, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(r * 0.24, -r * 0.1, hl, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,140,165,.6)';
+  ctx.beginPath(); ctx.ellipse(-r * 0.47, r * 0.16, r * 0.16, r * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(r * 0.47, r * 0.16, r * 0.16, r * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, r * 0.12); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, r * 0.1, r * 0.24, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
 }
 function drawBombItem(ctx, it){
   if(it.dead) return;
@@ -7456,13 +7627,13 @@ function settingsPickFriend(id){
 
 /* ---------- R5: 일일미션 진행 배지 (탭 · 돌보기 버튼 · 방 · 거실) ---------- */
 function missionBadge(room){
-  const f = state.current, tw = state.tower, T = towerOf(tw), F = T.floors[room];
-  if(!F) return null;
-  const prog = towerProg(f, tw, room), goal = F.goal;
-  return { room:room, text:F.text, prog:prog, goal:goal, done:prog >= goal };
+  /* R9: 오늘의 돌보기 미션 — 방마다 하루 1번 완료(완료 ✓), 방 이동은 절대 막지 않아요 */
+  if(CARE_MISSION_ROOMS.indexOf(room) < 0) return null;
+  const done = careMissDone(room);
+  return { room:room, text:CARE_MISSION_TEXT[room], prog:done ? 1 : 0, goal:1, done:done };
 }
 function missBadgeText(b){ return b.done ? (b.goal + '/' + b.goal + ' ✓') : (b.prog + '/' + b.goal); }
-function missionDoneToday(){ let n = 0; TOWER_FLOORS.forEach(r => { if(towerDone(state.current, state.tower, r)) n++; }); return n; }
+function missionDoneToday(){ return careMissCount(); }
 function towerDoneCount(f, tw){ let n = 0; TOWER_FLOORS.forEach(r => { if(towerDone(f, tw, r)) n++; }); return n; }
 function nextTowerId(fromId){
   const f = state.current; const order = (fromId && TOWER_ORDER.indexOf(fromId) >= 0) ? TOWER_ORDER.slice(TOWER_ORDER.indexOf(fromId) + 1).concat(TOWER_ORDER.slice(0, TOWER_ORDER.indexOf(fromId))) : TOWER_ORDER;
@@ -7470,11 +7641,11 @@ function nextTowerId(fromId){
   return null;
 }
 function renderMissionBadges(){
-  const f = state.current, tw = state.tower, T = towerOf(tw), N = fname(f);
+  const f = state.current, N = fname(f);
   const doneN = missionDoneToday();
   const tabB = $('#tabMissionBadge'), tab = $('#tabMission');
   if(tabB){ tabB.textContent = doneN >= 5 ? '5/5 ✓' : doneN + '/5'; tabB.classList.toggle('done', doneN >= 5); }
-  if(tab) tab.setAttribute('aria-label', '일일미션 열기 (' + T.emoji + ' ' + T.name + ' · 오늘 ' + doneN + '/5' + (doneN >= 5 ? ' 완료' : '') + ')');
+  if(tab) tab.setAttribute('aria-label', '일일미션 열기 (🏠 돌보기 미션 · 오늘 ' + doneN + '/5' + (doneN >= 5 ? ' 완료' : '') + ')');
   const put = (btn, b) => {
     btn.classList.toggle('m-done', b.done);
     let el = btn.querySelector('.act-miss');
@@ -7490,7 +7661,7 @@ function renderMissionBadges(){
     btn.setAttribute('aria-label', b.text + ' 미션 ' + b.prog + '/' + b.goal + (b.done ? ' 완료' : ''));
   });
   const box = $('#roomControls');
-  if(box && state.room && T.floors[state.room]){
+  if(box && state.room && CARE_MISSION_ROOMS.indexOf(state.room) >= 0){
     const b = missionBadge(state.room);
     $$('button', box).forEach(btn => {
       if(btn.classList.contains('rbtn') || btn.classList.contains('room-bigbtn')) put(btn, b);
@@ -7513,9 +7684,8 @@ function renderMissionBadges(){
 /* ---------- 미니 맵 (방 안에서도 계속 보임) ---------- */
 function miniMapHTML(){
   const cur = state.room || 'living';
-  const tw = state.tower, T = towerOf(tw), f = state.current;
-  const allN = TOWER_FLOORS.length, doneN = missionDoneToday(), allDone = doneN >= allN;
-  let h = '<button type="button" class="mm-btn mm-map" id="miniMapOpen" aria-label="일일미션 지도 열기 · ' + T.emoji + ' ' + T.name + ' · 오늘 ' + doneN + '/' + allN + (allDone ? ' 완료' : '') + '"><span class="mm-e" aria-hidden="true">📋</span><b>일일미션</b><em>' + T.emoji + ' ' + doneN + '/' + allN + (allDone ? ' ✓' : '') + '</em></button>';
+  const allN = CARE_MISSION_ROOMS.length, doneN = missionDoneToday(), allDone = doneN >= allN;
+  let h = '<button type="button" class="mm-btn mm-map" id="miniMapOpen" aria-label="일일미션 지도 열기 · 🏠 돌보기 미션 · 오늘 ' + doneN + '/' + allN + (allDone ? ' 완료' : '') + '"><span class="mm-e" aria-hidden="true">📋</span><b>일일미션</b><em>🏠 ' + doneN + '/' + allN + (allDone ? ' ✓' : '') + '</em></button>';
   h += MAP_ROOMS.map(r => {
     const on = cur === r;
     if(r === 'yard' && !yardUnlocked()){
@@ -7562,76 +7732,93 @@ function towerRoofSVG(){
     + '<path d="M 152 0 L 178 6 L 152 13 Z" fill="#FFD45E" stroke="#A8731E" stroke-width="3" stroke-linejoin="round"/>'
     + '<circle cx="150" cy="44" r="9" fill="#FFF6D6" stroke="#8E2648" stroke-width="3.5"/><path d="M 146 44 q 4 4 8 0" fill="none" stroke="#8E2648" stroke-width="2.4" stroke-linecap="round"/></svg>';
 }
+function mgMissionGo(key){
+  hideTowerMap();
+  switchTab('game');
+  if(key === 'star') mgShow('star');
+  else if(key === 'bomb') mgShow('bomb');
+  else if(key === 'jump'){ mgShow('hub'); openJumpTower(); }
+  else if(key === 'eng') mgShow('eng');
+}
 function renderTowerMap(){
-  const box = $('#twTower'), tabs = $('#twTabs'), sub = $('#twSub'), go = $('#twGo');
+  const box = $('#twTower'), tabs = $('#twTabs'), sub = $('#twSub'), go = $('#twGo'), bonus = $('#twBonus');
   if(!box || !tabs) return;
-  const tw = state.tower, T = towerOf(tw), f = state.current;
-  const capLeft = towerCapLeft(), capOut = capLeft <= 0, twFin = towerFinished(f, tw);
-  const tint = { easy:['#E7FBEC','#74BE7C'], mid:['#FFF7DD','#E0B454'], hard:['#FFE9E4','#E07A63'] };
-  tabs.innerHTML = TOWER_ORDER.map(id => {
-    const t = towerOf(id);
-    let done = 0; TOWER_FLOORS.forEach(r => { if(towerDone(f, id, r)) done++; });
-    const sel = id === tw, clr = towerFinished(f, id), tn = tint[id];
-    const capped = !clr && capOut;
-    const style = '--tb:' + (sel ? tn[0] : '#FFF9FB') + ';--tbc:' + tn[1] + ';';
-    /* 완료한 난이도·오늘 한도를 다 채운 난이도는 비활성(disabled) + 완료 톤 */
-    const stateTxt = clr ? '완료 ✓' : (capped ? '오늘 완료' : '미션 ' + done + '/5');
-    return '<button type="button" class="tw-tab' + (clr ? ' done' : '') + (capped ? ' tw-cap' : '') + '" data-tw="' + id + '" role="tab" aria-pressed="' + sel + '"' + ((clr || capped) ? ' disabled aria-disabled="true"' : '') + ' style="' + style + '" aria-label="' + t.emoji + ' ' + t.name + ' · ' + (clr ? '완료' : (capped ? '오늘 보상 완료 · 내일 다시 열려요' : '미션 ' + done + '/5')) + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + stateTxt + '</em></button>';
-  }).join('');
-  $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => { if(b.disabled) return; selectTower(b.dataset.tw); }));
+  const careN = careMissCount(), careAll = careN >= CARE_MISSION_ROOMS.length, careClaimed = careClaimDone();
+  const mgN = mgMissDoneCount(), mgAll = mgN >= MG_MISSION_ITEMS.length, mgClaimed = mgBonusClaimed();
+  const tab = towerModeTour ? 'care' : missionTab;
+  tabs.hidden = !!towerModeTour;
+  if(!towerModeTour){
+    const tdefs = [
+      { id:'care', emoji:'🏠', name:'돌보기 미션', em: careAll ? '5/5 ✓' : (careN + '/5'), done: careAll, aria: '돌보기 미션 · 오늘 ' + careN + '/5' + (careAll ? ' 완료' : '') },
+      { id:'mini', emoji:'🎮', name:'미니게임 미션', em: mgAll ? (mgClaimed ? '4/4 ✓' : '4/4 🎁') : (mgN + '/4'), done: mgAll && mgClaimed, aria: '미니게임 미션 · 오늘 ' + mgN + '/4' + (mgAll ? ' 완료' : '') },
+    ];
+    tabs.innerHTML = tdefs.map(t => '<button type="button" class="tw-tab tw-tab-' + t.id + (t.id === tab ? ' on' : '') + (t.done ? ' done' : '') + '" data-mtab="' + t.id + '" role="tab" aria-pressed="' + (t.id === tab) + '" aria-selected="' + (t.id === tab) + '" aria-label="' + t.aria + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + t.em + '</em></button>').join('');
+    $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => { if(b.dataset.mtab === missionTab) return; missionTab = b.dataset.mtab; sfx('tap'); renderTowerMap(); }));
+  } else tabs.innerHTML = '';
   const titleEl = $('#twTitle');
-  if(titleEl) titleEl.textContent = towerModeTour ? '🏠 우리 집 구경' : '📋 일일미션';
-  const nextIdHere = nextTowerId(tw), nextHere = nextIdHere ? towerOf(nextIdHere) : null;
+  if(titleEl) titleEl.textContent = towerModeTour ? '🏠 우리 집 구경' : (tab === 'mini' ? '🎮 미니게임 미션' : '🏠 돌보기 미션');
   if(sub) sub.textContent = towerModeTour
     ? '🏠 우리 집이야! 방을 눌러 구경하고, 아래 버튼으로 친구를 골라 ♪'
-    : (capOut
-        ? ('📋 오늘 일일미션 ' + towerUsedToday() + '/' + TOWER_DAILY_CAP + ' 완료 ✓ · 내일 다시 열려요 ♪')
-        : (twFin
-            ? (T.emoji + ' ' + T.name + ' · 완료 ✓ · ' + (nextHere ? ('다음은 ' + nextHere.emoji + ' ' + nextHere.name + '에 도전해 봐!') : '모든 난이도 완료! 🏆'))
-            : (T.emoji + ' ' + T.name + ' · ' + T.line + ' · 5곳 완료 시 레벨 +1!')));
+    : (tab === 'mini'
+        ? (mgClaimed ? '🎁 오늘 미니게임 보너스를 받았어! 내일 또 하자 ♥'
+            : (mgAll ? '🎉 4개 모두 완료! 아래 🎁 보너스 받기를 눌러 ⭐+30 · ✨+50 받자!' : '4개를 모두 완료하면 🎁 ⭐+30 · ✨+50 보너스! (매일 새로 시작 ♪)'))
+        : (careAll ? (careClaimed ? '✅ 오늘 돌보기 미션 완료! 레벨 +1 받았어 ♥ 내일 또 하자!' : '🎉 오늘 돌보기 미션 5곳 완료!')
+            : '5곳을 모두 완료하면 레벨 +1! (방을 누르면 바로 이동해요 ♪)'));
   const cur = state.room || 'living';
-  let h = '<div class="tw-roof" aria-hidden="true">' + towerRoofSVG() + '</div>';
-  TOWER_FLOORS.forEach(room => {
-    const F = T.floors[room], prog = towerProg(f, tw, room), done = prog >= F.goal;
-    const floorNum = 5 - TOWER_FLOORS.indexOf(room);
-    const here = cur === room;
-    h += '<button type="button" class="tw-floor' + (done ? ' done' : '') + (here ? ' here' : '') + '" data-floor="' + room + '" aria-label="' + floorNum + 'F ' + ROOM_LABEL[room] + ' · ' + F.text + ' ' + prog + '/' + F.goal + (done ? ' 완료' : '') + '">'
-      + '<span class="tw-thumb">' + roomThumbSVG(room) + '</span>'
-      + '<span class="tw-info"><span class="tw-fname"><em>' + floorNum + 'F</em> ' + ROOM_EMOJI[room] + ' ' + ROOM_LABEL[room] + (here ? '<i class="tw-here">📍 여기!</i>' : '') + '</span>'
-      + '<span class="tw-miss"><span>' + F.text + '</span><b>' + (done ? '완료 ✓' : prog + ' / ' + F.goal) + '</b></span>'
-      + '<span class="tw-bar"><i style="width:' + Math.round(prog / F.goal * 100) + '%"></i></span></span>'
-      + '<span class="tw-state" aria-hidden="true">' + (done ? '✓' : '→') + '</span></button>';
-  });
+  let h = '';
+  if(tab === 'care'){
+    h += '<div class="tw-roof" aria-hidden="true">' + towerRoofSVG() + '</div>';
+    CARE_MISSION_ROOMS.forEach(room => {
+      const done = careMissDone(room), here = cur === room;
+      const floorNum = 5 - CARE_MISSION_ROOMS.indexOf(room);
+      h += '<button type="button" class="tw-floor' + (done ? ' done' : '') + (here ? ' here' : '') + '" data-floor="' + room + '" aria-label="' + floorNum + 'F ' + ROOM_LABEL[room] + ' · ' + CARE_MISSION_TEXT[room] + (done ? ' 완료' : ' 아직 안 함') + ' · 방으로 이동">'
+        + '<span class="tw-thumb">' + roomThumbSVG(room) + '</span>'
+        + '<span class="tw-info"><span class="tw-fname"><em>' + floorNum + 'F</em> ' + ROOM_EMOJI[room] + ' ' + ROOM_LABEL[room] + (here ? '<i class="tw-here">📍 여기!</i>' : '') + '</span>'
+        + '<span class="tw-miss"><span>' + CARE_MISSION_TEXT[room] + '</span><b>' + (done ? '완료 ✓' : '아직') + '</b></span>'
+        + '<span class="tw-bar"><i style="width:' + (done ? 100 : 0) + '%"></i></span></span>'
+        + '<span class="tw-state" aria-hidden="true">' + (done ? '✓' : '→') + '</span></button>';
+    });
+  } else {
+    h += '<div class="tw-mg-note">누르면 그 미니게임으로 <b>바로 출발!</b> 4개를 모두 완료하면 <b>⭐+30 · ✨+50</b> 보너스 ♥</div>';
+    MG_MISSION_ITEMS.forEach(it => {
+      const n = mgMissCount(it), done = n >= it.goal, pct = Math.round(n / it.goal * 100);
+      h += '<button type="button" class="tw-mg' + (done ? ' done' : '') + '" data-mg="' + it.key + '" aria-label="' + it.name + ' · 오늘 ' + n + '/' + it.goal + (done ? ' 완료' : ' · 바로 놀러 가기') + '">'
+        + '<span class="tw-mg-ic" aria-hidden="true">' + it.emoji + '</span>'
+        + '<span class="tw-mg-info"><span class="tw-mg-name">' + it.name + '</span><span class="tw-mg-sub">' + it.sub + '</span>'
+        + '<span class="tw-bar"><i style="width:' + pct + '%"></i></span></span>'
+        + '<span class="tw-mg-num">' + n + ' / ' + it.goal + (done ? ' ✓' : '') + '</span>'
+        + '<span class="tw-state" aria-hidden="true">' + (done ? '✓' : '→') + '</span></button>';
+    });
+  }
   box.innerHTML = h;
   $$('.tw-floor', box).forEach(b => b.addEventListener('click', () => towerFloorTap(b.dataset.floor)));
+  $$('.tw-mg', box).forEach(b => b.addEventListener('click', () => { if(towerModeTour) return; sfx('tap'); mgMissionGo(b.dataset.mg); }));
   if(go){
     go.textContent = towerModeTour ? (flow.picker || !hasChosenFriend() ? '친구 고르기 →' : '거실로 출발! →') : '지도 닫기';
     go.onclick = () => { sfx('tap'); if(towerModeTour) closeTour(); else hideTowerMap(); };
   }
-  const nx = $('#twNext');
-  if(nx){
-    if(!towerModeTour && !capOut && twFin && nextHere){
-      nx.hidden = false;
-      nx.textContent = '📋 ' + nextHere.emoji + ' ' + nextHere.name + ' 도전 →';
-      nx.onclick = () => { sfx('tap'); selectTower(nextIdHere); };
-    } else {
-      nx.hidden = true;
-      nx.onclick = null;
+  const nx = $('#twNext'); if(nx){ nx.hidden = true; nx.onclick = null; }
+  if(bonus){
+    const showBonus = !towerModeTour && tab === 'mini';
+    bonus.hidden = !showBonus;
+    if(showBonus){
+      if(mgClaimed){ bonus.textContent = '🎁 오늘 보너스 받았어 ✓ 내일 또 모으자!'; bonus.disabled = true; bonus.classList.add('got'); }
+      else if(mgAll){ bonus.textContent = '🎁 보너스 받기! ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP; bonus.disabled = false; bonus.classList.remove('got'); }
+      else { bonus.textContent = '🎁 보너스 받기 (4개 모두 완료하면 열려요 · ' + mgN + '/4)'; bonus.disabled = true; bonus.classList.remove('got'); }
+      bonus.onclick = () => { if(bonus.disabled) return; sfx('tap'); mgMissionClaim(); };
     }
   }
 }
 function selectTower(id){
+  /* R9: 난이도 미션은 '돌보기 미션 · 미니게임 미션' 2탭으로 통합 — 기존 호출 호환용으로 남겨 둠 */
   if(!TOWERS[id]) return;
-  const f = state.current;
-  /* 이미 완료한 난이도는 비활성 — 다시 선택·시작되지 않아요 */
-  if(towerFinished(f, id)){ sfx('error'); return; }
-  /* 오늘 일일미션 레벨 한도(5/5)를 다 채웠으면 내일 다시 */
-  if(towerCapLeft() <= 0){ sfx('error'); toast('📋 오늘 일일미션 ' + towerUsedToday() + '/' + TOWER_DAILY_CAP + ' 완료 ✓ · 내일 다시 열려요 ♪', 2400); return; }
   state.tower = id;
   saveKey('mm.tower', id);
+  missionTab = 'care';
   sfx('tap');
   renderTowerMap(); renderMiniMap();
 }
+
 function openTowerMap(tour){
   towerModeTour = !!tour;
   const m = $('#towerMap'); if(!m) return;
@@ -7665,20 +7852,84 @@ function towerFloorTap(room){
 }
 
 /* ---------- 일일미션 진행 · 완주 보상 ---------- */
-function towerTick(room){
-  const f = state.current, tw = state.tower, T = towerOf(tw);
-  if(!T.floors[room] || towerCleared(f, tw)) return;
-  const cur = towerProg(f, tw, room), goal = T.floors[room].goal;
-  if(cur >= goal) return;
-  const nv = Math.min(goal, cur + 1);
-  saveKey(twKey(f, tw, room), String(nv));
-  if(nv >= goal){
-    addCoins(T.floorReward);
-    toast('🎉 ' + T.emoji + ' ' + T.name + ' · ' + ROOM_LABEL[room] + ' 완료! 별 +' + T.floorReward + ' 받았어!', 3000);
+/* ---------- R9: 돌보기 미션 진행 · 레벨 보상 / 미니게임 미션 보너스 ---------- */
+function careMissMark(room){
+  if(CARE_MISSION_ROOMS.indexOf(room) < 0) return false;
+  const k = careMissKey(todayKey(), room);
+  if(getKey(k, '') === '1') return false;
+  saveKey(k, '1');
+  sfx('coin');
+  toast('🏠 오늘 돌보기 미션 · ' + ROOM_LABEL[room] + ' 완료 ✓ (' + careMissCount() + '/5)', 2200);
+  if(careMissAllDone() && !careClaimDone()) careMissClaim();
+  return true;
+}
+function careMissClaim(){
+  const day = todayKey(), f = state.current;
+  if(getKey('mm.dailyCareClaim.' + day, '') !== '') return null;
+  if(!careMissAllDone()) return null;
+  saveKey('mm.dailyCareClaim.' + day, f);
+  const prevLv = friendLv(f);
+  if(towerCapLeft() <= 0){
+    /* 기존 하루 레벨 규칙(하루 5레벨까지)과 중복 지급 방지 — 상한을 다 채웠으면 내일 +1로 미뤄요 */
+    saveKey('mm.careHeld.' + f, '1');
+    toast('🏠 오늘 돌보기 미션 5곳 완료! 레벨 +1은 내일 올라가 ♪', 2600);
     sfx('level');
-    if(state.room) fxSparkles(5);
-    if(towerAllDone(f, tw)) towerClearBonus(f, tw);
+    renderMiniMap();
+    return null;
   }
+  towerCapUse(1);
+  saveKey('mm.day.' + f + '.lv', String(dailyLv(f) + 1));
+  const newLv = friendLv(f);
+  const unlocked = newUnlocks(f, prevLv, newLv); markUnlocks(f, unlocked);
+  const newFr = newFriendsAt(maxFriendLv()); newFr.forEach(id => saveKey('mm.fu.' + id, '1'));
+  const ms = milestoneLines(f, prevLv, newLv);
+  const evo = evoScan(f);
+  const names = unlocked.map(id => ITEMS[id].name);
+  const lines = ['🏠 오늘 돌보기 미션 5곳을 모두 완료했어요! 보상 레벨 +1 ★'];
+  if(names.length) lines.push('새로 열렸어요: ' + names.join(', '));
+  if(newFr.length) lines.push('🎉 새 친구 ' + newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥');
+  lines.push(...ms);
+  if(evo) lines.push('✨ 진화! ' + evo.emoji + ' ' + evo.name + '이 되었어요!');
+  let go;
+  if(unlocked.length){ const it0 = ITEMS[unlocked[0]]; go = { label:'🎀 꾸미기에서 보기 →', act:'codi', cat: it0.type === 'outfit' ? 'outfit' : (it0.type === 'shoes' ? 'shoes' : 'acc') }; }
+  else if(newFr.length) go = { label:'🎉 새 친구 만나러 가기 →', act:'settings' };
+  else go = { label:'🎮 미니게임 미션 보러 가기 →', act:'game' };
+  queuePop({ title:'🎉 레벨 업! Lv.' + newLv + ' 달성!', lines:lines, ids:unlocked, friend:newFr[0] || null, go:go, evo:(evo ? { f:f, stage:evo.n } : null) });
+  setTimeout(flushPopsIfIdle, 430);
+  sfx('level');
+  if(state.room) fxSparkles(6);
+  renderStats(); renderMiniMap(); renderCodi(); renderGacha(); renderMgHub();
+  return newLv;
+}
+function mgMissionClaim(){
+  const day = todayKey();
+  if(getKey('mm.dailyMgMissionClaim.' + day, '') === '1') return null;
+  if(!mgMissAllDone()) return null;
+  saveKey('mm.dailyMgMissionClaim.' + day, '1');
+  addCoins(MG_BONUS_STARS);
+  const res = expReward(state.current, MG_BONUS_EXP);
+  updateCoinUI(); renderStats(); renderGacha(); renderCodi(); renderMiniMap(); renderMgHub();
+  sfx('level');
+  if(res && res.levels > 0){
+    const f = state.current;
+    const lines = ['🎮 오늘 미니게임 미션 4개를 모두 완료했어요!', '보너스 ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP + ' EXP 받았어 ♥'];
+    const names = (res.unlocked || []).map(id => ITEMS[id].name);
+    if(names.length) lines.push('새로 열렸어요: ' + names.join(', '));
+    if(res.newFr && res.newFr.length) lines.push('🎉 새 친구 ' + res.newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥');
+    if(res.ms && res.ms.length) lines.push(...res.ms);
+    const go = (res.unlocked && res.unlocked.length) ? { label:'🎀 꾸미기에서 보기 →', act:'codi', cat:'acc' } : { label:'🎮 미니게임 한 판 더! →', act:'game' };
+    queuePop({ title:'🎉 레벨 업! Lv.' + res.newLv + ' 달성!', lines:lines, ids:res.unlocked || [], friend:(res.newFr && res.newFr[0]) || null, go:go, evo:res.evo || null });
+    setTimeout(flushPopsIfIdle, 430);
+  } else {
+    toast('🎁 미니게임 미션 보너스! ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP + ' 받았어 ♥', 2800);
+  }
+  if($('#towerMap') && !$('#towerMap').hidden) renderTowerMap();
+  return res;
+}
+function towerTick(room){
+  /* R9: 일일미션은 '돌보기 5곳(매일 새로 시작)'으로 통합 — 방 액션을 하면 그 방의 오늘 돌보기 미션을 완료로 기록.
+     기존 난이도별 영구 미션(mm.tw.*)은 더 이상 진행하지 않고(중복 레벨 보상 방지), 이미 쌓인 저장값과 레벨은 그대로 보존! */
+  careMissMark(room);
   renderMiniMap();
   if($('#towerMap') && !$('#towerMap').hidden) renderTowerMap();
 }
@@ -8441,12 +8692,20 @@ function shareNow(){
 let popQueue = [], popTimer = 0;
 function queuePop(p){ if(p) popQueue.push(p); }
 function flushPops(done){
-  clearTimeout(popTimer);
+  clearTimeout(popTimer); popTimer = 0;
   if(!popQueue.length){ if(done) done(); return; }
   const p = popQueue.shift();
   showLevelPop(p.title, p.lines, p.ids, p.friend, p.go || defaultPopCTA(p), p.evo || null);
   if(popQueue.length) popTimer = setTimeout(() => flushPops(done), 5200);
-  else if(done) popTimer = setTimeout(done, 5000);
+  else if(done) popTimer = setTimeout(() => { popTimer = 0; done(); }, 5000);
+}
+/* 축하 카드가 지금 떠 있지 않을 때만 다음 대기 카드를 띄우기 (연속 레벨업 카드가 막히지 않게) */
+function flushPopsIfIdle(){
+  const lp = $('#lvlPop');
+  const showing = !!(lp && !lp.hidden && lp.classList.contains('show'));
+  if(!popQueue.length) return;
+  if(showing || popTimer) setTimeout(flushPopsIfIdle, 700);
+  else flushPops();
 }
 function milestoneLines(f, prevLv, newLv){
   const out = [];
@@ -8478,111 +8737,60 @@ function closeLockCard(){ const lb = $('#lockBack'); if(lb){ lb.hidden = true; l
 
 /* ---------- 설명서 (다시 보기) ---------- */
 function manualHTML(){
-  const _N = { acc:0, outfit:0, shoes:0, legend:0, prop:0, snack:0 };
-  Object.keys(ITEMS).forEach(id => { const it = ITEMS[id]; if(_N[it.type] === undefined) return; if(it.type === 'outfit' && isLegend(id)) _N.legend++; else _N[it.type]++; });
   const decoN = DECO.length, houseN = HOUSE_ORDER.length, petN = Object.keys(PET_KINDS).length;
+  const totalWords = ENG_LEVELS.reduce((a, l) => a + l.words.length, 0);
+  const engChips = ENG_LEVELS.map((l, i) => '<span class="e' + i + '">' + l.emoji + ' ' + l.name + ' ' + l.words.length + ' · 만점 ⭐' + l.max + '</span>').join('');
+  const games = [
+    { e:'🎹', n:'별모으기 피아노', d:'동요 6곡 + <b>매번 새로 만드는 랜덤 오르골 곡!</b> 별 타일을 리듬에 맞춰 톡톡 ♪', tag:'하루 3회', free:false },
+    { e:'🏃‍♀️', n:'구름 런', d:'화면 톡 → <b>2단 점프!</b> 하트 3개로 <b>300m</b> 달리기', tag:'하루 3회', free:false },
+    { e:'💣', n:'폭탄 피하기', d:'◀ ▶·드래그로 움직여 <b>목숨 1개</b>로 <b>20초</b> 피하기!', tag:'하루 3회', free:false },
+    { e:'🔤', n:'영어단어 퀴즈', d:'총 <b>' + totalWords.toLocaleString('en-US') + '단어!</b> (쉬움 500 · 보통 500 · 도전 500) · 1세트 <b>30문제</b>', tag:'무한 ♾', free:true },
+  ];
   return '<div class="manual-card" role="dialog" aria-label="구름빵 쪼꼬미 설명서">'
     + '<div class="manual-head"><h2>📖 구름빵 쪼꼬미 설명서</h2><button type="button" class="icon-btn" id="manualClose" aria-label="설명서 닫기"></button></div>'
-    + '<div class="manual-body">'
-    + '<h3>🧭 지금 할 일 가이드</h3><ul>'
-    + '<li>거실 맨 위 <b>🧭 지금 할 일</b> 칩 4개만 누르면 <b>한 번에</b> 이동해요!</li>'
-    + '<li><b>돌보기</b> → 아직 안 한 돌보기 방(밥·씻·놀·재우)으로 바로! 다 하면 <b>돌보기 완성</b>으로 바뀌어요.</li>'
-    + '<li><b>📋 일일미션 N/5</b> → 오늘 완료한 일일미션을 보고 바로 도전! <b>🎮 미니게임</b> → 별모으기 피아노·구름 런·폭탄 피하기·영어단어 퀴즈를 고르는 곳으로!</li>'
-    + '<li><b>다음 목표</b>(예: 🌳 야외까지 N레벨) → 누르면 다음에 열릴 곳을 알려 줘요. Lv.10이 되면 <b>야외 가기</b>로 바뀌어요!</li>'
-    + '</ul>'
-    + '<h3>🎡 이렇게 이어져요 (핵심 루프)</h3><ul>'
-    + '<li><b>① 돌보기</b> (부엌·욕실·놀이터·침실): 밥·씻·놀·재우를 챙기면 기분이 올라요. <b>하루 다 챙기면 다음 날 레벨 +1!</b></li>'
-    + '<li><b>② 📋 일일미션</b> (쉬운·중간·도전): 우리 집 5곳 미션을 완료하면 <b>레벨 +1</b> (하루 5레벨까지, 미션마다 1번)!</li>'
-    + '<li><b>③ 🎮 미니게임</b> — <b>🎹 별모으기 피아노</b> · <b>🏃‍♀️ 구름 런</b> · <b>💣 폭탄 피하기</b>(셋 다 <b>하루 3번</b> · 다 놀면 내일 다시!)와 <b>🔤 영어단어 퀴즈</b>(<b>무한!</b>)로 <b>별(⭐) + EXP(✨)</b>를 모아요!</li>'
-    + '<li><b>④ 뽑기·꾸미기</b>: 모은 별 ★50개로 뽑기! 옷·신발·액세서리·방 소품으로 꾸며요. 아이템마다 <b>등급 배지</b>가 있어요 — <b>일반</b>(60%) · <b>💎 희귀</b>(35%) · <b>👑 전설</b>(5%)! <b>✨ 전설 의상</b>은 공주·왕자·군인·요정·우주비행사·마술사 + <b>구름 천사 · 딸기 케이크 · 바다 인어공주 · 황금 나비 요정 여왕</b>까지 총 <b>10종</b>!</li>'
-    + '<li><b>⑤ 레벨 업</b>: <b>EXP 100</b>이 차면 자동 레벨 업! 새 친구·<b>Lv.10 야외·집 꾸미기</b>·<b>Lv.15 자유 이동·반려동물</b>이 차례로 열려요. <b>Lv.5 ✨ 반짝 · Lv.12 👼 구름 요정 · Lv.20 👑 전설 구름</b>으로 <b>진화</b>해요!</li>'
-    + '</ul>'
-    + '<h3>🎮 미니게임 보상 (⭐ 별 + ✨ EXP)</h3><ul>'
-    + '<li><b>🎹 별모으기 피아노</b> (4레인 리듬 · 약 20~24초): 위에서 내려오는 <b>⭐ 별 타일</b>을 판정선에 맞춰 톡톡! 4개의 건반(레인)을 누르면 <b>반짝반짝 작은 별 · 비행기 · 나비야 · 런던 브리지 · 징글벨 · 환희의 송가</b> <b>6가지 동요가 랜덤으로 흘러나와요</b> ♪ (매 판 직전 곡과 다른 곡!) 맑은 오르골·피아노 소리로 연주돼요 ♪ <b>PERFECT ⭐+2</b> · <b>GOOD ⭐+1</b> · 아쉬워도 콤보만 초기화! ✨ EXP = 완주 10 + 별의 절반 (하루 40까지)</li>'
-    + '<li><b>🏃‍♀️ 구름 런</b> (300m · 약 23초): 파스텔 구름 길을 자동으로 달려요! 화면을 <b>톡</b>(또는 큰 점프 버튼) → 점프, 공중에서 한 번 더 <b>톡</b> → <b>2단 점프!</b> <b>💖 하트 3개</b>로 가시 구름·꼬깔을 넘고 <b>⭐ 별 +2 · 🍓 딸기 젤리 +5</b>를 모아요. 300m 완주 보너스 ⭐+10 · ✨ EXP 완주 +60 (하트를 다 쓰면 +30)</li>'
-    + '<li><b>💣 폭탄 피하기</b> (20초): ◀ ▶ 버튼이나 드래그로 움직여 떨어지는 폭탄을 피해요! <b>💖 목숨은 딱 1개 — 한 번 맞으면 바로 끝!</b> ⭐ 별 ★1 · 💖 하트 ★2 · 완주 보너스 ⭐+10! ✨ EXP = 완주 +30 + 최대 +20 (하루 100까지)</li>'
-    + '<li><b>하루 3번 보상!</b> 🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기는 각각 <b>하루 3번</b>까지 보상(⭐·EXP)을 받아요. <b>3번을 다 놀면 그 카드는 비활성(오늘 완료 3/3 ✓ · 내일 다시 열려요!)</b>되고 다음 날 다시 열려요!</li>'
-    + '<li><b>🔤 영어단어 퀴즈는 하루 제한 없이 무한!</b> 3번 다 놀았을 때도 영어단어 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤</li>'
-    + '<li>모은 ✨ EXP가 100이 되면 <b>자동 레벨 업</b>! 넘친 EXP는 <b>다음 레벨로 이월</b>돼요.</li>'
-    + '</ul>'
-    + '<h3>🔤 영어단어 퀴즈 (3난이도 · 무한!)</h3><ul>'
-    + '<li>5문제가 1세트! <b>영어 → 한글 뜻</b>을 고르고, 가끔 <b>한글 → 영어</b>도 나와요. 4지선다 버튼을 톡 누르면 돼요!</li>'
-    + '<li>🌱 <b>쉬움</b>: 정답당 ⭐+2 · 완주 보너스 ⭐+3 & ✨ EXP +10 → <b>만점 ⭐13</b></li>'
-    + '<li>⭐ <b>보통</b>: 정답당 ⭐+4 · 완주 보너스 ⭐+8 & ✨ EXP +18 → <b>만점 ⭐28</b></li>'
-    + '<li>🔥 <b>도전</b>: 정답당 ⭐+7 · 완주 보너스 ⭐+15 & ✨ EXP +30 → <b>만점 ⭐50</b> (뽑기 1회분!)</li>'
-    + '<li>🔊 <b>듣기</b> 버튼(지원 기기)으로 영어 단어를 천천히 들어 볼 수 있어요. 틀려도 괜찮아요 — <b>"아쉬워요! 정답은 ___예요"</b> 하고 부드럽게 넘어가요 ♥</li>'
-    + '<li><b>하루 제한 없음(무한)</b>! 오늘 맞힌 단어 수는 배지로 보여 줘요.</li>'
-    + '</ul>'
-    + '<h3>✨ 진화 4단계 (🐣 → ✨ → 👼 → 👑)</h3><ul>'
-    + '<li><b>Lv.0~4 🐣 아기 쪼꼬미</b>: 동글동글 아기 모습 그대로!</li>'
-    + '<li><b>Lv.5~11 ✨ 반짝 쪼꼬미</b>: 눈에 <b>하트·별빛 캐치라이트</b> + 화사한 볼터치 + 기분 좋을 때 <b>하트가 둥둥</b> ♥</li>'
-    + '<li><b>Lv.12~19 👼 구름 요정 쪼꼬미</b>: 등 뒤에 <b>폭신한 구름 날개</b> + 머리 위 <b>별빛 고리</b> + 은은한 반짝이 오라!</li>'
-    + '<li><b>Lv.20+ 👑 전설 구름 쪼꼬미</b>: <b>무지개빛 별빛 오라</b> + <b>황금 구름 왕관</b> + 반짝이는 빛 입자!</li>'
-    + '<li>새 단계(Lv.5·12·20)에 처음 도달하면 <b>진화 축하 카드</b>가 떠요. ⚙️ 설정의 <b>✨ 진화 모습 선택</b>에서 해금된 단계 중 아무 모습이나 골라 볼 수 있어요 (<b>이전 단계 모습 보기</b> 토글) — 아기 모습도 언제든 다시!</li>'
-    + '</ul>'
-    + '<h3>🌳 야외 (Lv.10) — 배경 4종 · 보물찾기 · 소풍 사진</h3><ul>'
-    + '<li><b>배경 바꾸기</b>: <b>☀️ 낮 · 🌸 벚꽃 · 🌅 노을 · 🌙 밤하늘</b> 4가지! 야외 화면 위 칩을 누르면 하늘·언덕·꽃잎·별이 바뀌고 저장돼요.</li>'
-    + '<li><b>🦋 나비·클로버 찾기</b>: 야외에 반짝하고 나타나는 나비 / 네잎클로버를 톡 누르면 <b>⭐ 별 +2~5 · ✨ EXP +5~10</b>! 하루 <b>5번</b>(🦋 3/5 배지)까지, EXP는 하루 <b>40</b>까지 — 상한 뒤에도 별은 계속 모여요!</li>'
-    + '<li><b>📸 소풍 사진</b>: 야외에서 카메라를 누르면 <b>🌸 벚꽃 소풍 · 지유네 공원</b> 같은 귀여운 소풍 프레임으로 저장돼요!</li>'
-    + '<li>산책하기 · 간식 주기 · 풀밭 낮잠 · (Lv.15) 반려동물 산책도 그대로 즐겨요 ♪</li>'
-    + '</ul>'
-    + '<h3>📋 일일미션</h3><ul>'
-    + '<li>거실·부엌·욕실·놀이터·침실 <b>5곳 미션</b>을 완료하면 <b>레벨 +1</b>! 쉬운·중간·도전 미션 모두 똑같이 +1, 미션마다 1번만!</li>'
-    + '<li>방마다 미션을 하나씩 완료할 때마다 <b>별(⭐)</b>도 받고, 5곳을 다 하면 <b>완주 보상</b>과 <b>일일미션 보상 아이템</b>이 열려요!</li>'
-    + '<li><b>하루 레벨 상한</b>: 일일미션은 <b>하루에 5레벨까지</b>! 상한을 다 채우면 그날은 일일미션 레벨이 안 올라요. 못 받은 레벨은 <b>다음 날</b> 차례로 올라가요!</li>'
-    + '<li>상한에 걸려도 다른 놀이는 다 돼요! 미니게임(별·EXP), 밥 주기·씻기기 같은 돌보기, 집 꾸미기, 야외 산책, 자유 이동, 반려동물 — 전부 그대로 할 수 있어!</li>'
-    + '<li>아래 <b>📋 일일미션</b> 탭을 누르면 어디서든 미션 지도가 열려요! 돌보기 버튼(밥·씻·놀·재우)과 방 안 버튼, 거실 쓰다듬기 칩에도 <b>0/2 같은 진행 배지</b>가 실시간으로 보여요.</li>'
-    + '</ul>'
-    + '<h3>⭐ 레벨 오르는 법</h3><ul>'
-    + '<li>레벨은 Lv.0부터, 친구마다 따로 저장돼요.</li>'
-    + '<li><b>일일미션 완료</b> → 레벨 +1 (하루 5레벨까지)</li>'
-    + '<li><b>하루 돌보기</b>를 다 챙기면 <b>다음 날</b> 열었을 때 레벨 +1!</li>'
-    + '<li><b>미니게임 EXP</b> 100을 모으면 자동 레벨 업! (별모으기 피아노·구름 런·폭탄 피하기·영어단어 퀴즈)</li>'
-    + '<li><b>오늘의 선물</b>: 하루 한 번 별 ★10개, 가끔 레벨 +1! <b>출석 50일</b>이면 레벨 +5 보너스!!</li>'
-    + '</ul>'
-    + '<h3>🏠 노는 방법</h3><ul>'
-    + '<li>처음에는 <b>우리 집 구경</b> 화면에서 집을 둘러보고 <b>세 친구 중 한 명</b>을 골라요.</li>'
-    + '<li><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>를 누르면 각자 자기 방으로 이동해요! 방 안에서도 옆의 지도로 이동!</li>'
-    + '<li>거실 아래 <b>📋 일일미션</b> 칩으로 미션 지도(쉬운·중간·도전)를 열어 5곳 미션을 완료해요.</li>'
-    + '</ul>'
-    + '<h3>🗺️ 레벨 해금 로드맵</h3><ul>'
-    + '<li><b>Lv.1 · 2 · 3</b>: 새 친구 <b>삐약이(1) · 몽실이(2) · 별콩이(3)</b>가 와요! (설정에서 만나기)</li>'
-    + '<li><b>Lv.10</b>: <b>야외</b>(공원 산책·간식)와 <b>집 꾸미기</b>(방마다 가구 놓기)가 열려요!</li>'
-    + '<li><b>Lv.15</b>: <b>자유 이동</b>과 <b>선택형 반려동물</b>(강아지·고양이·햄스터·병아리 중 고르기·이름 짓기)이 열려요!</li>'
-    + '<li><b>7일 선물</b>: 7일마다 새 친구가 한 명씩 — 별찌 · 달곰이 · 몽실방울 · 노을이! (뽑기 화면에서 남은 날짜 확인)</li>'
-    + '</ul>'
-    + '<h3>🏃‍♀️ 구름 런 가는 법</h3><ul>'
-    + '<li>아래 <b>🎮 미니게임</b> 탭 → <b>🏃‍♀️ 구름 런</b> 카드를 누르면 바로 달려요!</li>'
-    + '<li>화면 아무 곳이나 <b>톡</b>(또는 아래 큰 <b>점프!</b> 버튼) → 점프! 공중에서 한 번 더 <b>톡</b> → <b>2단 점프!</b></li>'
-    + '<li>⭐ 별 +2 · 🍓 딸기 젤리 +5 · <b>💖 하트 3개</b>로 가시 구름·꼬깔을 넘어 <b>300m</b> 완주!</li>'
-    + '<li>완주하면 <b>⭐ 완주 보너스 +10</b> · <b>✨ EXP +60</b>! 하트를 다 써도 <b>"잘 달렸어! 다음엔 더 멀리 가 보자!"</b> 하고 따뜻하게 마무리 ♥ (하루 3번 보상)</li>'
-    + '</ul>'
-    + '<h3>🎁 7일 선물 친구</h3><ul>'
-    + '<li><b>7일마다</b> 새 선물 친구가 한 명씩 찾아와요: 별찌 · 달곰이 · 몽실방울 · 노을이 (모두 4명)!</li>'
-    + '<li>뽑기 화면의 <b>🎁 7일 선물 친구</b>에서 <b>남은 날짜(🎁 새 친구까지 N일)</b>를 볼 수 있어요. 앱을 안 열었던 날도 그만큼 차곡차곡!</li>'
-    + '<li>받은 선물 친구는 컬렉션에 쏙! 카드를 누르면 그 친구랑 같이 놀 수 있어요.</li>'
-    + '</ul>'
-    + '</ul>'
-    + '<h3>🌳 Lv.10에 열려요</h3><ul>'
-    + '<li><b>야외</b>: 산책·간식 주기 + <b>배경 4종</b> + <b>🦋 나비·클로버 찾기</b>(⭐+2~5 · ✨+5~10, 하루 EXP 40) + <b>📸 소풍 사진 프레임</b>!</li>'
-    + '<li><b>집 꾸미기</b>: <b>가구·소품 ' + decoN + '종</b>을 방마다 놓고 옮기고 빼요! (한 방 12개까지)</li>'
-    + '<li><b>집 종류 ' + houseN + '종</b>: 일반(기본 딸기우유 집 · 하늘 구름 집 · 민트 정원 집) · 💎 희귀(숲속 통나무집 · 딸기 컵케이크 집 · 바다 조개집) · 👑 전설 궁전(<b>구름 왕국 궁전 · 별빛 크리스탈 궁전</b>)! 고르면 거실·방 분위기가 바뀌고 저장돼요.</li>'
-    + '</ul>'
-    + '<h3>🐕 Lv.15에 열려요</h3><ul>'
-    + '<li><b>자유 이동</b>: 켜 두면 친구가 스스로 방을 돌아다녀요 (설정에서 켜고 끄기).</li>'
-    + '<li><b>반려동물 친구</b>: 총 <b>' + petN + '종</b> 중 골라서 곁에 데리고 다녀요! 일반(강아지·고양이·햄스터·병아리·토끼·아기 오리·수달·고슴도치) · 💎 희귀(판다·펭귄·여우) · 👑 전설(<b>구름 유니콘 · 별빛 아기 용</b>)! 이름도 지어 주고 산책도 시켜 줘!</li>'
-    + '</ul>'
-    + '<h3>🎀 꾸미기 · 등급 배지</h3><ul>'
-    + '<li>옷 <b>' + _N.outfit + '종</b>(전설 ' + _N.legend + '종 포함) · 액세서리 <b>' + _N.acc + '종</b> · 신발 <b>' + _N.shoes + '종</b> · 방 소품 <b>' + _N.prop + '종</b>! 뽑기로 모아요.</li>'
-    + '<li><b>👗 레벨 구간 배지</b>: 옷·신발·액세서리에는 <b>Lv.0~4 🐣 아기 · Lv.5~9 ✨ 반짝 · Lv.10~14 👼 구름 요정 · Lv.15~19 👑 전설 · Lv.20+ 🌈 전설 구름</b> 구간별 레벨 배지가 붙어요. <b>이미 가진(뽑은) 아이템은 레벨이 낮아도 절대 잠기지 않고 언제든 착용 가능!</b> Lv.N 배지는 아직 못 만난 아이템 카드의 성장 안내로 보여요.</li>'
-    + '<li><b>등급 배지</b>: <b>일반</b>(60%) · <b>💎 희귀</b>(35%) · <b>👑 전설</b>(5%) — 꾸미기·도감·뽑기 결과·확률표에서 한눈에 봐요!</li>'
-    + '<li>집 꾸미기 가구·소품 <b>' + decoN + '종</b> · 집 종류 <b>' + houseN + '종</b> · 반려동물 <b>' + petN + '종</b>에도 등급 배지가 있어요.</li>'
-    + '<li>친구 바꾸기는 ⚙️ <b>설정</b>에서! 새 친구는 Lv.0부터 시작해요.</li>'
-    + '</ul>'
-    + '<h3>📲 홈 화면에 바로가기</h3><ul>'
-    + '<li><b>공유하기</b> 모달이나 <b>설정</b>의 <b>📲 홈 화면에 바로가기 추가</b>를 누르면 돼요!</li>'
-    + '<li>이미 추가했으면 <b>✅ 이미 홈 화면에 바로가기가 있어요!</b>라고 알려 줘요.</li>'
-    + '</ul></div>'
+    + '<div class="manual-body m2">'
+
+    /* 1) 하루 루틴 요약 */
+    + '<div class="m2-hero">'
+    +   '<div class="m2-hero-t">🌤️ 하루 루틴은 이 세 가지면 끝!</div>'
+    +   '<div class="m2-routine">'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🏠</span><b>돌보기 5곳</b><em>모두 완료 → <b>레벨 +1</b></em></div>'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🎮</span><b>미니게임 미션</b><em>4개 완료 → <b>⭐+30 · ✨+50</b></em></div>'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🔤</span><b>영어단어 퀴즈</b><em><b>하루 제한 없이 무한!</b> ♾</em></div>'
+    +   '</div>'
+    + '</div>'
+
+    /* 2) 미니게임 한눈에 */
+    + '<div class="m2-sec">🎮 미니게임 한눈에</div>'
+    + '<div class="m2-games">' + games.map(g =>
+        '<div class="m2-game"><span class="m2-ge" aria-hidden="true">' + g.e + '</span>'
+        + '<span class="m2-gt"><b>' + g.n + '</b><small>' + g.d + '</small></span>'
+        + '<span class="m2-tag' + (g.free ? ' free' : '') + '">' + g.tag + '</span></div>').join('')
+    +   '<div class="m2-engrow">' + engChips + '</div>'
+    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>영어 → 한글 뜻</b>, 가끔 <b>한글 → 영어</b>! 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 듣기 버튼으로 단어를 들어 볼 수 있어요.</div>'
+    + '</div>'
+
+    /* 3) 일일미션 2탭 */
+    + '<div class="m2-sec">📋 일일미션 — 매일 새로 시작!</div>'
+    + '<div class="m2-cards">'
+    +   '<div class="m2-card"><b>🏠 돌보기 미션</b><span>거실 <b>쓰다듬기</b> · 부엌 <b>밥 주기</b> · 욕실 <b>씻기기</b> · 놀이터 <b>놀아 주기</b> · 침실 <b>재우기</b><br>오늘 5곳을 모두 완료하면 <b>레벨 +1</b>! (하루 1번 · 자정에 새로 시작)</span></div>'
+    +   '<div class="m2-card"><b>🎮 미니게임 미션</b><span>🎹 별모으기 <b>3판</b> · 🏃 구름 런 <b>3판</b> · 💣 폭탄 피하기 <b>3판</b> · 🔤 영어단어 <b>10개</b><br>4개를 모두 완료하면 <b>🎁 ⭐+30 · ✨+50</b> 보너스! 카드를 누르면 바로 놀러 가요.</span></div>'
+    + '</div>'
+
+    /* 4) 성장 & 꾸미기 */
+    + '<div class="m2-sec">✨ 성장 & 꾸미기</div>'
+    + '<div class="m2-cards">'
+    +   '<div class="m2-card"><b>✨ 진화 4단계</b><span><b>Lv.0 아기 → Lv.5 ✨ 반짝 → Lv.12 👼 구름 요정 → Lv.20 👑 전설 구름</b><br>⚙️ 설정에서 이전 모습도 다시 볼 수 있어요!</span></div>'
+    +   '<div class="m2-card"><b>🌳 Lv.10 야외 공원 & 집 꾸미기</b><span>야외 <b>배경 4종</b> · 🦋 나비·클로버 찾기 · 📸 소풍 사진<br>집 꾸미기 <b>가구 ' + decoN + '종</b> · <b>집 ' + houseN + '종</b> (전설 궁전까지!)</span></div>'
+    +   '<div class="m2-card"><b>🐕 Lv.15 반려동물 & 자유 이동</b><span>반려동물 <b>' + petN + '종</b> 중 골라서 이름 짓고 산책도 시켜 줘요! 설정에서 자유 이동 켜고 끄기 ♪</span></div>'
+    +   '<div class="m2-card"><b>🎀 의상 · 신발 · 액세서리</b><span>레벨 구간별로 열려요 (<b>Lv.0 · 5 · 10 · 15 · 20+</b>) — <b>이미 가진 건 언제든 착용 가능!</b><br>모은 별은 ⭐50개로 <b>뽑기</b>! 일반(64%) · 💎 희귀(35%) · 👑 전설(1%)</span></div>'
+    +   '<div class="m2-card"><b>⭐ 레벨 오르는 법</b><span>① 🏠 돌보기 미션 5곳 완료 → <b>레벨 +1</b> (하루 1번)<br>② 미니게임 <b>✨ EXP 100</b> → 자동 레벨 업 (넘친 EXP는 다음 레벨로!)<br>③ 오늘의 선물 <b>⭐10</b> · 출석 50일이면 <b>레벨 +5</b>!</span></div>'
+    + '</div>'
+
+    /* 5) 공유 & 바로가기 */
+    + '<div class="m2-sec">🔗 공유 & 📲 바로가기</div>'
+    + '<div class="m2-tip">🔗 <b>공유하기</b> 버튼을 누르면 링크를 복사해 가족·친구에게 보낼 수 있어요.<br>📲 크롬에서 열었다면 오른쪽 위 <b>⋮ → 설치 및 바로가기 만들기</b>(또는 홈 화면에 추가)를 누르면 앱처럼 홈 화면에 딱!</div>'
+    + '</div>'
     + '<button type="button" class="btn-primary manual-ok" id="manualOk">다 봤어!</button></div>';
 }
 function openManual(){
@@ -9752,6 +9960,14 @@ window.MM = {
   cap: { towerUsed: towerUsedToday, towerLeft: towerCapLeft, jumpUsed: jumpUsedToday, jumpLeft: jumpCapLeft, towerHeld: towerHeld, jumpLv: jumpLvOf, grantHeld: grantHeldLevels },
   exp: { get: expOf, need: EXP_PER_LV, lv: expLvOf, add: expReward, starUsed: starExpUsedToday, starLeft: starExpLeft, jumpUsedN: jumpRewardsToday, jumpLeftN: jumpRewardsLeft, consts: { starDaily: STAR_DAILY_EXP, starBase: STAR_EXP_BASE, jumpStars: JUMP_STARS, jumpExp: JUMP_EXP, jumpDailyN: JUMP_DAILY_N } },
   mgShow: mgShow, renderMgHub: renderMgHub,
+  mission: {
+    tab: () => missionTab, setTab: t => { missionTab = (t === 'mini') ? 'mini' : 'care'; renderTowerMap(); },
+    careDone: careMissDone, careCount: careMissCount, careAll: careMissAllDone, careClaimed: careClaimDone,
+    mgCount: () => MG_MISSION_ITEMS.map(it => ({ key:it.key, n:mgMissCount(it), goal:it.goal, done:mgMissDone(it) })),
+    mgDoneCount: mgMissDoneCount, mgAll: mgMissAllDone, mgClaimed: mgBonusClaimed, claim: mgMissionClaim,
+    bonus: { stars: MG_BONUS_STARS, exp: MG_BONUS_EXP },
+    claimDaily: careMissClaim, mark: careMissMark,
+  },
   bomb: {
     open: () => mgShow('bomb'), close: bombClose, start: bombStart, end: () => bombEnd(false, false), hit: bombHit,
     state: () => ({ phase:Bomb.phase, time:Bomb.time, countdown:Bomb.countdown, points:Bomb.points, stars:Bomb.stars, hearts:Bomb.hearts, px:Bomb.px, target:Bomb.target, W:Bomb.W, H:Bomb.H, running:Bomb.running, items:Bomb.items.filter(i => !i.dead).map(i => ({ x:i.x, y:i.y, r:i.r, kind:i.kind })), best:Math.max(0, intVal(getKey('mm.bestBomb', '0'), 0)), lastReward:Bomb.lastReward }),
@@ -9780,6 +9996,7 @@ window.MM = {
     songName: () => (Game.song ? Game.song.name : ''),
     songId: () => (Game.song ? Game.song.id : ''),
     songs: () => STAR_SONGS.map(s => ({ id:s.id, name:s.name, n:s.notes.length, bpm:s.bpm, sec:+(STAR_LEAD + (s.notes.length - 1) * 60 / s.bpm + STAR_TAIL).toFixed(1) })),
+    compose: () => composeStarSong(), composeN: 30,
     badge: () => { const el = document.getElementById('songBadge'); return el ? el.textContent : ''; },
     skipCountdown: () => { if(Game.phase === 'countdown') Game.countdown = 0.01; },
     lastReward: () => Game.lastReward,
@@ -9798,6 +10015,12 @@ window.MM = {
   },
   eng: {
     levels: ENG_LEVELS.map(l => ({ id:l.id, name:l.name, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, n:l.words.length })),
+    words: () => ENG_LEVELS.map(l => ({ id:l.id, n:l.words.length })),
+    all: () => ENG_LEVELS.map(l => ({ id:l.id, words:l.words })),
+    recent: () => ({ easy:engRecent.easy.slice(), mid:engRecent.mid.slice(), hard:engRecent.hard.slice() }),
+    recentMax: ENG_RECENT_MAX,
+    overlap: (a, b) => engMeaningOverlap(a, b),
+    makeQs: id => { const lv = engLevel(id); return lv ? engShuffle(lv.words).slice(0, ENG_QN).map(w => ({ w:w, others:engPickDistractors(lv, w, 3) })) : []; },
     start: engStart, answer: engAnswer, next: engNext, pick: () => { Eng.phase = 'pick'; Eng.lv = null; renderEngPick(); },
     state: () => ({ phase:Eng.phase, lv:Eng.lv ? Eng.lv.id : null, idx:Eng.idx, correct:Eng.correct, locked:Eng.locked, lastStars:Eng.lastStars, lastExp:Eng.lastExp, q: (Eng.lv && Eng.qs[Eng.idx]) ? { word:Eng.qs[Eng.idx].w, mode:Eng.qs[Eng.idx].mode, ans:Eng.qs[Eng.idx].ans, opts:Eng.qs[Eng.idx].opts } : null, qn:ENG_QN }),
     today: engTodayN, speechOK: engSpeechOK,
