@@ -2100,6 +2100,89 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
   .mg-hub .mg-done-guide .mdg-tx{ font-size:12px; }
   .mg-hub .made-foot{ display:none; }
 }
+
+/* ============ R16: 꾸미기 초간결 3탭 (옷장 · 집·가구 · 펫) + 우리 친구 소개 → 설정 ============ */
+.codi-seg{ position:sticky; top:-8px; z-index:30; margin:0; padding:12px 4px 8px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px;
+  background:#FFF8FB; border-bottom:2px solid #F3C9DA; border-radius:0 0 20px 20px; box-shadow:0 6px 14px rgba(214,130,165,.12); }
+.cseg{ min-height:46px; padding:0 4px; border-radius:15px; border:2px solid #FADDE8; background:#FFF9FB; font-family:var(--f-title); font-size:14.5px; color:var(--ink2);
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; min-width:0; transition:transform .08s, box-shadow .08s; }
+.cseg span{ font-size:16px; line-height:1; }
+.cseg:active{ transform:scale(.96); }
+.cseg.on{ background:linear-gradient(180deg,#FFD6E4,#FFB7CF); border-color:#E86A96; color:#4A152C; box-shadow:0 3px 0 #E86A96; }
+.cseg.locked{ color:#8A7A84; }
+.codi-pane{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.codi-pane[hidden]{ display:none; }
+.codi-gridpanel{ padding:10px; gap:8px; }
+.codi-pane-closet .stage-mini{ height:clamp(150px, 20vh, 200px); }
+.codi-cats.closet-filter{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:5px; }
+.closet-filter .ccat{ min-height:44px; font-size:13px; border-radius:14px; padding:2px; }
+.closet-filter .ccat span{ font-size:14px; }
+.closet-count{ margin:-2px 2px 0; font-size:12px; color:var(--ink2); line-height:1.35; display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+.closet-count .cc-main{ min-width:0; }
+.closet-count .cc-main > b{ font-family:var(--f-title); font-weight:400; color:#8A4A6E; }
+.closet-count .cc-main b{ font-family:var(--f-title); font-weight:400; color:#B02B66; font-size:13px; }
+.closet-count .cc-note{ flex:none; font-size:11px; color:#8A6578; white-space:nowrap; }
+.codi-sub{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; }
+.csub{ min-height:46px; padding:0 6px; border-radius:16px; border:2px solid #FADDE8; background:#FFF9FB; font-family:var(--f-title); font-size:14px; color:var(--ink2);
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; min-width:0; transition:transform .08s, box-shadow .08s; }
+.csub b{ font-weight:400; font-size:12px; color:#8A5E74; background:#F7EFF3; border:1.5px solid #E7D2DC; border-radius:999px; padding:1px 7px; }
+.csub:active{ transform:scale(.97); }
+.csub.on{ background:#FFE1EA; border-color:#F19AB8; color:#3F1A2C; box-shadow:0 3px 0 #F2B5C9; }
+.csub.on b{ color:#A02E63; background:#FFE4EE; border-color:#F2A9C3; }
+.wear-grid{ gap:7px; }
+.wear-tile{ min-height:92px; padding:6px 3px 6px; gap:2px; }
+.wear-tile .tile-art{ height:44px; }
+.wear-tile .bare-art{ width:38px; height:38px; }
+.wear-tile .tile-name{ font-size:12px; line-height:1.15; }
+.wear-tile .tile-lv{ font-size:11px; padding:0 6px; line-height:1.4; }
+.tile-pick{ position:absolute; top:4px; right:4px; z-index:2; width:20px; height:20px; border-radius:50%; background:#E4548A; border:1.5px solid #C93F72; color:#fff; display:inline-flex; align-items:center; justify-content:center; }
+.tile-pick svg{ width:12px; height:12px; display:block; }
+.tile-lock-ic{ position:absolute; top:4px; right:4px; z-index:2; width:20px; height:20px; border-radius:50%; background:#FFF1D6; border:1.5px solid #E7C06A; color:#7A4A0E; display:inline-flex; align-items:center; justify-content:center; }
+.tile-lock-ic svg{ width:11px; height:11px; display:block; }
+.wear-tile.locked{ border-style:dashed; box-shadow:none; }
+.lv-band-legend{ flex-wrap:wrap; gap:3px; margin:0 0 1px; }
+.lv-band-legend span{ flex:none; padding:1px 5px; font-size:11px; }
+.codi-acc-note{ padding:5px 9px; }
+/* 집 종류 슬림 */
+.house-grid{ gap:7px; }
+.house-card{ min-height:66px; padding:5px 6px; gap:6px; border-radius:16px; }
+.house-card .house-art{ width:46px; height:46px; }
+.house-card .house-tx{ gap:2px; }
+.house-card .house-tx b{ font-size:12px; }
+.house-card .house-on{ position:static; right:auto; top:auto; }
+.house-card .hc-lock{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; padding:0; border-radius:50%; }
+.house-card .hc-lock svg{ width:11px; height:11px; display:block; }
+/* 방 꾸미기 */
+.deco-tools{ min-height:40px; }
+.deco-hint{ font-size:11.5px; }
+.deco-filter{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:5px; }
+.deco-filter .df-chip{ min-height:44px; padding:0 3px; font-size:12px; white-space:nowrap; justify-content:center; gap:2px; border-radius:13px; }
+.deco-filter .df-chip small{ font-size:11px; }
+.deco-pal{ min-height:78px; padding:14px 2px 4px; }
+.deco-pal .deco-pal-art{ width:32px; height:32px; }
+.deco-pal .dp-lock{ position:absolute; top:4px; right:4px; margin:0; width:20px; height:20px; padding:0; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+.deco-pal .dp-lock svg{ width:11px; height:11px; display:block; }
+.room-extra{ border:2px dashed #F2C2D4; border-radius:16px; background:#FFFBF5; padding:0 8px; }
+.room-extra summary{ min-height:44px; display:flex; align-items:center; gap:6px; list-style:none; cursor:pointer; font-family:var(--f-title); font-size:13.5px; color:#8A4A1E; }
+.room-extra summary::-webkit-details-marker{ display:none; }
+.room-extra summary::after{ content:'▾'; margin-left:2px; font-size:13px; color:#B98B5A; }
+.room-extra[open] summary::after{ content:'▴'; }
+.room-extra summary b{ font-weight:400; font-size:11.5px; color:#8A5E74; margin-left:auto; }
+.room-extra-body{ display:flex; flex-direction:column; gap:6px; padding:0 0 9px; }
+.rx-head{ display:flex; align-items:baseline; gap:5px; }
+.rx-head span{ font-family:var(--f-title); font-size:13px; color:var(--ink); }
+.rx-head small{ font-size:11px; color:var(--ink2); }
+/* 펫 */
+.pets-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.pets-head h2{ font-family:var(--f-title); font-weight:400; font-size:16.5px; color:var(--ink); }
+.pets-head span{ font-size:11.5px; color:#A02E63; }
+.pet-kind-note{ margin:0; font-size:11.5px; }
+.pet-kinds{ max-height:none; overflow:visible; gap:7px; padding:0; }
+.pet-kind{ min-height:88px; }
+.pets-foot{ margin:0; text-align:center; font-size:11.5px; color:var(--ink2); }
+/* 설정: 반려동물 종류 고르기로 이동 행 */
+.pet-go{ background:#FFF9FB; border:2px solid var(--line2); border-radius:14px; padding:0 8px; min-height:46px; font-size:13.5px; }
+.pet-go b{ font-size:11.5px; padding:3px 9px; }
 </style>
 </head>
 <body>
@@ -2163,50 +2246,70 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       </div>
     </section>
 
-    <!-- TAB 2 : 꾸미기 -->
-    <section class="tab" id="tab-codi" aria-label="코디와 방 꾸미기" hidden>
-      <div class="stage stage-mini theme-strawberry" id="preview"></div>
-      <div class="codi-lv" id="codiLv"></div>
-      <div class="codi-cats" id="codiCats" role="tablist" aria-label="꾸미기 종류"></div>
-      <section class="panel" id="cat-outfit">
-        <div class="panel-head"><h2>옷</h2><span class="panel-sub">지금 <b id="codiFriendName">몽글이</b>에게 입혀 주기 · 가진 옷은 레벨 상관없이 착용 ♪</span></div>
-        <div class="wear-grid" id="outfitGrid"></div>
-      </section>
-      <section class="panel" id="cat-shoes" hidden>
-        <div class="panel-head"><h2>신발</h2><span class="panel-sub">발에 쏙- · 가진 신발은 레벨 상관없이 착용 ♪</span></div>
-        <div class="wear-grid" id="shoesGrid"></div>
-      </section>
-      <section class="panel" id="cat-acc" hidden>
-        <div class="panel-head"><h2>액세서리</h2><span class="panel-sub">머리에 콕 · 가진 소품은 레벨 상관없이 착용 ♪</span></div>
-        <div class="wear-grid" id="accGrid"></div>
-      </section>
-      <div class="codi-room" id="cat-room" hidden>
-        <section class="panel">
-          <div class="panel-head"><h2>방 테마</h2><span class="panel-sub">눌러서 방을 바꿔 봐!</span></div>
-          <div class="theme-grid" id="themeGrid"></div>
+    <!-- TAB 2 : 꾸미기 (R16: 옷장 · 집·가구 · 펫 3탭) -->
+    <section class="tab" id="tab-codi" aria-label="꾸미기" hidden>
+      <div class="codi-seg" id="codiTabs" role="tablist" aria-label="꾸미기 종류">
+        <button type="button" class="cseg" data-ctab="closet" role="tab" aria-selected="true" aria-controls="cpane-closet"><span aria-hidden="true">👗</span>옷장</button>
+        <button type="button" class="cseg" data-ctab="house" role="tab" aria-selected="false" aria-controls="cpane-house"><span aria-hidden="true">🏠</span>집·가구</button>
+        <button type="button" class="cseg" data-ctab="pets" role="tab" aria-selected="false" aria-controls="cpane-pets"><span aria-hidden="true">🐾</span>펫</button>
+      </div>
+
+      <!-- ① 옷장 -->
+      <div class="codi-pane codi-pane-closet" id="cpane-closet" role="tabpanel" aria-label="옷장">
+        <div class="stage stage-mini theme-strawberry" id="preview"></div>
+        <div class="codi-lv" id="codiLv"></div>
+        <div class="codi-cats closet-filter" id="codiCats" role="tablist" aria-label="옷장 종류"></div>
+        <p class="closet-count" id="closetCount"></p>
+        <section class="panel codi-gridpanel" id="cat-all">
+          <div class="wear-grid" id="allGrid"></div>
         </section>
-        <section class="panel">
-          <div class="panel-head"><h2>방 소품</h2><span class="panel-sub">뽑기로 모아서 켜고 끄기</span></div>
-          <div class="prop-grid" id="propGrid"></div>
+        <section class="panel codi-gridpanel" id="cat-outfit" hidden>
+          <div class="wear-grid" id="outfitGrid"></div>
+        </section>
+        <section class="panel codi-gridpanel" id="cat-shoes" hidden>
+          <div class="wear-grid" id="shoesGrid"></div>
+        </section>
+        <section class="panel codi-gridpanel" id="cat-acc" hidden>
+          <div class="wear-grid" id="accGrid"></div>
         </section>
       </div>
-      <section class="panel" id="cat-deco" hidden>
-        <div class="panel-head"><h2>집 꾸미기</h2><span class="panel-sub">Lv.10부터! 가구·소품 <b id="decoCount">0</b>종 (보유 <b id="decoOwnedCount">0</b>) · 집 <b id="houseCount">0</b>종 (보유 <b id="houseOwnedCount">0</b>)</span></div>
-        <div class="deco-subhead"><span class="ds-t">🏠 집 종류</span><span class="ds-s">집 외관과 방 분위기를 골라 봐! · 🔒는 뽑기에서 (전설은 궁전 ♥)</span></div>
-        <div class="house-grid" id="houseGrid" role="group" aria-label="집 종류 고르기"></div>
-        <div class="deco-subhead"><span class="ds-t">🧸 방 가구·소품</span><span class="ds-s">방을 골라 놓아 봐! · 🔒는 뽑기에서 (한 방 12개까지)</span></div>
-        <div class="deco-rooms" id="decoRooms"></div>
-        <div class="deco-stage-wrap"><div class="deco-stage" id="decoStage"></div></div>
-        <div class="deco-tools" id="decoTools"></div>
-        <div class="deco-filter" id="decoFilter" role="group" aria-label="가구 등급으로 보기"></div>
-        <div class="deco-palette" id="decoPalette"></div>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><h2>우리 친구 소개</h2><span class="panel-sub">이름과 생일을 직접 지어 줘!</span></div>
-        <div class="field"><label for="nameInput">이름</label><input id="nameInput" type="text" maxlength="10" placeholder="몽글이" autocomplete="off" enterkeyhint="done"></div>
-        <div class="field"><label for="bdayInput">생일</label><input id="bdayInput" type="date"></div>
-        <div class="field-foot"><span class="bday-hint" id="bdayHint"></span><button type="button" class="btn-soft" id="btnSaveProfile">저장!</button></div>
-      </section>
+
+      <!-- ② 집·가구 -->
+      <div class="codi-pane" id="cpane-house" role="tabpanel" aria-label="집·가구" hidden>
+        <div class="codi-sub" id="decoSubTabs" role="tablist" aria-label="집·가구 종류">
+          <button type="button" class="csub" data-dsub="houses" role="tab" aria-selected="true">🏠 집 종류 <b id="houseTabN">0/8</b></button>
+          <button type="button" class="csub" data-dsub="room" role="tab" aria-selected="false">🧸 방 꾸미기 <b id="decoTabN">0/32</b></button>
+        </div>
+        <section class="panel codi-gridpanel" id="cat-house">
+          <div class="house-grid" id="houseGrid" role="group" aria-label="집 종류 고르기"></div>
+        </section>
+        <section class="panel codi-gridpanel" id="cat-deco" hidden>
+          <div class="deco-rooms" id="decoRooms"></div>
+          <div class="deco-stage-wrap"><div class="deco-stage" id="decoStage"></div></div>
+          <div class="deco-tools" id="decoTools"></div>
+          <div class="deco-filter" id="decoFilter" role="group" aria-label="가구 등급으로 보기"></div>
+          <div class="deco-palette" id="decoPalette"></div>
+          <details class="room-extra" id="roomExtra">
+            <summary><span>🎀 방 테마·방 소품</span><b id="roomExtraN"></b></summary>
+            <div class="room-extra-body">
+              <div class="rx-head"><span>방 테마</span><small>눌러서 방을 바꿔 봐!</small></div>
+              <div class="theme-grid" id="themeGrid"></div>
+              <div class="rx-head"><span>방 소품</span><small>뽑기로 모아서 켜고 끄기</small></div>
+              <div class="prop-grid" id="propGrid"></div>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <!-- ③ 펫 -->
+      <div class="codi-pane" id="cpane-pets" role="tabpanel" aria-label="펫" hidden>
+        <section class="panel codi-gridpanel" id="cat-pets">
+          <div class="pets-head"><h2>🐾 반려동물 친구</h2><span id="petsNow"></span></div>
+          <p class="pet-kind-note" id="petKindNote"></p>
+          <div class="pet-kinds" id="setPetKind" role="group" aria-label="반려동물 고르기"></div>
+          <p class="pets-foot">이름 짓기·산책은 ⚙️ 설정에서!</p>
+        </section>
+      </div>
       <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
     </section>
 
@@ -2454,6 +2557,12 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <p class="set-note">새 친구는 Lv.0부터 시작해. 일일미션·미니게임으로 레벨을 올리면 새 친구가 한 마리씩 와! 키우던 친구로 돌아오면 레벨이 그대로 남아 있어 ♪</p>
       <p class="set-att" id="setAtt"></p>
     </section>
+    <section class="set-sec" id="setProfileSec">
+      <div class="set-sec-head"><h3>🎀 우리 친구 소개</h3><span>친구의 이름·생일을 직접 지어 줘!</span></div>
+      <div class="field"><label for="nameInput">이름</label><input id="nameInput" type="text" maxlength="10" placeholder="몽글이" autocomplete="off" enterkeyhint="done"></div>
+      <div class="field"><label for="bdayInput">생일</label><input id="bdayInput" type="date"></div>
+      <div class="field-foot"><span class="bday-hint" id="bdayHint"></span><button type="button" class="btn-soft" id="btnSaveProfile">저장!</button></div>
+    </section>
     <section class="set-sec" id="setEvoSec">
       <div class="set-sec-head"><h3>✨ 진화 모습 선택</h3><span id="setEvoNow">지금 🐣 아기 쪼꼬미</span></div>
       <div class="evo-opts" id="setEvoOpts" role="group" aria-label="진화 모습 고르기"></div>
@@ -2465,8 +2574,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <button type="button" class="set-row" id="setRoam"><span>🐾 자유 이동</span><b id="setRoamVal">🔒 Lv.15</b></button>
       <div class="set-pet">
         <div class="set-pet-head"><span>🐶 반려동물 친구</span><b id="setPetState">🔒 Lv.15</b></div>
-        <div class="pet-kind-note" id="petKindNote" hidden></div>
-        <div class="pet-kinds" id="setPetKind" hidden></div>
+        <button type="button" class="set-row pet-go" id="setPetKindGo"><span>🐾 반려동물 종류 고르기</span><b>꾸미기 → 펫</b></button>
         <div class="field" id="petNameField" hidden><label for="petNameInput">이름</label><input id="petNameInput" type="text" maxlength="8" placeholder="콩이" autocomplete="off" enterkeyhint="done"><button type="button" class="btn-soft" id="btnPetName">짓기!</button></div>
         <button type="button" class="btn-soft set-pet-walk" id="btnPetWalk" hidden>🐕 반려동물 산책 시키기</button>
       </div>
@@ -3350,8 +3458,9 @@ function loadState(){
   const yb = getKey('mm.yard.bg', 'day');
   state.yardBg = (typeof YARD_BGS !== 'undefined' && YARD_BGS[yb]) ? yb : 'day';
   const cc = getKey('mm.coditab', 'outfit');
-  state.codiCat = ['outfit','shoes','acc','room','deco'].indexOf(cc) >= 0 ? cc : 'outfit';
-  if(state.codiCat === 'deco' && !decoUnlocked()) state.codiCat = 'outfit';
+  state.codiCat = ['all','outfit','shoes','acc','room','deco','pets'].indexOf(cc) >= 0 ? cc : 'outfit';
+  if((state.codiCat === 'deco' || state.codiCat === 'room') && !decoUnlocked()) state.codiCat = 'outfit';
+  if(state.codiCat === 'pets' && !petUnlocked()) state.codiCat = 'outfit';
   state.roam = getKey('mm.roam', '0') === '1';
   state.decoRoom = 'living'; state.decoSel = null;
 }
@@ -6069,11 +6178,6 @@ function livingBackSVG(){
     + '<path d="M 99 42 V 160 M 34 101 H 164" stroke="#B97B45" stroke-width="4.5"/>'
     + '<circle cx="130" cy="76" r="14" fill="#FFD45E" stroke="#E0AE3A" stroke-width="3"/>'
     + '<ellipse cx="70" cy="122" rx="20" ry="9" fill="#FFFFFF" opacity=".9"/>'
-    + '<rect x="210" y="52" width="68" height="62" rx="12" fill="#FFF9FC" stroke="#B78A5E" stroke-width="5"/>'
-    + '<path d="M 244 102 C 228 92 226 80 234 76 C 238 74 242 77 244 81 C 246 77 250 74 254 76 C 262 80 260 92 244 102 Z" fill="#FF9FB8" stroke="#B7376B" stroke-width="3.5"/>'
-    + '<rect x="292" y="146" width="52" height="10" rx="5" fill="#FFD9A6" stroke="#B97B45" stroke-width="3.5"/>'
-    + '<rect x="300" y="112" width="30" height="34" rx="8" fill="#FFB9CC" stroke="#8E4E66" stroke-width="4"/>'
-    + '<path d="M 310 112 C 304 98 318 92 322 102 C 330 94 338 106 328 112 Z" fill="#8EDB9B" stroke="#3C8A55" stroke-width="3.5"/>'
     + '<ellipse cx="180" cy="400" rx="140" ry="30" fill="rgba(255,255,255,.7)"/>'
     + '<rect x="52" y="330" width="120" height="64" rx="22" fill="#FFC2D6" stroke="#C97A8E" stroke-width="5"/>'
     + '<rect x="44" y="360" width="136" height="46" rx="18" fill="#FFD0DF" stroke="#C97A8E" stroke-width="5"/>'
@@ -6175,23 +6279,71 @@ function showSaveCard(){
 function closeSaveCard(){ const sb = $('#saveBack'); if(!sb) return; sb.hidden = true; sb.innerHTML = ''; }
 
 /* =====================================================================
-   CODI TAB — 옷 · 신발 · 액세서리 · 방
+   CODI TAB — R16: 옷장 · 집·가구 · 펫 3탭 (초간결)
    ===================================================================== */
 const CODI_CATS = [
-  { id:'outfit', label:'옷', emoji:'👕' },
-  { id:'shoes',  label:'신발', emoji:'👟' },
+  { id:'all',    label:'전체',     emoji:'✨' },
+  { id:'outfit', label:'옷',       emoji:'👕' },
+  { id:'shoes',  label:'신발',     emoji:'👟' },
   { id:'acc',    label:'액세서리', emoji:'🎀' },
-  { id:'room',   label:'방', emoji:'🛏️' },
-  { id:'deco',   label:'집꾸미기', emoji:'🏠' },
 ];
-function setCodiCat(cat){
-  if(!CODI_CATS.some(c => c.id === cat)) cat = 'outfit';
-  if(cat === 'deco' && !decoUnlocked()){ showLockCard('집 꾸미기', 10, '가구·소품 ' + DECO.length + '종 + 집 종류 ' + HOUSE_ORDER.length + '종(전설 궁전 포함!)이 기다리고 있어요 ♥'); return; }
+const CODI_CAT_LABEL = { all:'전체', outfit:'옷', shoes:'신발', acc:'액세서리' };
+const CODI_CLOSET_CATS = ['all', 'outfit', 'shoes', 'acc'];
+const CODI_WEAR_TYPES = ['outfit', 'shoes', 'acc'];
+const CODI_ALL_CATS = ['all', 'outfit', 'shoes', 'acc', 'deco', 'room', 'pets'];
+let codiLastCloset = 'outfit', codiLastHouse = 'deco';
+let codiScroll = { closet:0, house:0, pets:0 };
+function codiTopOf(cat){ return cat === 'pets' ? 'pets' : ((cat === 'deco' || cat === 'room') ? 'house' : 'closet'); }
+function codiInitTabs(){
+  codiLastCloset = CODI_CLOSET_CATS.indexOf(state.codiCat) >= 0 ? state.codiCat : 'outfit';
+  codiLastHouse = (state.codiCat === 'deco' || state.codiCat === 'room') ? state.codiCat : 'deco';
+  codiScroll = { closet:0, house:0, pets:0 };
+}
+function codiLockMsg(cat){
+  if(cat === 'deco' || cat === 'room') return '가구·소품 ' + DECO.length + '종 + 집 종류 ' + HOUSE_ORDER.length + '종(전설 궁전 포함!)이 기다리고 있어요 ♥';
+  if(cat === 'pets') return '반려동물 ' + Object.keys(PET_KINDS).length + '종이 기다리고 있어요 ♥';
+  return '';
+}
+function setCodiTop(top){
+  if(['closet', 'house', 'pets'].indexOf(top) < 0) return;
+  const curTop = codiTopOf(state.codiCat);
+  const c = $('#content');
+  if(top === curTop){ if(c) c.scrollTop = 0; return; }
+  if(top === 'house' && !decoUnlocked()){ sfx('error'); showLockCard('집 꾸미기', 10, codiLockMsg('deco')); return; }
+  if(top === 'pets' && !petUnlocked()){ sfx('error'); showLockCard('반려동물 친구', 15, codiLockMsg('pets')); return; }
+  if(c) codiScroll[curTop] = c.scrollTop;
+  let cat = top === 'closet' ? codiLastCloset : (top === 'house' ? codiLastHouse : 'pets');
+  if(top === 'closet' && CODI_CLOSET_CATS.indexOf(cat) < 0) cat = 'all';
+  if(top === 'house' && cat !== 'deco' && cat !== 'room') cat = 'deco';
   state.codiCat = cat;
   saveKey('mm.coditab', cat);
   renderCodi();
-  const c = $('#content'); if(c) c.scrollTop = 0;
+  if(c) c.scrollTop = codiScroll[top] || 0;
   sfx('tap');
+}
+function setCodiCat(cat){
+  if(cat === 'house') cat = 'deco';
+  if(CODI_ALL_CATS.indexOf(cat) < 0) cat = 'all';
+  if((cat === 'deco' || cat === 'room') && !decoUnlocked()){ sfx('error'); showLockCard('집 꾸미기', 10, codiLockMsg(cat)); return; }
+  if(cat === 'pets' && !petUnlocked()){ sfx('error'); showLockCard('반려동물 친구', 15, codiLockMsg(cat)); return; }
+  const prevTop = codiTopOf(state.codiCat), nextTop = codiTopOf(cat);
+  const changed = state.codiCat !== cat;
+  if(CODI_CLOSET_CATS.indexOf(cat) >= 0) codiLastCloset = cat;
+  if(cat === 'deco' || cat === 'room') codiLastHouse = cat;
+  state.codiCat = cat;
+  saveKey('mm.coditab', cat);
+  renderCodi();
+  const c = $('#content');
+  if(c && state.tab === 'codi' && changed){
+    if(prevTop !== nextTop) c.scrollTop = codiScroll[nextTop] || 0;
+    else c.scrollTop = 0;
+  }
+  sfx('tap');
+}
+function codiLockedTap(id){
+  const it = ITEMS[id]; if(!it) return;
+  sfx('error');
+  toast('🔒 ' + it.name + (it.reward ? ' — 일일미션 보상이에요! 📋' : ' — 뽑기에서 만날 수 있어요! 🎁'), 1900);
 }
 function wearItem(type, id){
   const f = state.current;
@@ -6216,7 +6368,7 @@ function setTheme(id){
   const thHid = THEME_HOUSE[id];
   if(thHid && HOUSE_STYLES[thHid] && !houseOwned(thHid)){
     sfx('error');
-    toast('🔒 ' + HOUSE_STYLES[thHid].name + ' 집은 뽑기에서 만날 수 있어요! 🎁', 2200);
+    toast('🔒 ' + HOUSE_STYLES[thHid].name + '은 뽑기에서 만날 수 있어요! 🎁', 2200);
     return;
   }
   state.theme = id;
@@ -6251,7 +6403,7 @@ function toggleProp(id){
   renderCodi();
   sfx('tap');
 }
-function wearTileHTML(type, id, cur, lv){
+function wearTileHTML(type, id, cur){
   const it = ITEMS[id];
   const sel = cur === id;
   const owned = isOwned(id);
@@ -6260,26 +6412,28 @@ function wearTileHTML(type, id, cur, lv){
   const gCls = lg ? ' legend' : (g === 'rare' ? ' rare' : '');
   const gb = gradeBadge(g, lg ? 'tile-badge-legend' : '');
   const lockLabel = it.reward ? '일일미션 보상' : (lg ? '전설 뽑기' : (g === 'rare' ? '희귀 뽑기' : '뽑기에서'));
-  const lvTxt = 'Lv.' + (it.lv || 0) + ' 구간';
+  const lvN = it.lv || 0;
+  const lvTxt = 'Lv.' + lvN + ' 구간';
   if(!owned){
-    return '<div class="tile wear-tile locked' + gCls + '" aria-label="' + it.name + ' 잠김 · ' + GRADE_LABEL[g] + ' · ' + lockLabel + ' · ' + lvTxt + '">'
+    /* R16: 잠긴 아이템 — 점선 + 🔒 배지 하나로 통일 (누르면 안내 토스트) */
+    return '<button type="button" class="tile wear-tile locked' + gCls + '" data-wearlock="' + id + '" aria-label="' + it.name + ' 잠김 · ' + GRADE_LABEL[g] + ' · ' + lockLabel + ' · ' + lvTxt + '">'
       + gb
+      + '<span class="tile-lock-ic" aria-hidden="true">' + ic('lock', 11) + '</span>'
       + '<span class="tile-art"><span class="ghost-art">' + wearTileSVG(id) + '</span></span>'
-      + '<span class="tile-name">' + (lg ? '??? 전설 의상' : '???') + '</span>'
-      + '<span class="tile-lock">' + ic('lock', 12) + ' ' + lockLabel + '</span>'
-      + (it.reward ? '' : '<span class="tile-lv">' + lvTxt + '</span>') + '</div>';
+      + '<span class="tile-name">???</span>'
+      + (it.reward ? '' : '<span class="tile-lv">Lv.' + lvN + '</span>') + '</button>';
   }
   /* R7: 이미 가진 아이템은 레벨과 상관없이 언제든 착용 OK — Lv.N 배지는 성장 안내용 */
   const selWord = type === 'outfit' ? '입는 중' : (type === 'shoes' ? '신는 중' : '착용 중');
   const actWord = type === 'outfit' ? '입어 보기' : (type === 'shoes' ? '신어 보기' : '착용하기');
-  return '<button type="button" class="tile wear-tile ' + (sel ? 'sel' : '') + gCls + '" data-wear="' + id + '" data-type="' + type + '" aria-pressed="' + sel + '" aria-label="' + it.name + ' · ' + GRADE_LABEL[g] + ' · ' + lvTxt + '">'
+  return '<button type="button" class="tile wear-tile ' + (sel ? 'sel' : '') + gCls + '" data-wear="' + id + '" data-type="' + type + '" aria-pressed="' + sel + '" aria-label="' + it.name + ' · ' + GRADE_LABEL[g] + ' · ' + lvTxt + ' · ' + (sel ? selWord : actWord) + '">'
     + gb
+    + (sel ? '<span class="tile-pick" aria-hidden="true">' + ic('check', 12) + '</span>' : '')
     + '<span class="tile-art">' + wearTileSVG(id) + '</span><span class="tile-name">' + it.name + '</span>'
-    + (sel ? '<span class="tile-check">' + ic('check', 12) + ' ' + selWord + '</span>' : '<span class="tile-check muted">' + actWord + '</span>')
-    + '<span class="tile-lv">' + lvTxt + '</span></button>';
+    + '<span class="tile-lv">Lv.' + lvN + '</span></button>';
 }
 function renderCodiRoom(){
-  const themeGrid = $('#themeGrid');
+  const themeGrid = $('#themeGrid'); if(!themeGrid) return;
   themeGrid.innerHTML = Object.keys(THEMES).map(id => {
     const t = THEMES[id], sel = state.theme === id;
     const thHid = THEME_HOUSE[id];
@@ -6292,7 +6446,9 @@ function renderCodiRoom(){
   $$('.theme-btn', themeGrid).forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
 
   const propIds = Object.keys(ITEMS).filter(id => ITEMS[id].type === 'prop');
-  const propGrid = $('#propGrid');
+  const rxN = $('#roomExtraN');
+  if(rxN) rxN.textContent = '소품 ' + propIds.filter(isOwned).length + '/' + propIds.length + ' · 테마 ' + Object.keys(THEMES).length + '종';
+  const propGrid = $('#propGrid'); if(!propGrid) return;
   propGrid.innerHTML = propIds.map(id => {
     const it = ITEMS[id];
     const owned = isOwned(id);
@@ -6304,7 +6460,7 @@ function renderCodiRoom(){
       return '<div class="tile prop-tile locked' + gCls + '" aria-label="' + it.name + ' 잠김 · ' + GRADE_LABEL[g] + ' · 뽑기에서 열려요">'
         + gb
         + '<span class="tile-art"><span style="display:block;width:100%;height:100%;opacity:.25">' + propSVG(id) + '</span></span>'
-        + '<span class="tile-name">???</span><span class="tile-lock">' + ic('lock', 12) + ' 뽑기에서</span></div>';
+        + '<span class="tile-name">???</span><span class="tile-lock">' + ic('lock', 12) + '</span></div>';
     }
     return '<button type="button" class="tile prop-tile ' + (on ? 'sel' : '') + gCls + '" data-prop="' + id + '" data-grade="' + g + '" aria-pressed="' + on + '">'
       + gb
@@ -6313,11 +6469,71 @@ function renderCodiRoom(){
   }).join('');
   $$('button[data-prop]', propGrid).forEach(b => b.addEventListener('click', () => toggleProp(b.dataset.prop)));
 }
+function wearIdsOf(cat){
+  return Object.keys(ITEMS).filter(id => cat === 'all' ? CODI_WEAR_TYPES.indexOf(ITEMS[id].type) >= 0 : ITEMS[id].type === cat);
+}
+function renderCodiCloset(){
+  const f = state.current;
+  const curCat = CODI_CLOSET_CATS.indexOf(state.codiCat) >= 0 ? state.codiCat : 'all';
+  const cats = $('#codiCats');
+  if(cats){
+    cats.innerHTML = CODI_CATS.map(c => {
+      const ids = wearIdsOf(c.id), own = ids.filter(isOwned).length, on = curCat === c.id;
+      return '<button type="button" class="ccat' + (on ? ' on' : '') + '" data-cat="' + c.id + '" role="tab" aria-selected="' + on + '" aria-label="' + c.label + ' 보유 ' + own + ' / ' + ids.length + '"><span aria-hidden="true">' + c.emoji + '</span>' + c.label + '</button>';
+    }).join('');
+    $$('.ccat', cats).forEach(b => b.addEventListener('click', () => setCodiCat(b.dataset.cat)));
+  }
+  const ids = wearIdsOf(curCat);
+  const ownN = ids.filter(isOwned).length;
+  const cnt = $('#closetCount');
+  if(cnt) cnt.innerHTML = '<span class="cc-main"><b>' + CODI_CAT_LABEL[curCat] + '</b> 보유 <b>' + ownN + '</b> / ' + ids.length + '</span><span class="cc-note">가진 건 레벨 상관없이 OK!</span>';
+  CODI_CLOSET_CATS.forEach(c => { const sec = $('#cat-' + c); if(sec) sec.hidden = (curCat !== c); });
+  const grid = $('#' + curCat + 'Grid'); if(!grid) return;
+  const typeOrder = { outfit:0, shoes:1, acc:2 };
+  const lvOf = id => (ITEMS[id].lv || 0);
+  const list = ids.slice();
+  if(curCat === 'all') list.sort((a, b) => (lvOf(a) - lvOf(b)) || (typeOrder[ITEMS[a].type] - typeOrder[ITEMS[b].type]));
+  else list.sort((a, b) => lvOf(a) - lvOf(b));
+  const band = '<div class="lv-band-legend" aria-label="레벨 구간 안내"><span>🐣0~4 아기</span><span class="b2">✨5~11 반짝</span><span class="b3">👼12~19 구름 요정</span><span class="b5">🌈20+ 전설 구름</span></div>';
+  let html = band;
+  if(curCat === 'acc' && isLegend(state.outfit[f])) html += '<p class="codi-acc-note">👑 전설 의상은 왕관·머리장식이 있어 머리 악세서리는 대신 보여 줘! (안경·헤일로는 함께 OK!)</p>';
+  if(curCat !== 'all'){
+    const curW = wornOf(f, curCat);
+    const noneLabel = curCat === 'outfit' ? '민무늬' : (curCat === 'shoes' ? '맨발' : '꾸밈 없음');
+    html += '<button type="button" class="tile wear-tile none-tile' + (!curW ? ' sel' : '') + '" data-wear="" data-type="' + curCat + '" aria-pressed="' + (!curW) + '" aria-label="' + noneLabel + ' · 기본 모습' + (!curW ? ' · 지금 이 모습' : '') + '">'
+      + (!curW ? '<span class="tile-pick" aria-hidden="true">' + ic('check', 12) + '</span>' : '')
+      + '<span class="tile-art bare-art">' + avatarSVG(f) + '</span><span class="tile-name">' + noneLabel + '</span></button>';
+  }
+  html += list.map(id => wearTileHTML(ITEMS[id].type, id, wornOf(f, ITEMS[id].type))).join('');
+  grid.innerHTML = html;
+  $$('button[data-wear]', grid).forEach(b => b.addEventListener('click', () => wearItem(b.dataset.type, b.dataset.wear)));
+  $$('button[data-wearlock]', grid).forEach(b => b.addEventListener('click', () => codiLockedTap(b.dataset.wearlock)));
+}
+function renderCodiHouse(){
+  const sub = state.codiCat === 'room' ? 'room' : 'houses';
+  const tabs = $('#decoSubTabs');
+  if(tabs){
+    $$('.csub', tabs).forEach(b => {
+      const on = b.dataset.dsub === sub;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  const hn = $('#houseTabN'); if(hn) hn.textContent = houseOwnedCount() + '/' + HOUSE_ORDER.length;
+  const dn = $('#decoTabN'); if(dn) dn.textContent = decoOwnedCount() + '/' + DECO.length;
+  const ph = $('#cat-house'), pd = $('#cat-deco');
+  if(ph) ph.hidden = sub !== 'houses';
+  if(pd) pd.hidden = sub !== 'room';
+  if(sub === 'room') renderDeco(); else renderHouseGrid();
+}
+function renderCodiPets(){
+  renderPetKinds();
+}
 function renderCodi(){
   renderPreview();
   renderProfile();
-  $('#codiFriendName').textContent = fname(state.current);
   const f = state.current, lv = friendLv(f), s = state.stats[f];
+  const nmEl = $('#codiFriendName'); if(nmEl) nmEl.textContent = fname(f);
   const lvEl = $('#codiLv');
   if(lvEl){
     const lvN = friendLv(f), exN = expOf(f), prog = expPct(f), needCN = expNeededForLevel(lvN);
@@ -6329,29 +6545,23 @@ function renderCodi(){
       + '<span class="clv-bar" role="progressbar" aria-label="' + expTxt + '" aria-valuemin="0" aria-valuemax="' + needCN + '" aria-valuenow="' + exN + '"><i style="width:' + prog + '%"></i></span>'
       + '<span class="clv-h">♥ ' + s.aff + '</span>';
   }
-  const cats = $('#codiCats');
-  cats.innerHTML = CODI_CATS.map(c => {
-    const lock = (c.id === 'deco' && !decoUnlocked());
-    const cnt = c.id === 'deco' ? (' · 가구·소품 ' + decoOwnedCount() + '/' + DECO.length + '종 · 집 ' + houseOwnedCount() + '/' + HOUSE_ORDER.length + '종') : '';
-    return '<button type="button" class="ccat ' + (state.codiCat === c.id ? 'on' : '') + (lock ? ' locked' : '') + '" data-cat="' + c.id + '" role="tab" aria-selected="' + (state.codiCat === c.id) + '" title="' + c.label + cnt + '" aria-label="' + c.label + (lock ? ' (Lv.10에 열려요' + cnt + ')' : cnt) + '"><span aria-hidden="true">' + (lock ? '🔒' : c.emoji) + '</span>' + c.label + '</button>';
-  }).join('');
-  $$('.ccat', cats).forEach(b => b.addEventListener('click', () => setCodiCat(b.dataset.cat)));
-  ['outfit','shoes','acc','room','deco'].forEach(c => { const sec = $('#cat-' + c); if(sec) sec.hidden = (state.codiCat !== c); });
-  if(state.codiCat === 'room'){ renderCodiRoom(); return; }
-  if(state.codiCat === 'deco'){ renderDeco(); return; }
-  const type = state.codiCat, cur = wornOf(f, type), grid = $('#' + type + 'Grid');
-  if(!grid) return;
-  /* R13: 레벨 구간(아기 0~4 / 반짝 5~11 / 구름 요정 12~19 / 전설 구름 20+) 순으로 정렬 */
-  const ids = Object.keys(ITEMS).filter(id => ITEMS[id].type === type).sort((a, b) => ((ITEMS[a].lv || 0) - (ITEMS[b].lv || 0)));
-  const noneLabel = type === 'outfit' ? '민무늬' : (type === 'shoes' ? '맨발' : '꾸밈 없음');
-  const band = '<div class="lv-band-legend" aria-label="레벨 구간 안내"><span>🐣 Lv.0~4 아기</span><span class="b2">✨ Lv.5~11 반짝</span><span class="b3">👼 Lv.12~19 구름 요정</span><span class="b5">🌈 Lv.20+ 전설 구름</span></div>'
-    + (type === 'acc' && isLegend(state.outfit[f]) ? '<p class="codi-acc-note">👑 지금 입은 전설 의상은 자체 왕관·머리장식이 있어서 머리 악세서리는 대신 보여 줘요 ♥ (안경·헤일로·얼굴 악세서리는 함께 OK!)</p>' : '');
-  grid.innerHTML = band
-    + '<button type="button" class="tile wear-tile ' + (!cur ? 'sel' : '') + '" data-wear="" data-type="' + type + '" aria-pressed="' + (!cur) + '">'
-    + '<span class="tile-art bare-art">' + avatarSVG(f) + '</span><span class="tile-name">' + noneLabel + '</span>'
-    + '<span class="tile-check muted">' + (!cur ? '지금 이 모습' : '기본 모습으로') + '</span></button>'
-    + ids.map(id => wearTileHTML(type, id, cur, lv)).join('');
-  $$('button[data-wear]', grid).forEach(b => b.addEventListener('click', () => wearItem(b.dataset.type, b.dataset.wear)));
+  const top = codiTopOf(state.codiCat);
+  const seg = $('#codiTabs');
+  if(seg){
+    $$('.cseg', seg).forEach(b => {
+      const on = b.dataset.ctab === top;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.classList.toggle('locked', (b.dataset.ctab === 'house' && !decoUnlocked()) || (b.dataset.ctab === 'pets' && !petUnlocked()));
+    });
+  }
+  const pc = $('#cpane-closet'), ph = $('#cpane-house'), pp = $('#cpane-pets');
+  if(pc) pc.hidden = top !== 'closet';
+  if(ph) ph.hidden = top !== 'house';
+  if(pp) pp.hidden = top !== 'pets';
+  if(top === 'closet') renderCodiCloset();
+  else if(top === 'house') renderCodiHouse();
+  else renderCodiPets();
 }
 
 /* =====================================================================
@@ -6531,7 +6741,7 @@ function goDecoFromReveal(id, kind){
   closeReveal();
   switchTab('codi');
   if(!decoUnlocked()){ showLockCard('집 꾸미기', 10, '뽑은 가구와 집은 Lv.10부터 놓고 바꿀 수 있어요 ♥'); return; }
-  setCodiCat('deco');
+  setCodiCat(kind === 'house' ? 'deco' : 'room');
   const nm = kind === 'house' ? ((HOUSE_STYLES[id] || {}).name || '집') : ((decoItem(id) || {}).name || '가구');
   toast('🏠 ' + nm + ' — ' + (kind === 'house' ? '집 종류' : '방 가구') + '에서 골라 봐! ♥', 2300);
   setTimeout(() => {
@@ -8747,7 +8957,7 @@ function switchTab(name){
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   const c = $('#content'); if(c) c.scrollTop = 0;
-  if(name === 'codi') renderCodi();
+  if(name === 'codi'){ codiScroll = { closet:0, house:0, pets:0 }; renderCodi(); }
   if(name === 'game'){ mgShow('hub'); }
   if(name === 'gacha') renderGacha();
 }
@@ -8998,13 +9208,12 @@ function renderSettings(){
   const sw = $('#setWeeklyVal');
   if(sw){ const p = wkPending(), dn = wkDaysToNext(); sw.textContent = p > 0 ? '받을 선물 ' + p + '개!' : (dn === null ? '모두 만남 ♥' : 'D-' + dn); }
   renderRoamUI();
-  const ps = $('#setPetState'), pnField = $('#petNameField'), pw = $('#btnPetWalk'), pk = $('#setPetKind'), pnIn = $('#petNameInput');
+  const ps = $('#setPetState'), pnField = $('#petNameField'), pw = $('#btnPetWalk'), pnIn = $('#petNameInput');
   if(ps) ps.textContent = petUnlocked() ? '함께 다녀요 ♥' : '🔒 Lv.15';
   if(pnField) pnField.hidden = !petUnlocked();
   if(pw) pw.hidden = !petUnlocked();
-  const pNote = $('#petKindNote'); if(pNote) pNote.hidden = !petUnlocked();
-  if(pk){ pk.hidden = !petUnlocked(); if(petUnlocked()) renderPetKinds(); }
   if(pnIn && petUnlocked()) pnIn.value = getKey('mm.pet.name', '');
+  renderProfile();   /* R16: 설정으로 옮긴 '우리 친구 소개' 값 갱신 */
   renderSoundUI();
   if(typeof renderInstallUI === 'function') renderInstallUI();
   if(typeof renderEvoSettings === 'function') renderEvoSettings();
@@ -11026,12 +11235,11 @@ function petSVG(kindArg){
 function renderPetKinds(){
   const box = $('#setPetKind'); if(!box) return;
   const cur = petKind();
+  const ksAll = Object.keys(PET_KINDS);
   const note = $('#petKindNote');
-  if(note){
-    const ks = Object.keys(PET_KINDS);
-    const cN = ks.filter(x => normGrade(PET_KINDS[x].grade) === 'common').length, rN = ks.filter(x => PET_KINDS[x].grade === 'rare').length, lN = ks.filter(x => PET_KINDS[x].grade === 'legend').length;
-    note.innerHTML = '총 <b>' + ks.length + '</b>종 · 일반 ' + cN + ' · 💎 희귀 ' + rN + ' · 👑 전설 ' + lN + ' — 누르면 바로 바뀌어요!';
-  }
+  if(note) note.textContent = '총 ' + ksAll.length + '종 · 누르면 바로 바뀌어요!';
+  const nowEl = $('#petsNow');
+  if(nowEl) nowEl.textContent = '지금: ' + petName() + ' (' + (PET_KINDS[cur] || PET_KINDS.dog).label + ')';
   box.innerHTML = Object.keys(PET_KINDS).map(k => {
     const K = PET_KINDS[k], on = k === cur, g = normGrade(K.grade);
     return '<button type="button" class="pet-kind ' + g + (on ? ' on' : '') + '" data-pkind="' + k + '" aria-pressed="' + on + '" aria-label="' + K.label + ' · ' + GRADE_LABEL[g] + ' 반려동물">'
@@ -11428,26 +11636,26 @@ function renderHouseGrid(){
   grid.innerHTML = HOUSE_ORDER.map(id => {
     const H = HOUSE_STYLES[id], sel = state.houseStyle === id, has = houseOwned(id);
     if(!has){
+      /* R16: 잠긴 집 — 점선 + 등급 배지 + 🔒 배지 하나 (보조 문구·'뽑기' 문구 제거) */
       return '<button type="button" class="house-card ' + H.grade + ' locked" data-house="' + id + '" data-locked="1" aria-label="' + H.name + ' · ' + GRADE_LABEL[H.grade] + ' 집 · 잠김 · 뽑기에서 만나요">'
         + '<span class="house-art">' + houseThumbSVG(id) + '</span>'
-        + '<span class="house-tx"><b>' + H.name + '</b><span class="house-tags">' + gradeBadge(H.grade) + '<span class="hc-lock">🔒 뽑기</span></span>' + (H.grade === 'legend' ? '<small>반짝반짝 궁전 ♥</small>' : '') + '</span>'
+        + '<span class="house-tx"><b>' + H.name + '</b><span class="house-tags">' + gradeBadge(H.grade) + '<span class="hc-lock" aria-hidden="true">' + ic('lock', 11) + '</span></span></span>'
         + '</button>';
     }
-    return '<button type="button" class="house-card ' + H.grade + (sel ? ' on' : '') + '" data-house="' + id + '" aria-pressed="' + sel + '" aria-label="' + H.name + ' · ' + GRADE_LABEL[H.grade] + ' 집">'
-      + (sel ? '<span class="house-on">✓ 사는 중</span>' : '')
+    return '<button type="button" class="house-card ' + H.grade + (sel ? ' on' : '') + '" data-house="' + id + '" aria-pressed="' + sel + '" aria-label="' + H.name + ' · ' + GRADE_LABEL[H.grade] + ' 집' + (sel ? ' · 지금 살고 있어요' : '') + '">'
       + '<span class="house-art">' + houseThumbSVG(id) + '</span>'
-      + '<span class="house-tx"><b>' + H.name + '</b>' + gradeBadge(H.grade) + (H.grade === 'legend' ? '<small>반짝반짝 궁전 ♥</small>' : '') + '</span>'
+      + '<span class="house-tx"><b>' + H.name + '</b><span class="house-tags">' + (sel ? '<span class="house-on">✓ 사는 중</span>' : '') + gradeBadge(H.grade) + '</span></span>'
       + '</button>';
   }).join('');
   $$('.house-card', grid).forEach(b => b.addEventListener('click', () => setHouseStyle(b.dataset.house)));
 }
+
 function renderDeco(){
   const rooms = $('#decoRooms'), stage = $('#decoStage'), tools = $('#decoTools'), pal = $('#decoPalette');
-  const dcN = $('#decoCount'); if(dcN) dcN.textContent = DECO.length;
-  const dcO = $('#decoOwnedCount'); if(dcO) dcO.textContent = decoOwnedCount();
-  const hcN = $('#houseCount'); if(hcN) hcN.textContent = HOUSE_ORDER.length;
-  const hcO = $('#houseOwnedCount'); if(hcO) hcO.textContent = houseOwnedCount();
+  const hn0 = $('#houseTabN'); if(hn0) hn0.textContent = houseOwnedCount() + '/' + HOUSE_ORDER.length;
+  const dn0 = $('#decoTabN'); if(dn0) dn0.textContent = decoOwnedCount() + '/' + DECO.length;
   renderHouseGrid();
+  renderCodiRoom();
   if(!rooms || !stage) return;
   const room = state.decoRoom;
   rooms.innerHTML = MAP_ROOMS.map(r => '<button type="button" class="deco-room' + (r === room ? ' on' : '') + '" data-droom="' + r + '" aria-pressed="' + (r === room) + '">' + ROOM_EMOJI[r] + ' ' + ROOM_LABEL[r] + '</button>').join('');
@@ -11471,7 +11679,7 @@ function renderDeco(){
     $('#decoD').addEventListener('click', () => moveDeco(0, 4));
     $('#decoDel').addEventListener('click', removeDeco);
   } else {
-    tools.innerHTML = '<span class="deco-hint">가구를 누르면 옮기거나 뺄 수 있어! (보유 ' + decoOwnedCount() + '/' + DECO.length + '종 · 한 방에 12개까지 · 🔒는 뽑기에서!)</span>';
+    tools.innerHTML = '<span class="deco-hint">가구를 누르면 옮기거나 빼! (한 방 12개까지)</span>';
   }
   const fl = $('#decoFilter');
   if(fl){
@@ -11492,7 +11700,7 @@ function renderDeco(){
       return '<button type="button" class="deco-pal ' + g + ' locked" data-fur="' + d.id + '" data-grade="' + g + '" data-locked="1" aria-label="' + d.name + ' · ' + GRADE_LABEL[g] + ' · 잠김 · 뽑기에서 만나요">'
         + gradeBadge(g)
         + '<span class="deco-pal-art">' + d.art() + '</span><b>' + d.name + '</b>'
-        + '<span class="dp-lock">🔒 뽑기</span>'
+        + '<span class="dp-lock" aria-hidden="true">' + ic('lock', 11) + '</span>'
         + '</button>';
     }
     return '<button type="button" class="deco-pal ' + g + '" data-fur="' + d.id + '" data-grade="' + g + '" aria-label="' + d.name + ' · ' + GRADE_LABEL[g] + ' 놓기">'
@@ -11510,6 +11718,7 @@ function init(){
   loadState();
   decoOwnedInit();   /* R12: 가구·소품 보유 복원 + 방에 놓인 가구 마이그레이션 (사라지지 않게 보호) */
   houseOwnedInit();  /* R12: 집 종류 보유 복원 + 지금 살고 있는 집(mm.house.style) 마이그레이션 */
+  codiInitTabs();    /* R16: 꾸미기 3탭(옷장·집·가구·펫) 마지막 위치 복원 */
   expSettleAll();   /* R11: 새 계단식 곡선보다 큰 기존 EXP는 자동 정산 (레벨·EXP는 절대 줄이지 않아요) */
   // R13: 어제 상한에 걸려 미뤄 둔 레벨이 있으면 먼저 올려 줍니다 (더 이상 쓰지 않는 옛 돌보기 보상 코드는 정리)
   const heldLines = grantHeldLevels();
@@ -11551,6 +11760,9 @@ function init(){
     sfx('tap'); switchTab(b.dataset.tab);
   }));
   $('#btnSettings').addEventListener('click', openSettings);
+  $$('#codiTabs .cseg').forEach(b => b.addEventListener('click', () => setCodiTop(b.dataset.ctab)));
+  $$('#decoSubTabs .csub').forEach(b => b.addEventListener('click', () => setCodiCat(b.dataset.dsub === 'room' ? 'room' : 'deco')));
+  const spg = $('#setPetKindGo'); if(spg) spg.addEventListener('click', () => { sfx('tap'); closeSettings(); if(!petUnlocked()){ showLockCard('반려동물 친구', 15, codiLockMsg('pets')); return; } switchTab('codi'); setCodiCat('pets'); });
   $('#setClose').addEventListener('click', () => { sfx('tap'); closeSettings(); });
   $('#settings').addEventListener('click', e => { if(e.target === $('#settings')) closeSettings(); });
   const mgStarBtn = $('#mgGoStar'); if(mgStarBtn) mgStarBtn.addEventListener('click', () => { sfx('tap'); mgShow('star'); });
@@ -11762,7 +11974,7 @@ window.MM = {
   openNote: openNote, drawNote: drawNote, closeNote: closeNote, saveProfile: saveProfile,
   openPhotoModal: openPhotoModal, closePhotoModal: closePhotoModal, photoDataURL: buildPhotoDataURL,
   fname: fname, friendLv: friendLv, lvOf: friendLv, isOwned: isOwned, item: id => ITEMS[id],
-  wearItem: wearItem, wearAcc: wearAcc, setCodiCat: setCodiCat,
+  wearItem: wearItem, wearAcc: wearAcc, setCodiCat: setCodiCat, setCodiTop: setCodiTop, codiTab: () => state.codiCat,
   enterRoom: enterRoom, exitRoom: exitRoom, goRoom: goRoom, feedRoom: feedRoom, openRoomSnack: openRoomSnack, closeRoomSnack: closeRoomSnack,
   bathWash: bathWash, bathScrub: bathScrub, playBall: playBall, playBalloon: playBalloon, roomPetPlay: roomPetPlay, bedToggle: bedToggle,
   openPicker: openPicker, chooseFriend: chooseFriend,
