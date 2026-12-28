@@ -1139,6 +1139,59 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .deco-pal-art svg{ max-width:100%; max-height:100%; width:auto; height:100%; display:block; }
 .deco-pal b{ font-family:var(--f-title); font-weight:400; font-size:11px; color:var(--ink); white-space:nowrap; }
 
+/* ---------- R12: 집 꾸미기·집 종류 잠금(뽑기) · 상황 대화 다음 버튼 · 백업 카드 ---------- */
+.deco-pal.locked{ background:#F6F0F4; border-style:dashed; border-color:#E2CCD8; box-shadow:none; }
+.deco-pal.locked .deco-pal-art{ opacity:.42; filter:grayscale(.35); }
+.deco-pal.locked b{ color:#8A5E74; }
+.deco-pal .dp-lock{ position:static; display:inline-flex; margin-top:1px; font-family:var(--f-title); font-weight:400; font-size:8.5px; line-height:1.35; padding:1px 6px; border-radius:999px; background:#FFF1D6; border:1.5px solid #E7C06A; color:#7A4A0E; white-space:nowrap; }
+.house-card .hc-lock{ flex:none; font-family:var(--f-title); font-weight:400; font-size:8.5px; line-height:1.35; padding:1px 5px; border-radius:999px; background:#FFF1D6; border:1.5px solid #E7C06A; color:#7A4A0E; white-space:nowrap; }
+.house-card .house-tags{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.deco-pal.rare.locked{ background:linear-gradient(180deg,#F3F6FB,#F4F1FA); border-color:#CBD4EE; }
+.deco-pal.legend.locked{ background:linear-gradient(180deg,#FBF6E6,#F8EEF2); border-color:#E2CC8C; }
+.df-chip small{ font-size:9.5px; color:#8A5E74; font-family:var(--f-body); font-weight:600; }
+.house-card.locked{ background:#F6F0F4; border-style:dashed; border-color:#E2CCD8; box-shadow:none; }
+.house-card.locked .house-art{ opacity:.42; filter:grayscale(.35); }
+.house-card.locked .house-tx b{ color:#8A5E74; }
+.house-card.rare.locked{ background:linear-gradient(180deg,#F3F6FB,#F4F1FA); border-color:#CBD4EE; }
+.house-card.legend.locked{ background:linear-gradient(160deg,#FBF6E6,#F8EEF2); border-color:#E2CC8C; }
+.theme-btn.locked{ background:#F6F0F4; border-style:dashed; border-color:#E2CCD8; box-shadow:none; color:#8A5E74; }
+.theme-btn.locked .theme-sw{ opacity:.45; filter:grayscale(.4); }
+.theme-btn .theme-lock{ flex:none; display:inline-flex; font-size:12px; color:#8A5E74; }
+.rev-badge.deco{ background:linear-gradient(90deg,#DFF3FF,#FFE8F2); color:#2E5E8E; border-color:#9CC6EE; }
+.rev-badge.deco.legend{ background:linear-gradient(90deg,#FFE58F,#FFD4E8,#DCD0FF); color:#6A3E08; border-color:#D9A93E; }
+.rev-badge.deco.house{ background:linear-gradient(90deg,#FFEBC9,#DFF3FF); color:#2E5E8E; border-color:#9CC6EE; }
+.rev-badge.deco.house.legend{ background:linear-gradient(90deg,#FFE58F,#FFD4E8,#DCD0FF); color:#6A3E08; border-color:#D9A93E; }
+.conv-feed-tools{ display:flex; align-items:center; justify-content:center; gap:4px 8px; flex-wrap:nowrap; width:100%; max-width:100%; }
+.conv-feed-tools .conv-meaning{ flex:1 1 auto; min-width:0; text-align:left; font-size:12px; line-height:1.3; }
+.conv-feed-tools .conv-listen{ flex:none; min-height:44px; padding:0 10px; font-size:12.5px; }
+.conv-next-big{ width:100%; max-width:300px; min-height:56px; font-size:17.5px; margin-top:4px; }
+/* 설정: 내 데이터 백업 / 불러오기 */
+.bk-box{ display:flex; flex-direction:column; gap:7px; }
+.bk-btns{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; }
+.bk-btns .btn-soft{ min-height:46px; padding:6px 4px; font-size:12.5px; line-height:1.2; white-space:normal; }
+.bk-out, .bk-in{ width:100%; min-height:76px; border-radius:14px; border:2px solid var(--line2); background:#FFF9FB; padding:8px 10px; font-family:var(--f-body); font-size:11px; color:var(--ink); line-height:1.35; word-break:break-all; resize:vertical; -webkit-user-select:text; user-select:text; }
+.bk-out{ background:#F2F8FF; border-color:#BFD9F2; color:#234E82; }
+.bk-in-row{ display:flex; gap:6px; align-items:stretch; }
+.bk-in-row .btn-soft, .bk-in-row .btn-primary{ flex:1; min-height:48px; padding:0 8px; font-size:13.5px; white-space:nowrap; }
+.bk-file{ position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.bk-file input{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+.bk-msg{ font-size:11.5px; line-height:1.4; border-radius:12px; padding:6px 9px; text-align:center; word-break:keep-all; }
+.bk-msg.ok{ background:#E9F9EE; border:1.5px solid #A7E3B8; color:#26744A; }
+.bk-msg.err{ background:#FFF0F0; border:1.5px solid #F0A0A0; color:#A83232; }
+.bk-confirm{ position:fixed; inset:0; z-index:92; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(90,51,71,.5); }
+.bk-cf-card{ width:min(100%, 330px); background:#FFFDF5; border:3px solid #B9D5F2; border-radius:26px; padding:16px 15px 14px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; box-shadow:0 16px 36px rgba(60,40,90,.28); }
+.bk-cf-card .bk-cf-ic{ font-size:30px; line-height:1; }
+.bk-cf-card h2{ font-family:var(--f-title); font-weight:400; font-size:18px; color:var(--ink); line-height:1.3; word-break:keep-all; }
+.bk-cf-card p{ font-size:12.5px; color:var(--ink2); line-height:1.45; word-break:keep-all; }
+.bk-cf-card .bk-cf-cmp{ display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%; }
+.bk-cf-card .bk-cf-cmp span{ display:flex; flex-direction:column; gap:1px; border-radius:12px; padding:6px 4px; font-size:11px; border:1.5px solid var(--line2); background:#fff; color:var(--ink2); }
+.bk-cf-card .bk-cf-cmp span i{ font-style:normal; font-size:10px; color:var(--ink2); }
+.bk-cf-card .bk-cf-cmp span b{ font-family:var(--f-title); font-weight:400; font-size:13px; color:var(--ink); }
+.bk-cf-card .bk-cf-cmp span em{ font-style:normal; font-size:12px; color:#8A5E13; font-weight:700; }
+.bk-cf-card .bk-cf-cmp .bk-cf-new{ border-color:#A7D9BF; background:#F0FBF5; }
+.bk-cf-btns{ display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; margin-top:2px; }
+.bk-cf-btns .btn-primary, .bk-cf-btns .btn-ghost{ min-height:48px; padding:0 8px; font-size:15px; }
+
 /* ---------- wide ---------- */
 @media (min-width:760px){
   .stage{ height:clamp(285px, 33vh, 345px); }
@@ -2041,10 +2094,10 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
         </section>
       </div>
       <section class="panel" id="cat-deco" hidden>
-        <div class="panel-head"><h2>집 꾸미기</h2><span class="panel-sub">Lv.10부터! 가구·소품 <b id="decoCount">0</b>종 · 집 <b id="houseCount">0</b>종</span></div>
-        <div class="deco-subhead"><span class="ds-t">🏠 집 종류</span><span class="ds-s">집 외관과 방 분위기를 골라 봐! (전설은 궁전 ♥)</span></div>
+        <div class="panel-head"><h2>집 꾸미기</h2><span class="panel-sub">Lv.10부터! 가구·소품 <b id="decoCount">0</b>종 (보유 <b id="decoOwnedCount">0</b>) · 집 <b id="houseCount">0</b>종 (보유 <b id="houseOwnedCount">0</b>)</span></div>
+        <div class="deco-subhead"><span class="ds-t">🏠 집 종류</span><span class="ds-s">집 외관과 방 분위기를 골라 봐! · 🔒는 뽑기에서 (전설은 궁전 ♥)</span></div>
         <div class="house-grid" id="houseGrid" role="group" aria-label="집 종류 고르기"></div>
-        <div class="deco-subhead"><span class="ds-t">🧸 방 가구·소품</span><span class="ds-s">방을 골라 놓아 봐! (한 방 12개까지)</span></div>
+        <div class="deco-subhead"><span class="ds-t">🧸 방 가구·소품</span><span class="ds-s">방을 골라 놓아 봐! · 🔒는 뽑기에서 (한 방 12개까지)</span></div>
         <div class="deco-rooms" id="decoRooms"></div>
         <div class="deco-stage-wrap"><div class="deco-stage" id="decoStage"></div></div>
         <div class="deco-tools" id="decoTools"></div>
@@ -2127,7 +2180,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mdg-tx"><b>오늘 3번 다 놀았어요!</b><small>대신 영어단어·상황 대화 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤💬</small></span>
           <span class="mdg-go" aria-hidden="true">›</span>
         </button>
-        <p class="mg-note">✨ EXP를 모으면 자동 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500 EXP) · <b>🎮 미니게임 미션</b> 4개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기</b>는 <b>하루 제한 없이 무한!</b> ♾ (1,500단어 · 255대화)</p>
+        <p class="mg-note">✨ EXP를 모으면 자동 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500 EXP) · <b>🎮 미니게임 미션</b> 5개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기</b>는 <b>하루 제한 없이 무한!</b> ♾ (1,500단어 · 255대화)</p>
         <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
       </div>
       <div class="mg-star-view" id="mgStar" hidden>
@@ -2207,7 +2260,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <div class="gacha-card">
         <div class="gacha-machine" id="machine"></div>
         <button type="button" class="btn-primary" id="btnPull"><span class="inl-star" id="pullStar" aria-hidden="true"></span>50개로 뽑기!</button>
-        <p class="gacha-hint">새 옷·신발·액세서리·방 소품·특별 간식이 나와!<br>이미 가진 게 나오면 <b>★ 5개</b>를 돌려줘!</p>
+        <p class="gacha-hint">새 옷·신발·액세서리·방 소품·특별 간식, 그리고 <b>집 가구·소품 · 집 종류(전설 궁전!)</b>가 나와!<br>이미 가진 게 나오면 <b>★ 5개</b>를 돌려줘!</p>
         <div class="rate-box" id="gachaRates"></div>
       </div>
       <section class="panel" id="weeklyPanel"></section>
@@ -2242,7 +2295,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <ul class="w-how-list">
         <li><i>1</i><span>우리 집을 구경하고 <b>셋 중에 친구를 골라요</b></span></li>
         <li><i>2</i><span><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>로 돌봐 줘! 하루 다 챙기면 <b>다음 날 레벨 +1</b></span></li>
-        <li><i>3</i><span><b>📋 일일미션</b> — <b>🏠 돌보기 미션</b>(우리 집 5곳 완료 → 한 곳당 <b>✨ EXP +60</b> · 하루 최대 +300)과 <b>🎮 미니게임 미션</b>(4개 완료 → <b>⭐+30 · ✨+50</b>)이 매일 새로 시작돼요!</span></li>
+        <li><i>3</i><span><b>📋 일일미션</b> — <b>🏠 돌보기 미션</b>(우리 집 5곳 완료 → 한 곳당 <b>✨ EXP +60</b> · 하루 최대 +300)과 <b>🎮 미니게임 미션</b>(5개 완료 → <b>⭐+30 · ✨+50</b>)이 매일 새로 시작돼요!</span></li>
         <li><i>4</i><span><b>🎮 미니게임</b> — <b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>로 <b>⭐ 별 + ✨ EXP</b>! 셋 다 <b>하루 3번</b>이고, 다 놀면 내일 다시 열려요. <b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기</b>는 <b>무한!</b> ✨ EXP가 차면 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500)</span></li>
         <li><i>5</i><span>모은 별로 <b>뽑기·꾸미기</b>! <b>Lv.5·12·20</b>이 되면 쪼꼬미가 <b>✨🐣→✨반짝→👼구름 요정→👑전설 구름</b>으로 <b>진화</b>해요! 낮은 확률로 <b>👑 전설 의상</b>도 나와요! (자세한 건 <b>📖 설명서</b>)</span></li>
       </ul>
@@ -2313,7 +2366,25 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <button type="button" class="set-row install-row" id="setInstall"><span>📲 홈 화면에 바로가기 추가</span><b id="setInstallVal">추가하기</b></button>
       <button type="button" class="set-row" id="setSound"><span id="setSoundLabel">🔊 효과음</span><b id="setSoundVal">켜짐</b></button>
     </section>
+    <section class="set-sec" id="backupSec">
+      <div class="set-sec-head"><h3>💾 내 데이터 백업 / 불러오기</h3><span>로그인 없이 폰 이동 · 복구!</span></div>
+      <p class="set-note">이 기기의 구름빵 쪼꼬미 기록(레벨·별·옷·가구·집 등 <b>mm.*</b>)을 <b>백업 코드</b> 하나로 만들어 두고, 다른 폰이나 지워진 뒤에도 그대로 되살릴 수 있어요. 개인정보 없이 이 기기 안에서만 처리돼요!</p>
+      <div class="bk-box">
+        <div class="bk-btns">
+          <button type="button" class="btn-soft" id="bkCopy">📋 백업 코드 복사</button>
+          <button type="button" class="btn-soft" id="bkSave">📥 백업 파일 저장</button>
+        </div>
+        <textarea class="bk-out" id="bkOut" readonly hidden spellcheck="false" aria-label="백업 코드"></textarea>
+        <textarea class="bk-in" id="bkIn" placeholder="여기에 백업 코드를 붙여넣거나, 📄 .txt 백업 파일을 골라 주세요" spellcheck="false" aria-label="불러올 백업 코드"></textarea>
+        <div class="bk-in-row">
+          <label class="btn-soft bk-file" for="bkFile">📄 .txt 파일<input type="file" id="bkFile" accept=".txt,text/plain"></label>
+          <button type="button" class="btn-primary" id="bkLoad">📂 불러오기</button>
+        </div>
+        <p class="bk-msg" id="bkMsg" hidden></p>
+      </div>
+    </section>
   </div>
+  <div class="bk-confirm" id="bkConfirm" hidden></div>
 </div>
 
 <!-- level up pop -->
@@ -2528,7 +2599,7 @@ const MAP_ROOMS = ['living','kitchen','bath','play','bed','yard'];
 /* =====================================================================
    R9: 일일미션 2탭 — 🏠 돌보기 미션 · 🎮 미니게임 미션 (매일 자정에 새로 시작!)
    - 돌보기: 거실·부엌·욕실·놀이터·침실 5곳을 오늘 하나씩 완료 → 한 곳당 ✨ EXP +60 (하루 5곳 = +300, R11)
-   - 미니게임: 별모으기 3판 · 구름 런 3판 · 폭탄 피하기 3판 · 영어단어 10개 → 4개 모두 완료 시 ⭐+30 · ✨+50
+   - 미니게임: 별모으기 3판 · 구름 런 3판 · 폭탄 피하기 3판 · 영어단어 10개 · 상황 대화 10개 → 5개 모두 완료 시 ⭐+30 · ✨+50 (R12)
    - 날짜별 키라 자정이 지나면 자연히 새로 시작돼요. 기존 mm.tw.* 등 저장값은 지우지 않고 그대로 보존!
    ===================================================================== */
 const CARE_MISSION_ROOMS = ['bed','bath','play','kitchen','living'];   /* 5F → 1F */
@@ -2538,6 +2609,7 @@ const MG_MISSION_ITEMS = [
   { key:'jump', emoji:'🏃‍♀️', name:'구름 런',       goal:3,  sub:'오늘 3판 놀기' },
   { key:'bomb', emoji:'💣', name:'폭탄 피하기',     goal:3,  sub:'오늘 3판 놀기' },
   { key:'eng',  emoji:'🔤', name:'영어단어 퀴즈',   goal:10, sub:'오늘 맞힌 단어 10개' },
+  { key:'conv', emoji:'💬', name:'상황 대화 고르기', goal:10, sub:'오늘 맞힌 대화 10개' },
 ];
 const MG_BONUS_STARS = 30, MG_BONUS_EXP = 50;
 const CARE_MISS_EXP = 60;   /* R11: 돌보기 미션 한 곳 완료당 ✨ EXP +60 (하루 5곳 = +300) */
@@ -2549,6 +2621,7 @@ function careMissAllDone(){ return CARE_MISSION_ROOMS.every(r => careMissDone(r)
 function careClaimDone(){ return getKey('mm.dailyCareClaim.' + todayKey(), '') !== ''; }
 function mgMissCount(it){
   if(it.key === 'eng') return Math.min(it.goal, Math.max(0, engTodayN()));
+  if(it.key === 'conv') return Math.min(it.goal, Math.max(0, convTodayN()));
   return Math.min(it.goal, playUsedToday(it.key));
 }
 function mgMissDone(it){ return mgMissCount(it) >= it.goal; }
@@ -2585,6 +2658,39 @@ const HOUSE_STYLES = {
     wall1:'#2E2A66', wall2:'#514692', floor:'#211C48', dot:'rgba(255,240,180,.6)', rug:'rgba(190,170,255,.32)' },
 };
 function houseStyleDef(id){ return HOUSE_STYLES[id] || HOUSE_STYLES.house_strawberry; }
+/* ── R12: 집 종류도 뽑기로 모아요! 보유 목록 mm.ownedHouses (기본 스타터 1종 + 뽑은 집 + 지금 살고 있는 집) ── */
+const HOUSE_KEY = 'mm.ownedHouses';
+const HOUSE_STARTER_IDS = ['house_strawberry'];
+let houseOwnedCache = null;
+function houseStoredRaw(){
+  try{ const a = JSON.parse(getKey(HOUSE_KEY, 'null')); return Array.isArray(a) ? a.filter(id => typeof id === 'string' && HOUSE_STYLES[id]) : null; }catch(e){ return null; }
+}
+function houseOwnedList(){
+  if(houseOwnedCache) return houseOwnedCache;
+  const stored = houseStoredRaw() || [];
+  const set = {};
+  stored.forEach(id => { set[id] = true; });
+  HOUSE_STARTER_IDS.forEach(id => { set[id] = true; });
+  houseOwnedCache = HOUSE_ORDER.filter(id => set[id]);
+  return houseOwnedCache;
+}
+function houseOwned(id){ return !!HOUSE_STYLES[id] && houseOwnedList().indexOf(id) >= 0; }
+function houseOwnedCount(){ return houseOwnedList().length; }
+function houseOwnedSave(list){ houseOwnedCache = HOUSE_ORDER.filter(id => list.indexOf(id) >= 0); saveKey(HOUSE_KEY, JSON.stringify(houseOwnedCache)); }
+function houseOwn(id){ if(!HOUSE_STYLES[id] || houseOwned(id)) return false; houseOwnedSave(houseOwnedList().concat([id])); return true; }
+/* R12 마이그레이션: 지금 살고 있는 집(mm.house.style)은 이미 가진 집으로 옮겨요 (빼앗기지 않게 보호!) */
+function houseOwnedInit(){
+  houseOwnedCache = null;
+  const stored = houseStoredRaw();
+  const set = {};
+  (stored || []).forEach(id => { set[id] = true; });
+  const cur = state.houseStyle;
+  if(cur && HOUSE_STYLES[cur]) set[cur] = true;
+  HOUSE_STARTER_IDS.forEach(id => { set[id] = true; });
+  const merged = HOUSE_ORDER.filter(id => set[id]);
+  houseOwnedCache = merged;
+  if(!stored || merged.length !== stored.length) saveKey(HOUSE_KEY, JSON.stringify(merged));
+}
 function houseVars(el, id){
   if(!el) return;
   const hid = HOUSE_STYLES[id] ? id : 'house_strawberry';
@@ -2990,6 +3096,9 @@ const ACC_POS = {
 const GACHA_POOL = Object.keys(ITEMS).filter(id => !ITEMS[id].basic && !ITEMS[id].reward);
 const GACHA_COST = 50;
 const GACHA_RATES = { common:0.64, rare:0.35, legend:0.01 };   /* R9: 일반 64% · 희귀 35% · 전설 1% (합계 100%) */
+/* R12: 가구·소품('deco:')과 집 종류('house:')도 같은 등급 풀에 들어가요 (확률 64/35/1% 그대로!) */
+const GACHA_DECO_PREFIX = 'deco:';
+const GACHA_HOUSE_PREFIX = 'house:';
 const LEGEND_IDS = ['leg_princess','leg_prince','leg_soldier','leg_fairy','leg_space','leg_magician','leg_angel','leg_cake','leg_mermaid','leg_butterfly'];
 function isLegend(id){ return !!(ITEMS[id] && ITEMS[id].rarity === 'legend'); }
 /* ── R6 등급 체계: 모든 아이템(기존+신규)에 일반 / 희귀 / 전설 ── */
@@ -3007,21 +3116,45 @@ function gradeBadge(grade, cls){
   const g = normGrade(grade);
   return '<span class="grade-badge g-' + g + (cls ? ' ' + cls : '') + '">' + (GRADE_ICON[g] ? GRADE_ICON[g] + ' ' : '') + GRADE_LABEL[g] + '</span>';
 }
-function gachaTier(id){ return gradeOfItem(id); }
-function gachaPools(){ const out = { common:[], rare:[], legend:[] }; GACHA_POOL.forEach(id => out[gachaTier(id)].push(id)); return out; }
+function isGachaDeco(id){ return typeof id === 'string' && id.indexOf(GACHA_DECO_PREFIX) === 0; }
+function isGachaHouse(id){ return typeof id === 'string' && id.indexOf(GACHA_HOUSE_PREFIX) === 0; }
+function gachaDecoId(id){ return String(id).slice(GACHA_DECO_PREFIX.length); }
+function gachaHouseId(id){ return String(id).slice(GACHA_HOUSE_PREFIX.length); }
+function gachaTier(id){
+  if(isGachaDeco(id)) return gradeOfDeco(gachaDecoId(id));
+  if(isGachaHouse(id)) return normGrade((HOUSE_STYLES[gachaHouseId(id)] || {}).grade);
+  return gradeOfItem(id);
+}
+/* 그 등급의 전체 풀 (중복 환급용 — 다 모았을 때만 쓰여요) */
+function gachaAllPools(){
+  const out = { common:[], rare:[], legend:[] };
+  GACHA_POOL.forEach(id => out[gachaTier(id)].push(id));
+  DECO.forEach(d => out[normGrade(d.grade)].push(GACHA_DECO_PREFIX + d.id));
+  HOUSE_ORDER.forEach(id => out[normGrade(HOUSE_STYLES[id].grade)].push(GACHA_HOUSE_PREFIX + id));
+  return out;
+}
+/* 지금 뽑을 수 있는 미보유 풀 — 의상·신발·액세서리·방 소품·특별 간식 + 집 가구·소품 + 집 종류 */
+function gachaPools(){
+  const out = { common:[], rare:[], legend:[] };
+  GACHA_POOL.forEach(id => { if(!state.owned[id]) out[gachaTier(id)].push(id); });
+  DECO.forEach(d => { if(!decoOwned(d.id)) out[normGrade(d.grade)].push(GACHA_DECO_PREFIX + d.id); });
+  HOUSE_ORDER.forEach(id => { if(!houseOwned(id)) out[normGrade(HOUSE_STYLES[id].grade)].push(GACHA_HOUSE_PREFIX + id); });
+  return out;
+}
 function gachaRatesList(){
-  const p = gachaPools();
+  const p = gachaPools(), all = gachaAllPools();
   return [
-    { id:'common', label:'일반', rate:GACHA_RATES.common, n:p.common.length },
-    { id:'rare', label:'희귀', rate:GACHA_RATES.rare, n:p.rare.length },
-    { id:'legend', label:'전설', rate:GACHA_RATES.legend, n:p.legend.length },
+    { id:'common', label:'일반', rate:GACHA_RATES.common, n:p.common.length, total:all.common.length },
+    { id:'rare', label:'희귀', rate:GACHA_RATES.rare, n:p.rare.length, total:all.rare.length },
+    { id:'legend', label:'전설', rate:GACHA_RATES.legend, n:p.legend.length, total:all.legend.length },
   ];
 }
 function rollGachaId(){
-  const p = gachaPools(); const r = Math.random();
-  if(r < GACHA_RATES.common) return pick(p.common);
-  if(r < GACHA_RATES.common + GACHA_RATES.rare) return pick(p.rare);
-  return pick(p.legend);
+  const p = gachaPools(), all = gachaAllPools(); const r = Math.random();
+  const tier = r < GACHA_RATES.common ? 'common' : (r < GACHA_RATES.common + GACHA_RATES.rare ? 'rare' : 'legend');
+  /* 그 등급을 전부 모았으면 전체 풀에서 중복(★5 환급)이 나와요 */
+  const pool = p[tier].length ? p[tier] : all[tier];
+  return pick(pool);
 }
 const TABS = ['care','codi','game','gacha'];
 const PET_LINES = ['히히~ 간지러워!', '쓰담쓰담 기분 좋아 ♪', '또 쓰다듬어 줘~ ♥', '한 번 더! 한 번 더!', '복실복실 폭신폭신~'];
@@ -4618,7 +4751,7 @@ function renderGuide(){
   const c1 = td.next
     ? '<button type="button" class="gchip g-care" data-guide="care" data-room="' + td.next.room + '" aria-label="' + td.next.label + ' 하러 가기"><span class="g-ic">' + td.next.emoji + '</span><b>' + td.next.label + '</b><em>돌보기 ' + td.doneN + '/' + td.total + '</em></button>'
     : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>오늘 EXP +300</em></button>';
-  const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (🏠 돌보기 ' + mDone + '/5 · 🎮 미니게임 ' + mgMissDoneCount() + '/4)"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
+  const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (🏠 돌보기 ' + mDone + '/5 · 🎮 미니게임 ' + mgMissDoneCount() + '/5)"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
   const c3 = '<button type="button" class="gchip g-jt" data-guide="game" aria-label="미니게임 놀러 가기"><span class="g-ic">🎮</span><b>미니게임</b><em>별 + EXP</em></button>';
   let c4;
   if(lv < 10) c4 = '<button type="button" class="gchip g-goal" data-guide="goal" aria-label="다음 목표: 야외까지 ' + (10 - lv) + '레벨"><span class="g-ic">🌳</span><b>야외까지 ' + (10 - lv) + '</b><em>레벨 남음</em></button>';
@@ -5972,6 +6105,12 @@ function wearAcc(id){ wearItem('acc', id); }
 const THEME_HOUSE = { strawberry:'house_strawberry', cloud:'house_cloud', mint:'house_mint', night:'house_palace_star' };
 function setTheme(id){
   if(!THEMES[id]) return;
+  const thHid = THEME_HOUSE[id];
+  if(thHid && HOUSE_STYLES[thHid] && !houseOwned(thHid)){
+    sfx('error');
+    toast('🔒 ' + HOUSE_STYLES[thHid].name + ' 집은 뽑기에서 만날 수 있어요! 🎁', 2200);
+    return;
+  }
   state.theme = id;
   saveKey('mm.theme', id);
   const hid = THEME_HOUSE[id];
@@ -5985,6 +6124,7 @@ function setTheme(id){
 }
 function setHouseStyle(id){
   if(!HOUSE_STYLES[id]) return;
+  if(!houseOwned(id)){ sfx('error'); toast('뽑기에서 만날 수 있어요! 🎁', 1800); return; }
   state.houseStyle = id;
   saveKey('mm.house.style', id);
   const H = HOUSE_STYLES[id];
@@ -6034,9 +6174,12 @@ function renderCodiRoom(){
   const themeGrid = $('#themeGrid');
   themeGrid.innerHTML = Object.keys(THEMES).map(id => {
     const t = THEMES[id], sel = state.theme === id;
-    return '<button type="button" class="theme-btn ' + (sel ? 'sel' : '') + '" data-theme="' + id + '" aria-pressed="' + sel + '">'
+    const thHid = THEME_HOUSE[id];
+    const locked = !!(thHid && HOUSE_STYLES[thHid] && !houseOwned(thHid));
+    return '<button type="button" class="theme-btn ' + (sel ? 'sel ' : '') + (locked ? 'locked' : '') + '" data-theme="' + id + '" aria-pressed="' + (sel && !locked) + '"' + (locked ? ' aria-label="' + t.name + ' 테마 · 잠김 · 뽑기에서 만나요"' : '') + '>'
       + '<span class="theme-sw" style="background:' + t.sw + '"></span><span class="theme-name">' + t.name + '</span>'
-      + (sel ? '<span class="theme-check">' + ic('check', 14) + '</span>' : '') + '</button>';
+      + (locked ? '<span class="theme-lock">🔒</span>' : (sel ? '<span class="theme-check">' + ic('check', 14) + '</span>' : ''))
+      + '</button>';
   }).join('');
   $$('.theme-btn', themeGrid).forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
 
@@ -6081,7 +6224,7 @@ function renderCodi(){
   const cats = $('#codiCats');
   cats.innerHTML = CODI_CATS.map(c => {
     const lock = (c.id === 'deco' && !decoUnlocked());
-    const cnt = c.id === 'deco' ? (' · 가구·소품 ' + DECO.length + '종 · 집 ' + HOUSE_ORDER.length + '종') : '';
+    const cnt = c.id === 'deco' ? (' · 가구·소품 ' + decoOwnedCount() + '/' + DECO.length + '종 · 집 ' + houseOwnedCount() + '/' + HOUSE_ORDER.length + '종') : '';
     return '<button type="button" class="ccat ' + (state.codiCat === c.id ? 'on' : '') + (lock ? ' locked' : '') + '" data-cat="' + c.id + '" role="tab" aria-selected="' + (state.codiCat === c.id) + '" title="' + c.label + cnt + '" aria-label="' + c.label + (lock ? ' (Lv.10에 열려요' + cnt + ')' : cnt) + '"><span aria-hidden="true">' + (lock ? '🔒' : c.emoji) + '</span>' + c.label + '</button>';
   }).join('');
   $$('.ccat', cats).forEach(b => b.addEventListener('click', () => setCodiCat(b.dataset.cat)));
@@ -6122,6 +6265,8 @@ function itemArt(id){
   return it.type === 'prop' ? propSVG(id) : foodSVG(id);
 }
 function revealItemArt(id){
+  if(isGachaDeco(id)){ const d = decoItem(gachaDecoId(id)); return d ? d.art() : ''; }
+  if(isGachaHouse(id)) return houseThumbSVG(gachaHouseId(id));
   const it = ITEMS[id]; if(it.type === 'acc') return accRevealSVG(id);
   if(isLegend(id)) return legendFullSVG(id);
   if(it.type === 'outfit' || it.type === 'shoes') return '<svg viewBox="78 228 164 126" aria-hidden="true">' + (it.type === 'outfit' ? outfitInner(id) : '') + (it.type === 'shoes' ? shoeInner(id) : '') + '</svg>';
@@ -6149,10 +6294,23 @@ function doPull(){
   const m = $('#machine'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
   setTimeout(() => {
     const id = rollGachaId();
-    const isNew = !state.owned[id];
-    if(isNew){ state.owned[id] = true; saveKey('mm.own.' + id, '1'); }
-    else { addCoins(5); }
-    state.lastReveal = { id:id, isNew:isNew, refund:isNew ? 0 : 5 };
+    let kind = 'item', isNew = false;
+    if(isGachaDeco(id)){
+      kind = 'deco';
+      const did = gachaDecoId(id);
+      isNew = !decoOwned(did);
+      if(isNew) decoOwn(did); else addCoins(5);
+    } else if(isGachaHouse(id)){
+      kind = 'house';
+      const hid = gachaHouseId(id);
+      isNew = !houseOwned(hid);
+      if(isNew) houseOwn(hid); else addCoins(5);
+    } else {
+      isNew = !state.owned[id];
+      if(isNew){ state.owned[id] = true; saveKey('mm.own.' + id, '1'); }
+      else { addCoins(5); }
+    }
+    state.lastReveal = { id:id, kind:kind, decoId: kind === 'deco' ? gachaDecoId(id) : null, houseId: kind === 'house' ? gachaHouseId(id) : null, isNew:isNew, refund:isNew ? 0 : 5 };
     showReveal(id, isNew);
     renderGacha();
     renderCodi();
@@ -6160,18 +6318,40 @@ function doPull(){
   }, 680);
 }
 function showReveal(id, isNew){
-  const it = ITEMS[id];
-  const gd = gradeOfItem(id);
+  const isDeco = isGachaDeco(id), isHouse = isGachaHouse(id);
+  const decoId = isDeco ? gachaDecoId(id) : null;
+  const houseId = isHouse ? gachaHouseId(id) : null;
+  const it = (!isDeco && !isHouse) ? ITEMS[id] : null;
+  const decoIt = isDeco ? decoItem(decoId) : null;
+  const houseIt = isHouse ? HOUSE_STYLES[houseId] : null;
+  const gd = isDeco ? normGrade(decoIt.grade) : (isHouse ? normGrade(houseIt.grade) : gradeOfItem(id));
   const lg = gd === 'legend';
   const rare = gd === 'rare';
+  const nm = isDeco ? decoIt.name : (isHouse ? houseIt.name : it.name);
+  const desc = isDeco ? '집 꾸미기 · 방에 놓아 봐!' : (isHouse ? ('집 종류 · ' + (decoUnlocked() ? '우리 집을 바꿔 봐!' : 'Lv.10부터 바꿀 수 있어!')) : it.desc);
   const rv = $('#reveal');
   const sparks = lg ? '<div class="legend-sparks" aria-hidden="true">' + [[8,16,16],[82,10,13],[74,68,11],[12,72,12],[50,6,10],[91,42,9],[5,44,9],[58,86,10]].map((sp,i) => '<i style="left:' + sp[0] + '%;top:' + sp[1] + '%;width:' + sp[2] + 'px;height:' + sp[2] + 'px;animation-delay:' + (i * 0.2).toFixed(2) + 's"></i>').join('') + '</div>' : '';
-  const badge = lg
-    ? '<span class="rev-badge legend">✨ 전설 획득!' + (isNew ? '' : ' · 중복') + '</span>'
-    : '<span class="rev-badge ' + (isNew ? '' : 'dup') + '">' + (isNew ? 'NEW · 새 아이템!' : '+ 별 5개 환급') + '</span>';
-  const btns = lg
-    ? '<div class="rev-btns"><button type="button" class="btn-primary btn-legend" id="revealWear">✨ 바로 입어보기</button><button type="button" class="btn-ghost" id="revealOk">확인</button></div>'
-    : '<button type="button" class="btn-primary" id="revealOk">좋아! 확인</button>';
+  const badge = isDeco
+    ? (isNew
+        ? '<span class="rev-badge deco' + (lg ? ' legend' : '') + '">🏠 새 가구!' + (lg ? ' · ✨ 전설 획득!' : '') + '</span>'
+        : '<span class="rev-badge dup">🏠 이미 가진 가구 · + 별 5개 환급</span>')
+    : (isHouse
+        ? (isNew
+            ? '<span class="rev-badge deco house' + (lg ? ' legend' : '') + '">' + (lg ? '👑 전설 궁전!' : '🏠 새 집!') + '</span>'
+            : '<span class="rev-badge dup">🏠 이미 가진 집 · + 별 5개 환급</span>')
+        : (lg
+            ? '<span class="rev-badge legend">✨ 전설 획득!' + (isNew ? '' : ' · 중복') + '</span>'
+            : '<span class="rev-badge ' + (isNew ? '' : 'dup') + '">' + (isNew ? 'NEW · 새 아이템!' : '+ 별 5개 환급') + '</span>'));
+  const btns = isDeco || isHouse
+    ? '<div class="rev-btns"><button type="button" class="btn-primary' + (lg ? ' btn-legend' : '') + '" id="revealGoDeco">🏠 집 꾸미러 가기 →</button><button type="button" class="btn-ghost" id="revealOk">확인</button></div>'
+    : (lg
+        ? '<div class="rev-btns"><button type="button" class="btn-primary btn-legend" id="revealWear">✨ 바로 입어보기</button><button type="button" class="btn-ghost" id="revealOk">확인</button></div>'
+        : '<button type="button" class="btn-primary" id="revealOk">좋아! 확인</button>');
+  const extra = isDeco
+    ? (isNew ? (decoUnlocked() ? '집 꾸미기에서 방에 놓아 봐! 다른 가구도 뽑기에서 만나 ♥' : 'Lv.10부터 집 꾸미기에서 놓을 수 있어! 조금만 더 키우면 열려 ♥') : '이미 가진 가구라 별 5개를 돌려줬어!')
+    : (isHouse
+        ? (isNew ? (decoUnlocked() ? '집 꾸미기에서 우리 집으로 바꿔 봐! ♥' : 'Lv.10부터 집을 바꿀 수 있어! 조금만 더 키우면 열려 ♥') : '이미 가진 집이라 별 5개를 돌려줬어!')
+        : (lg ? (isNew ? '전설 의상 획득! 꾸미기에서 언제든 입고 벗을 수 있어 ♥' : '이미 가진 전설 의상이라 별 5개를 돌려줬어!') : (isNew ? typeTag(it) : '이미 가진 아이템이라 별 5개를 돌려줬어!')));
   rv.innerHTML =
     '<div class="reveal-card' + (lg ? ' legend' : (rare ? ' rare' : '')) + '" id="revCard" role="dialog" aria-label="뽑기 결과">'
     + sparks
@@ -6182,10 +6362,10 @@ function showReveal(id, isNew){
     + '</div>'
     + '<div class="rev-info" id="revInfo">'
     +   '<div class="rev-grade-row" id="revGrade">' + gradeBadge(gd) + badge + '</div>'
-    +   '<h2>' + it.name + '</h2>'
-    +   '<p>' + it.desc + '</p>'
-    +   (isNew ? revealLvHTML(it) : '')
-    +   '<p class="rev-extra">' + (lg ? (isNew ? '전설 의상 획득! 꾸미기에서 언제든 입고 벗을 수 있어 ♥' : '이미 가진 전설 의상이라 별 5개를 돌려줬어!') : (isNew ? typeTag(it) : '이미 가진 아이템이라 별 5개를 돌려줬어!')) + '</p>'
+    +   '<h2>' + nm + '</h2>'
+    +   '<p>' + desc + '</p>'
+    +   ((isNew && !isDeco && !isHouse) ? revealLvHTML(it) : '')
+    +   '<p class="rev-extra">' + extra + '</p>'
     +   btns
     + '</div></div>';
   rv.hidden = false;
@@ -6202,6 +6382,8 @@ function showReveal(id, isNew){
   if(ok) ok.addEventListener('click', closeReveal);
   const wearBtn = $('#revealWear');
   if(wearBtn) wearBtn.addEventListener('click', () => { sfx('tap'); wearFromReveal(id); });
+  const goBtn = $('#revealGoDeco');
+  if(goBtn) goBtn.addEventListener('click', () => { sfx('tap'); goDecoFromReveal(isDeco ? decoId : houseId, isHouse ? 'house' : 'deco'); });
 }
 function confettiBurst(big){
   const c = $('#confetti'); if(!c) return;
@@ -6231,6 +6413,19 @@ function wearFromReveal(id){
   setCodiCat('outfit');
   toast('✨ ' + it.name + ' 입었어! ' + fname(f) + '가 최고로 반짝반짝 ♥', 2400);
 }
+/* R12: 뽑기에서 가구·집이 나왔을 때 '🏠 집 꾸미러 가기 →' — 꾸미기 탭의 집 꾸미기로 이동 */
+function goDecoFromReveal(id, kind){
+  closeReveal();
+  switchTab('codi');
+  if(!decoUnlocked()){ showLockCard('집 꾸미기', 10, '뽑은 가구와 집은 Lv.10부터 놓고 바꿀 수 있어요 ♥'); return; }
+  setCodiCat('deco');
+  const nm = kind === 'house' ? ((HOUSE_STYLES[id] || {}).name || '집') : ((decoItem(id) || {}).name || '가구');
+  toast('🏠 ' + nm + ' — ' + (kind === 'house' ? '집 종류' : '방 가구') + '에서 골라 봐! ♥', 2300);
+  setTimeout(() => {
+    const el = kind === 'house' ? $('#houseGrid') : $('#decoPalette');
+    if(el && el.scrollIntoView) el.scrollIntoView({ block:'center' });
+  }, 80);
+}
 function pctStr(v){
   const p = v * 100;
   return (Math.abs(p - Math.round(p)) < 0.05 ? String(Math.round(p)) : p.toFixed(1)) + '%';
@@ -6238,10 +6433,11 @@ function pctStr(v){
 function gachaRatesHTML(){
   const list = gachaRatesList();
   const lbl = { common:'일반', rare:'💎 희귀', legend:'👑 전설' };
-  const pills = list.map(r => '<span class="rate-pill ' + r.id + '"><b>' + lbl[r.id] + ' ' + pctStr(r.rate) + '</b><small>' + (r.id === 'legend' ? '초희귀·' : '') + r.n + '종·각 ' + pctStr(r.rate / r.n) + '</small></span>').join('');
+  const pills = list.map(r => '<span class="rate-pill ' + r.id + '"><b>' + lbl[r.id] + ' ' + pctStr(r.rate) + '</b><small>' + (r.n > 0 ? ((r.id === 'legend' ? '초희귀·' : '') + r.n + '종·각 ' + pctStr(r.rate / r.n)) : '모두 모음 · 중복 ★5') + '</small></span>').join('');
   return '<div class="rate-title"><span>🎲 뽑기 확률 (정직 공개!)</span><span class="rate-star">★' + GACHA_COST + ' / 1회</span></div>'
     + '<div class="rate-pills">' + pills + '</div>'
-    + '<p class="rate-note">등급 배지 <b>일반 / 💎 희귀 / 👑 전설</b>! ✨ <b>전설 의상</b>은 낮은 확률 <b>' + Math.round(GACHA_RATES.legend * 100) + '%</b>로 나와요! 이미 가진 게 나오면 <b>★5 환급</b></p>'
+    + '<p class="rate-note">등급 배지 <b>일반 / 💎 희귀 / 👑 전설</b>! ✨ <b>전설 의상 · 전설 가구 · 전설 궁전</b>은 낮은 확률 <b>' + Math.round(GACHA_RATES.legend * 100) + '%</b>로 나와요! 이미 가진 게 나오면 <b>★5 환급</b></p>'
+    + '<p class="rate-note">🎁 뽑기에는 <b>옷 · 신발 · 액세서리 · 방 소품 · 특별 간식</b>, 그리고 🏠 <b>집 가구·소품 · 집 종류(전설 궁전!)</b>가 모두 나와요! 아직 못 가진 아이템이 풀에 들어 있어서 <b>새 아이템이 더 잘 나와요</b> ♥</p>'
     + '<p class="rate-note">👗 옷·신발·액세서리는 <b>Lv.0~4 · 5~9 · 10~14 · 15~19 · 20+</b> 구간별 레벨 배지가 붙어요! <b>이미 가진 아이템은 레벨과 상관없이 언제든 착용 OK!</b></p>';
 }
 function renderGachaRates(){ const el = $('#gachaRates'); if(el) el.innerHTML = gachaRatesHTML(); }
@@ -6258,9 +6454,29 @@ function legendShowcaseHTML(){
           + '<span class="lc-desc">' + (has ? it.desc : '뽑기 ' + Math.round(GACHA_RATES.legend * 100) + '% · 아직 못 만났어!') + '</span></div>';
       }).join('') + '</div></div>';
 }
+function decoCollHTML(){
+  const own = decoOwnedCount();
+  return '<div class="coll-group"><h3>집 가구 🏠 <small>' + own + '/' + DECO.length + '</small></h3><div class="coll-grid">' + DECO.map(d => {
+    const has = decoOwned(d.id), gd = normGrade(d.grade);
+    return '<div class="coll-tile ' + (has ? 'has' : 'no') + (gd === 'legend' ? ' legend' : (gd === 'rare' ? ' rare' : '')) + '" data-grade="' + gd + '" aria-label="' + (has ? d.name : '아직 못 만난 집 가구') + ' · ' + GRADE_LABEL[gd] + '">'
+      + gradeBadge(gd)
+      + '<div class="ct-art">' + (has ? d.art() : '<span class="qmark">?</span>') + '</div>'
+      + '<span class="ct-name">' + (has ? d.name : '???') + '</span></div>';
+  }).join('') + '</div></div>';
+}
+function houseCollHTML(){
+  const own = houseOwnedCount();
+  return '<div class="coll-group"><h3>집 종류 🏠 <small>' + own + '/' + HOUSE_ORDER.length + '</small></h3><div class="coll-grid">' + HOUSE_ORDER.map(id => {
+    const H = HOUSE_STYLES[id], has = houseOwned(id), gd = normGrade(H.grade);
+    return '<div class="coll-tile ' + (has ? 'has' : 'no') + (gd === 'legend' ? ' legend' : (gd === 'rare' ? ' rare' : '')) + '" data-grade="' + gd + '" aria-label="' + (has ? H.name : '아직 못 만난 집') + ' · ' + GRADE_LABEL[gd] + '">'
+      + gradeBadge(gd)
+      + '<div class="ct-art">' + (has ? houseThumbSVG(id) : '<span class="qmark">?</span>') + '</div>'
+      + '<span class="ct-name">' + (has ? H.name : '???') + '</span></div>';
+  }).join('') + '</div></div>';
+}
 function renderGacha(){
-  const total = Object.keys(ITEMS).length;
-  const ownTotal = Object.keys(ITEMS).filter(id => isOwned(id)).length;
+  const total = Object.keys(ITEMS).length + DECO.length + HOUSE_ORDER.length;
+  const ownTotal = Object.keys(ITEMS).filter(id => isOwned(id)).length + decoOwnedCount() + houseOwnedCount();
   const pct = Math.round(ownTotal / total * 100);
   const groups = [
     { label:'액세서리 🎀', type:'acc' },
@@ -6290,7 +6506,9 @@ function renderGacha(){
             + '<span class="ct-name">' + (has ? it.name : (it.reward ? '일일미션 보상' : '???')) + '</span>'
             + lvTag + '</div>';
         }).join('') + '</div></div>';
-      }).join('');
+      }).join('')
+    + decoCollHTML()
+    + houseCollHTML();
   renderWeeklyPanel();
   renderGachaRates();
 }
@@ -6857,29 +7075,34 @@ function convAnswer(i){
     if(card){ card.classList.remove('good'); void card.offsetWidth; card.classList.add('good'); }
     if(fb) fb.innerHTML = '<div class="conv-row me"><div class="conv-bubble correct"><span class="cb-en">' + it.ans + '</span></div></div>'
       + '<div class="conv-ok">✨ 정답! +⭐' + lv.star + '</div>'
-      + '<div class="conv-meaning"><b>' + it.ans + '</b> = ' + it.ko + '</div>'
-      + '<button type="button" class="btn-soft eng-next" id="convNext">' + (Conv.idx + 1 >= CONV_QN ? '결과 보기 →' : '다음 →') + '</button>';
+      + '<div class="conv-feed-tools"><div class="conv-meaning"><b>' + it.ans + '</b> = ' + it.ko + '</div>'
+      + '<button type="button" class="conv-listen" id="convSpeakAns" aria-label="정답 대답 듣기">🔊 정답 듣기</button></div>'
+      + '<button type="button" class="btn-primary conv-next-big" id="convNext">' + (Conv.idx + 1 >= CONV_QN ? '결과 보기 →' : '다음 문제 →') + '</button>';
   } else {
     sfx('error');
     if(card){ card.classList.remove('bad'); void card.offsetWidth; card.classList.add('bad'); }
     if(fb) fb.innerHTML = '<div class="conv-row me"><div class="conv-bubble bad"><span class="cb-en">' + q.opts[i] + '</span></div></div>'
       + '<div class="conv-row me"><div class="conv-bubble correct"><span class="cb-en">' + it.ans + '</span></div></div>'
       + '<div class="conv-no">아쉬워요! 이렇게 대답해요</div>'
-      + '<div class="conv-meaning"><b>' + it.ans + '</b> = ' + it.ko + '</div>'
-      + '<button type="button" class="btn-soft eng-next" id="convNext">' + (Conv.idx + 1 >= CONV_QN ? '결과 보기 →' : '다음 →') + '</button>';
+      + '<div class="conv-feed-tools"><div class="conv-meaning"><b>' + it.ans + '</b> = ' + it.ko + '</div>'
+      + '<button type="button" class="conv-listen" id="convSpeakAns" aria-label="정답 대답 듣기">🔊 정답 듣기</button></div>'
+      + '<button type="button" class="btn-primary conv-next-big" id="convNext">' + (Conv.idx + 1 >= CONV_QN ? '결과 보기 →' : '다음 문제 →') + '</button>';
   }
   const nb = $('#convNext'); if(nb) nb.addEventListener('click', convNext);
+  const sa = $('#convSpeakAns'); if(sa) sa.addEventListener('click', () => engSpeak(it.ans, 0.8, 'manual'));
   /* R11: 정답 대사도 짧은 딜레이(0.42초) 후 1회 자동 발음 — 실제 대화가 완성되는 연출 */
   clearTimeout(convSpeakTimer);
   convSpeakTimer = setTimeout(() => { if(Conv.phase === 'play' && Conv.locked) engAutoSpeak(it.ans); }, 420);
   convAfterAnswer(ok);
-  clearTimeout(convNextTimer);
-  convNextTimer = setTimeout(convNext, 1900);
+  /* R12: 자동 넘김 제거! 발음을 다 듣고 따라 말한 뒤 직접 '다음 문제 →' 버튼을 눌러요 (스스로 넘길 수 있는 시간 제공) */
+  clearTimeout(convNextTimer); convNextTimer = 0;
   convRenderTodayChip();
 }
 function convNext(){
   clearTimeout(convNextTimer); clearTimeout(convSpeakTimer);
   if(Conv.phase !== 'play' || Conv.locked !== true) return;
+  /* R12: 다음 문제로 넘어가면 진행 중인 발음도 바로 멈춰요 (바로 누를 수 있음!) */
+  if(engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   Conv.locked = false; Conv.hintOpen = false;
   Conv.idx++;
   if(Conv.idx >= CONV_QN) convFinish(); else renderConvPlay();
@@ -8203,6 +8426,192 @@ function settingsPickFriend(id){
   closeSettings();
 }
 
+/* =====================================================================
+   R12: 💾 내 데이터 백업 / 불러오기 — 로그인 없이 기기 이동 · 복구
+   - mm.* localStorage 키-값 전체를 JSON → (deflate-raw 압축) → 안전 Base64(URL-safe) 코드로!
+   - 코드 형식: CLOUDBREAD1: + Z(압축) / P(비압축) + base64url(UTF-8 JSON)
+   - 개인정보 없음 · 외부 전송 없음 (이 기기 안에서만 처리)
+   ===================================================================== */
+const BACKUP_PREFIX = 'CLOUDBREAD1:';
+const BACKUP_KEY_RE = /^mm\./;
+let backupPending = null;
+function backupCollect(){
+  const out = {};
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && BACKUP_KEY_RE.test(k)) out[k] = localStorage.getItem(k);
+    }
+  }catch(e){}
+  return out;
+}
+function backupBytesToB64u(bytes){
+  let bin = ''; const CH = 0x8000;
+  for(let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function backupB64uToBytes(str){
+  let t = String(str || '').replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+  if(!t || /[^A-Za-z0-9+/=]/.test(t)) throw new Error('b64');
+  while(t.length % 4) t += '=';
+  const bin = atob(t);
+  const out = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function backupDeflate(bytes){
+  if(typeof CompressionStream === 'undefined' || typeof Response === 'undefined') return null;
+  try{
+    const cs = new CompressionStream('deflate-raw');
+    const stream = new Blob([bytes]).stream().pipeThrough(cs);
+    const ab = await new Response(stream).arrayBuffer();
+    return new Uint8Array(ab);
+  }catch(e){ return null; }
+}
+async function backupInflate(bytes){
+  if(typeof DecompressionStream === 'undefined' || typeof Response === 'undefined') throw new Error('noinflate');
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  const ab = await new Response(stream).arrayBuffer();
+  return new TextDecoder().decode(ab);
+}
+async function backupExportCode(){
+  const data = backupCollect();
+  const json = JSON.stringify(data);
+  const raw = new TextEncoder().encode(json);
+  try{
+    const z = await backupDeflate(raw);
+    if(z && z.length) return BACKUP_PREFIX + 'Z' + backupBytesToB64u(z);
+  }catch(e){}
+  return BACKUP_PREFIX + 'P' + backupBytesToB64u(raw);
+}
+function backupSanitize(obj){
+  if(!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+  const out = {}; let n = 0;
+  Object.keys(obj).forEach(k => {
+    const v = obj[k];
+    if(typeof k === 'string' && BACKUP_KEY_RE.test(k) && typeof v === 'string'){ out[k] = v; n++; }
+  });
+  return n > 0 ? out : null;
+}
+async function backupParse(code){
+  const raw = String(code || '').replace(/\s+/g, '');
+  if(raw.indexOf(BACKUP_PREFIX) !== 0) throw new Error('prefix');
+  const body = raw.slice(BACKUP_PREFIX.length);
+  const mode = body.charAt(0);
+  if(mode !== 'Z' && mode !== 'P') throw new Error('mode');
+  const bytes = backupB64uToBytes(body.slice(1));
+  let json;
+  if(mode === 'Z') json = await backupInflate(bytes); else json = new TextDecoder().decode(bytes);
+  let obj; try{ obj = JSON.parse(json); }catch(e){ throw new Error('json'); }
+  const data = backupSanitize(obj);
+  if(!data) throw new Error('data');
+  return data;
+}
+function backupSummaryOf(get){
+  const f = FRIENDS[get('mm.current', 'mong')] ? get('mm.current', 'mong') : 'mong';
+  let lv = Math.max(0, intVal(get('mm.day.' + f + '.lv', '0'), 0))
+    + Math.max(0, intVal(get('mm.day.' + f + '.bonus', '0'), 0))
+    + Math.max(0, intVal(get('mm.jt.lv.' + f, '0'), 0))
+    + Math.max(0, intVal(get('mm.explv.' + f, '0'), 0));
+  for(const t of TOWER_ORDER){ if(get(twKey(f, t, 'clear'), '') === '1' && get(twKey(f, t, 'held'), '') !== '1') lv++; }
+  const coins = Math.max(0, intVal(get('mm.coins', '0'), 0));
+  const nm = String(get('mm.name.' + f, '') || '').trim() || FRIENDS[f].name;
+  return { friend:f, name:nm, lv:lv, coins:coins };
+}
+function backupSummaryCurrent(){ return backupSummaryOf((k, d) => getKey(k, d)); }
+function backupSummaryData(obj){ return backupSummaryOf((k, d) => Object.prototype.hasOwnProperty.call(obj, k) ? obj[k] : d); }
+function backupApply(data){
+  /* mm.* 키만 교체 — 다른 키는 절대 건드리지 않아요 */
+  const old = [];
+  try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(k && BACKUP_KEY_RE.test(k)) old.push(k); } }catch(e){}
+  old.forEach(k => { try{ localStorage.removeItem(k); }catch(e){} });
+  Object.keys(data).forEach(k => { try{ localStorage.setItem(k, String(data[k])); }catch(e){} });
+  decoOwnedCache = null; houseOwnedCache = null;
+  return Object.keys(data).length;
+}
+function backupMsg(text, kind){
+  const el = $('#bkMsg'); if(!el) return;
+  if(!text){ el.hidden = true; el.textContent = ''; el.className = 'bk-msg'; return; }
+  el.hidden = false; el.className = 'bk-msg ' + (kind || 'ok'); el.textContent = text;
+}
+function backupConfirmClose(){ const c = $('#bkConfirm'); if(c){ c.hidden = true; c.innerHTML = ''; } backupPending = null; }
+function backupConfirmOpen(data){
+  const c = $('#bkConfirm'); if(!c) return;
+  const cur = backupSummaryCurrent();
+  const bak = backupSummaryData(data);
+  backupPending = data;
+  c.innerHTML = '<div class="bk-cf-card" role="dialog" aria-label="백업으로 불러오기 확인">'
+    + '<div class="bk-cf-ic" aria-hidden="true">📥</div>'
+    + '<h2>현재 기록을 백업으로 덮어쓸까요?</h2>'
+    + '<p>지금 <b>' + cur.name + ' Lv.' + cur.lv + ' · ⭐' + cur.coins + '</b> 기록이 아래 백업으로 바뀌어요.</p>'
+    + '<div class="bk-cf-cmp">'
+    +   '<span><i>지금</i><b>' + cur.name + ' Lv.' + cur.lv + '</b><em>⭐' + cur.coins + '</em></span>'
+    +   '<span class="bk-cf-new"><i>백업</i><b>' + bak.name + ' Lv.' + bak.lv + '</b><em>⭐' + bak.coins + '</em></span>'
+    + '</div>'
+    + '<p>불러오면 화면이 새로고침돼요. (기록 ' + Object.keys(data).length + '개)</p>'
+    + '<div class="bk-cf-btns"><button type="button" class="btn-ghost" id="bkCfNo">취소</button><button type="button" class="btn-primary" id="bkCfYes">덮어쓰기</button></div>'
+    + '</div>';
+  c.hidden = false;
+  const no = $('#bkCfNo'); if(no) no.addEventListener('click', () => { sfx('tap'); backupConfirmClose(); });
+  const yes = $('#bkCfYes'); if(yes) yes.addEventListener('click', () => {
+    sfx('level');
+    const n = backupApply(data);
+    backupConfirmClose();
+    backupMsg('백업을 불러왔어요! (' + n + '개 기록) 새로고침합니다…', 'ok');
+    setTimeout(() => { try{ location.reload(); }catch(e){} }, 160);
+  });
+  c.onclick = e => { if(e.target === c) backupConfirmClose(); };
+}
+async function backupLoadFromInput(){
+  const ta = $('#bkIn'); const code = ta ? ta.value : '';
+  if(!String(code || '').trim()){ sfx('error'); backupMsg('백업 코드를 붙여넣거나 📄 .txt 백업 파일을 골라 주세요!', 'err'); return false; }
+  let data;
+  try{ data = await backupParse(code); }
+  catch(e){ sfx('error'); backupMsg('올바른 백업 코드가 아니에요! 코드를 다시 확인해 주세요.', 'err'); return false; }
+  backupMsg('백업 코드를 확인했어요! 아래에서 덮어쓸지 골라 주세요.', 'ok');
+  backupConfirmOpen(data);
+  return true;
+}
+async function backupCopyClick(){
+  /* 앱 화면(안드로이드 웹뷰 등)에는 클립보드 API가 없어요 → 선택 가능한 파란 상자에 코드를 보여 주고,
+     지금 선택한 코드를 복사 시도(document.execCommand) → 안 되면 길게 눌러 전체 선택하도록 안내해요! */
+  const out = $('#bkOut');
+  const code = await backupExportCode();
+  if(out){ out.hidden = false; out.value = code; }
+  let copied = false;
+  try{ if(out){ out.focus(); out.select(); if(out.setSelectionRange) out.setSelectionRange(0, out.value.length); copied = !!document.execCommand('copy'); } }catch(e){ copied = false; }
+  if(copied){ sfx('coin'); backupMsg('백업 코드를 복사했어요! 안전한 곳에 붙여넣어 두세요 ♥', 'ok'); }
+  else { sfx('coin'); backupMsg('백업 코드가 위 파란 상자에 나왔어요! 상자를 길게 눌러 전체 선택 → 복사해 주세요 ♥', 'ok'); }
+  return { code:code, copied:copied };
+}
+async function backupFileSave(){
+  const code = await backupExportCode();
+  const d = new Date();
+  const ymd = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+  const name = '구름빵쪼꼬미-백업-' + ymd + '.txt';
+  let url = '';
+  try{ url = URL.createObjectURL(new Blob([code], { type:'text/plain;charset=utf-8' })); }catch(e){ url = 'data:text/plain;charset=utf-8,' + encodeURIComponent(code); }
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.style.display = 'none';
+  document.body.appendChild(a);
+  try{ a.click(); }catch(e){}
+  setTimeout(() => { try{ a.remove(); }catch(e){} try{ if(url.indexOf('blob:') === 0) URL.revokeObjectURL(url); }catch(e){} }, 1500);
+  const out = $('#bkOut'); if(out){ out.hidden = false; out.value = code; }
+  sfx('coin');
+  backupMsg('📥 ' + name + ' 파일로 저장했어요! (공유·저장 창에서 저장해 주세요)', 'ok');
+  return name;
+}
+function backupFileRead(file){
+  if(!file) return;
+  try{
+    const fr = new FileReader();
+    fr.onload = () => { const ta = $('#bkIn'); if(ta) ta.value = String(fr.result || '').trim(); backupMsg('파일을 읽었어요! 📂 불러오기를 눌러 주세요.', 'ok'); };
+    fr.onerror = () => { sfx('error'); backupMsg('파일을 읽지 못했어요. .txt 백업 파일인지 확인해 주세요!', 'err'); };
+    fr.readAsText(file, 'utf-8');
+  }catch(e){ sfx('error'); backupMsg('파일을 읽지 못했어요. .txt 백업 파일인지 확인해 주세요!', 'err'); }
+}
+
 /* ---------- R5: 일일미션 진행 배지 (탭 · 돌보기 버튼 · 방 · 거실) ---------- */
 function missionBadge(room){
   /* R9: 오늘의 돌보기 미션 — 방마다 하루 1번 완료(완료 ✓), 방 이동은 절대 막지 않아요 */
@@ -8317,6 +8726,7 @@ function mgMissionGo(key){
   else if(key === 'bomb') mgShow('bomb');
   else if(key === 'jump'){ mgShow('hub'); openJumpTower(); }
   else if(key === 'eng') mgShow('eng');
+  else if(key === 'conv') mgShow('conv');
 }
 function renderTowerMap(){
   const box = $('#twTower'), tabs = $('#twTabs'), sub = $('#twSub'), go = $('#twGo'), bonus = $('#twBonus');
@@ -8328,7 +8738,7 @@ function renderTowerMap(){
   if(!towerModeTour){
     const tdefs = [
       { id:'care', emoji:'🏠', name:'돌보기 미션', em: careAll ? '5/5 ✓' : (careN + '/5'), done: careAll, aria: '돌보기 미션 · 오늘 ' + careN + '/5' + (careAll ? ' 완료' : '') },
-      { id:'mini', emoji:'🎮', name:'미니게임 미션', em: mgAll ? (mgClaimed ? '4/4 ✓' : '4/4 🎁') : (mgN + '/4'), done: mgAll && mgClaimed, aria: '미니게임 미션 · 오늘 ' + mgN + '/4' + (mgAll ? ' 완료' : '') },
+      { id:'mini', emoji:'🎮', name:'미니게임 미션', em: mgAll ? (mgClaimed ? '5/5 ✓' : '5/5 🎁') : (mgN + '/5'), done: mgAll && mgClaimed, aria: '미니게임 미션 · 오늘 ' + mgN + '/5' + (mgAll ? ' 완료' : '') },
     ];
     tabs.innerHTML = tdefs.map(t => '<button type="button" class="tw-tab tw-tab-' + t.id + (t.id === tab ? ' on' : '') + (t.done ? ' done' : '') + '" data-mtab="' + t.id + '" role="tab" aria-pressed="' + (t.id === tab) + '" aria-selected="' + (t.id === tab) + '" aria-label="' + t.aria + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + t.em + '</em></button>').join('');
     $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => { if(b.dataset.mtab === missionTab) return; missionTab = b.dataset.mtab; sfx('tap'); renderTowerMap(); }));
@@ -8339,7 +8749,7 @@ function renderTowerMap(){
     ? '🏠 우리 집이야! 방을 눌러 구경하고, 아래 버튼으로 친구를 골라 ♪'
     : (tab === 'mini'
         ? (mgClaimed ? '🎁 오늘 미니게임 보너스를 받았어! 내일 또 하자 ♥'
-            : (mgAll ? '🎉 4개 모두 완료! 아래 🎁 보너스 받기를 눌러 ⭐+30 · ✨+50 받자!' : '4개를 모두 완료하면 🎁 ⭐+30 · ✨+50 보너스! (매일 새로 시작 ♪)'))
+            : (mgAll ? '🎉 5개 모두 완료! 아래 🎁 보너스 받기를 눌러 ⭐+30 · ✨+50 받자!' : '5개를 모두 완료하면 🎁 ⭐+30 · ✨+50 보너스! (매일 새로 시작 ♪)'))
         : (careAll ? (careClaimed ? '✅ 오늘 돌보기 미션 완료! ✨ EXP +60씩 받았어 ♥ 내일 또 하자!' : '🎉 오늘 돌보기 미션 5곳 완료!')
             : '한 곳 완료할 때마다 ✨ EXP +60! 5곳 모두 = EXP +300 (방을 누르면 바로 이동해요 ♪)'));
   const cur = state.room || 'living';
@@ -8357,7 +8767,7 @@ function renderTowerMap(){
         + '<span class="tw-state" aria-hidden="true">' + (done ? '✓' : '→') + '</span></button>';
     });
   } else {
-    h += '<div class="tw-mg-note">누르면 그 미니게임으로 <b>바로 출발!</b> 4개를 모두 완료하면 <b>⭐+30 · ✨+50</b> 보너스 ♥<br><b>🔤 영어단어 · 💬 상황 대화</b>는 하루 제한 없이 무한 ♾</div>';
+    h += '<div class="tw-mg-note">누르면 그 미니게임으로 <b>바로 출발!</b> · 🔤 영어단어 · 💬 상황 대화는 무한 ♾</div>';
     MG_MISSION_ITEMS.forEach(it => {
       const n = mgMissCount(it), done = n >= it.goal, pct = Math.round(n / it.goal * 100);
       h += '<button type="button" class="tw-mg' + (done ? ' done' : '') + '" data-mg="' + it.key + '" aria-label="' + it.name + ' · 오늘 ' + n + '/' + it.goal + (done ? ' 완료' : ' · 바로 놀러 가기') + '">'
@@ -8382,7 +8792,7 @@ function renderTowerMap(){
     if(showBonus){
       if(mgClaimed){ bonus.textContent = '🎁 오늘 보너스 받았어 ✓ 내일 또 모으자!'; bonus.disabled = true; bonus.classList.add('got'); }
       else if(mgAll){ bonus.textContent = '🎁 보너스 받기! ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP; bonus.disabled = false; bonus.classList.remove('got'); }
-      else { bonus.textContent = '🎁 보너스 받기 (4개 완료하면 열려요 · ' + mgN + '/4)'; bonus.disabled = true; bonus.classList.remove('got'); }
+      else { bonus.textContent = '🎁 보너스 받기 (5개 완료하면 열려요 · ' + mgN + '/5)'; bonus.disabled = true; bonus.classList.remove('got'); }
       bonus.onclick = () => { if(bonus.disabled) return; sfx('tap'); mgMissionClaim(); };
     }
   }
@@ -8484,7 +8894,7 @@ function mgMissionClaim(){
   sfx('level');
   if(res && res.levels > 0){
     const f = state.current;
-    const lines = ['🎮 오늘 미니게임 미션 4개를 모두 완료했어요!', '보너스 ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP + ' EXP 받았어 ♥'];
+    const lines = ['🎮 오늘 미니게임 미션 5개를 모두 완료했어요!', '보너스 ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP + ' EXP 받았어 ♥'];
     const names = (res.unlocked || []).map(id => ITEMS[id].name);
     if(names.length) lines.push('새로 열렸어요: ' + names.join(', '));
     if(res.newFr && res.newFr.length) lines.push('🎉 새 친구 ' + res.newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥');
@@ -9463,10 +9873,8 @@ function copyShareLink(msg){
       toast('복사가 안 됐어! 위 주소를 길게 눌러 직접 복사해 줘 ♪', 3200);
     }
   };
-  let p = null;
-  try{ if(navigator.clipboard && navigator.clipboard.writeText) p = navigator.clipboard.writeText(SHARE_URL); }catch(e){ p = null; }
-  if(p && p.then) p.then(() => done(true)).catch(() => done(legacyCopyShare()));
-  else done(legacyCopyShare());
+  /* 앱 화면(안드로이드 웹뷰 등)에는 클립보드 API가 없어요 → 선택한 주소를 execCommand 로 복사 시도, 안 되면 길게 눌러 복사 안내 */
+  done(legacyCopyShare());
 }
 function shareNow(){
   if(navigator.share){
@@ -9553,7 +9961,7 @@ function manualHTML(){
     +   '<div class="m2-hero-t">🌤️ 하루 루틴은 이 세 가지면 끝!</div>'
     +   '<div class="m2-routine">'
     +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🏠</span><b>돌보기 5곳</b><em>한 곳당 <b>✨ EXP +60</b> · 하루 +300</em></div>'
-    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🎮</span><b>미니게임 미션</b><em>4개 완료 → <b>⭐+30 · ✨+50</b></em></div>'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🎮</span><b>미니게임 미션</b><em>5개 완료 → <b>⭐+30 · ✨+50</b></em></div>'
     +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">💬</span><b>영어단어·상황 대화</b><em><b>하루 제한 없이 무한!</b> ♾</em></div>'
     +   '</div>'
     + '</div>'
@@ -9572,22 +9980,23 @@ function manualHTML(){
     + '<div class="m2-sec">📋 일일미션 — 매일 새로 시작!</div>'
     + '<div class="m2-cards">'
     +   '<div class="m2-card"><b>🏠 돌보기 미션</b><span>거실 <b>쓰다듬기</b> · 부엌 <b>밥 주기</b> · 욕실 <b>씻기기</b> · 놀이터 <b>놀아 주기</b> · 침실 <b>재우기</b><br>한 곳을 완료할 때마다 <b>✨ EXP +60</b>! 5곳 모두 완료하면 하루 최대 <b>✨ EXP +300</b>! (자정에 새로 시작)</span></div>'
-    +   '<div class="m2-card"><b>🎮 미니게임 미션</b><span>🎹 별모으기 <b>3판</b> · 🏃 구름 런 <b>3판</b> · 💣 폭탄 피하기 <b>3판</b> · 🔤 영어단어 <b>10개</b><br>4개를 모두 완료하면 <b>🎁 ⭐+30 · ✨+50</b> 보너스! 카드를 누르면 바로 놀러 가요. <b>💬 상황 대화</b>는 무한 ♾</span></div>'
+    +   '<div class="m2-card"><b>🎮 미니게임 미션</b><span>🎹 별모으기 <b>3판</b> · 🏃 구름 런 <b>3판</b> · 💣 폭탄 피하기 <b>3판</b> · 🔤 영어단어 <b>10개</b> · 💬 상황 대화 <b>10개</b><br>5개를 모두 완료하면 <b>🎁 ⭐+30 · ✨+50</b> 보너스! 카드를 누르면 바로 놀러 가요. <b>💬 상황 대화</b>는 무한 ♾</span></div>'
     + '</div>'
 
     /* 4) 성장 & 꾸미기 */
     + '<div class="m2-sec">✨ 성장 & 꾸미기</div>'
     + '<div class="m2-cards">'
     +   '<div class="m2-card"><b>✨ 진화 4단계</b><span><b>Lv.0 아기 → Lv.5 ✨ 반짝 → Lv.12 👼 구름 요정 → Lv.20 👑 전설 구름</b><br>⚙️ 설정에서 이전 모습도 다시 볼 수 있어요!</span></div>'
-    +   '<div class="m2-card"><b>🌳 Lv.10 야외 공원 & 집 꾸미기</b><span>야외 <b>배경 4종</b> · 🦋 나비·클로버 찾기 (<b>하루 별 50개 · EXP 40 상한</b>) · 📸 소풍 사진<br>집 꾸미기 <b>가구 ' + decoN + '종</b> · <b>집 ' + houseN + '종</b> (전설 궁전까지!)</span></div>'
+    +   '<div class="m2-card"><b>🌳 Lv.10 야외 공원 & 집 꾸미기</b><span>야외 <b>배경 4종</b> · 🦋 나비·클로버 찾기 (<b>하루 별 50개 · EXP 40 상한</b>) · 📸 소풍 사진<br>집 꾸미기 <b>가구 ' + decoN + '종</b> · <b>집 ' + houseN + '종</b> (전설 궁전까지!)<br>🏠 <b>집 가구·소품과 집 종류도 뽑기에서 나와요!</b> (처음엔 기본 스타터 3종·기본 집 1종 — 나머지는 뽑기로 모아요 ♥)</span></div>'
     +   '<div class="m2-card"><b>🐕 Lv.15 반려동물 & 자유 이동</b><span>반려동물 <b>' + petN + '종</b> 중 골라서 이름 짓고 산책도 시켜 줘요! 설정에서 자유 이동 켜고 끄기 ♪</span></div>'
-    +   '<div class="m2-card"><b>🎀 의상 · 신발 · 액세서리</b><span>레벨 구간별로 열려요 (<b>Lv.0 · 5 · 10 · 15 · 20+</b>) — <b>이미 가진 건 언제든 착용 가능!</b><br>모은 별은 ⭐50개로 <b>뽑기</b>! 일반(64%) · 💎 희귀(35%) · 👑 전설(1%)</span></div>'
+    +   '<div class="m2-card"><b>🎀 의상 · 신발 · 액세서리 · 집 가구 · 집 종류</b><span>레벨 구간별로 열려요 (<b>Lv.0 · 5 · 10 · 15 · 20+</b>) — <b>이미 가진 건 언제든 착용 가능!</b><br>모은 별은 ⭐50개로 <b>뽑기</b>! 일반(64%) · 💎 희귀(35%) · 👑 전설(1%) — <b>집 가구·소품</b>과 <b>집 종류(전설 궁전!)</b>도 뽑기에서 나와요!</span></div>'
     +   '<div class="m2-card"><b>⭐ 레벨 오르는 법</b><span>① 🏠 돌보기 미션 → 한 곳당 <b>✨ EXP +60</b> (하루 최대 +300)<br>② 미니게임·퀴즈 <b>✨ EXP</b> → 자동 레벨 업! 계단식 <b>Lv.0~4: 100 · 5~11: 200 · 12~19: 350 · 20+: 500 EXP</b> (넘친 EXP는 다음 레벨로!)<br>③ 오늘의 선물 <b>⭐10</b> · 출석 50일이면 <b>레벨 +5</b>!</span></div>'
     + '</div>'
 
     /* 5) 공유 & 바로가기 */
     + '<div class="m2-sec">🔗 공유 & 📲 바로가기</div>'
     + '<div class="m2-tip">🔗 <b>공유하기</b> 버튼을 누르면 링크를 복사해 가족·친구에게 보낼 수 있어요.<br>📲 크롬에서 열었다면 오른쪽 위 <b>⋮ → 설치 및 바로가기 만들기</b>(또는 홈 화면에 추가)를 누르면 앱처럼 홈 화면에 딱!</div>'
+    + '<div class="m2-tip">💾 <b>백업</b>: 로그인 없이 ⚙️ 설정 → <b>💾 내 데이터 백업 / 불러오기</b>에서 <b>백업 코드</b>를 복사해 두면 폰을 바꾸거나 기록이 지워져도 그대로 복구할 수 있어요!</div>'
     + '</div>'
     + '<button type="button" class="btn-primary manual-ok" id="manualOk">다 봤어!</button></div>';
 }
@@ -10399,8 +10808,41 @@ function decoLayerHTML(room, editable){
     return '<span class="deco-item" style="' + st + '">' + d.art() + '</span>';
   }).join('');
 }
+/* ── R12: 가구·소품도 뽑기로 모아요! 보유 목록 mm.ownedDeco (기본 스타터 3종 + 뽑은 가구 + 이미 방에 놓인 가구) ── */
+const DECO_KEY = 'mm.ownedDeco';
+const DECO_STARTER_IDS = ['fur_pillow', 'fur_plant', 'fur_rug'];
+let decoOwnedCache = null;
+function decoStoredRaw(){
+  try{ const a = JSON.parse(getKey(DECO_KEY, 'null')); return Array.isArray(a) ? a.filter(id => typeof id === 'string' && decoItem(id)) : null; }catch(e){ return null; }
+}
+function decoOwnedList(){
+  if(decoOwnedCache) return decoOwnedCache;
+  const stored = decoStoredRaw() || [];
+  const set = {};
+  stored.forEach(id => { set[id] = true; });
+  DECO_STARTER_IDS.forEach(id => { set[id] = true; });
+  decoOwnedCache = DECO.filter(d => set[d.id]).map(d => d.id);
+  return decoOwnedCache;
+}
+function decoOwned(id){ return !!decoItem(id) && decoOwnedList().indexOf(id) >= 0; }
+function decoOwnedCount(){ return decoOwnedList().length; }
+function decoOwnedSave(list){ decoOwnedCache = DECO.filter(d => list.indexOf(d.id) >= 0).map(d => d.id); saveKey(DECO_KEY, JSON.stringify(decoOwnedCache)); }
+function decoOwn(id){ if(!decoItem(id) || decoOwned(id)) return false; decoOwnedSave(decoOwnedList().concat([id])); return true; }
+/* R12 마이그레이션: 예전 버전에서 방에 놓아 둔 가구는 이미 가진 가구로 옮겨요 (사라지지 않게 보호!) */
+function decoOwnedInit(){
+  decoOwnedCache = null;
+  const stored = decoStoredRaw();
+  const set = {};
+  (stored || []).forEach(id => { set[id] = true; });
+  MAP_ROOMS.forEach(room => { decoList(room).forEach(p => { if(!set[p.id]) set[p.id] = true; }); });
+  DECO_STARTER_IDS.forEach(id => { set[id] = true; });
+  const merged = DECO.filter(d => set[d.id]).map(d => d.id);
+  decoOwnedCache = merged;
+  if(!stored || merged.length !== stored.length) saveKey(DECO_KEY, JSON.stringify(merged));
+}
 function addDeco(id){
   if(!decoUnlocked()){ showLockCard('집 꾸미기', 10); return; }
+  if(!decoOwned(id)){ sfx('error'); toast('뽑기에서 만날 수 있어요! 🎁', 1800); return; }
   const room = state.decoRoom, list = decoList(room);
   if(list.length >= 12){ toast('이 방에는 가구를 12개까지 놓을 수 있어!', 1800); return; }
   const k = Date.now() % 1000000;
@@ -10434,7 +10876,13 @@ function setDecoFilter(f){
 function renderHouseGrid(){
   const grid = $('#houseGrid'); if(!grid) return;
   grid.innerHTML = HOUSE_ORDER.map(id => {
-    const H = HOUSE_STYLES[id], sel = state.houseStyle === id;
+    const H = HOUSE_STYLES[id], sel = state.houseStyle === id, has = houseOwned(id);
+    if(!has){
+      return '<button type="button" class="house-card ' + H.grade + ' locked" data-house="' + id + '" data-locked="1" aria-label="' + H.name + ' · ' + GRADE_LABEL[H.grade] + ' 집 · 잠김 · 뽑기에서 만나요">'
+        + '<span class="house-art">' + houseThumbSVG(id) + '</span>'
+        + '<span class="house-tx"><b>' + H.name + '</b><span class="house-tags">' + gradeBadge(H.grade) + '<span class="hc-lock">🔒 뽑기</span></span>' + (H.grade === 'legend' ? '<small>반짝반짝 궁전 ♥</small>' : '') + '</span>'
+        + '</button>';
+    }
     return '<button type="button" class="house-card ' + H.grade + (sel ? ' on' : '') + '" data-house="' + id + '" aria-pressed="' + sel + '" aria-label="' + H.name + ' · ' + GRADE_LABEL[H.grade] + ' 집">'
       + (sel ? '<span class="house-on">✓ 사는 중</span>' : '')
       + '<span class="house-art">' + houseThumbSVG(id) + '</span>'
@@ -10446,7 +10894,9 @@ function renderHouseGrid(){
 function renderDeco(){
   const rooms = $('#decoRooms'), stage = $('#decoStage'), tools = $('#decoTools'), pal = $('#decoPalette');
   const dcN = $('#decoCount'); if(dcN) dcN.textContent = DECO.length;
+  const dcO = $('#decoOwnedCount'); if(dcO) dcO.textContent = decoOwnedCount();
   const hcN = $('#houseCount'); if(hcN) hcN.textContent = HOUSE_ORDER.length;
+  const hcO = $('#houseOwnedCount'); if(hcO) hcO.textContent = houseOwnedCount();
   renderHouseGrid();
   if(!rooms || !stage) return;
   const room = state.decoRoom;
@@ -10471,18 +10921,30 @@ function renderDeco(){
     $('#decoD').addEventListener('click', () => moveDeco(0, 4));
     $('#decoDel').addEventListener('click', removeDeco);
   } else {
-    tools.innerHTML = '<span class="deco-hint">가구를 누르면 옮기거나 뺄 수 있어! (한 방에 12개까지 · 가구·소품 ' + DECO.length + '종)</span>';
+    tools.innerHTML = '<span class="deco-hint">가구를 누르면 옮기거나 뺄 수 있어! (보유 ' + decoOwnedCount() + '/' + DECO.length + '종 · 한 방에 12개까지 · 🔒는 뽑기에서!)</span>';
   }
   const fl = $('#decoFilter');
   if(fl){
     const cur = state.decoFilter || 'all';
-    fl.innerHTML = DECO_FILTERS.map(f => '<button type="button" class="df-chip ' + f.id + (cur === f.id ? ' on' : '') + '" data-dfil="' + f.id + '" aria-pressed="' + (cur === f.id) + '">' + f.label + '</button>').join('');
+    fl.innerHTML = DECO_FILTERS.map(f => {
+      const all = f.id === 'all' ? DECO : DECO.filter(d => normGrade(d.grade) === f.id);
+      const own = all.filter(d => decoOwned(d.id)).length;
+      return '<button type="button" class="df-chip ' + f.id + (cur === f.id ? ' on' : '') + '" data-dfil="' + f.id + '" aria-pressed="' + (cur === f.id) + '">' + f.label + ' <small>' + own + '/' + all.length + '</small></button>';
+    }).join('');
     $$('.df-chip', fl).forEach(b => b.addEventListener('click', () => setDecoFilter(b.dataset.dfil)));
   }
   const curF = state.decoFilter || 'all';
   const list = DECO.filter(d => curF === 'all' || normGrade(d.grade) === curF);
   pal.innerHTML = list.map(d => {
     const g = normGrade(d.grade);
+    const has = decoOwned(d.id);
+    if(!has){
+      return '<button type="button" class="deco-pal ' + g + ' locked" data-fur="' + d.id + '" data-grade="' + g + '" data-locked="1" aria-label="' + d.name + ' · ' + GRADE_LABEL[g] + ' · 잠김 · 뽑기에서 만나요">'
+        + gradeBadge(g)
+        + '<span class="deco-pal-art">' + d.art() + '</span><b>' + d.name + '</b>'
+        + '<span class="dp-lock">🔒 뽑기</span>'
+        + '</button>';
+    }
     return '<button type="button" class="deco-pal ' + g + '" data-fur="' + d.id + '" data-grade="' + g + '" aria-label="' + d.name + ' · ' + GRADE_LABEL[g] + ' 놓기">'
       + gradeBadge(g)
       + '<span class="deco-pal-art">' + d.art() + '</span><b>' + d.name + '</b>'
@@ -10496,6 +10958,8 @@ function renderDeco(){
    ===================================================================== */
 function init(){
   loadState();
+  decoOwnedInit();   /* R12: 가구·소품 보유 복원 + 방에 놓인 가구 마이그레이션 (사라지지 않게 보호) */
+  houseOwnedInit();  /* R12: 집 종류 보유 복원 + 지금 살고 있는 집(mm.house.style) 마이그레이션 */
   expSettleAll();   /* R11: 새 계단식 곡선보다 큰 기존 EXP는 자동 정산 (레벨·EXP는 절대 줄이지 않아요) */
   // 어제 상한에 걸려 미뤄 둔 레벨을 먼저 올려 주고, 날짜가 바뀌었으면 어제까지의 하루 돌보기 보상(레벨 +1)을 지급
   const heldLines = grantHeldLevels();
@@ -10622,6 +11086,11 @@ function init(){
 
   $('#btnManual').addEventListener('click', openManual);
   $('#setManual').addEventListener('click', () => { closeSettings(); openManual(); });
+  const bkCopy = $('#bkCopy'); if(bkCopy) bkCopy.addEventListener('click', () => { sfx('tap'); backupCopyClick(); });
+  const bkSave = $('#bkSave'); if(bkSave) bkSave.addEventListener('click', () => { sfx('tap'); backupFileSave(); });
+  const bkLoad = $('#bkLoad'); if(bkLoad) bkLoad.addEventListener('click', () => { sfx('tap'); backupLoadFromInput(); });
+  const bkFile = $('#bkFile'); if(bkFile) bkFile.addEventListener('change', e => { const f = e.target.files && e.target.files[0]; backupFileRead(f); try{ e.target.value = ''; }catch(err){} });
+  const bkInEl = $('#bkIn'); if(bkInEl) bkInEl.addEventListener('input', () => { if(($('#bkMsg') || {}).classList && $('#bkMsg').classList.contains('err')) backupMsg(''); });
   const setInst = $('#setInstall'); if(setInst) setInst.addEventListener('click', () => { closeSettings(); askHomeInstall(); });
   const shInst = $('#shareInstall'); if(shInst) shInst.addEventListener('click', () => { closeShare(); askHomeInstall(); });
   const instBack = $('#installBack'); if(instBack) instBack.addEventListener('click', e => { if(e.target === instBack) closeInstallGuide(); });
@@ -10726,6 +11195,9 @@ window.MM = {
       shoes: Object.assign({}, state.shoes),
       props: Object.assign({}, state.props),
       owned: Object.assign({}, state.owned),
+      ownedDeco: decoOwnedList().slice(),
+      ownedHouses: houseOwnedList().slice(),
+      houseStyle: state.houseStyle,
       names: Object.assign({}, state.names),
       bdays: Object.assign({}, state.bdays),
       stats: JSON.parse(JSON.stringify(state.stats)),
@@ -10779,6 +11251,16 @@ window.MM = {
   decoAll: () => DECO.map(d => ({ id: d.id, name: d.name, grade: normGrade(d.grade) })),
   houses: HOUSE_ORDER, houseStyles: HOUSE_STYLES,
   pets: PET_KINDS, petSVG: petSVG, setDecoFilter: setDecoFilter,
+  decoOwn: { list: () => decoOwnedList().slice(), has: decoOwned, count: decoOwnedCount, starters: DECO_STARTER_IDS.slice(), key: DECO_KEY, own: id => { const ok = decoOwn(id); renderCodi(); renderGacha(); return ok; }, init: decoOwnedInit },
+  houseOwn: { list: () => houseOwnedList().slice(), has: houseOwned, count: houseOwnedCount, starters: HOUSE_STARTER_IDS.slice(), key: HOUSE_KEY, own: id => { const ok = houseOwn(id); renderCodi(); renderGacha(); return ok; }, init: houseOwnedInit },
+  gachaEx: { isDeco: isGachaDeco, isHouse: isGachaHouse, decoId: gachaDecoId, houseId: gachaHouseId, tier: gachaTier, pools: gachaPools, allPools: gachaAllPools, roll: rollGachaId, showReveal: showReveal, goDeco: goDecoFromReveal },
+  backup: {
+    prefix: BACKUP_PREFIX, collect: backupCollect, exportCode: backupExportCode, parse: backupParse, sanitize: backupSanitize,
+    apply: backupApply, summaryCurrent: backupSummaryCurrent, summaryData: backupSummaryData,
+    loadFromInput: backupLoadFromInput, copy: backupCopyClick, fileSave: backupFileSave, fileRead: backupFileRead,
+    confirmOpen: () => !!(($('#bkConfirm')) && !$('#bkConfirm').hidden), confirmCancel: backupConfirmClose,
+    pendingCount: () => backupPending ? Object.keys(backupPending).length : 0,
+  },
   install: { state: installState, ask: askHomeInstall, openGuide: openInstallGuide, closeGuide: closeInstallGuide, guideOpen: () => !!(($('#installBack')) && !$('#installBack').hidden), guideHTML: installGuideHTML, ua: () => installGuideEnv(), render: renderInstallUI },
   weekly: { start: wkEnsureStart, days: wkDays, earned: wkEarned, granted: wkGranted, pending: wkPending, owned: id => getKey('mm.wk.' + id, '0') === '1', ownedN: wkOwnedN, next: wkNextChar, daysToNext: wkDaysToNext, open: openWeeklyGift, claim: claimWeeklyGift, close: closeWeeklyGift, openNow: () => !!(($('#wkBack')) && !$('#wkBack').hidden) },
   cap: { towerUsed: towerUsedToday, towerLeft: towerCapLeft, jumpUsed: jumpUsedToday, jumpLeft: jumpCapLeft, towerHeld: towerHeld, jumpLv: jumpLvOf, grantHeld: grantHeldLevels },
