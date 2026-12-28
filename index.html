@@ -2050,6 +2050,56 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 .codi-acc-note{ grid-column:1/-1; margin:0; padding:7px 10px; border-radius:14px; background:#FFF6D8; border:1.5px solid #F2C77E; font-size:11.5px; color:#7A4A0E; line-height:1.35; word-break:keep-all; }
 .eng-wrong-line{ font-size:12px; color:#7B4F63; line-height:1.4; word-break:keep-all; }
 .eng-wrong-line b{ color:#A02E63; }
+
+/* ============ R15: 미니게임 허브 초간결 다이어트 (한눈에 6개 · 1~2줄 슬림 카드) ============ */
+.mg-hub{ gap:7px; }
+.mg-hub .mg-head{ padding:0 4px; }
+.mg-hub .mg-head h2{ font-size:18px; line-height:1.15; }
+.mg-hub .mg-sub{ font-size:11.5px; }
+.mg-hub .mg-exp{ padding:4px 10px; border-radius:14px; box-shadow:0 2px 0 #EDE7FF; }
+.mg-sec{ display:flex; align-items:center; gap:5px; padding:3px 4px 0; min-width:0; }
+.mg-sec-t{ flex:none; font-family:var(--f-title); font-weight:400; font-size:14.5px; line-height:1.15; color:#8A4A1E; white-space:nowrap; }
+.mg-sec-s{ flex:none; font-family:var(--f-title); font-size:11.5px; line-height:1.15; color:#9A7A8A; white-space:nowrap; }
+.mg-sec::after{ content:''; flex:1; min-width:8px; height:2px; border-radius:2px; background:#F0DDB4; margin-left:2px; }
+.mg-sec-play .mg-sec-t{ color:#9A5A0E; }
+.mg-sec-eng .mg-sec-t{ color:#1F6A46; }
+.mg-sec-eng::after{ background:#BFE4CE; }
+.mg-hub .mg-card{ gap:9px; padding:8px 10px; min-height:66px; border-radius:20px; border-width:2px; box-shadow:0 3px 0 var(--mbc), 0 6px 12px rgba(150,100,130,.08); }
+.mg-hub .mg-card:active{ transform:translateY(2px) scale(.99); box-shadow:0 1px 0 var(--mbc); }
+.mg-hub .mg-art{ width:48px; height:48px; border-radius:15px; border-width:1.5px; }
+.mg-hub .mg-eng-art, .mg-hub .mg-conv-art, .mg-hub .mg-speak-art{ font-size:25px; line-height:1; }
+.mg-hub .mg-tx{ gap:2px; }
+.mg-hub .mg-name{ font-size:17.5px; line-height:1.2; }
+.mg-hub .mg-meta{ gap:6px; margin-top:0; }
+.mg-hub .mg-today{ font-size:12.5px; line-height:1.3; padding:1px 9px; }
+.mg-hub .mg-best{ font-family:var(--f-title); font-size:12px; line-height:1.3; color:#9A7A8A; white-space:nowrap; }
+.mg-hub .mg-best b{ font-weight:400; color:#6B4A5A; font-variant-numeric:tabular-nums; }
+.mg-hub .mg-go{ width:30px; height:30px; font-size:20px; }
+.mg-hub .mg-card.mg-done{ box-shadow:0 2px 0 #D9CFD6; }
+.mg-hub .mg-card.mg-done .mg-today{ font-size:12px; }
+.mg-hub .mg-done-guide{ min-height:44px; padding:4px 10px; gap:7px; border-radius:16px; border-width:2px; box-shadow:0 2px 0 #8FD3A6; }
+.mg-hub .mg-done-guide .mdg-ic{ font-size:17px; }
+.mg-hub .mg-done-guide .mdg-tx{ display:block; flex:1; min-width:0; font-family:var(--f-title); font-size:12.5px; line-height:1.3; color:#1F6A46; white-space:nowrap; }
+.mg-hub .mg-done-guide .mdg-go{ width:24px; height:24px; font-size:17px; }
+.mg-hub .made-foot{ margin-top:0; }
+@media (max-height:720px){
+  .mg-hub{ gap:4px; }
+  .mg-hub .mg-head h2{ font-size:16px; }
+  .mg-hub .mg-exp{ padding:3px 9px; }
+  .mg-sec{ padding-top:1px; }
+  .mg-sec-t{ font-size:13px; }
+  .mg-hub .mg-card{ padding:4px 7px; min-height:56px; gap:7px; border-radius:16px; }
+  .mg-hub .mg-meta{ gap:5px; }
+  .mg-hub .mg-art{ width:38px; height:38px; border-radius:12px; }
+  .mg-hub .mg-eng-art, .mg-hub .mg-conv-art, .mg-hub .mg-speak-art{ font-size:20px; }
+  .mg-hub .mg-name{ font-size:15px; }
+  .mg-hub .mg-today{ font-size:11.5px; padding:0 7px; }
+  .mg-hub .mg-best{ font-size:11px; }
+  .mg-hub .mg-go{ width:26px; height:26px; font-size:18px; }
+  .mg-hub .mg-done-guide{ min-height:44px; }
+  .mg-hub .mg-done-guide .mdg-tx{ font-size:12px; }
+  .mg-hub .made-foot{ display:none; }
+}
 </style>
 </head>
 <body>
@@ -2172,13 +2222,12 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <div class="exp-bar" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="mgExpBarWrap"><i id="mgExpBar" style="width:0%"></i></div>
           <b class="exp-num" id="mgExpNum">0 / 0</b>
         </div>
+        <div class="mg-sec mg-sec-play"><span class="mg-sec-t">🎮 놀이</span><span class="mg-sec-s">하루 3번</span></div>
         <button type="button" class="mg-card mg-star" id="mgGoStar" aria-label="🎹 별모으기 피아노 놀러 가기">
           <span class="mg-art" id="mgStarArt" aria-hidden="true"></span>
           <span class="mg-tx">
-            <b class="mg-name">⭐ 별모으기 <em class="mg-name-sub">피아노</em></b>
-            <span class="mg-desc" id="mgStarDesc">별 타일을 톡톡! 🎵 동요 6곡 + 매번 새 랜덤 오르골!</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ PERFECT +2 · GOOD +1</em><em class="mg-badge exp">✨ 완주 +10~</em><em class="mg-badge cap">하루 3번</em></span>
-            <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 <b id="hubStarBest">0</b>점</span><span class="mg-today" id="hubStarToday">오늘 0/3</span><span class="mg-today alt" id="hubStarExp">✨ EXP 0/40</span></span>
+            <b class="mg-name">🎹 별모으기 피아노</b>
+            <span class="mg-meta"><span class="mg-today" id="hubStarToday">오늘 0/3</span><span class="mg-best">최고 <b id="hubStarBest">0</b></span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
@@ -2186,9 +2235,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mg-art" id="mgJumpArt" aria-hidden="true"></span>
           <span class="mg-tx">
             <b class="mg-name">🏃‍♀️ 구름 런</b>
-            <span class="mg-desc" id="mgJumpDesc">달리면서 2단 점프! 별·젤리를 모아요</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ 별·젤리 점수</em><em class="mg-badge exp">✨ 완주 +60 EXP</em><em class="mg-badge cap">하루 3번</em></span>
-            <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 <b id="hubJumpBest">0</b>점</span><span class="mg-today" id="hubJumpToday">오늘 0/3</span></span>
+            <span class="mg-meta"><span class="mg-today" id="hubJumpToday">오늘 0/3</span><span class="mg-best">최고 <b id="hubJumpBest">0</b></span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
@@ -2196,50 +2243,43 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           <span class="mg-art" id="mgBombArt" aria-hidden="true"></span>
           <span class="mg-tx">
             <b class="mg-name">💣 폭탄 피하기</b>
-            <span class="mg-desc" id="mgBombDesc">◀ ▶·드래그로 움직여 20초 동안 폭탄을 피해! 목숨은 딱 1개!</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ 완주 +15별</em><em class="mg-badge exp">✨ EXP +30~50</em><em class="mg-badge cap">하루 3번</em></span>
-            <span class="mg-meta"><span class="best-chip small"><span aria-hidden="true">🏆</span>최고 기록 <b id="hubBombBest">0</b></span><span class="mg-today" id="hubBombToday">오늘 0/3</span><span class="mg-today alt" id="hubBombExp">✨ EXP 0/100</span></span>
+            <span class="mg-meta"><span class="mg-today" id="hubBombToday">오늘 0/3</span><span class="mg-best">최고 <b id="hubBombBest">0</b></span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
-        <button type="button" class="mg-card mg-eng" id="mgGoEng" aria-label="🔤 영어단어 퀴즈 놀러 가기 · 무한 플레이">
+        <div class="mg-sec mg-sec-eng"><span class="mg-sec-t">📚 영어</span><span class="mg-sec-s">무한 ♾</span></div>
+        <button type="button" class="mg-card mg-eng" id="mgGoEng" aria-label="🔤 영어단어 퀴즈 놀러 가기">
           <span class="mg-art mg-eng-art" aria-hidden="true">🔤</span>
           <span class="mg-tx">
             <b class="mg-name">🔤 영어단어 퀴즈</b>
-            <span class="mg-desc">총 1,500단어 · 1세트 30문제 · 잘 풀면 자동으로 단계 UP!</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ 정답 +2 · 완주 +40 (만점 100)</em><em class="mg-badge exp">✨ EXP +40~80</em><em class="mg-badge free">♾ 무한 플레이</em></span>
-            <span class="mg-meta"><span class="mg-today" id="hubEngToday">오늘 맞힌 단어 0개</span><span class="mg-today alt">하루 제한 없음 ♾</span></span>
+            <span class="mg-meta"><span class="mg-today" id="hubEngToday">오늘 0개 · ♾</span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
-        <button type="button" class="mg-card mg-conv" id="mgGoConv" aria-label="💬 상황 대화 고르기 놀러 가기 · 무한 플레이">
+        <button type="button" class="mg-card mg-conv" id="mgGoConv" aria-label="💬 상황 대화 고르기 놀러 가기">
           <span class="mg-art mg-conv-art" aria-hidden="true">💬</span>
           <span class="mg-tx">
             <b class="mg-name">💬 상황 대화 고르기</b>
-            <span class="mg-desc">친구 말풍선에 알맞은 영어 대답 고르기! 총 255대화 · 1세트 20문제 · 잘 풀면 자동으로 단계 UP!</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ 정답 +2 · 완주 +30 (만점 70)</em><em class="mg-badge exp">✨ EXP +40~80</em><em class="mg-badge free">♾ 무한 플레이</em></span>
-            <span class="mg-meta"><span class="mg-today" id="hubConvToday">오늘 맞힌 대화 0개</span><span class="mg-today alt">하루 제한 없음 ♾</span></span>
+            <span class="mg-meta"><span class="mg-today" id="hubConvToday">오늘 0개 · ♾</span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
-        <button type="button" class="mg-card mg-speak" id="mgGoSpeak" aria-label="🗣️ 문장 따라 말하기 놀러 가기 · 무한 플레이">
+        <button type="button" class="mg-card mg-speak" id="mgGoSpeak" aria-label="🗣️ 문장 따라 말하기 놀러 가기">
           <span class="mg-art mg-speak-art" aria-hidden="true">🗣️</span>
           <span class="mg-tx">
             <b class="mg-name">🗣️ 문장 따라 말하기</b>
-            <span class="mg-desc">듣고 따라 말해요! 1게임 10문장 · 발음이 완벽하지 않아도 괜찮아 ♥ 총 135문장</span>
-            <span class="mg-rewards"><em class="mg-badge star">⭐ 말하기 +2 · 완주 +20 (만점 40)</em><em class="mg-badge exp">✨ EXP +30~60</em><em class="mg-badge free">♾ 무한 플레이</em></span>
-            <span class="mg-meta"><span class="mg-today" id="hubSpeakToday">오늘 말한 문장 0개</span><span class="mg-today alt">하루 제한 없음 ♾</span></span>
+            <span class="mg-meta"><span class="mg-today" id="hubSpeakToday">오늘 0개 · ♾</span></span>
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
         <button type="button" class="mg-done-guide" id="mgDoneGuide" hidden>
-          <span class="mdg-ic" aria-hidden="true">🔤</span>
-          <span class="mdg-tx"><b>오늘 3번 다 놀았어요!</b><small>대신 영어단어·상황 대화·문장 따라 말하기는 지금도 무한으로 별을 받을 수 있어요 🔤💬🗣️</small></span>
+          <span class="mdg-ic" aria-hidden="true">🎉</span>
+          <span class="mdg-tx">오늘 3번 다 놀았어요! 영어는 계속 ♾</span>
           <span class="mdg-go" aria-hidden="true">›</span>
         </button>
-        <p class="mg-note">✨ EXP를 모으면 자동 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500 EXP) · <b>🎮 미니게임 미션</b> 6개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기 · 🗣️ 문장 따라 말하기</b>는 <b>하루 제한 없이 무한!</b> ♾ (1,500단어 · 255대화 · 135문장)</p>
         <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
       </div>
+
       <div class="mg-star-view" id="mgStar" hidden>
         <div class="mg-bar">
           <button type="button" class="room-back mg-back" id="mgBack" aria-label="미니게임으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>미니게임</span></button>
@@ -6791,7 +6831,7 @@ function engMakeReviewQs(){
 function engRenderTodayChip(){
   const t = '오늘 맞힌 단어 ' + engTodayN() + '개';
   const a = $('#engTodayChip'); if(a) a.textContent = t;
-  const b = $('#hubEngToday'); if(b) b.textContent = t;
+  const b = $('#hubEngToday'); if(b) b.textContent = '오늘 ' + engTodayN() + '개 · ♾';
 }
 /* R10: 진입 화면 단일 통합 — 현재 자동 실력 배지 + 보상 + 연속 정답 게이지 + 큰 시작 버튼 1개 */
 function renderEngPick(){
@@ -7104,7 +7144,7 @@ let convNextTimer = 0, convSpeakTimer = 0;
 function convRenderTodayChip(){
   const t = '오늘 맞힌 대화 ' + convTodayN() + '개';
   const a = $('#convTodayChip'); if(a) a.textContent = t;
-  const b = $('#hubConvToday'); if(b) b.textContent = t;
+  const b = $('#hubConvToday'); if(b) b.textContent = '오늘 ' + convTodayN() + '개 · ♾';
 }
 /* R11: 진입 화면 단일 통합 — 영어단어 퀴즈 R10과 같은 구성 (실력 배지·보상·연속 게이지·큰 시작 버튼 1개) */
 function renderConvPick(){
@@ -7551,7 +7591,7 @@ function speakAutoSay(it){ if(engAutoOn() && it) engSpeak(it.en, SPEAK_AUTO_RATE
 function speakRenderTodayChip(){
   const t = '오늘 말한 문장 ' + speakTodayN() + '개';
   const a = $('#speakTodayChip'); if(a) a.textContent = t;
-  const b = $('#hubSpeakToday'); if(b) b.textContent = t;
+  const b = $('#hubSpeakToday'); if(b) b.textContent = '오늘 ' + speakTodayN() + '개 · ♾';
 }
 function renderSpeakPick(){
   const b = $('#speakBody'); if(!b) return;
@@ -8786,18 +8826,16 @@ function renderMgHub(){
   const sa = $('#mgStarArt'); if(sa) sa.innerHTML = starCoin(46);
   const ja = $('#mgJumpArt'); if(ja) ja.innerHTML = avatarSVG(f);
   const sb = $('#hubStarBest'); if(sb) sb.textContent = String(state.best);
-  const se = $('#hubStarExp'); if(se) se.textContent = '✨ EXP ' + starExpUsedToday() + '/' + STAR_DAILY_EXP;
   const jb = $('#hubJumpBest'); if(jb) jb.textContent = String(Math.max(0, intVal(getKey('mm.jt.bestRun', '0'), 0)));
   const bm = $('#mgBombArt'); if(bm) bm.innerHTML = bombIconSVG();
   const bb = $('#hubBombBest'); if(bb) bb.textContent = String(Math.max(0, intVal(getKey('mm.bestBomb', '0'), 0)));
-  const be = $('#hubBombExp'); if(be) be.textContent = '✨ EXP ' + bombExpUsedToday() + '/' + BOMB_DAILY_EXP;
   engRenderTodayChip();
   convRenderTodayChip();
   speakRenderTodayChip();
   const cards = [
-    { kind:'star', card:'#mgGoStar', desc:'#mgStarDesc', today:'#hubStarToday' },
-    { kind:'jump', card:'#mgGoJump', desc:'#mgJumpDesc', today:'#hubJumpToday' },
-    { kind:'bomb', card:'#mgGoBomb', desc:'#mgBombDesc', today:'#hubBombToday' },
+    { kind:'star', card:'#mgGoStar', today:'#hubStarToday' },
+    { kind:'jump', card:'#mgGoJump', today:'#hubJumpToday' },
+    { kind:'bomb', card:'#mgGoBomb', today:'#hubBombToday' },
   ];
   let anyDone = false;
   for(const c of cards){
@@ -8807,13 +8845,11 @@ function renderMgHub(){
     el.disabled = done;
     el.classList.toggle('mg-done', done);
     el.setAttribute('aria-disabled', done ? 'true' : 'false');
-    const d = $(c.desc);
-    if(d){
-      if(!d.dataset.orig) d.dataset.orig = d.textContent;
-      d.textContent = done ? '오늘 3번 다 놀았어요! 대신 영어단어·상황 대화·문장 따라 말하기는 지금도 무한으로 별을 받을 수 있어요 🔤💬🗣️' : d.dataset.orig;
-    }
+    if(!el.dataset.baseLabel) el.dataset.baseLabel = el.getAttribute('aria-label') || '';
+    el.setAttribute('aria-label', el.dataset.baseLabel + (done ? ' · 오늘 완료' : ''));
+    /* R15: 슬림 카드 — 진행 배지 1개. 완료(3/3)면 '완료 ✓' (카드 비활성 유지) */
     const td = $(c.today);
-    if(td) td.textContent = done ? '오늘 완료 3/3 ✓ · 내일 다시 열려요!' : ('오늘 ' + n + '/3');
+    if(td) td.textContent = done ? '완료 ✓' : ('오늘 ' + n + '/3');
   }
   const gd = $('#mgDoneGuide'); if(gd) gd.hidden = !anyDone;
 }
