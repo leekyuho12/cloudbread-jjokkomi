@@ -2686,6 +2686,9 @@ function houseOwnedInit(){
   (stored || []).forEach(id => { set[id] = true; });
   const cur = state.houseStyle;
   if(cur && HOUSE_STYLES[cur]) set[cur] = true;
+  /* 예전 '방 테마'(mm.theme)도 집과 짝이었어요 → 테마가 가리키는 집도 이미 가진 집으로 보호 */
+  const thH = (typeof THEME_HOUSE !== 'undefined') ? THEME_HOUSE[state.theme] : null;
+  if(thH && HOUSE_STYLES[thH]) set[thH] = true;
   HOUSE_STARTER_IDS.forEach(id => { set[id] = true; });
   const merged = HOUSE_ORDER.filter(id => set[id]);
   houseOwnedCache = merged;
