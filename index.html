@@ -1969,6 +1969,38 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
   #mgConv .mg-title{ font-size:14px; }
 }
 #mgConv .mg-title{ font-size:15.5px; }
+/* ===== R14: 🗣️ 문장 따라 말하기 ===== */
+.mg-speak{ --mbg:#FFF3E8; --mbc:#F0A97C; }
+.mg-speak-art{ font-size:32px; }
+.eng-u-card.t-speak{ --etc:#B9A6F0; --etbg:#F3EFFF; --etink:#4A3A8A; }
+.spk-lvs{ display:flex; flex-direction:column; gap:8px; width:100%; }
+.spk-lv-btn .elv-tx b{ display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.spk-lv-last{ font-style:normal; font-family:var(--f-body); font-weight:700; font-size:11px; color:#1F6A46; background:#E4F8EC; border:1.5px solid #8FD3A6; border-radius:99px; padding:0 6px; line-height:1.5; }
+.spk-box{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:96px; background:linear-gradient(180deg,#FFFBF0,#FFF2F8); border:2px dashed #F2C55E; border-radius:18px; padding:12px 12px; }
+.spk-en{ font-family:var(--f-title); font-size:clamp(20px, 6.2vw, 26px); line-height:1.32; color:#8E2648; text-align:center; word-break:break-word; }
+.spk-ko{ font-size:13.5px; color:#7B4F63; font-weight:700; text-align:center; line-height:1.4; word-break:keep-all; }
+.spk-tools{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+.spk-listen{ flex:none; }
+.spk-mic{ flex:1; min-width:0; min-height:56px; padding:6px 10px; border-radius:18px; border:2.5px solid #B58BE8; background:linear-gradient(180deg,#E9DCFF,#D6BEFF); box-shadow:0 4px 0 #A883DE; font-family:var(--f-title); font-size:17px; color:#3A2266; line-height:1.2; white-space:normal; word-break:keep-all; transition:transform .08s, box-shadow .08s; }
+.spk-mic:active{ transform:translateY(3px); box-shadow:0 1px 0 #A883DE; }
+.spk-mic.listening{ background:linear-gradient(180deg,#FFD1E1,#FFA9C8); border-color:#E4648C; box-shadow:0 4px 0 #D9547F; color:#4A142C; animation:spkPulse 1s ease-in-out infinite; }
+@keyframes spkPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.025); } }
+.spk-feed{ min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+.spk-listening{ font-family:var(--f-title); font-size:15px; color:#8E2648; text-align:center; line-height:1.3; }
+.spk-praise{ font-family:var(--f-title); font-size:18px; color:#1F8A52; text-align:center; line-height:1.3; animation:engPop .35s cubic-bezier(.2,1.6,.4,1); word-break:keep-all; }
+.spk-praise.good, .spk-praise.nope{ color:#7A530E; }
+.spk-praise.read{ color:#1F6A46; }
+.spk-sub{ font-size:12.5px; color:#5A3347; font-weight:700; text-align:center; line-height:1.4; word-break:keep-all; }
+.spk-heard{ font-size:11.5px; color:#7B4F63; text-align:center; line-height:1.35; word-break:break-word; }
+.spk-backup{ display:flex; flex-direction:column; align-items:center; gap:6px; padding:9px 10px 10px; background:#FFFBF0; border:2px dashed #F2C77E; border-radius:16px; }
+.spk-backup-msg{ display:flex; flex-direction:column; gap:2px; text-align:center; margin:0; }
+.spk-backup-msg b{ font-family:var(--f-title); font-weight:400; font-size:13.5px; color:#7A4A0E; line-height:1.35; word-break:keep-all; }
+.spk-backup-msg span{ font-size:11.5px; color:#7A4A0E; line-height:1.35; word-break:keep-all; }
+.spk-read{ width:100%; min-height:54px; padding:6px 12px; border-radius:18px; border:2.5px solid #3E9E6E; background:linear-gradient(180deg,#C9F2DA,#A9E6C2); box-shadow:0 4px 0 #6FBF93; font-family:var(--f-title); font-size:18px; color:#145236; transition:transform .08s, box-shadow .08s; }
+.spk-read:active{ transform:translateY(3px); box-shadow:0 1px 0 #6FBF93; }
+.spk-next{ width:100%; min-height:54px; font-size:17px; }
+#mgSpeak .mg-title{ font-size:15.5px; }
+@media (max-width:380px){ #mgSpeak .mg-title{ font-size:14px; } }
 /* R10: 좁은 화면(≤380)에서는 미니게임 상단 바 글자를 살짝 줄여 제목·칩이 넘치지 않게 */
 @media (max-width:380px){
   .mg-title{ font-size:17.5px; }
@@ -2190,12 +2222,22 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
+        <button type="button" class="mg-card mg-speak" id="mgGoSpeak" aria-label="🗣️ 문장 따라 말하기 놀러 가기 · 무한 플레이">
+          <span class="mg-art mg-speak-art" aria-hidden="true">🗣️</span>
+          <span class="mg-tx">
+            <b class="mg-name">🗣️ 문장 따라 말하기</b>
+            <span class="mg-desc">듣고 따라 말해요! 1게임 10문장 · 발음이 완벽하지 않아도 괜찮아 ♥ 총 135문장</span>
+            <span class="mg-rewards"><em class="mg-badge star">⭐ 말하기 +2 · 완주 +20 (만점 40)</em><em class="mg-badge exp">✨ EXP +30~60</em><em class="mg-badge free">♾ 무한 플레이</em></span>
+            <span class="mg-meta"><span class="mg-today" id="hubSpeakToday">오늘 말한 문장 0개</span><span class="mg-today alt">하루 제한 없음 ♾</span></span>
+          </span>
+          <span class="mg-go" aria-hidden="true">›</span>
+        </button>
         <button type="button" class="mg-done-guide" id="mgDoneGuide" hidden>
           <span class="mdg-ic" aria-hidden="true">🔤</span>
-          <span class="mdg-tx"><b>오늘 3번 다 놀았어요!</b><small>대신 영어단어·상황 대화 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤💬</small></span>
+          <span class="mdg-tx"><b>오늘 3번 다 놀았어요!</b><small>대신 영어단어·상황 대화·문장 따라 말하기는 지금도 무한으로 별을 받을 수 있어요 🔤💬🗣️</small></span>
           <span class="mdg-go" aria-hidden="true">›</span>
         </button>
-        <p class="mg-note">✨ EXP를 모으면 자동 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500 EXP) · <b>🎮 미니게임 미션</b> 5개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기</b>는 <b>하루 제한 없이 무한!</b> ♾ (1,500단어 · 255대화)</p>
+        <p class="mg-note">✨ EXP를 모으면 자동 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500 EXP) · <b>🎮 미니게임 미션</b> 6개 완료하면 <b>⭐+30 · ✨+50</b>!<br><b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>는 <b>하루 3번</b>! 다 놀면 <b>내일 다시 열려요</b>.<br><b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기 · 🗣️ 문장 따라 말하기</b>는 <b>하루 제한 없이 무한!</b> ♾ (1,500단어 · 255대화 · 135문장)</p>
         <p class="made-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4.5 15 3 10.2 5.6 7.6 7.8 5.4 11 6.5 12 9c1-2.5 4.2-3.6 6.4-1.4C21 10.2 19.5 15 12 20Z" fill="#FF7FA6" stroke="#8E2648" stroke-width="2" stroke-linejoin="round"/></svg>구름빵 쪼꼬미 · 만든 사람 지유</p>
       </div>
       <div class="mg-star-view" id="mgStar" hidden>
@@ -2268,6 +2310,19 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
         <div class="mg-eng-body" id="convBody"></div>
         <p class="game-tips">💬 친구 말풍선에 알맞은 대답을 골라요! · ♾ 하루 제한 없이 무한!</p>
       </div>
+      <div class="mg-star-view" id="mgSpeak" hidden>
+        <div class="mg-bar">
+          <button type="button" class="room-back mg-back" id="speakBack" aria-label="미니게임으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>미니게임</span></button>
+          <h2 class="mg-title">🗣️ 문장 따라 말하기</h2>
+          <span class="eng-today-chip" id="speakTodayChip">오늘 말한 문장 0개</span>
+        </div>
+        <div class="eng-autobar" id="speakAutoBar">
+          <span class="eng-auto-hint" id="speakAutoHint">문장이 나오면 저절로 읽어 줘요</span>
+          <button type="button" class="eng-auto-btn on" id="speakAutoBtn" role="switch" aria-checked="true" aria-label="자동 발음 끄기 (지금 ON)"><span class="eab-ic" aria-hidden="true">🔊</span><span class="eab-tx">자동 발음 <b id="speakAutoVal">ON</b></span></button>
+        </div>
+        <div class="mg-eng-body" id="speakBody"></div>
+        <p class="game-tips">🗣️ 🔊 듣고 <b>🎤 따라 말하기</b>! 발음이 완벽하지 않아도 괜찮아요 — 말해 보는 것만으로 <b>⭐+2</b> · 10문장 완주 <b>⭐+20</b> · ♾ 무한!</p>
+      </div>
     </section>
 
     <!-- TAB 4 : 뽑기 & 도감 -->
@@ -2311,8 +2366,8 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <ul class="w-how-list">
         <li><i>1</i><span>우리 집을 구경하고 <b>셋 중에 친구를 골라요</b></span></li>
         <li><i>2</i><span><b>밥 주기 · 씻기기 · 놀아 주기 · 재우기</b>로 돌봐 줘! 방 1곳을 완료할 때마다 <b>✨ EXP +60</b> · 하루 5곳 모두 하면 <b>✨ EXP +300</b>!</span></li>
-        <li><i>3</i><span><b>📋 일일미션</b> — <b>🏠 돌보기 미션</b>(우리 집 5곳 완료 → 한 곳당 <b>✨ EXP +60</b> · 하루 최대 +300)과 <b>🎮 미니게임 미션</b>(5개 완료 → <b>⭐+30 · ✨+50</b>)이 매일 새로 시작돼요!</span></li>
-        <li><i>4</i><span><b>🎮 미니게임</b> — <b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>로 <b>⭐ 별 + ✨ EXP</b>! 셋 다 <b>하루 3번</b>이고, 다 놀면 내일 다시 열려요. <b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기</b>는 <b>무한!</b> ✨ EXP가 차면 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500)</span></li>
+        <li><i>3</i><span><b>📋 일일미션</b> — <b>🏠 돌보기 미션</b>(우리 집 5곳 완료 → 한 곳당 <b>✨ EXP +60</b> · 하루 최대 +300)과 <b>🎮 미니게임 미션</b>(6개 완료 → <b>⭐+30 · ✨+50</b>)이 매일 새로 시작돼요!</span></li>
+        <li><i>4</i><span><b>🎮 미니게임</b> — <b>🎹 별모으기 피아노 · 🏃‍♀️ 구름 런 · 💣 폭탄 피하기</b>로 <b>⭐ 별 + ✨ EXP</b>! 셋 다 <b>하루 3번</b>이고, 다 놀면 내일 다시 열려요. <b>🔤 영어단어 퀴즈 · 💬 상황 대화 고르기 · 🗣️ 문장 따라 말하기</b>는 <b>무한!</b> ✨ EXP가 차면 <b>레벨 업!</b> (Lv.0~4 100 · 5~11 200 · 12~19 350 · 20+ 500)</span></li>
         <li><i>5</i><span>모은 별로 <b>뽑기·꾸미기</b>! <b>Lv.5·12·20</b>이 되면 쪼꼬미가 <b>✨🐣→✨반짝→👼구름 요정→👑전설 구름</b>으로 <b>진화</b>해요! 낮은 확률로 <b>👑 전설 의상</b>도 나와요! (자세한 건 <b>📖 설명서</b>)</span></li>
       </ul>
     </div>
@@ -2615,7 +2670,7 @@ const MAP_ROOMS = ['living','kitchen','bath','play','bed','yard'];
 /* =====================================================================
    R9: 일일미션 2탭 — 🏠 돌보기 미션 · 🎮 미니게임 미션 (매일 자정에 새로 시작!)
    - 돌보기: 거실·부엌·욕실·놀이터·침실 5곳을 오늘 하나씩 완료 → 한 곳당 ✨ EXP +60 (하루 5곳 = +300, R11)
-   - 미니게임: 별모으기 3판 · 구름 런 3판 · 폭탄 피하기 3판 · 영어단어 10개 · 상황 대화 10개 → 5개 모두 완료 시 ⭐+30 · ✨+50 (R12)
+   - 미니게임: 별모으기 3판 · 구름 런 3판 · 폭탄 피하기 3판 · 영어단어 10개 · 상황 대화 10개 · 문장 따라 말하기 10문장 → 6개 모두 완료 시 ⭐+30 · ✨+50 (R12·R14)
    - 날짜별 키라 자정이 지나면 자연히 새로 시작돼요. 기존 mm.tw.* 등 저장값은 지우지 않고 그대로 보존!
    ===================================================================== */
 const CARE_MISSION_ROOMS = ['bed','bath','play','kitchen','living'];   /* 5F → 1F */
@@ -2626,6 +2681,7 @@ const MG_MISSION_ITEMS = [
   { key:'bomb', emoji:'💣', name:'폭탄 피하기',     goal:3,  sub:'오늘 3판 놀기' },
   { key:'eng',  emoji:'🔤', name:'영어단어 퀴즈',   goal:10, sub:'오늘 맞힌 단어 10개' },
   { key:'conv', emoji:'💬', name:'상황 대화 고르기', goal:10, sub:'오늘 맞힌 대화 10개' },
+  { key:'speak', emoji:'🗣️', name:'문장 따라 말하기', goal:10, sub:'오늘 따라 말한 문장 10개' },
 ];
 const MG_BONUS_STARS = 30, MG_BONUS_EXP = 50;
 const CARE_MISS_EXP = 60;   /* R11: 돌보기 미션 한 곳 완료당 ✨ EXP +60 (하루 5곳 = +300) */
@@ -2638,6 +2694,7 @@ function careClaimDone(){ return getKey('mm.dailyCareClaim.' + todayKey(), '') !
 function mgMissCount(it){
   if(it.key === 'eng') return Math.min(it.goal, Math.max(0, engTodayN()));
   if(it.key === 'conv') return Math.min(it.goal, Math.max(0, convTodayN()));
+  if(it.key === 'speak') return Math.min(it.goal, Math.max(0, speakTodayN()));
   return Math.min(it.goal, playUsedToday(it.key));
 }
 function mgMissDone(it){ return mgMissCount(it) >= it.goal; }
@@ -4762,7 +4819,7 @@ function renderGuide(){
   const c1 = td.next
     ? '<button type="button" class="gchip g-care" data-guide="care" data-room="' + td.next.room + '" aria-label="' + td.next.label + ' 하러 가기"><span class="g-ic">' + td.next.emoji + '</span><b>' + td.next.label + '</b><em>돌보기 ' + td.doneN + '/' + td.total + '</em></button>'
     : '<button type="button" class="gchip g-done" data-guide="care" data-room="tower" aria-label="오늘 돌보기 완성! 일일미션으로 가기"><span class="g-ic">✅</span><b>돌보기 완성</b><em>오늘 EXP +300</em></button>';
-  const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (🏠 돌보기 ' + mDone + '/5 · 🎮 미니게임 ' + mgMissDoneCount() + '/5)"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
+  const c2 = '<button type="button" class="gchip g-tw' + (mAll ? ' g-done' : '') + '" data-guide="tower" aria-label="일일미션 열기 (🏠 돌보기 ' + mDone + '/5 · 🎮 미니게임 ' + mgMissDoneCount() + '/' + MG_MISSION_ITEMS.length + ')"><span class="g-ic">' + (mAll ? '✅' : '📋') + '</span><b>일일미션</b><em>' + mDone + '/5' + (mAll ? ' ✓' : '') + '</em></button>';
   const c3 = '<button type="button" class="gchip g-jt" data-guide="game" aria-label="미니게임 놀러 가기"><span class="g-ic">🎮</span><b>미니게임</b><em>별 + EXP</em></button>';
   let c4;
   if(lv < 10) c4 = '<button type="button" class="gchip g-goal" data-guide="goal" aria-label="다음 목표: 야외까지 ' + (10 - lv) + '레벨"><span class="g-ic">🌳</span><b>야외까지 ' + (10 - lv) + '</b><em>레벨 남음</em></button>';
@@ -7245,6 +7302,381 @@ function convFinish(){
 }
 
 /* =====================================================================
+   R14: 🗣️ 문장 따라 말하기 — 듣고 따라 말하는 격려형 스피킹 미니게임 (무한 반복!)
+   - 3단계(입문·성장·도전 각 45문장 = 총 135문장) · 1게임 10문장 · 2~3분
+   - 말해 보면(마이크 인식 또는 백업 모드 '읽었어요 ✓') ⭐+2 · 10문장 완주 ⭐+20 (만점 ⭐40) · 완주 EXP 30/45/60
+   - 발음이 완벽하지 않아도 절대 실패 처리하지 않아요! 🌟 정말 잘 말했어! / 💛 아주 좋은 시도야! / 👏 멋지게 읽었어!
+   - 마이크 미지원·거부·타임아웃 → 오류 팝업 없이 따뜻한 백업 모드("🔊 듣고 소리 내어 읽은 뒤 눌러 주세요! → 읽었어요 ✓")
+   데이터 형식: '영어문장|한국어 뜻' 을 ^ 로 이음
+   ===================================================================== */
+const SPEAK_RAW = {
+  easy: 'Good morning!|좋은 아침!^How are you today?|오늘 기분 어때?^I am fine, thank you.|잘 지내, 고마워.^My name is Mina.|내 이름은 미나야.^Nice to meet you.|만나서 반가워.^This is my mom.|이분은 우리 엄마야.^I love my family.|나는 우리 가족을 사랑해.^I have a little sister.|나는 여동생이 있어.^She is very kind.|그녀는 아주 착해.^I am nine years old.|나는 아홉 살이야.^I like pink flowers.|나는 분홍색 꽃을 좋아해.^The sky is blue.|하늘이 파래.^This apple is red.|이 사과는 빨개.^I have two cats.|나는 고양이 두 마리가 있어.^My dog is so cute.|우리 강아지는 정말 귀여워.^I am hungry.|나 배고파.^Let us eat lunch.|점심 먹자.^I want some water.|물 좀 마시고 싶어.^This soup is hot.|이 국은 뜨거워.^The cake is sweet.|이 케이크는 달아.^I like ice cream.|나는 아이스크림을 좋아해.^Bread and milk, please.|빵하고 우유 주세요.^Let us play outside.|밖에 나가서 놀자.^I can jump high.|나는 높이 뛸 수 있어.^I can swim fast.|나는 빨리 헤엄칠 수 있어.^She can sing well.|그녀는 노래를 잘 불러.^He can ride a bike.|그는 자전거를 탈 수 있어.^I am happy today.|나는 오늘 기뻐.^I feel a little sad.|나는 조금 슬퍼.^Do not worry.|걱정하지 마.^It is okay.|괜찮아.^Thank you very much.|정말 고마워.^I am sorry.|미안해.^Please help me.|나 좀 도와줘.^Look at that bird.|저 새 좀 봐.^What is this?|이게 뭐야?^Where is my bag?|내 가방 어디 있어?^It is on the desk.|책상 위에 있어.^Let us go home.|집에 가자.^Good night, Mom.|잘 자, 엄마.^See you tomorrow.|내일 봐.^Have a nice day!|좋은 하루 보내!^I love you.|사랑해.^My room is clean.|내 방은 깨끗해.^The sun is bright.|해가 밝게 빛나.',
+  mid: 'I get up at seven every morning.|나는 매일 아침 7시에 일어나.^I brush my teeth after breakfast.|나는 아침 먹고 양치를 해.^I walk to school with my mom.|나는 엄마와 함께 걸어서 학교에 가.^My favorite subject is science.|내가 가장 좋아하는 과목은 과학이야.^We have art class on Friday.|우리는 금요일에 미술 수업이 있어.^I read a book every night.|나는 매일 밤 책을 읽어.^Can I borrow your pencil?|네 연필 좀 빌려도 돼?^Sure, here you are.|그래, 여기 있어.^Let us clean the classroom together.|우리 같이 교실 청소하자.^The library is next to the gym.|도서관은 체육관 옆에 있어.^What time is it now?|지금 몇 시야?^It is half past three.|3시 반이야.^The weather is sunny and warm today.|오늘 날씨는 맑고 따뜻해.^Take your umbrella with you.|우산 챙겨 가.^It is raining outside.|밖에 비가 오고 있어.^Let us make a snowman in winter.|겨울에 우리 눈사람 만들자.^I like spring the best.|나는 봄이 제일 좋아.^Do you want to play soccer with us?|우리랑 축구할래?^I am good at jumping rope.|나는 줄넘기를 잘해.^My brother is taller than me.|내 남동생은 나보다 키가 커.^We went to the park yesterday.|우리는 어제 공원에 갔어.^I ate rice and soup for lunch.|나는 점심으로 밥과 국을 먹었어.^My mom cooks delicious food.|우리 엄마는 맛있는 음식을 해 주셔.^I want to drink orange juice.|나는 오렌지 주스를 마시고 싶어.^Do you like strawberries?|딸기 좋아해?^Yes, I love strawberries.|응, 딸기 정말 좋아해.^How much is this notebook?|이 공책 얼마예요?^It is two thousand won.|2천 원이에요.^Can I try on this jacket?|이 재킷 입어 봐도 돼요?^The fitting room is over there.|탈의실은 저쪽에 있어요.^What do you want for your birthday?|생일에 뭐 받고 싶어?^I want a new bicycle.|나는 새 자전거를 받고 싶어.^When is your birthday?|생일이 언제야?^It is on May fifth.|5월 5일이야.^Let us go to the zoo this weekend.|이번 주말에 동물원에 가자.^The elephant is very big.|코끼리는 정말 커.^I am afraid of the dark.|나는 어두운 것을 무서워해.^Do not be afraid. I am here.|무서워하지 마. 내가 여기 있어.^You can do it. I believe in you.|넌 할 수 있어. 난 너를 믿어.^I am proud of my friend.|나는 내 친구가 자랑스러워.^We are going to the beach tomorrow.|우리는 내일 바다에 갈 거야.^Please speak slowly.|천천히 말해 줘.^Can you say that again?|다시 한 번 말해 줄래?^I have a question for you.|너에게 질문이 하나 있어.^Let us share this cookie.|이 쿠키 나눠 먹자.',
+  hard: 'I usually read books before I go to bed.|나는 보통 자기 전에 책을 읽어.^My sister and I play together every afternoon.|나와 내 언니는 매일 오후에 같이 놀아.^Could you help me carry this heavy box?|이 무거운 상자 옮기는 것 좀 도와줄래?^I am going to visit my grandparents this weekend.|나는 이번 주말에 조부모님을 찾아갈 거야.^What are you going to do during the summer vacation?|여름방학 동안 뭐 할 거야?^I want to learn how to play the piano.|나는 피아노 치는 법을 배우고 싶어.^We should be quiet in the library.|우리는 도서관에서 조용히 해야 해.^If you practice every day, you will get better.|매일 연습하면 더 잘하게 될 거야.^The movie was so funny that we laughed a lot.|그 영화는 너무 웃겨서 우리는 많이 웃었어.^I think this idea is really good for our class.|나는 이 아이디어가 우리 반에 정말 좋다고 생각해.^Please tell me the way to the subway station.|지하철역 가는 길 좀 알려 주세요.^Go straight and turn left at the bank.|똑바로 가다가 은행에서 왼쪽으로 도세요.^How long does it take to get to the airport?|공항까지 얼마나 걸려요?^It takes about thirty minutes by bus.|버스로 30분쯤 걸려요.^I have never been to Jeju Island before.|나는 전에 제주도에 가 본 적이 없어.^Last summer, my family went camping near the river.|지난여름, 우리 가족은 강 근처로 캠핑을 갔어.^Do not forget to bring your homework tomorrow.|내일 숙제 가져오는 것 잊지 마.^I was late for school because I missed the bus.|나는 버스를 놓쳐서 학교에 늦었어.^I feel nervous when I speak in front of people.|나는 사람들 앞에서 말할 때 긴장돼.^Take a deep breath and smile.|깊게 숨 쉬고 웃어 봐.^My favorite season is autumn because the leaves are pretty.|내가 좋아하는 계절은 가을이야. 잎들이 예쁘거든.^Could you open the window? It is hot in here.|창문 좀 열어 줄래? 여기 덥네.^I would like to order a cheese pizza, please.|치즈 피자 하나 주문하고 싶어요.^The food looks delicious! Thank you for cooking.|음식이 정말 맛있어 보여! 요리해 줘서 고마워.^I left my umbrella on the bus this morning.|나는 오늘 아침 버스에 우산을 두고 내렸어.^You should drink a lot of water when it is hot.|더울 때는 물을 많이 마셔야 해.^My friend helped me with my science project.|내 친구가 내 과학 과제를 도와줬어.^We need to finish this work before lunch.|우리는 점심 전에 이 일을 끝내야 해.^It is important to listen to your friends.|친구들 말을 잘 들어 주는 것이 중요해.^Can you show me how to make this paper bird?|이 종이 새 만드는 법 좀 보여 줄래?^I hope you have a wonderful day at school.|학교에서 멋진 하루 보내길 바라.^The train leaves at nine in the morning.|기차는 아침 9시에 출발해.^Please wait for me in front of the school gate.|학교 정문 앞에서 나를 기다려 줘.^I am saving my money to buy a new book.|나는 새 책을 사려고 돈을 모으고 있어.^My mom said I should sleep early tonight.|엄마는 오늘 밤 일찍 자야 한다고 하셨어.^We can watch the stars from our garden at night.|우리는 밤에 우리 정원에서 별을 볼 수 있어.^I learned something new in English class today.|나는 오늘 영어 수업에서 새로운 것을 배웠어.^Even if it is hard, never give up.|힘들더라도 절대 포기하지 마.^Could you pass me the salt, please?|소금 좀 건네줄 수 있어요?^I am really excited about our school trip.|나는 우리 학교 소풍이 정말 기대돼.^My best friend always listens to me carefully.|내 가장 친한 친구는 항상 내 말을 잘 들어 줘.^Let us make a list of things we need.|우리 필요한 것들 목록을 만들자.^I want to become a kind doctor when I grow up.|나는 자라서 친절한 의사가 되고 싶어.^Thank you for inviting me to your birthday party.|생일 파티에 초대해 줘서 고마워.^The stars are shining brightly in the night sky.|밤하늘에 별들이 밝게 빛나고 있어.'
+};
+function speakParse(s){
+  if(!s) return [];
+  return s.split('^').map(rec => { const p = rec.split('|'); return { en:p[0], ko:p[1] }; });
+}
+const SPEAK_LEVELS = [
+  { id:'easy', name:'입문', emoji:'🌱', star:2, bonusStar:20, exp:30, desc:'인사·기분·가족·색·동물 짧은 문장', max:40, items: speakParse(SPEAK_RAW.easy) },
+  { id:'mid',  name:'성장', emoji:'⭐', star:2, bonusStar:20, exp:45, desc:'학교·시간·날씨·음식·장소 문장', max:40, items: speakParse(SPEAK_RAW.mid) },
+  { id:'hard', name:'도전', emoji:'🔥', star:2, bonusStar:20, exp:60, desc:'생각·계획·부탁·여행 긴 문장', max:40, items: speakParse(SPEAK_RAW.hard) },
+];
+const SPEAK_QN = 10;
+const SPEAK_STAR_PER = 2, SPEAK_BONUS_STAR = 20, SPEAK_MAX_STAR = 40;
+const SPEAK_TIER_KEY = 'mm.speakTier';
+const SPEAK_AUTO_RATE = 0.82, SPEAK_MANUAL_RATE = 0.78;
+const SPEAK_MATCH_GOOD = 0.65;    /* 단어 일치율 ≥ 65% → "🌟 정말 잘 말했어!" (낮아도 실패 아님! 💛 좋은 시도야!) */
+const SPEAK_REC_TIMEOUT = 6500;   /* 6.5초 동안 아무 말도 안 들리면 따뜻하게 백업 모드로 */
+function speakLevel(id){ for(const l of SPEAK_LEVELS){ if(l.id === id) return l; } return null; }
+function speakTierId(){ const t = getKey(SPEAK_TIER_KEY, 'easy'); return speakLevel(t) ? t : 'easy'; }
+function speakTier(){ return speakLevel(speakTierId()) || SPEAK_LEVELS[0]; }
+function speakSetTier(id){ if(!speakLevel(id)) return; saveKey(SPEAK_TIER_KEY, id); }
+function speakTodayN(){ return Math.max(0, intVal(getKey('mm.dailySpeak.' + todayKey(), '0'), 0)); }
+function speakBumpToday(n){ saveKey('mm.dailySpeak.' + todayKey(), String(speakTodayN() + n)); }
+function speakShuffle(arr){
+  const r = arr.slice();
+  for(let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
+  return r;
+}
+/* 최근 출제 문장 큐(sessionStorage mm.speakRecent) — 최근 문장은 피해서 계속 새로운 문장이 나와요 */
+const SPEAK_RECENT_MAX = 30, SPEAK_RECENT_KEY = 'mm.speakRecent';
+let speakRecent = { easy:[], mid:[], hard:[] };
+try{
+  const r = JSON.parse(sessionStorage.getItem(SPEAK_RECENT_KEY) || '{}');
+  for(const k of ['easy','mid','hard']){ if(r && Array.isArray(r[k])) speakRecent[k] = r[k].filter(x => typeof x === 'string').slice(-SPEAK_RECENT_MAX); }
+}catch(e){}
+function speakSaveRecent(){ try{ sessionStorage.setItem(SPEAK_RECENT_KEY, JSON.stringify(speakRecent)); }catch(e){} }
+function speakPickItems(lv, n){
+  const cnt = Math.max(1, Math.min(SPEAK_QN, n || SPEAK_QN));
+  const rec = speakRecent[lv.id] || (speakRecent[lv.id] = []);
+  const recSet = new Set(rec);
+  let cand = lv.items.filter(it => !recSet.has(it.en));
+  if(cand.length < cnt) cand = lv.items.slice();
+  const picked = speakShuffle(cand).slice(0, cnt);
+  for(const it of picked) rec.push(it.en);
+  while(rec.length > SPEAK_RECENT_MAX) rec.shift();
+  speakSaveRecent();
+  return picked;
+}
+
+/* ---------- 말하기 인식 (Web Speech API — 없으면 오류 없이 조용히 백업 모드) ---------- */
+function speakRecCtor(){ try{ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }catch(e){ return null; } }
+function speakRecOK(){ return !!speakRecCtor(); }
+function speakNormWords(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean); }
+/* 단어 일치율(0~1): 알아들은 말 안에 목표 문장의 단어가 얼마나 들어 있는지 가볍게 계산 */
+function speakMatchRate(target, heard){
+  const t = speakNormWords(target), h = speakNormWords(heard);
+  if(!t.length || !h.length) return 0;
+  const pool = {};
+  for(const w of h){ pool[w] = (pool[w] || 0) + 1; }
+  let hit = 0;
+  for(const w of t){ if(pool[w] > 0){ hit++; pool[w]--; } }
+  return hit / t.length;
+}
+function speakEsc(s){ return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+/* 칭찬 배지 — 절대 실패 처리 없음! 어떤 시도든 따뜻하게 통과 +⭐2 */
+function speakPraise(kind, first, heard){
+  if(kind === 'great') return { kind:'great', text:'🌟 정말 잘 말했어!', sub: first ? '✨ 아주 잘했어! +⭐' + SPEAK_STAR_PER : '✨ 또 이렇게 잘 말하다니! 멋져 ♥', heard: heard || '' };
+  if(kind === 'good')  return { kind:'good',  text:'💛 아주 좋은 시도야! 한 번 더 들어 볼까?', sub: first ? '좋은 시도야! 말해 본 게 멋져 +⭐' + SPEAK_STAR_PER : '또 도전했구나! 그 용기가 멋져 ♥', heard: heard || '' };
+  if(kind === 'read')  return { kind:'read',  text:'👏 멋지게 읽었어!', sub: first ? '소리 내어 읽었어요 ✓ +⭐' + SPEAK_STAR_PER : '또 읽었어! 멋져 ♥', heard:'' };
+  return { kind:'nope', text:'💛 잘 안 들렸어! 한 번 더 말해 볼까?', sub:'아니면 들은 대로 읽고 아래 ‘읽었어요 ✓’를 눌러도 돼 ♥', heard: heard || '' };
+}
+const Speak = { phase:'pick', lv:null, qs:[], idx:0, attempted:0, curDone:false, feedback:null, backup:false, backupWhy:'', listening:false,
+  lastStars:0, lastExp:0, lastRes:null, startLv:null, rec:null, heard:'', micBlocked:false };
+let speakRecTimer = 0, speakRecHardTimer = 0;
+function speakStopRec(){
+  clearTimeout(speakRecTimer); speakRecTimer = 0;
+  clearTimeout(speakRecHardTimer); speakRecHardTimer = 0;
+  const r = Speak.rec;
+  Speak.rec = null;
+  if(r){
+    try{ r.onstart = null; r.onresult = null; r.onerror = null; r.onend = null; }catch(e){}
+    try{ if(typeof r.abort === 'function') r.abort(); else if(typeof r.stop === 'function') r.stop(); }catch(e){}
+  }
+  Speak.listening = false;
+}
+function speakResetSentence(){
+  Speak.curDone = false; Speak.feedback = null; Speak.listening = false; Speak.heard = '';
+  Speak.backup = !speakRecOK() || Speak.micBlocked;
+  Speak.backupWhy = Speak.micBlocked ? 'denied' : (!speakRecOK() ? 'nom' : '');
+}
+function speakFallback(why, block){
+  speakStopRec();
+  if(block) Speak.micBlocked = true;
+  Speak.backup = true; Speak.backupWhy = why || 'nom';
+  Speak.feedback = null;
+  speakSyncMicUI(); speakRenderFeed();
+}
+function speakMicClick(){
+  if(Speak.phase !== 'play') return;
+  sfx('tap');
+  if(Speak.listening){ speakStopRec(); speakSyncMicUI(); speakRenderFeed(); return; }
+  const Ctor = speakRecCtor();
+  if(!Ctor){ speakFallback('nom', false); return; }
+  let rec;
+  try{ rec = new Ctor(); }catch(e){ speakFallback('nom', false); return; }
+  try{ rec.lang = 'en-US'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 3; }catch(e){}
+  Speak.rec = rec; Speak.listening = true; Speak.heard = '';
+  let done = false, timedOut = false;
+  const fallbackGentle = () => {
+    if(Speak.phase !== 'play') return;
+    speakStopRec();
+    Speak.backup = true; Speak.backupWhy = 'timeout';
+    Speak.feedback = speakPraise('nope', false, '');
+    speakSyncMicUI(); speakRenderFeed();
+  };
+  rec.onstart = () => { if(Speak.rec !== rec) return; Speak.listening = true; speakSyncMicUI(); speakRenderFeed(); };
+  rec.onresult = e => {
+    if(Speak.rec !== rec || done) return;
+    done = true;
+    let got = '';
+    try{
+      const res = e.results;
+      for(let i = 0; i < res.length; i++){
+        const alts = res[i];
+        for(let k = 0; k < alts.length; k++){
+          const tx = String((alts[k] && alts[k].transcript) || '').trim();
+          if(k === 0 && i === 0) got = tx;
+          else if(tx) got = got || tx;
+        }
+      }
+    }catch(err){}
+    speakStopRec();
+    if(Speak.phase !== 'play') return;
+    speakAttempt(got, 'mic');
+  };
+  rec.onerror = e => {
+    if(Speak.rec !== rec || done) return;
+    done = true;
+    const code = (e && e.error) ? String(e.error) : '';
+    speakStopRec();
+    if(Speak.phase !== 'play') return;
+    if(code === 'aborted') return;
+    if(code === 'no-speech'){
+      Speak.backup = true; Speak.backupWhy = 'nope';
+      Speak.feedback = speakPraise('nope', false, '');
+      speakSyncMicUI(); speakRenderFeed();
+      return;
+    }
+    const block = (code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture' || code === 'language-not-supported');
+    speakFallback('denied', block);
+  };
+  rec.onend = () => {
+    if(Speak.rec !== rec) return;
+    if(!done && timedOut){ done = true; fallbackGentle(); return; }
+    if(!done){ Speak.listening = false; speakSyncMicUI(); speakRenderFeed(); }
+  };
+  try{ rec.start(); }catch(e){ speakStopRec(); speakFallback('denied', false); return; }
+  speakRecTimer = setTimeout(() => {
+    if(Speak.rec !== rec || done) return;
+    timedOut = true;
+    try{ rec.stop(); }catch(e){}
+    speakRecHardTimer = setTimeout(() => { if(Speak.rec === rec && !done) fallbackGentle(); }, 900);
+  }, SPEAK_REC_TIMEOUT);
+  speakSyncMicUI(); speakRenderFeed();
+}
+function speakRead(){
+  if(Speak.phase !== 'play') return;
+  sfx('tap');
+  speakStopRec();
+  Speak.backup = true;
+  speakAttempt('', 'read');
+}
+function speakAttempt(heard, how){
+  if(Speak.phase !== 'play') return;
+  const it = Speak.qs[Speak.idx]; if(!it) return;
+  const first = !Speak.curDone;
+  let kind = 'read';
+  if(how !== 'read'){
+    const rate = speakMatchRate(it.en, heard);
+    kind = rate >= SPEAK_MATCH_GOOD ? 'great' : 'good';
+  }
+  Speak.heard = heard || '';
+  Speak.feedback = speakPraise(kind, first, heard);
+  if(first){
+    Speak.curDone = true; Speak.attempted++;
+    Speak.lastStars += SPEAK_STAR_PER;
+    addCoins(SPEAK_STAR_PER); updateCoinUI();
+    speakBumpToday(1);
+    sfx('coin');
+  } else sfx('tap');
+  const cnt = $('#spkCount'); if(cnt) cnt.textContent = '말한 문장 ' + Speak.attempted;
+  const card = $('#speakCard'); if(card){ card.classList.remove('good'); void card.offsetWidth; card.classList.add('good'); }
+  speakSyncMicUI(); speakRenderFeed(); speakRenderTodayChip(); renderMgHub(); renderStats();
+}
+function speakNext(){
+  if(Speak.phase !== 'play') return;
+  sfx('tap');
+  speakStopRec();
+  if(engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  Speak.idx++;
+  if(Speak.idx >= SPEAK_QN){ speakFinish(); return; }
+  speakResetSentence();
+  renderSpeakPlay();
+}
+function speakStart(lvId){
+  const lv = speakLevel(lvId || speakTierId()) || SPEAK_LEVELS[0];
+  speakStopRec();
+  if(engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  Speak.lv = lv; Speak.startLv = lv;
+  speakSetTier(lv.id);
+  Speak.qs = speakPickItems(lv, SPEAK_QN); Speak.idx = 0; Speak.attempted = 0;
+  Speak.lastStars = 0; Speak.lastExp = 0; Speak.lastRes = null;
+  Speak.phase = 'play';
+  speakResetSentence();
+  renderSpeakPlay();
+}
+function speakSyncAutoUI(){
+  const bar = $('#speakAutoBar'), btn = $('#speakAutoBtn'), val = $('#speakAutoVal'), hint = $('#speakAutoHint');
+  if(!bar || !btn) return;
+  const ok = engSpeechOK(), on = engAutoOn();
+  bar.hidden = !ok;
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  btn.setAttribute('aria-label', '자동 발음 ' + (on ? '끄기' : '켜기') + ' (지금 ' + (on ? 'ON' : 'OFF') + ')');
+  if(val) val.textContent = on ? 'ON' : 'OFF';
+  if(hint) hint.textContent = on ? '문장이 나오면 저절로 읽어 줘요' : '자동 발음이 꺼져 있어요 · 🔊 듣기로 들을 수 있어요';
+}
+function speakToggleAuto(){
+  const next = !engAutoOn();
+  saveKey(ENG_AUTO_KEY, next ? '1' : '0');
+  if(!next && engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  sfx('tap');
+  speakSyncAutoUI();
+  if(next && Speak.phase === 'play' && Speak.qs[Speak.idx]) engSpeak(Speak.qs[Speak.idx].en, SPEAK_AUTO_RATE, 'auto');
+}
+function speakAutoSay(it){ if(engAutoOn() && it) engSpeak(it.en, SPEAK_AUTO_RATE, 'auto'); }
+function speakRenderTodayChip(){
+  const t = '오늘 말한 문장 ' + speakTodayN() + '개';
+  const a = $('#speakTodayChip'); if(a) a.textContent = t;
+  const b = $('#hubSpeakToday'); if(b) b.textContent = t;
+}
+function renderSpeakPick(){
+  const b = $('#speakBody'); if(!b) return;
+  const total = SPEAK_LEVELS.reduce((a, l) => a + l.items.length, 0);
+  const hasLast = getKey(SPEAK_TIER_KEY, '') !== '';
+  const last = speakTierId();
+  const lvs = SPEAK_LEVELS.map(l =>
+    '<button type="button" class="eng-lv-btn el-' + l.id + ' spk-lv-btn" data-lv="' + l.id + '" aria-label="' + l.emoji + ' ' + l.name + ' ' + l.items.length + '문장으로 시작 · 완주 EXP +' + l.exp + '">'
+    + '<span class="elv-emoji" aria-hidden="true">' + l.emoji + '</span>'
+    + '<span class="elv-tx"><b>' + l.name + (hasLast && l.id === last ? ' <i class="spk-lv-last">지난번</i>' : '') + '</b><small>' + l.desc + '</small>'
+    + '<span class="elv-rew"><em class="s">' + l.items.length + '문장</em><em class="x">✨ +' + l.exp + ' EXP</em><em class="m">1게임 ' + SPEAK_QN + '문장</em></span></span>'
+    + '<span class="elv-go" aria-hidden="true">›</span></button>').join('');
+  b.innerHTML = '<div class="eng-unified">'
+    + '<div class="eng-u-card t-speak">'
+    +   '<div class="eng-u-top"><span class="eng-tier-badge">🗣️ 문장 따라 말하기</span><span class="eng-u-label">듣고 따라 말해요</span></div>'
+    +   '<div class="eng-u-rule">말해 보면 <b>⭐+' + SPEAK_STAR_PER + '</b> · 10문장 완주 <b>⭐+' + SPEAK_BONUS_STAR + '</b> <span>(만점 ⭐' + SPEAK_MAX_STAR + '!)</span></div>'
+    +   '<div class="eng-u-rew">'
+    +     '<span class="eu-chip x">완주 EXP <b>✨+30 / +45 / +60</b></span>'
+    +     '<span class="eu-chip">말해 보는 것만으로 칭찬 ♥</span>'
+    +   '</div>'
+    +   '<div class="eng-u-meta">🗣️ 총 <b>' + total + '문장</b> · 1게임 <b>' + SPEAK_QN + '문장</b> · <b>무한!</b> ♾</div>'
+    +   '<div class="eng-u-meta2">발음이 완벽하지 않아도 괜찮아! 🔊 듣고 🎤 따라 말해 보면 칭찬 배지와 별을 줘요</div>'
+    +   '<div class="spk-lvs">' + lvs + '</div>'
+    +   '<p class="eng-u-note">🎤 마이크가 안 되면 🔊 듣고 소리 내어 읽은 뒤 <b>읽었어요 ✓</b>를 눌러요! (돌아와도 하던 문장은 그대로 ♥)</p>'
+    + '</div>'
+    + '</div>';
+  $$('#speakBody .spk-lv-btn').forEach(btn => btn.addEventListener('click', () => { sfx('tap'); speakStart(btn.dataset.lv); }));
+  speakSyncAutoUI();
+  speakRenderTodayChip();
+}
+function speakSyncMicUI(){
+  const mb = $('#spkMic'); if(!mb) return;
+  const noMic = !speakRecOK() || Speak.micBlocked;
+  mb.hidden = noMic;
+  mb.classList.toggle('listening', !!Speak.listening);
+  mb.setAttribute('aria-pressed', Speak.listening ? 'true' : 'false');
+  let label = '🎤 따라 말하기';
+  if(Speak.listening) label = '🎤 듣고 있어요… (멈추기)';
+  else if(Speak.curDone) label = '🎤 또 말해 보기';
+  else if(Speak.feedback) label = '🎤 한 번 더 말하기';
+  mb.textContent = label;
+  mb.setAttribute('aria-label', Speak.listening ? '듣기 멈추기' : '따라 말하기');
+}
+function speakRenderFeed(){
+  const f = $('#spkFeed'), bw = $('#spkBackup'); if(!f) return;
+  const fb = Speak.feedback;
+  if(Speak.listening){
+    f.innerHTML = '<div class="spk-listening">🎤 듣고 있어요… 큰 소리로 따라 말해 봐!</div>';
+  } else if(fb){
+    let h = '<div class="spk-praise ' + fb.kind + '">' + fb.text + '</div>';
+    if(fb.sub) h += '<div class="spk-sub">' + fb.sub + '</div>';
+    if(fb.heard) h += '<div class="spk-heard">들은 말: “' + speakEsc(fb.heard) + '”</div>';
+    f.innerHTML = h;
+  } else if(Speak.backup){
+    f.innerHTML = '<span class="conv-hintw">🔊 먼저 듣고 소리 내어 읽어 봐! 다 읽었으면 아래 <b>읽었어요 ✓</b>를 눌러!</span>';
+  } else {
+    f.innerHTML = '<span class="conv-hintw">🔊 듣기를 누르고, 🎤 따라 말하기를 눌러 봐! (건너뛰어도 괜찮아 ♥)</span>';
+  }
+  if(bw){
+    bw.hidden = !Speak.backup;
+    if(Speak.backup){
+      const why = Speak.backupWhy;
+      let note = '마이크가 안 돼도 괜찮아! 소리 내어 읽으면 돼 ♥';
+      if(why === 'denied') note = '🎤 마이크를 쓸 수 없나 봐! 괜찮아, 백업 모드로 할게 ♥';
+      else if(why === 'nope' || why === 'timeout') note = '💛 잘 안 들렸어? 괜찮아! 들은 대로 읽고 눌러도 돼 ♥';
+      else if(why === 'nom') note = '🎤 이 기기에서는 마이크를 못 써요! 괜찮아 ♥';
+      bw.innerHTML = '<p class="spk-backup-msg"><b>🔊 듣고 소리 내어 읽은 뒤 눌러 주세요!</b><span>' + note + '</span></p>'
+        + '<button type="button" class="spk-read" id="spkRead" aria-label="다 읽었어요">읽었어요 ✓</button>';
+      const rd = $('#spkRead'); if(rd) rd.addEventListener('click', speakRead);
+    } else bw.innerHTML = '';
+  }
+}
+function renderSpeakPlay(){
+  const b = $('#speakBody'); if(!b || !Speak.lv || Speak.phase !== 'play') return;
+  const it = Speak.qs[Speak.idx], lv = Speak.lv; if(!it) return;
+  b.innerHTML = '<div class="eng-card spk-card" id="speakCard">'
+    + '<div class="eng-top"><span class="eng-prog">' + (Speak.idx + 1) + ' / ' + SPEAK_QN + '</span><span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · 따라 말하기</span><span class="eng-right" id="spkCount">말한 문장 ' + Speak.attempted + '</span></div>'
+    + '<div class="spk-box"><span class="spk-en" id="spkEn">' + it.en + '</span><span class="spk-ko" id="spkKo">' + it.ko + '</span></div>'
+    + '<div class="spk-tools">'
+    +   '<button type="button" class="eng-listen spk-listen" id="spkListen" aria-label="문장 듣기">🔊 듣기</button>'
+    +   '<button type="button" class="spk-mic" id="spkMic" aria-label="따라 말하기">🎤 따라 말하기</button>'
+    + '</div>'
+    + '<div class="spk-feed" id="spkFeed" aria-live="polite"></div>'
+    + '<div class="spk-backup" id="spkBackup" hidden></div>'
+    + '<button type="button" class="btn-primary spk-next" id="spkNext">' + (Speak.idx + 1 >= SPEAK_QN ? '결과 보기 →' : '다음 문장 →') + '</button>'
+    + '</div>';
+  const ls = $('#spkListen'); if(ls) ls.addEventListener('click', () => { sfx('tap'); engSpeak(it.en, SPEAK_MANUAL_RATE, 'manual'); });
+  const mb = $('#spkMic'); if(mb) mb.addEventListener('click', speakMicClick);
+  const nx = $('#spkNext'); if(nx) nx.addEventListener('click', speakNext);
+  speakSyncAutoUI();
+  speakRenderTodayChip();
+  speakSyncMicUI();
+  speakRenderFeed();
+  speakAutoSay(it);
+}
+function speakFinish(){
+  Speak.phase = 'done';
+  speakStopRec();
+  const lv = Speak.startLv || Speak.lv || SPEAK_LEVELS[0];
+  const bonusStar = lv.bonusStar, exp = lv.exp;
+  Speak.lastStars += bonusStar;
+  addCoins(bonusStar);
+  const res = expReward(state.current, exp);
+  Speak.lastExp = exp; Speak.lastRes = res;
+  updateCoinUI(); renderStats(); renderGacha(); renderCodi(); renderMiniMap(); renderMgHub();
+  sfx('level');
+  const b = $('#speakBody'); if(!b) return;
+  const allDone = Speak.attempted >= SPEAK_QN;
+  b.innerHTML = '<div class="eng-card eng-done" id="speakDone">'
+    + '<div class="eng-done-emoji" aria-hidden="true">🗣️</div>'
+    + '<div class="eng-done-title">' + SPEAK_QN + '문장 완주!</div>'
+    + '<div class="eng-done-score"><b>' + Speak.attempted + '</b> / ' + SPEAK_QN + ' 문장 따라 말했어!</div>'
+    + '<div class="go-rewards"><span class="rw-chip star">⭐ +' + Speak.lastStars + '별</span><span class="rw-chip exp">✨ +' + exp + ' EXP</span></div>'
+    + '<div class="go-stats-line"><span>말하기 ⭐+' + SPEAK_STAR_PER + ' × ' + Speak.attempted + '</span><span>완주 ⭐+' + bonusStar + '</span><span>(만점 ⭐' + SPEAK_MAX_STAR + '!)</span></div>'
+    + (res ? expGainHTML(res) : '')
+    + '<p class="eng-done-msg">' + (allDone ? '10문장 모두 따라 말했어! 정말 멋져 ♥' : (Speak.attempted >= 5 ? '많이 따라 말했어! 다음엔 더 많이 해 보자 ♥' : '시작해 준 것만으로 멋져! 다음엔 조금 더 말해 봐 ♥')) + '</p>'
+    + '<p class="eng-today-line">오늘 말한 문장 <b>' + speakTodayN() + '개</b> · ♾ 무한으로 계속 할 수 있어!</p>'
+    + '<div class="eng-done-btns"><button type="button" class="btn-primary" id="speakAgain">다시 하기</button><button type="button" class="btn-ghost" id="speakHub">미니게임으로</button></div>'
+    + '</div>';
+  const ag = $('#speakAgain'); if(ag) ag.addEventListener('click', () => { sfx('tap'); speakStart(Speak.lv ? Speak.lv.id : null); });
+  const hb = $('#speakHub'); if(hb) hb.addEventListener('click', () => { sfx('tap'); Speak.phase = 'pick'; Speak.lv = null; speakStopRec(); mgShow('hub'); });
+  speakRenderTodayChip();
+}
+
+/* =====================================================================
    MINI GAME — ⭐ 별모으기 🎹 피아노 타일 (4레인 · 동요 6곡 + 랜덤 오르골 · 하루 3회 보상)
    ===================================================================== */
 const STAR_BEAT = 60 / 84;           /* 기본 1박자(초) — 곡마다 bpm으로 조절 */
@@ -8264,6 +8696,7 @@ function switchTab(name){
   if(state.tab === 'game' && name !== 'game'){
     if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
     if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
+    if(Speak.listening) speakStopRec();   /* R14: 따라 말하기 듣기 중이었으면 조용히 멈춤 (세트·문장은 그대로 유지!) */
   }
   state.tab = name;
   try{ sessionStorage.setItem('mm.tab', name); }catch(e){}
@@ -8280,7 +8713,7 @@ function switchTab(name){
 }
 /* ---------- 🎮 미니게임 허브 (허브 ↔ 별모으기) · 점프게임은 허브에서 연다 ---------- */
 function mgShow(view){
-  const hub = $('#mgHub'), star = $('#mgStar'), bomb = $('#mgBomb'), eng = $('#mgEng'), conv = $('#mgConv'); if(!hub || !star) return;
+  const hub = $('#mgHub'), star = $('#mgStar'), bomb = $('#mgBomb'), eng = $('#mgEng'), conv = $('#mgConv'), speak = $('#mgSpeak'); if(!hub || !star) return;
   if(view === 'star' && playLeft('star') <= 0){ sfx('error'); toast('오늘 별모으기 3번을 다 놀았어요! 내일 다시 열려요 ♪', 2200); view = 'hub'; }
   if(view === 'bomb' && playLeft('bomb') <= 0){ sfx('error'); toast('오늘 폭탄 피하기 3번을 다 놀았어요! 내일 다시 열려요 ♪', 2200); view = 'hub'; }
   if(view === 'star'){
@@ -8289,6 +8722,7 @@ function mgShow(view){
     if(bomb) bomb.hidden = true;
     if(eng) eng.hidden = true;
     if(conv) conv.hidden = true;
+    if(speak) speak.hidden = true;
     hub.hidden = true; star.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     renderGameOverlay();
@@ -8298,7 +8732,7 @@ function mgShow(view){
     if(Game.phase === 'over') Game.phase = 'idle';
     if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
     Bomb.phase = 'idle';
-    hub.hidden = true; star.hidden = true; if(eng) eng.hidden = true; if(conv) conv.hidden = true; bomb.hidden = false;
+    hub.hidden = true; star.hidden = true; if(eng) eng.hidden = true; if(conv) conv.hidden = true; if(speak) speak.hidden = true; bomb.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     renderBombOverlay();
     requestAnimationFrame(resizeBombCanvas);
@@ -8308,7 +8742,7 @@ function mgShow(view){
     if(Game.phase === 'over') Game.phase = 'idle';
     if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
     if(Bomb.phase === 'over') Bomb.phase = 'idle';
-    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; if(conv) conv.hidden = true; eng.hidden = false;
+    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; if(conv) conv.hidden = true; if(speak) speak.hidden = true; eng.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     if(Eng.phase !== 'play'){ Eng.phase = 'pick'; Eng.lv = null; renderEngPick(); } else renderEngPlay();
   } else if(view === 'conv' && conv){
@@ -8316,9 +8750,17 @@ function mgShow(view){
     if(Game.phase === 'over') Game.phase = 'idle';
     if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
     if(Bomb.phase === 'over') Bomb.phase = 'idle';
-    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; conv.hidden = false;
+    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; if(speak) speak.hidden = true; conv.hidden = false;
     const c = $('#content'); if(c) c.scrollTop = 0;
     if(Conv.phase !== 'play'){ Conv.phase = 'pick'; Conv.lv = null; renderConvPick(); } else renderConvPlay();
+  } else if(view === 'speak' && speak){
+    if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
+    if(Game.phase === 'over') Game.phase = 'idle';
+    if(Bomb.phase === 'play' || Bomb.phase === 'countdown') bombEnd(true, false);
+    if(Bomb.phase === 'over') Bomb.phase = 'idle';
+    hub.hidden = true; star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; if(conv) conv.hidden = true; speak.hidden = false;
+    const c = $('#content'); if(c) c.scrollTop = 0;
+    if(Speak.phase !== 'play'){ Speak.phase = 'pick'; Speak.lv = null; renderSpeakPick(); } else renderSpeakPlay();
   } else {
     if(Game.phase === 'play' || Game.phase === 'countdown') endGame(true);
     if(Game.phase === 'over') Game.phase = 'idle';
@@ -8327,7 +8769,9 @@ function mgShow(view){
     /* R13: 퀴즈 도중 탭을 잘못 눌러도 세트가 사라지지 않아요! 진행 중(play)이면 그대로 두고, 다시 들어오면 이어서 풀어요 */
     if(Eng.phase === 'done'){ Eng.phase = 'pick'; Eng.lv = null; clearTimeout(engNextTimer); }
     if(Conv.phase === 'done'){ Conv.phase = 'pick'; Conv.lv = null; clearTimeout(convNextTimer); clearTimeout(convSpeakTimer); }
-    star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; if(conv) conv.hidden = true; hub.hidden = false;
+    if(Speak.listening) speakStopRec();
+    if(Speak.phase === 'done'){ Speak.phase = 'pick'; Speak.lv = null; }
+    star.hidden = true; if(bomb) bomb.hidden = true; if(eng) eng.hidden = true; if(conv) conv.hidden = true; if(speak) speak.hidden = true; hub.hidden = false;
     renderMgHub();
     const c = $('#content'); if(c) c.scrollTop = 0;
   }
@@ -8349,6 +8793,7 @@ function renderMgHub(){
   const be = $('#hubBombExp'); if(be) be.textContent = '✨ EXP ' + bombExpUsedToday() + '/' + BOMB_DAILY_EXP;
   engRenderTodayChip();
   convRenderTodayChip();
+  speakRenderTodayChip();
   const cards = [
     { kind:'star', card:'#mgGoStar', desc:'#mgStarDesc', today:'#hubStarToday' },
     { kind:'jump', card:'#mgGoJump', desc:'#mgJumpDesc', today:'#hubJumpToday' },
@@ -8365,7 +8810,7 @@ function renderMgHub(){
     const d = $(c.desc);
     if(d){
       if(!d.dataset.orig) d.dataset.orig = d.textContent;
-      d.textContent = done ? '오늘 3번 다 놀았어요! 대신 영어단어·상황 대화 퀴즈는 지금도 무한으로 별을 받을 수 있어요 🔤💬' : d.dataset.orig;
+      d.textContent = done ? '오늘 3번 다 놀았어요! 대신 영어단어·상황 대화·문장 따라 말하기는 지금도 무한으로 별을 받을 수 있어요 🔤💬🗣️' : d.dataset.orig;
     }
     const td = $(c.today);
     if(td) td.textContent = done ? '오늘 완료 3/3 ✓ · 내일 다시 열려요!' : ('오늘 ' + n + '/3');
@@ -8837,18 +9282,19 @@ function mgMissionGo(key){
   else if(key === 'jump'){ mgShow('hub'); openJumpTower(); }
   else if(key === 'eng') mgShow('eng');
   else if(key === 'conv') mgShow('conv');
+  else if(key === 'speak') mgShow('speak');
 }
 function renderTowerMap(){
   const box = $('#twTower'), tabs = $('#twTabs'), sub = $('#twSub'), go = $('#twGo'), bonus = $('#twBonus');
   if(!box || !tabs) return;
   const careN = careMissCount(), careAll = careN >= CARE_MISSION_ROOMS.length, careClaimed = careClaimDone();
-  const mgN = mgMissDoneCount(), mgAll = mgN >= MG_MISSION_ITEMS.length, mgClaimed = mgBonusClaimed();
+  const mgN = mgMissDoneCount(), mgTotal = MG_MISSION_ITEMS.length, mgAll = mgN >= mgTotal, mgClaimed = mgBonusClaimed();
   const tab = towerModeTour ? 'care' : missionTab;
   tabs.hidden = !!towerModeTour;
   if(!towerModeTour){
     const tdefs = [
       { id:'care', emoji:'🏠', name:'돌보기 미션', em: careAll ? '5/5 ✓' : (careN + '/5'), done: careAll, aria: '돌보기 미션 · 오늘 ' + careN + '/5' + (careAll ? ' 완료' : '') },
-      { id:'mini', emoji:'🎮', name:'미니게임 미션', em: mgAll ? (mgClaimed ? '5/5 ✓' : '5/5 🎁') : (mgN + '/5'), done: mgAll && mgClaimed, aria: '미니게임 미션 · 오늘 ' + mgN + '/5' + (mgAll ? ' 완료' : '') },
+      { id:'mini', emoji:'🎮', name:'미니게임 미션', em: mgAll ? (mgClaimed ? mgTotal + '/' + mgTotal + ' ✓' : mgTotal + '/' + mgTotal + ' 🎁') : (mgN + '/' + mgTotal), done: mgAll && mgClaimed, aria: '미니게임 미션 · 오늘 ' + mgN + '/' + mgTotal + (mgAll ? ' 완료' : '') },
     ];
     tabs.innerHTML = tdefs.map(t => '<button type="button" class="tw-tab tw-tab-' + t.id + (t.id === tab ? ' on' : '') + (t.done ? ' done' : '') + '" data-mtab="' + t.id + '" role="tab" aria-pressed="' + (t.id === tab) + '" aria-selected="' + (t.id === tab) + '" aria-label="' + t.aria + '"><span>' + t.emoji + ' ' + t.name + '</span><em>' + t.em + '</em></button>').join('');
     $$('.tw-tab', tabs).forEach(b => b.addEventListener('click', () => { if(b.dataset.mtab === missionTab) return; missionTab = b.dataset.mtab; sfx('tap'); renderTowerMap(); }));
@@ -8859,7 +9305,7 @@ function renderTowerMap(){
     ? '🏠 우리 집이야! 방을 눌러 구경하고, 아래 버튼으로 친구를 골라 ♪'
     : (tab === 'mini'
         ? (mgClaimed ? '🎁 오늘 미니게임 보너스를 받았어! 내일 또 하자 ♥'
-            : (mgAll ? '🎉 5개 모두 완료! 아래 🎁 보너스 받기를 눌러 ⭐+30 · ✨+50 받자!' : '5개를 모두 완료하면 🎁 ⭐+30 · ✨+50 보너스! (매일 새로 시작 ♪)'))
+            : (mgAll ? '🎉 ' + mgTotal + '개 모두 완료! 아래 🎁 보너스 받기를 눌러 ⭐+30 · ✨+50 받자!' : mgTotal + '개를 모두 완료하면 🎁 ⭐+30 · ✨+50 보너스! (매일 새로 시작 ♪)'))
         : (careAll ? (careClaimed ? '✅ 오늘 돌보기 미션 완료! ✨ EXP +60씩 받았어 ♥ 내일 또 하자!' : '🎉 오늘 돌보기 미션 5곳 완료!')
             : '한 곳 완료할 때마다 ✨ EXP +60! 5곳 모두 = EXP +300 (방을 누르면 바로 이동해요 ♪)'));
   const cur = state.room || 'living';
@@ -8877,7 +9323,7 @@ function renderTowerMap(){
         + '<span class="tw-state" aria-hidden="true">' + (done ? '✓' : '→') + '</span></button>';
     });
   } else {
-    h += '<div class="tw-mg-note">누르면 그 미니게임으로 <b>바로 출발!</b> · 🔤 영어단어 · 💬 상황 대화는 무한 ♾</div>';
+    h += '<div class="tw-mg-note">누르면 그 미니게임으로 <b>바로 출발!</b> · 🔤 영어단어 · 💬 상황 대화 · 🗣️ 문장 따라 말하기는 무한 ♾</div>';
     MG_MISSION_ITEMS.forEach(it => {
       const n = mgMissCount(it), done = n >= it.goal, pct = Math.round(n / it.goal * 100);
       h += '<button type="button" class="tw-mg' + (done ? ' done' : '') + '" data-mg="' + it.key + '" aria-label="' + it.name + ' · 오늘 ' + n + '/' + it.goal + (done ? ' 완료' : ' · 바로 놀러 가기') + '">'
@@ -8902,7 +9348,7 @@ function renderTowerMap(){
     if(showBonus){
       if(mgClaimed){ bonus.textContent = '🎁 오늘 보너스 받았어 ✓ 내일 또 모으자!'; bonus.disabled = true; bonus.classList.add('got'); }
       else if(mgAll){ bonus.textContent = '🎁 보너스 받기! ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP; bonus.disabled = false; bonus.classList.remove('got'); }
-      else { bonus.textContent = '🎁 보너스 받기 (5개 완료하면 열려요 · ' + mgN + '/5)'; bonus.disabled = true; bonus.classList.remove('got'); }
+      else { bonus.textContent = '🎁 보너스 받기 (' + mgTotal + '개 완료하면 열려요 · ' + mgN + '/' + mgTotal + ')'; bonus.disabled = true; bonus.classList.remove('got'); }
       bonus.onclick = () => { if(bonus.disabled) return; sfx('tap'); mgMissionClaim(); };
     }
   }
@@ -9004,7 +9450,7 @@ function mgMissionClaim(){
   sfx('level');
   if(res && res.levels > 0){
     const f = state.current;
-    const lines = ['🎮 오늘 미니게임 미션 5개를 모두 완료했어요!', '보너스 ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP + ' EXP 받았어 ♥'];
+    const lines = ['🎮 오늘 미니게임 미션 ' + MG_MISSION_ITEMS.length + '개를 모두 완료했어요!', '보너스 ⭐ +' + MG_BONUS_STARS + ' · ✨ +' + MG_BONUS_EXP + ' EXP 받았어 ♥'];
     const names = (res.unlocked || []).map(id => ITEMS[id].name);
     if(names.length) lines.push('새로 열렸어요: ' + names.join(', '));
     if(res.newFr && res.newFr.length) lines.push('🎉 새 친구 ' + res.newFr.map(id => FRIENDS[id].name).join(', ') + '가 왔어요! 설정에서 만나 봐 ♥');
@@ -10009,6 +10455,8 @@ function manualHTML(){
   const totalWords = ENG_LEVELS.reduce((a, l) => a + l.words.length, 0);
   const totalConv = CONV_LEVELS.reduce((a, l) => a + l.items.length, 0);
   const convN = CONV_LEVELS.map(l => l.name + ' ' + l.items.length).join(' · ');
+  const totalSpeak = SPEAK_LEVELS.reduce((a, l) => a + l.items.length, 0);
+  const speakN = SPEAK_LEVELS.map(l => l.name + ' ' + l.items.length).join(' · ');
   const engChips = ENG_LEVELS.map((l, i) => '<span class="e' + i + '">' + l.emoji + ' ' + l.name + ' ' + l.words.length + ' · ✨+' + l.exp + ' EXP</span>').join('');
   const games = [
     { e:'🎹', n:'별모으기 피아노', d:'동요 6곡 + <b>매번 새로 만드는 랜덤 오르골 곡!</b> 별 타일을 리듬에 맞춰 톡톡 ♪', tag:'하루 3회', free:false },
@@ -10016,6 +10464,7 @@ function manualHTML(){
     { e:'💣', n:'폭탄 피하기', d:'◀ ▶·드래그로 움직여 <b>목숨 1개</b>로 <b>20초</b> 피하기!', tag:'하루 3회', free:false },
     { e:'🔤', n:'영어단어 퀴즈', d:'총 <b>' + totalWords.toLocaleString('en-US') + '단어!</b> (입문 500 · 성장 500 · 도전 500) · 1세트 <b>30문제</b><br>하나로 시작! 정답 <b>⭐+2</b> · 완주 <b>⭐+40</b> (만점 <b>⭐100!</b>) · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
     { e:'💬', n:'상황 대화 고르기', d:'친구 말풍선에 <b>알맞은 영어 대답</b> 고르기! 총 <b>' + totalConv + '대화!</b> (' + convN + ') · 1세트 <b>20문제</b><br>정답 <b>⭐+2</b> · 완주 <b>⭐+30</b> (만점 <b>⭐70!</b>) · 완주 EXP <b>40 / 60 / 80</b> · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
+    { e:'🗣️', n:'문장 따라 말하기', d:'🔊 듣고 <b>🎤 따라 말하기</b>! 총 <b>' + totalSpeak + '문장!</b> (' + speakN + ') · 1게임 <b>10문장</b><br>말해 보면 <b>⭐+2</b> · 10문장 완주 <b>⭐+20</b> (만점 <b>⭐40!</b>) · 완주 EXP <b>30 / 45 / 60</b> · 발음이 완벽하지 않아도 괜찮아요! (마이크가 안 되면 <b>읽었어요 ✓</b> 백업 모드)', tag:'무한 ♾', free:true },
   ];
   return '<div class="manual-card" role="dialog" aria-label="구름빵 쪼꼬미 설명서">'
     + '<div class="manual-head"><h2>📖 구름빵 쪼꼬미 설명서</h2><button type="button" class="icon-btn" id="manualClose" aria-label="설명서 닫기"></button></div>'
@@ -10026,8 +10475,8 @@ function manualHTML(){
     +   '<div class="m2-hero-t">🌤️ 하루 루틴은 이 세 가지면 끝!</div>'
     +   '<div class="m2-routine">'
     +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🏠</span><b>돌보기 5곳</b><em>한 곳당 <b>✨ EXP +60</b> · 하루 +300</em></div>'
-    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🎮</span><b>미니게임 미션</b><em>5개 완료 → <b>⭐+30 · ✨+50</b></em></div>'
-    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">💬</span><b>영어단어·상황 대화</b><em><b>하루 제한 없이 무한!</b> ♾</em></div>'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">🎮</span><b>미니게임 미션</b><em>6개 완료 → <b>⭐+30 · ✨+50</b></em></div>'
+    +     '<div class="m2-r"><span class="m2-ri" aria-hidden="true">💬</span><b>영어 3종</b><em><b>하루 제한 없이 무한!</b> ♾</em></div>'
     +   '</div>'
     + '</div>'
 
@@ -10038,14 +10487,14 @@ function manualHTML(){
         + '<span class="m2-gt"><b>' + g.n + '</b><small>' + g.d + '</small></span>'
         + '<span class="m2-tag' + (g.free ? ' free' : '') + '">' + g.tag + '</span></div>').join('')
     +   '<div class="m2-engrow">' + engChips + '</div>'
-    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>하나로 시작!</b> 잘 풀면(연속 5정답) 자동으로 단계가 올라가고(EXP UP!), 3번 틀리면 한 단계 내려서 워밍업 ♪ 승급 보너스 ⭐+20 / +50 (최초 1회) · 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 자동 발음 ON/OFF 토글로 새 단어를 저절로 들을 수 있어요.<br>💬 <b>상황 대화 고르기</b>는 총 <b>' + totalConv + '대화</b>(' + convN + ') · 1세트 20문제 · 정답 ⭐+2 · 완주 ⭐+30(만점 ⭐70) · 완주 EXP 40/60/80 · 연속 5정답 승급(보너스 ⭐+20 / +50 최초 1회) · 3연속 오답 완화 · <b>힌트 보기</b> 버튼 · 🔊 자동 발음은 상대방 대사 → 정답 대사 순서로 읽어 줘요.</div>'
+    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>하나로 시작!</b> 잘 풀면(연속 5정답) 자동으로 단계가 올라가고(EXP UP!), 3번 틀리면 한 단계 내려서 워밍업 ♪ 승급 보너스 ⭐+20 / +50 (최초 1회) · 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 자동 발음 ON/OFF 토글로 새 단어를 저절로 들을 수 있어요.<br>💬 <b>상황 대화 고르기</b>는 총 <b>' + totalConv + '대화</b>(' + convN + ') · 1세트 20문제 · 정답 ⭐+2 · 완주 ⭐+30(만점 ⭐70) · 완주 EXP 40/60/80 · 연속 5정답 승급(보너스 ⭐+20 / +50 최초 1회) · 3연속 오답 완화 · <b>힌트 보기</b> 버튼 · 🔊 자동 발음은 상대방 대사 → 정답 대사 순서로 읽어 줘요.<br>🗣️ <b>문장 따라 말하기</b>는 총 <b>' + totalSpeak + '문장</b>(' + speakN + ') · 1게임 <b>10문장</b> · 말해 보면 ⭐+2 · 10문장 완주 ⭐+20(만점 ⭐40) · 완주 EXP 30/45/60 · 🌟 정말 잘 말했어! / 💛 아주 좋은 시도야! / 👏 멋지게 읽었어! 칭찬 배지로 부드럽게 통과! 마이크가 안 되면 🔊 듣고 소리 내어 읽은 뒤 <b>읽었어요 ✓</b> 백업 모드.</div>'
     + '</div>'
 
     /* 3) 일일미션 2탭 */
     + '<div class="m2-sec">📋 일일미션 — 매일 새로 시작!</div>'
     + '<div class="m2-cards">'
     +   '<div class="m2-card"><b>🏠 돌보기 미션</b><span>거실 <b>쓰다듬기</b> · 부엌 <b>밥 주기</b> · 욕실 <b>씻기기</b> · 놀이터 <b>놀아 주기</b> · 침실 <b>재우기</b><br>한 곳을 완료할 때마다 <b>✨ EXP +60</b>! 5곳 모두 완료하면 하루 최대 <b>✨ EXP +300</b>! (자정에 새로 시작)</span></div>'
-    +   '<div class="m2-card"><b>🎮 미니게임 미션</b><span>🎹 별모으기 <b>3판</b> · 🏃 구름 런 <b>3판</b> · 💣 폭탄 피하기 <b>3판</b> · 🔤 영어단어 <b>10개</b> · 💬 상황 대화 <b>10개</b><br>5개를 모두 완료하면 <b>🎁 ⭐+30 · ✨+50</b> 보너스! 카드를 누르면 바로 놀러 가요. <b>💬 상황 대화</b>는 무한 ♾</span></div>'
+    +   '<div class="m2-card"><b>🎮 미니게임 미션</b><span>🎹 별모으기 <b>3판</b> · 🏃 구름 런 <b>3판</b> · 💣 폭탄 피하기 <b>3판</b> · 🔤 영어단어 <b>10개</b> · 💬 상황 대화 <b>10개</b> · 🗣️ 문장 따라 말하기 <b>10문장</b><br>6개를 모두 완료하면 <b>🎁 ⭐+30 · ✨+50</b> 보너스! 카드를 누르면 바로 놀러 가요. <b>영어 3종(🔤 💬 🗣️)</b>은 무한 ♾</span></div>'
     + '</div>'
 
     /* 4) 성장 & 꾸미기 */
@@ -11073,6 +11522,9 @@ function init(){
   const mgBombBtn = $('#mgGoBomb'); if(mgBombBtn) mgBombBtn.addEventListener('click', () => { sfx('tap'); mgShow('bomb'); });
   const mgEngBtn = $('#mgGoEng'); if(mgEngBtn) mgEngBtn.addEventListener('click', () => { sfx('tap'); mgShow('eng'); });
   const mgConvBtn = $('#mgGoConv'); if(mgConvBtn) mgConvBtn.addEventListener('click', () => { sfx('tap'); mgShow('conv'); });
+  const mgSpeakBtn = $('#mgGoSpeak'); if(mgSpeakBtn) mgSpeakBtn.addEventListener('click', () => { sfx('tap'); mgShow('speak'); });
+  const speakBackBtn = $('#speakBack'); if(speakBackBtn) speakBackBtn.addEventListener('click', () => { sfx('tap'); mgShow('hub'); });
+  const speakAutoBtn = $('#speakAutoBtn'); if(speakAutoBtn) speakAutoBtn.addEventListener('click', speakToggleAuto);
   const convBackBtn = $('#convBack'); if(convBackBtn) convBackBtn.addEventListener('click', () => { sfx('tap'); mgShow('hub'); });
   const convAutoBtn = $('#convAutoBtn'); if(convAutoBtn) convAutoBtn.addEventListener('click', convToggleAuto);
   const mgDoneBtn = $('#mgDoneGuide'); if(mgDoneBtn) mgDoneBtn.addEventListener('click', () => { sfx('tap'); mgShow('eng'); });
@@ -11111,6 +11563,7 @@ function init(){
   document.addEventListener('visibilitychange', () => {
     if(document.hidden && (Game.phase === 'play' || Game.phase === 'countdown')) endGame(true);
     if(document.hidden && (Bomb.phase === 'play' || Bomb.phase === 'countdown')) bombEnd(true, false);
+    if(document.hidden && Speak.listening) speakStopRec();   /* R14: 앱을 벗어나면 듣기만 조용히 멈춤 (세트는 유지) */
   });
   document.addEventListener('keydown', e => {
     if(JT.open){
@@ -11414,6 +11867,21 @@ window.MM = {
     speechOK: engSpeechOK,
     auto: { on: engAutoOn, toggle: convToggleAuto, set: v => { saveKey(ENG_AUTO_KEY, v ? '1' : '0'); convSyncAutoUI(); }, key: ENG_AUTO_KEY, rate: ENG_AUTO_RATE, log: () => ENG_SPEAK_LOG.slice(), sync: convSyncAutoUI },
     tier: { get: convTierId, set: convSetTier, hit: convHitN, miss: convMissN, hitUp: CONV_HIT_UP, missDown: CONV_MISS_DOWN, key: CONV_TIER_KEY, promoGot: id => getKey(CONV_PROMO_KEY + id, '') === '1', starPer: CONV_STAR_PER, bonusStar: CONV_BONUS_STAR, maxStar: CONV_MAX_STAR },
+  },
+  speak: {
+    levels: () => SPEAK_LEVELS.map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, n:l.items.length, desc:l.desc })),
+    all: () => SPEAK_LEVELS.map(l => ({ id:l.id, items:l.items.map(it => ({ en:it.en, ko:it.ko })) })),
+    total: () => SPEAK_LEVELS.reduce((a, l) => a + l.items.length, 0),
+    qn: SPEAK_QN, starPer: SPEAK_STAR_PER, bonusStar: SPEAK_BONUS_STAR, maxStar: SPEAK_MAX_STAR,
+    match: (t, h) => speakMatchRate(t, h),
+    matchGood: SPEAK_MATCH_GOOD, timeout: SPEAK_REC_TIMEOUT,
+    start: speakStart, next: speakNext, mic: speakMicClick, read: speakRead, stop: speakStopRec,
+    pick: () => { Speak.phase = 'pick'; Speak.lv = null; speakStopRec(); renderSpeakPick(); },
+    state: () => ({ phase:Speak.phase, lv:Speak.lv ? Speak.lv.id : null, idx:Speak.idx, attempted:Speak.attempted, curDone:Speak.curDone, feedback:Speak.feedback, backup:Speak.backup, backupWhy:Speak.backupWhy, listening:Speak.listening, micBlocked:Speak.micBlocked, lastStars:Speak.lastStars, lastExp:Speak.lastExp, startLv:Speak.startLv ? Speak.startLv.id : null, q: (Speak.lv && Speak.qs[Speak.idx]) ? { en:Speak.qs[Speak.idx].en, ko:Speak.qs[Speak.idx].ko } : null, qn:SPEAK_QN }),
+    today: speakTodayN,
+    micOK: speakRecOK, speechOK: engSpeechOK,
+    auto: { on: engAutoOn, toggle: speakToggleAuto, set: v => { saveKey(ENG_AUTO_KEY, v ? '1' : '0'); speakSyncAutoUI(); }, key: ENG_AUTO_KEY, rate: SPEAK_AUTO_RATE, manualRate: SPEAK_MANUAL_RATE, log: () => ENG_SPEAK_LOG.slice(), sync: speakSyncAutoUI },
+    tier: { get: speakTierId, set: speakSetTier, key: SPEAK_TIER_KEY },
   },
 };
 
