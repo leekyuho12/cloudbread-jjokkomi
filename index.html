@@ -2183,6 +2183,21 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
 /* 설정: 반려동물 종류 고르기로 이동 행 */
 .pet-go{ background:#FFF9FB; border:2px solid var(--line2); border-radius:14px; padding:0 8px; min-height:46px; font-size:13.5px; }
 .pet-go b{ font-size:11.5px; padding:3px 9px; }
+/* ============ R17: 🎓 고등·수능 영어 학습 트랙 스위치 (초등 기초 | 고등·수능) ============ */
+.track-seg{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin:2px 0 8px; }
+.tsg{ min-height:46px; padding:0 6px; border-radius:15px; border:2px solid #FADDE8; background:#FFF9FB; font-family:var(--f-title); font-size:14.5px; color:var(--ink2);
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; min-width:0; transition:transform .08s, box-shadow .08s; }
+.tsg:active{ transform:scale(.97); }
+.tsg.on{ background:linear-gradient(180deg,#D9ECFF,#B7D8FA); border-color:#5E97D6; color:#173B66; box-shadow:0 3px 0 #5E97D6; }
+.tsg[data-track="hs"].on{ background:linear-gradient(180deg,#E6DCFF,#CFBEFA); border-color:#8B6BE8; color:#352868; box-shadow:0 3px 0 #8B6BE8; }
+.track-pill{ flex:none; display:inline-flex; align-items:center; gap:3px; margin-left:auto; padding:0; border-radius:999px; background:#E7F6ED; border:1.5px solid #A6DDB8; }
+.tp-btn{ min-height:44px; padding:0 9px; border:0; border-radius:999px; background:transparent; font-family:var(--f-title); font-size:11.5px; color:#245F41; white-space:nowrap; line-height:1; }
+.tp-btn:active{ transform:scale(.96); }
+.tp-btn.on{ background:#2F7750; color:#FFFFFF; box-shadow:inset 0 0 0 1.5px #245F41; }
+.mg-sec-eng.has-track::after{ display:none; }
+.track-badge{ display:inline-flex; align-items:center; gap:2px; font-family:var(--f-title); font-size:11.5px; line-height:1.25; color:#352868; background:#EDE6FF; border:1.5px solid #B9A6F0; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+.track-badge.sm{ font-size:11px; padding:1px 7px; }
+
 </style>
 </head>
 <body>
@@ -2350,7 +2365,7 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
           </span>
           <span class="mg-go" aria-hidden="true">›</span>
         </button>
-        <div class="mg-sec mg-sec-eng"><span class="mg-sec-t">📚 영어</span><span class="mg-sec-s">무한 ♾</span></div>
+        <div class="mg-sec mg-sec-eng has-track"><span class="mg-sec-t">📚 영어</span><span class="mg-sec-s">무한 ♾</span><span class="track-pill" id="hubTrackPill" role="group" aria-label="영어 학습 트랙 전환"><button type="button" class="tp-btn on" data-track="elem" aria-pressed="true" aria-label="초등 기초 영어로 보기">초등 기초</button><button type="button" class="tp-btn" data-track="hs" aria-pressed="false" aria-label="고등·수능 영어로 보기">고등·수능</button></span></div>
         <button type="button" class="mg-card mg-eng" id="mgGoEng" aria-label="🔤 영어단어 퀴즈 놀러 가기">
           <span class="mg-art mg-eng-art" aria-hidden="true">🔤</span>
           <span class="mg-tx">
@@ -2562,6 +2577,14 @@ button.deco-item.sel{ border-color:#E4548A; background:rgba(255,255,255,.55); }
       <div class="field"><label for="nameInput">이름</label><input id="nameInput" type="text" maxlength="10" placeholder="몽글이" autocomplete="off" enterkeyhint="done"></div>
       <div class="field"><label for="bdayInput">생일</label><input id="bdayInput" type="date"></div>
       <div class="field-foot"><span class="bday-hint" id="bdayHint"></span><button type="button" class="btn-soft" id="btnSaveProfile">저장!</button></div>
+    </section>
+    <section class="set-sec" id="setTrackSec">
+      <div class="set-sec-head"><h3>📚 영어 학습 트랙</h3><span id="setTrackNow">🌱 초등 기초</span></div>
+      <div class="track-seg" id="setTrackSeg" role="group" aria-label="영어 학습 트랙 고르기">
+        <button type="button" class="tsg on" data-track="elem" aria-pressed="true">🌱 초등 기초</button>
+        <button type="button" class="tsg" data-track="hs" aria-pressed="false">🎓 고등·수능</button>
+      </div>
+      <p class="set-note">별·레벨·미션·꾸미기는 그대로! 🔤 영어단어 · 💬 상황 대화 · 🗣️ 문장 따라 말하기 내용만 바뀌어요.</p>
     </section>
     <section class="set-sec" id="setEvoSec">
       <div class="set-sec-head"><h3>✨ 진화 모습 선택</h3><span id="setEvoNow">지금 🐣 아기 쪼꼬미</span></div>
@@ -6873,12 +6896,67 @@ const ENG_LEVELS = [
 ];
 const ENG_PROMO_KEY = 'mm.engPromoBonus.';   /* mm.engPromoBonus.mid / .hard = '1' 이면 이미 받음 */
 const ENG_STAR_PER = 2, ENG_BONUS_STAR = 40, ENG_MAX_STAR = 100;
-function engLevel(id){ for(const l of ENG_LEVELS){ if(l.id === id) return l; } return null; }
+/* =====================================================================
+   R17: 🎓 고등·수능 영어 트랙 — 초등 기초(elem) ↔ 고등·수능(hs) 스위치
+   - 저장값: mm.engTrack ('elem' 기본 | 'hs') — 쓰지 않으면 기존 81개 mm.* 키 그대로!
+   - 별·레벨·미션·꾸미기 진행도는 공유, 영어 콘텐츠 풀만 즉시 전환!
+   - HS_WORDS 420단어: '영어|뜻|품사(N/V/A/M)|난이도(고1 기초·고2 핵심·수능 킬러)'
+   - HS_DIALOGS 66쌍: 기존 CONV_RAW와 같은 '이모지|태그|대사|힌트|정답|해석|오답1;오답2;오답3'
+   - HS_SENTENCES 60문장: 기존 SPEAK_RAW와 같은 '영어문장|한국어 뜻'
+   ===================================================================== */
+const ENG_TRACK_KEY = 'mm.engTrack';
+function engTrackId(){ try{ return getKey(ENG_TRACK_KEY, 'elem') === 'hs' ? 'hs' : 'elem'; }catch(e){ return 'elem'; } }
+function engTrackIsHs(){ return engTrackId() === 'hs'; }
+function engTrackName(){ return engTrackIsHs() ? '고등·수능' : '초등 기초'; }
+const HS_WORDS = {
+  easy: 'aspect|측면|N|고1 기초,appearance|외모|N|고1 기초,article|기사|N|고1 기초,audience|관객|N|고1 기초,average|평균|N|고1 기초,balance|균형|N|고1 기초,benefit|이익|N|고1 기초,character|성격|N|고1 기초,condition|조건|N|고1 기초,custom|관습|N|고1 기초,detail|세부사항|N|고1 기초,development|발달|N|고1 기초,equipment|장비|N|고1 기초,event|행사|N|고1 기초,expert|전문가|N|고1 기초,expression|표현|N|고1 기초,factor|요인|N|고1 기초,feature|특징|N|고1 기초,function|기능|N|고1 기초,absence|결석|N|고1 기초,academy|학원|N|고1 기초,achievement|성과|N|고1 기초,adult|성인|N|고1 기초,agency|기관|N|고1 기초,amount|양|N|고1 기초,appointment|예약|N|고1 기초,approval|승인|N|고1 기초,area|지역|N|고1 기초,assistant|조수|N|고1 기초,association|협회|N|고1 기초,athlete|운동선수|N|고1 기초,atmosphere|분위기|N|고1 기초,attempt|시도|N|고1 기초,attraction|명소|N|고1 기초,award|상|N|고1 기초,background|배경|N|고1 기초,barrier|장벽|N|고1 기초,basis|기초|N|고1 기초,belief|믿음|N|고1 기초,biography|전기|N|고1 기초,broadcast|방송|N|고1 기초,burden|부담|N|고1 기초,candidate|후보|N|고1 기초,ceremony|의례|N|고1 기초,charity|자선|N|고1 기초,chemistry|화학|N|고1 기초,clue|단서|N|고1 기초,colleague|동료|N|고1 기초,combination|조합|N|고1 기초,comment|논평|N|고1 기초,committee|위원회|N|고1 기초,comparison|비교|N|고1 기초,concept|개념|N|고1 기초,conference|회의|N|고1 기초,contrast|대조|N|고1 기초,abandon|포기하다|V|고1 기초,absorb|흡수하다|V|고1 기초,accompany|동행하다|V|고1 기초,accomplish|이루다|V|고1 기초,accuse|고발하다|V|고1 기초,adjust|조정하다|V|고1 기초,admire|존경하다|V|고1 기초,admit|시인하다|V|고1 기초,afford|여유가 있다|V|고1 기초,assist|돕다|V|고1 기초,associate|연관짓다|V|고1 기초,attach|붙이다|V|고1 기초,beg|간청하다|V|고1 기초,boost|끌어올리다|V|고1 기초,browse|훑어보다|V|고1 기초,calculate|계산하다|V|고1 기초,cancel|취소하다|V|고1 기초,chase|뒤쫓다|V|고1 기초,clarify|명확히 하다|V|고1 기초,collapse|붕괴하다|V|고1 기초,commit|전념하다|V|고1 기초,conclude|결론 내리다|V|고1 기초,confess|고백하다|V|고1 기초,consult|상담하다|V|고1 기초,convey|전달하다|V|고1 기초,cope|대처하다|V|고1 기초,criticize|비판하다|V|고1 기초,dedicate|헌정하다|V|고1 기초,defeat|패배시키다|V|고1 기초,delay|지연시키다|V|고1 기초,deny|부인하다|V|고1 기초,deposit|맡기다|V|고1 기초,derive|이끌어 내다|V|고1 기초,deserve|받을 만하다|V|고1 기초,detect|탐지하다|V|고1 기초,devote|쏟다|V|고1 기초,differ|다르다|V|고1 기초,disappoint|실망시키다|V|고1 기초,display|선보이다|V|고1 기초,dispose|배치하다|V|고1 기초,divide|나누다|V|고1 기초,dominate|지배하다|V|고1 기초,emerge|나타나다|V|고1 기초,enable|가능하게 하다|V|고1 기초,encounter|마주치다|V|고1 기초,absent|결석한|A|고1 기초,absolute|절대적인|A|고1 기초,academic|학문적인|A|고1 기초,acceptable|수용 가능한|A|고1 기초,accidental|우연한|A|고1 기초,adequate|알맞은|A|고1 기초,advanced|고급의|A|고1 기초,aggressive|공격적인|A|고1 기초,ambitious|야심찬|A|고1 기초,annual|연례의|A|고1 기초,anxious|불안한|A|고1 기초,apparent|명백한|A|고1 기초,attractive|매력적인|A|고1 기초,awkward|어색한|A|고1 기초,biological|생물학적인|A|고1 기초,brief|짧은|A|고1 기초,broad|넓은|A|고1 기초,casual|격식 없는|A|고1 기초,central|중심의|A|고1 기초,chemical|화학의|A|고1 기초,commercial|상업의|A|고1 기초,cautious|신중한|A|고1 기초,continuous|지속적인|A|고1 기초,critical|비판적인|A|고1 기초,current|현재의|A|고1 기초,detailed|자세한|A|고1 기초,domestic|국내의|A|고1 기초,dramatic|극적인|A|고1 기초,abroad|해외에|M|고1 기초,afterward|나중에|M|고1 기초,altogether|모두|M|고1 기초,anymore|더 이상|M|고1 기초,anyway|어쨌든|M|고1 기초,apart|따로|M|고1 기초,elsewhere|다른 곳에서|M|고1 기초,forever|영원히|M|고1 기초,furthermore|더욱이|M|고1 기초,hence|그러므로|M|고1 기초,likewise|마찬가지로|M|고1 기초,overseas|해외로|M|고1 기초',
+  mid: 'access|접근|N|고2 핵심,accuracy|정확성|N|고2 핵심,adaptation|적응|N|고2 핵심,analysis|분석|N|고2 핵심,anxiety|불안|N|고2 핵심,application|적용|N|고2 핵심,argument|논쟁|N|고2 핵심,assumption|가정|N|고2 핵심,authority|권위|N|고2 핵심,awareness|자각|N|고2 핵심,behavior|행동|N|고2 핵심,boundary|경계|N|고2 핵심,capacity|수용력|N|고2 핵심,category|범주|N|고2 핵심,circumstance|상황|N|고2 핵심,commitment|헌신|N|고2 핵심,concern|우려|N|고2 핵심,consciousness|의식|N|고2 핵심,contribution|기여|N|고2 핵심,cooperation|협력|N|고2 핵심,reputation|평판|N|고2 핵심,criticism|비판|N|고2 핵심,curiosity|호기심|N|고2 핵심,debate|토론|N|고2 핵심,definition|정의|N|고2 핵심,perspective|관점|N|고2 핵심,depression|우울감|N|고2 핵심,distinction|구별|N|고2 핵심,distribution|분배|N|고2 핵심,diversity|다양성|N|고2 핵심,efficiency|효율성|N|고2 핵심,emphasis|강조|N|고2 핵심,equality|평등|N|고2 핵심,evaluation|평가|N|고2 핵심,existence|존재|N|고2 핵심,expectation|기대|N|고2 핵심,generation|세대|N|고2 핵심,guarantee|보장|N|고2 핵심,identity|정체성|N|고2 핵심,principle|원칙|N|고2 핵심,impression|인상|N|고2 핵심,innovation|혁신|N|고2 핵심,insight|통찰력|N|고2 핵심,interaction|상호작용|N|고2 핵심,interpretation|해석|N|고2 핵심,reaction|반응|N|고2 핵심,judgment|판단|N|고2 핵심,metaphor|은유|N|고2 핵심,philosophy|철학|N|고2 핵심,policy|정책|N|고2 핵심,statistics|통계|N|고2 핵심,adapt|적응하다|V|고2 핵심,adopt|채택하다|V|고2 핵심,alter|변경하다|V|고2 핵심,analyze|분석하다|V|고2 핵심,appeal|호소하다|V|고2 핵심,assert|단언하다|V|고2 핵심,assign|부여하다|V|고2 핵심,assume|가정하다|V|고2 핵심,attain|달성하다|V|고2 핵심,attract|끌어들이다|V|고2 핵심,blame|탓하다|V|고2 핵심,capture|포착하다|V|고2 핵심,cease|중단하다|V|고2 핵심,cite|인용하다|V|고2 핵심,claim|주장하다|V|고2 핵심,classify|분류하다|V|고2 핵심,compose|작성하다|V|고2 핵심,conceal|숨기다|V|고2 핵심,conduct|수행하다|V|고2 핵심,consist|구성되다|V|고2 핵심,construct|건설하다|V|고2 핵심,consume|소비하다|V|고2 핵심,cooperate|공조하다|V|고2 핵심,decline|감소하다|V|고2 핵심,define|정의하다|V|고2 핵심,originate|비롯되다|V|고2 핵심,determine|규명하다|V|고2 핵심,dispute|이의를 제기하다|V|고2 핵심,distinguish|구별하다|V|고2 핵심,distribute|분배하다|V|고2 핵심,disturb|혼란시키다|V|고2 핵심,elect|선출하다|V|고2 핵심,emphasize|강조하다|V|고2 핵심,ensure|보장하다|V|고2 핵심,establish|설립하다|V|고2 핵심,estimate|추정하다|V|고2 핵심,evaluate|평가하다|V|고2 핵심,exhibit|전시하다|V|고2 핵심,expand|확장하다|V|고2 핵심,generate|생성하다|V|고2 핵심,identify|확인하다|V|고2 핵심,illustrate|예를 들다|V|고2 핵심,imply|암시하다|V|고2 핵심,maintain|유지하다|V|고2 핵심,inspect|점검하다|V|고2 핵심,abstract|추상적인|A|고2 핵심,accurate|정확한|A|고2 핵심,additional|추가적인|A|고2 핵심,appropriate|적절한|A|고2 핵심,artificial|인공의|A|고2 핵심,capable|유능한|A|고2 핵심,competitive|경쟁적인|A|고2 핵심,conscious|의식적인|A|고2 핵심,consistent|일관된|A|고2 핵심,constant|끊임없는|A|고2 핵심,crucial|결정적인|A|고2 핵심,considerable|상당한|A|고2 핵심,dependent|의존적인|A|고2 핵심,distinct|뚜렷한|A|고2 핵심,diverse|다양한|A|고2 핵심,dominant|지배적인|A|고2 핵심,essential|필수적인|A|고2 핵심,ethical|윤리적인|A|고2 핵심,flexible|유연한|A|고2 핵심,fundamental|근본적인|A|고2 핵심,gradual|점진적인|A|고2 핵심,inevitable|불가피한|A|고2 핵심,rational|합리적인|A|고2 핵심,mutual|상호의|A|고2 핵심,objective|객관적인|A|고2 핵심,permanent|영구적인|A|고2 핵심,potential|잠재적인|A|고2 핵심,practical|실용적인|A|고2 핵심,remarkable|놀라운|A|고2 핵심,accordingly|그에 따라|M|고2 핵심,approximately|대략|M|고2 핵심,consequently|결과적으로|M|고2 핵심,currently|현재|M|고2 핵심,initially|처음에는|M|고2 핵심,nevertheless|그럼에도 불구하고|M|고2 핵심,particularly|특별히|M|고2 핵심,previously|이전에|M|고2 핵심,primarily|주로|M|고2 핵심,rarely|드물게|M|고2 핵심,similarly|비슷하게|M|고2 핵심,ultimately|궁극적으로|M|고2 핵심,notably|눈에 띄게|M|고2 핵심,widely|널리|M|고2 핵심,frequently|자주|M|고2 핵심',
+  hard: 'abundance|풍부함|N|수능 킬러,accessibility|접근성|N|수능 킬러,accountability|책임성|N|수능 킬러,ambiguity|모호성|N|수능 킬러,anticipation|예상|N|수능 킬러,autonomy|자율성|N|수능 킬러,bias|편향|N|수능 킬러,catastrophe|재앙|N|수능 킬러,coherence|일관성|N|수능 킬러,commodity|상품|N|수능 킬러,compensation|보상|N|수능 킬러,compliance|준수|N|수능 킬러,consensus|합의|N|수능 킬러,constraint|제약|N|수능 킬러,contradiction|모순|N|수능 킬러,controversy|논란|N|수능 킬러,correlation|상관관계|N|수능 킬러,credibility|신뢰성|N|수능 킬러,criterion|기준|N|수능 킬러,deficit|적자|N|수능 킬러,dilemma|딜레마|N|수능 킬러,discrepancy|불일치|N|수능 킬러,disparity|격차|N|수능 킬러,disposition|성향|N|수능 킬러,distraction|산만함|N|수능 킬러,emission|배출|N|수능 킬러,empathy|공감|N|수능 킬러,entity|실체|N|수능 킬러,equilibrium|평형|N|수능 킬러,evolution|진화|N|수능 킬러,exploitation|착취|N|수능 킬러,fluctuation|변동|N|수능 킬러,hierarchy|위계|N|수능 킬러,hypothesis|가설|N|수능 킬러,incentive|유인|N|수능 킬러,inequality|불평등|N|수능 킬러,infrastructure|기반시설|N|수능 킬러,integrity|진실성|N|수능 킬러,intervention|개입|N|수능 킬러,intuition|직관|N|수능 킬러,liability|법적 책임|N|수능 킬러,mechanism|작동원리|N|수능 킬러,monopoly|독점|N|수능 킬러,morality|도덕성|N|수능 킬러,narrative|서사|N|수능 킬러,neutrality|중립성|N|수능 킬러,obligation|의무|N|수능 킬러,perception|인식|N|수능 킬러,phenomenon|현상|N|수능 킬러,prejudice|편견|N|수능 킬러,accumulate|축적하다|V|수능 킬러,acknowledge|인정하다|V|수능 킬러,advocate|옹호하다|V|수능 킬러,alleviate|완화하다|V|수능 킬러,anticipate|예상하다|V|수능 킬러,attribute|탓으로 돌리다|V|수능 킬러,collaborate|공동 작업하다|V|수능 킬러,compensate|보상하다|V|수능 킬러,complement|보완하다|V|수능 킬러,comply|준수하다|V|수능 킬러,conceive|구상하다|V|수능 킬러,condemn|규탄하다|V|수능 킬러,confront|직면하다|V|수능 킬러,consolidate|통합하다|V|수능 킬러,constitute|구성하다|V|수능 킬러,contradict|반박하다|V|수능 킬러,cultivate|배양하다|V|수능 킬러,deprive|박탈하다|V|수능 킬러,deteriorate|악화되다|V|수능 킬러,diminish|축소하다|V|수능 킬러,discriminate|차별하다|V|수능 킬러,dismantle|해체하다|V|수능 킬러,disrupt|방해하다|V|수능 킬러,diverge|갈라지다|V|수능 킬러,elaborate|상세히 설명하다|V|수능 킬러,eliminate|제거하다|V|수능 킬러,encompass|포괄하다|V|수능 킬러,endorse|지지하다|V|수능 킬러,enhance|높이다|V|수능 킬러,exploit|이용하다|V|수능 킬러,facilitate|촉진하다|V|수능 킬러,fluctuate|오르내리다|V|수능 킬러,formulate|공식화하다|V|수능 킬러,implement|시행하다|V|수능 킬러,integrate|융합하다|V|수능 킬러,manipulate|조작하다|V|수능 킬러,mitigate|경감하다|V|수능 킬러,mobilize|동원하다|V|수능 킬러,neglect|소홀히 하다|V|수능 킬러,oversee|감독하다|V|수능 킬러,abundant|풍부한|A|수능 킬러,ambiguous|모호한|A|수능 킬러,arbitrary|임의적인|A|수능 킬러,coherent|일관성 있는|A|수능 킬러,compatible|호환되는|A|수능 킬러,comprehensive|포괄적인|A|수능 킬러,compelling|설득력 있는|A|수능 킬러,consecutive|연속적인|A|수능 킬러,controversial|논란이 많은|A|수능 킬러,conventional|전통적인|A|수능 킬러,cumulative|누적되는|A|수능 킬러,deficient|결핍된|A|수능 킬러,deliberate|의도적인|A|수능 킬러,detrimental|해로운|A|수능 킬러,discrete|개별적인|A|수능 킬러,disproportionate|불균형적인|A|수능 킬러,dubious|의심스러운|A|수능 킬러,empirical|경험적인|A|수능 킬러,excessive|과도한|A|수능 킬러,explicit|명시적인|A|수능 킬러,feasible|실현 가능한|A|수능 킬러,fragile|깨지기 쉬운|A|수능 킬러,hierarchical|위계적인|A|수능 킬러,imminent|임박한|A|수능 킬러,implicit|암묵적인|A|수능 킬러,inconsistent|일관성 없는|A|수능 킬러,indigenous|토착의|A|수능 킬러,inherent|내재적인|A|수능 킬러,intangible|무형의|A|수능 킬러,intricate|복잡한|A|수능 킬러,legitimate|정당한|A|수능 킬러,marginal|미미한|A|수능 킬러,monotonous|단조로운|A|수능 킬러,negligible|무시할 만한|A|수능 킬러,plausible|그럴듯한|A|수능 킬러,conversely|반대로|M|수능 킬러,deliberately|의도적으로|M|수능 킬러,essentially|본질적으로|M|수능 킬러,exclusively|독점적으로|M|수능 킬러,implicitly|암묵적으로|M|수능 킬러,inherently|선천적으로|M|수능 킬러,nonetheless|그럼에도|M|수능 킬러,predominantly|대부분|M|수능 킬러,presumably|짐작컨대|M|수능 킬러,profoundly|깊이|M|수능 킬러,simultaneously|동시에|M|수능 킬러,subsequently|그 후에|M|수능 킬러,thereby|그리하여|M|수능 킬러,undoubtedly|틀림없이|M|수능 킬러,virtually|사실상|M|수능 킬러'
+};
+function hsParseWords(s){
+  if(!s) return [];
+  return s.split(',').map(t => { const p = t.split('|'); return [p[0], p[1], p[2] || 'N', p[3] || '']; });
+}
+const HS_ENG_LEVELS = [
+  { id:'easy', name:'고1 기초', emoji:'🌱', star:2, bonusStar:40, exp:40, desc:'고1 필수 기본 어휘', max:100, promoStar:0,
+    words: hsParseWords(HS_WORDS.easy) },
+  { id:'mid', name:'고2 핵심', emoji:'⭐', star:2, bonusStar:40, exp:60, desc:'고2 핵심·수능 빈출 어휘', max:100, promoStar:20,
+    words: hsParseWords(HS_WORDS.mid) },
+  { id:'hard', name:'수능 킬러', emoji:'🔥', star:2, bonusStar:40, exp:80, desc:'수능 고난도 킬러 어휘', max:100, promoStar:50,
+    words: hsParseWords(HS_WORDS.hard) },
+];
+function engLevels(){ return engTrackIsHs() ? HS_ENG_LEVELS : ENG_LEVELS; }
+function engTrackTotalWords(){ return engLevels().reduce((a, l) => a + l.words.length, 0); }
+function engFmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+/* 트랙 스위치 UI(설정 세그먼트 · 허브 알약) 상태 동기화 — 저장은 하지 않음 */
+function renderTrackUI(){
+  const cur = engTrackIsHs() ? 'hs' : 'elem';
+  $$('.tsg[data-track]').forEach(b => { const on = b.dataset.track === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $$('.tp-btn[data-track]').forEach(b => { const on = b.dataset.track === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  const now = $('#setTrackNow'); if(now) now.textContent = (cur === 'hs' ? '🎓 ' : '🌱 ') + engTrackName();
+}
+/* 트랙 전환 — 별·레벨·미션·꾸미기 진행도는 그대로 공유, 영어 콘텐츠 풀만 즉시 교체! */
+function engSetTrack(track){
+  const next = track === 'hs' ? 'hs' : 'elem';
+  if(next === engTrackId()){ renderTrackUI(); return false; }
+  saveKey(ENG_TRACK_KEY, next);
+  /* 진행 중이던 영어 세트는 새 트랙 콘텐츠로 다시 시작하도록 초기화 */
+  try{ clearTimeout(engNextTimer); Eng.phase = 'pick'; Eng.lv = null; Eng.qs = []; Eng.idx = 0; Eng.correct = 0; Eng.locked = false; Eng.review = false; }catch(e){}
+  try{ clearTimeout(convNextTimer); clearTimeout(convSpeakTimer); Conv.phase = 'pick'; Conv.lv = null; Conv.qs = []; Conv.idx = 0; Conv.correct = 0; Conv.locked = false; Conv.hintOpen = false; }catch(e){}
+  try{ Speak.phase = 'pick'; Speak.lv = null; Speak.qs = []; Speak.idx = 0; Speak.attempted = 0; if(typeof speakStopRec === 'function') speakStopRec(); }catch(e){}
+  try{ if(engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} } }catch(e){}
+  /* 세션 최근 출제 큐 초기화 (다른 트랙 단어·대화·문장과 섞이지 않게) */
+  try{ for(const k of ['easy','mid','hard']){ engRecent[k] = []; convRecent[k] = []; speakRecent[k] = []; } engSaveRecent(); convSaveRecent(); speakSaveRecent(); }catch(e){}
+  try{ renderEngPick(); renderConvPick(); renderSpeakPick(); renderMgHub(); }catch(e){}
+  renderTrackUI();
+  return true;
+}
+function engLevel(id){ for(const l of engLevels()){ if(l.id === id) return l; } return null; }
 /* R10: 자동 적응형 난이도 저장값 — mm.engTier(easy|mid|hard) · mm.engHitStreak · mm.engMissStreak */
 const ENG_TIER_KEY = 'mm.engTier', ENG_HIT_KEY = 'mm.engHitStreak', ENG_MISS_KEY = 'mm.engMissStreak';
 const ENG_HIT_UP = 5, ENG_MISS_DOWN = 3;
 function engTierId(){ const t = getKey(ENG_TIER_KEY, 'easy'); return engLevel(t) ? t : 'easy'; }
-function engTier(){ return engLevel(engTierId()) || ENG_LEVELS[0]; }
+function engTier(){ return engLevel(engTierId()) || engLevels()[0]; }
 function engHitN(){ return Math.max(0, intVal(getKey(ENG_HIT_KEY, '0'), 0)); }
 function engMissN(){ return Math.max(0, intVal(getKey(ENG_MISS_KEY, '0'), 0)); }
 function engSetTier(id){ if(!engLevel(id)) return; saveKey(ENG_TIER_KEY, id); saveKey(ENG_HIT_KEY, '0'); saveKey(ENG_MISS_KEY, '0'); }
@@ -6994,6 +7072,7 @@ function engMeaningOverlap(a, b){
 const ENG_POS_NOUN_EX = { '기린':1, '당근':1, '바다':1, '판다':1 };
 const ENG_POS_MISC = { '늦게':1, '크게':1, '조심스럽게':1, '공손하게':1, '용감하게':1 };
 function engPosOf(w){
+  if(w && (w[2] === 'N' || w[2] === 'V' || w[2] === 'A' || w[2] === 'M')) return w[2];   /* R17: 고등·수능 단어는 명시 품사 우선 */
   const k = String((w && w[1]) || '').replace(/\([^)]*\)/g, '').trim();
   if(!k || ENG_POS_NOUN_EX[k]) return 'N';
   if(k.indexOf('…') >= 0 || k.indexOf('~') >= 0) return 'M';
@@ -7047,8 +7126,8 @@ function engRenderTodayChip(){
 function renderEngPick(){
   const b = $('#engBody'); if(!b) return;
   const speechNote = engSpeechOK() ? '' : ' · 🔊 듣기·자동 발음은 이 기기에서 안 돼요';
-  const lv = engTier(), idx = ENG_LEVELS.indexOf(lv), isTop = idx >= ENG_LEVELS.length - 1;
-  const nextLv = isTop ? null : ENG_LEVELS[idx + 1];
+  const lvls = engLevels(), lv = engTier(), idx = lvls.indexOf(lv), isTop = idx >= lvls.length - 1;
+  const nextLv = isTop ? null : lvls[idx + 1];
   const hit = Math.min(ENG_HIT_UP, engHitN());
   const wrongN = engWrongEntries().length;
   const pct = isTop ? 100 : Math.round(hit / ENG_HIT_UP * 100);
@@ -7057,13 +7136,13 @@ function renderEngPick(){
     : '<div class="eng-gauge"><div class="eg-row"><span>🔥 연속 정답 <b>' + hit + '/' + ENG_HIT_UP + '</b> → 다음 단계 UP!</span><b>' + pct + '%</b></div><div class="eg-bar"><i style="width:' + pct + '%"></i></div></div>';
   b.innerHTML = '<div class="eng-unified">'
     + '<div class="eng-u-card t-' + lv.id + '">'
-    +   '<div class="eng-u-top"><span class="eng-tier-badge">' + lv.emoji + ' ' + lv.name + '</span><span class="eng-u-label">자동 실력 배지</span></div>'
+    +   '<div class="eng-u-top"><span class="eng-tier-badge">' + lv.emoji + ' ' + lv.name + '</span><span class="eng-u-label">자동 실력 배지</span>' + (engTrackIsHs() ? '<span class="track-badge">🎓 고등·수능</span>' : '') + '</div>'
     +   '<div class="eng-u-rule">정답 <b>⭐+2</b> · 완주 <b>⭐+40</b> <span>(만점 ⭐100!)</span></div>'
     +   '<div class="eng-u-rew">'
     +     '<span class="eu-chip x">완주 EXP <b>✨+' + lv.exp + '</b></span>'
     +     '<span class="eu-chip">단계가 오를수록 EXP UP <b>40→60→80</b></span>'
     +   '</div>'
-    +   '<div class="eng-u-meta">📚 총 <b>1,500단어</b> · 1세트 <b>30문제</b> · <b>무한!</b> ♾</div>'
+    +   '<div class="eng-u-meta">📚 총 <b>' + engFmtNum(engLevels().reduce((a, l) => a + l.words.length, 0)) + '단어</b> · 1세트 <b>30문제</b> · <b>무한!</b> ♾</div>'
     +   '<div class="eng-u-meta2">영어 → 한글 뜻, 가끔 <b>한글 → 영어</b> · ' + lv.desc + ' ' + lv.words.length + '단어</div>'
     +   gauge
     +   (nextLv ? '<div class="eng-u-next">다음 단계 ' + nextLv.emoji + ' ' + nextLv.name + ' · 완주 EXP ✨+' + nextLv.exp + '</div>' : '')
@@ -7098,14 +7177,15 @@ function engStartReview(){
   renderEngPlay();
   return true;
 }
-function engTierOf(id){ return engLevel(id) || ENG_LEVELS[0]; }
+function engTierOf(id){ return engLevel(id) || engLevels()[0]; }
 /* R13: 승급 안전장치 — 한 세트 안에서는 최대 1단계 승급, 승급은 다음 세트부터 적용!
    · 세트 안의 문제는 세트 시작 단계(Eng.startLv) 그대로 풀고, 완주 EXP도 세트 시작 tier 기준으로 지급해요.
    · 3연속 오답 완화는 그대로(지금 바로 쉬운 문제로 워밍업). 복습(review) 중에는 승급/완화 없음. */
 function engAfterAnswer(ok){
   if(Eng.review) return { type:null, lv:Eng.lv };
   const curId = engTierId();
-  const curIdx = ENG_LEVELS.indexOf(engLevel(curId));
+  const elvls = engLevels();
+  const curIdx = elvls.indexOf(engLevel(curId));
   const rest = Math.max(0, Eng.total - Eng.idx - 1);
   const switchTo = nl => {
     saveKey(ENG_TIER_KEY, nl.id);
@@ -7115,8 +7195,8 @@ function engAfterAnswer(ok){
   if(ok){
     const hit = engHitN() + 1;
     saveKey(ENG_MISS_KEY, '0');
-    if(hit >= ENG_HIT_UP && curIdx >= 0 && curIdx < ENG_LEVELS.length - 1 && !Eng.promoUsed){
-      const nl = ENG_LEVELS[curIdx + 1];
+    if(hit >= ENG_HIT_UP && curIdx >= 0 && curIdx < elvls.length - 1 && !Eng.promoUsed){
+      const nl = elvls[curIdx + 1];
       Eng.promoUsed = true;
       saveKey(ENG_TIER_KEY, nl.id); saveKey(ENG_HIT_KEY, '0');
       /* 승급 보너스 별 — 최초 1회만 (내려갔다 재승급해도 중복 지급 0) */
@@ -7135,7 +7215,7 @@ function engAfterAnswer(ok){
     const miss = engMissN() + 1;
     saveKey(ENG_HIT_KEY, '0');
     if(miss >= ENG_MISS_DOWN && curIdx > 0){
-      const nl = ENG_LEVELS[curIdx - 1];
+      const nl = elvls[curIdx - 1];
       switchTo(nl); saveKey(ENG_MISS_KEY, '0');
       toast('조금 편한 단어로 워밍업해요 ♪ ' + nl.emoji + ' ' + nl.name + ' 단계', 2600);
       return { type:'down', lv:nl };
@@ -7152,7 +7232,7 @@ function renderEngPlay(){
   const label = en2ko ? '영어 → 한글' : '한글 → 영어';
   const speakBtn = (en2ko && engSpeechOK()) ? '<button type="button" class="eng-listen" id="engListen" aria-label="단어 듣기">🔊 듣기</button>' : '';
   b.innerHTML = '<div class="eng-card" id="engCard">'
-    + '<div class="eng-top"><span class="eng-prog">' + (Eng.idx + 1) + ' / ' + Eng.total + '</span><span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · ' + label + (Eng.review ? ' · 🔁 복습' : '') + '</span>'
+    + '<div class="eng-top"><span class="eng-prog">' + (Eng.idx + 1) + ' / ' + Eng.total + '</span>' + (engTrackIsHs() ? '<span class="track-badge sm">🎓 고등·수능</span>' : '') + '<span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · ' + label + (Eng.review ? ' · 🔁 복습' : '') + '</span>'
     + (lv.id === 'hard' ? '<span class="eng-streak-chip top" aria-label="최고 단계 도전 중">🔥 최고 단계</span>' : '<span class="eng-streak-chip" aria-label="연속 정답 ' + Math.min(ENG_HIT_UP, engHitN()) + '/' + ENG_HIT_UP + '">🔥 ' + Math.min(ENG_HIT_UP, engHitN()) + '/' + ENG_HIT_UP + '</span>')
     + '<span class="eng-right">맞힌 수 ' + Eng.correct + '</span></div>'
     + '<div class="eng-q"><span class="eng-word" id="engWord">' + prompt + '</span>' + speakBtn + '</div>'
@@ -7271,15 +7351,29 @@ const CONV_LEVELS = [
   { id:'hard', name:'도전', emoji:'🔥', star:2, bonusStar:30, exp:80, desc:'감정 공감·제안·약속·여행·길 안내·조언·병원', max:70, promoStar:50,
     items: convParse(CONV_RAW.hard) },
 ];
+const HS_DIALOGS = {
+  easy: '🏫|새 학기 인사|Hi, I am Jun. Are you new at this school?|안녕, 나는 준이라고 해. 이 학교 새로 왔어?|Yes, I moved here last week.|응, 지난주에 이사 왔어.|No, I already finished lunch.;Sure, the library opens at nine.;Well, my sister likes music.^📚|도서관|Excuse me, where can I find science books?|실례지만 과학 책은 어디에 있나요?|They are on the second floor.|2층에 있어요.|You should return it by Friday.;I borrowed three novels yesterday.;The librarian is very kind.^📝|숙제|Did you finish your math homework?|수학 숙제 다 했어?|Not yet. I need more time.|아직. 시간이 더 필요해.|Yes, I turned it in early.;No, I forgot my umbrella.;We played soccer after class.^🎤|발표|Who wants to present first?|누가 먼저 발표할래?|I will go first.|내가 먼저 할게.|The topic is about ocean animals.;She drew a pretty poster.;Our classroom is on the third floor.^🏃|체육 시간|Why are you late for gym class?|체육 시간에 왜 늦었어?|I missed the bus this morning.|아침에 버스를 놓쳤어.|The gym is very large.;My sneakers are too small.;We practiced basketball together.^🎨|동아리|What club do you want to join?|어떤 동아리에 들어가고 싶어?|I want to join the art club.|미술 동아리에 들어가고 싶어.|The music room is next door.;Our teacher gave us a quiz.;I like drawing cartoons.^🍱|급식|How is the school lunch today?|오늘 학교 급식 어때?|It tastes really good.|정말 맛있어.|We should wash our hands.;The cafeteria is crowded.;I brought a sandwich from home.^📅|시험|When is our English test?|영어 시험이 언제야?|It is next Thursday.|다음 주 목요일이야.|I studied with my friends.;The classroom is very quiet.;Please bring a blue pen.^🔬|과학 수업|What did you learn in science class?|과학 시간에 뭐 배웠어?|We learned about the solar system.|태양계에 대해 배웠어.|The teacher was absent today.;I finished my report early.;Our lab is on the first floor.^💻|컴퓨터실|Can you help me use this program?|이 프로그램 쓰는 거 도와줄래?|Sure, click this button first.|그래, 이 버튼을 먼저 눌러.|The printer is out of paper.;I sent you an email.;My tablet is charging now.^🎓|진로|What do you want to do after high school?|고등학교 졸업 후에 뭐 하고 싶어?|I want to go to university.|대학교에 가고 싶어.|My older brother plays baseball.;The graduation party was fun.;She is good at singing.^🧑‍🤝‍🧑|친구 사이|Why are you upset with Minji?|민지랑 왜 서운해?|She forgot our promise.|민지가 우리 약속을 잊었어.|We arrived at the station together.;The movie was very boring.;I want a new backpack.^📱|휴대폰|Can I borrow your phone for a minute?|핸드폰 잠깐 빌려도 돼?|Sure, here you go.|그래, 여기 있어.|The battery is almost empty.;I left mine at home.;My number changed yesterday.^📖|독서|What kind of books do you like?|어떤 책 좋아해?|I enjoy mystery stories.|추리 이야기를 즐겨 읽어.|The library closes at six.;She bought a magazine.;This novel is too thick.^🕐|시간 약속|What time does the meeting start?|모임 몇 시에 시작해?|It starts at three thirty.|3시 30분에 시작해.|We met in the library.;The schedule changed again.;Let us eat lunch now.^🌏|해외에서 온 친구|Where are you from?|어디에서 왔어?|I am from Canada.|캐나다에서 왔어.|My host family is kind.;I arrived by train.;The weather here is warm.^🏫|방과 후|Do you want to study together after school?|방과 후에 같이 공부할래?|That sounds like a good idea.|좋은 생각이야.|I have basketball practice today.;My desk is near the window.;She already went home.^📞|전화|Hello, may I speak to Jisoo?|여보세요, 지수랑 통화할 수 있을까요?|Speaking. Who is calling?|지수입니다. 누구세요?|The number is wrong.;Please leave a message.;I will call back later.^🎵|음악|Do you play any musical instruments?|악기 다룰 줄 알아?|I play the piano.|피아노를 쳐.|The concert starts tonight.;She sings in a choir.;My headphones are broken.^🧑‍🏫|발표 준비|Are you ready for the presentation tomorrow?|내일 발표 준비됐어?|Almost. I am still practicing.|거의. 아직 연습 중이야.|The script is on my desk.;We finished the project together.;My partner will bring the poster.^🎒|수학여행|What should we bring for the school trip?|수학여행에 뭐 챙겨야 해?|We need a hat and water.|모자하고 물이 필요해.|The bus leaves at seven.;I took many photos.;The museum was really big.^🧹|교실 청소|Whose turn is it to clean the classroom?|교실 청소 당번 누구야?|It is my turn today.|오늘은 내 차례야.|We sweep the floor after lunch.;The trash bin is full.;He forgot his cleaning tools.',
+  mid: '🔬|연구 과제|How should we collect data for our project?|과제 자료는 어떻게 모으는 게 좋을까?|We could design an online survey.|온라인 설문을 만들어 보는 건 어때?|Let us present the results tomorrow.;The teacher approved our topic.;I forgot to bring my notebook.^🌱|환경 캠페인|What can our class do to reduce plastic waste?|플라스틱 쓰레기를 줄이려면 학급에서 뭘 할 수 있을까?|We can bring reusable water bottles.|다회용 물병을 가져오면 돼.|The river is polluted by factories.;Recycling signs are on the wall.;I planted a tree last spring.^🎤|발표 질문|Could you explain the main cause of the problem?|문제의 주된 원인을 설명해 줄래?|I think it comes from poor planning.|철저하지 못한 계획 때문이라고 생각해.|The next slide shows a graph.;We finished the report on time.;My group chose another subject.^💬|교실 토론|I disagree with your opinion. What is your reason?|네 의견에 동의하지 않아. 이유가 뭐야?|Studies show that homework should be limited.|연구들은 숙제가 제한되어야 한다고 보여 줘.|Our teacher will announce the winners.;The debate room is next to the library.;Many students prefer studying at night.^📧|이메일 쓰기|How should I start an email to my teacher?|선생님께 보내는 이메일에 뭐라고 시작할까?|Dear Mr. Kim, I am writing about the assignment.|김 선생님께, 과제에 관해 글을 씁니다.|Please sign your name at the bottom.;I attached the file to the message.;The room number is on the website.^🏫|학교 축제|Are you going to watch the school festival performance?|학교 축제 공연 보러 갈 거야?|Yes, I am going with my classmates.|응, 반 친구들이랑 같이 갈 거야.|The stage decorations look amazing.;We sold tickets at the gate.;My cousin plays the guitar.^🌍|국제 교류|What did you experience during the exchange program?|국제 교류 프로그램에서 어떤 경험을 했어?|I learned to live with a host family.|호스트 가족과 함께 사는 법을 배웠어.|Our flight was delayed for hours.;I visited several famous cities.;The school cafeteria served Korean food.^🤝|봉사 활동|Why did you decide to volunteer at the shelter?|보호소 봉사는 왜 하기로 했어?|I want to help animals find homes.|동물들이 집을 찾도록 돕고 싶어.|The schedule changed to Friday.;My neighbor works there on weekends.;We donated old clothes yesterday.^📚|독서 토론|What is the main message of the novel?|이 소설의 주요 메시지가 뭐야?|It criticizes the gap between rich and poor.|부자와 가난한 사람 사이의 격차를 비판해.|The author lives in Seoul.;I read the story twice.;The cover design is beautiful.^🗳️|학생회 선거|Why should students vote in the student council election?|학생회 선거에 왜 투표해야 할까?|It gives us a chance to share our opinions.|우리 의견을 나눌 기회를 줘.|The candidates made many promises.;Voting takes place in the gym.;I prefer a quieter study room.^💼|아르바이트 면접|Have you had any work experience?|아르바이트 경험 있어?|I worked part time at a bakery last year.|작년에 빵집에서 아르바이트했어.|I am available on weekends.;The manager is very friendly.;I walk to work every day.^🧠|인공지능|What is one benefit of artificial intelligence?|인공지능의 이점 한 가지가 뭐야?|It can process large amounts of data quickly.|많은 양의 자료를 빠르게 처리할 수 있어.|Many jobs may disappear in the future.;Robots cannot understand emotions yet.;The software was expensive to install.^📊|발표 구성|How did you prepare your presentation?|발표 자료 어떻게 준비했어?|I organized my ideas into three parts.|내 생각을 세 부분으로 정리했어.|My voice was shaky at first.;The audience asked difficult questions.;We borrowed a projector from school.^📖|기사 요약|Can you summarize the article in one sentence?|이 기사를 한 문장으로 요약해 줄래?|Smarter machines are changing how we work.|더 똑똑해진 기계들이 우리가 일하는 방식을 바꾸고 있어.|The writer interviewed many scientists.;I found this topic rather boring.;The graph appears on page seven.^🎬|소셜 미디어|Can we trust everything we see on social media?|소셜 미디어에 보이는 걸 다 믿어도 돼?|No, we should check the source first.|아니, 먼저 출처를 확인해야 해.|The advertisement was really funny.;My friends share videos every morning.;News reports can influence opinions.^🧑‍🏫|수업 질문|Excuse me, I am not sure what this word means.|선생님, 이 단어 뜻이 헷갈려요.|Let me give you an example.|예를 하나 들어 줄게.|Please repeat the question slowly.;The answer is on page ten.;You did a great job today.^🗓️|여름방학 계획|What are your plans for the summer vacation?|여름방학 계획이 뭐야?|I am going to take English classes.|영어 수업을 들을 거야.|The beach was crowded yesterday.;My family runs a small restaurant.;She hopes to visit Paris someday.^🌦️|축제 날씨|What will the weather be like during the festival?|축제 기간 날씨가 어떨까?|The forecast says it will be sunny.|일기예보에 맑을 거래.|We should bring an umbrella just in case.;Last year it rained all weekend.;The outdoor stage was cancelled.^🚌|통학 시간|How long does it take to get to school?|학교까지 얼마나 걸려?|It takes about forty minutes by subway.|지하철로 40분쯤 걸려.|I usually walk with my neighbor.;The traffic was terrible this morning.;My father drives a blue car.^💬|교복 의견|What do you think about wearing school uniforms?|교복 입는 거 어떻게 생각해?|I believe uniforms make students equal.|교복은 학생들을 평등하게 만든다고 생각해.|Our school bus arrives early.;The new design looks comfortable.;Many parents attended the meeting.^🎵|동아리 선택|Why did you choose the music club?|음악 동아리는 왜 골랐어?|I wanted to play in a band with friends.|친구들과 밴드 활동을 하고 싶었어.|The rehearsal lasts two hours.;My sister prefers painting.;We performed at the school festival.^🎯|학기 목표|What is your goal for this semester?|이번 학기 목표가 뭐야?|I want to improve my grades.|성적을 올리고 싶어.|The textbook is quite thick.;My classmates chose a new leader.;We should arrive before nine.',
+  hard: '🧬|유전자 편집|Do you think gene editing should be allowed in humans?|인간 유전자 편집을 허용해야 한다고 생각해?|Only under strict ethical regulation.|엄격한 윤리 규제 아래에서만 허용해야 해.|The experiment failed due to technical errors.;Parents naturally worry about their children.;Science fiction films often predict the future.^🛰️|우주 탐사|Why do governments spend so much on space exploration?|정부는 왜 우주 탐사에 그렇게 많이 투자할까?|It fuels technological innovation and inspires curiosity.|기술 혁신을 촉진하고 호기심을 불러일으켜.|The telescope captured a distant galaxy.;Private companies also launch satellites now.;Few people understand orbital mechanics.^🎓|대학 면접|Why do you want to study economics at our university?|우리 대학 경제학과에 왜 지원했나요?|I am fascinated by how markets respond to incentives.|시장이 유인에 반응하는 방식이 매력적입니다.|My grandfather founded a trading firm.;The campus library holds rare manuscripts.;I improved my writing through debate clubs.^🌐|세계화|What is the biggest challenge facing globalization today?|오늘날 세계화가 직면한 가장 큰 도전은 뭐야?|Growing inequality between skilled and unskilled workers.|숙련 노동자와 비숙련 노동자 사이의 격차 확대.|Tourism has expanded rapidly in coastal regions.;International trade laws remain complicated.;Some cultures resist foreign media influence.^📰|미디어 편향|How can readers detect bias in a news article?|독자는 기사 속 편향을 어떻게 알아챌 수 있을까?|By comparing the wording with other reports.|표현을 다른 보도와 비교해 보면 돼.|Headlines often use dramatic punctuation.;Journalists interview witnesses at the scene.;The editorial board meets every Friday.^🧠|상담 기피|Why do many students hesitate to seek counseling?|많은 학생이 상담 받기를 왜 망설일까?|They fear being judged by their peers.|또래에게 평가받을까 봐 두려워해서.|School counselors maintain strict confidentiality.;Exam pressure increases during finals week.;A healthy routine improves concentration.^🔒|디지털 개인정보|What risk do we face when we share personal data online?|온라인에 개인 정보를 공유할 때 어떤 위험이 있을까?|Our profiles may be sold to advertisers.|우리 프로필이 광고주에게 팔릴 수 있어.|Passwords should be changed regularly.;The website crashed for several hours.;Government agencies monitor cyber threats.^🍃|지속가능한 발전|What makes sustainable development difficult for developing countries?|개발도상국에 지속가능한 발전이 어려운 이유는?|They lack capital to adopt clean technologies.|청정 기술을 도입할 자본이 부족해.|Their population grows faster than expected.;Foreign investors demand immediate returns.;Local farmers depend on seasonal rainfall.^💼|인턴십|What do you hope to gain from this internship?|이 인턴십에서 무엇을 얻고 싶나요?|Hands-on experience in policy research.|정책 연구의 실무 경험입니다.|The department plans to hire two assistants.;My professor recommended this program strongly.;A salary increase would be welcome.^🎤|학술 발표|How does your study differ from previous research?|이번 연구는 기존 연구와 무엇이 다른가요?|It examines long-term effects on local communities.|지역 공동체에 미치는 장기적 영향을 조사합니다.|The sample included five hundred volunteers.;Earlier papers focused on urban households.;Our questionnaire was translated into three languages.^📧|교수님 이메일|Dear Professor Lee, I would like to ask about the deadline for the term paper.|이 교수님께 학기 논문 마감에 대해 여쭙고 싶습니다.|Please submit it by the end of next week.|다음 주 말까지 제출해 주세요.|The lecture hall has been renovated.;Your proposal requires additional sources.;I enjoyed your seminar last spring.^🧭|갭이어|What are the advantages of taking a gap year before college?|대학 진학 전 갭이어의 장점은?|Students can explore careers and gain maturity.|진로를 탐색하고 성숙해질 수 있어.|Tuition fees continue to rise steadily.;Some parents regard the delay as risky.;Part time jobs rarely pay enough.^📖|시 문학|What does the recurring image of winter symbolize in the poem?|시에서 반복되는 겨울 이미지는 무엇을 상징할까?|It represents emotional isolation and loss.|정서적 고립과 상실을 나타내.|The poet describes a peaceful village.;The rhyme scheme follows a strict pattern.;Readers often overlook the final stanza.^⚖️|직장 감시|Is it ethical for companies to track employees during work hours?|회사가 근무 중 직원을 추적하는 건 윤리적일까?|It depends on transparency and employee consent.|투명성과 직원 동의 여부에 달려 있어.|Most managers prefer flexible schedules.;Surveillance equipment can be costly.;Labor unions oppose such practices.^📉|인플레이션|What causes inflation to rise suddenly?|인플레이션이 갑자기 오르는 원인은?|A sharp increase in production costs.|생산 비용의 급격한 증가 때문이야.|Consumers tend to save during recessions.;The central bank adjusts interest rates.;Exports grow when currency weakens.^🗣️|재택근무 토론|Some argue that remote work harms teamwork. Do you agree?|재택근무가 팀워크를 해친다는 주장에 동의해?|Partly, unless teams meet regularly in person.|정기적으로 대면하지 않으면 어느 정도는 그래.|Our company moved to a larger building.;Technology enables instant messaging worldwide.;Employees appreciate shorter commutes.^🎨|문화 다양성|How can schools promote cultural diversity?|학교에서 문화적 다양성을 어떻게 증진할 수 있을까?|By inviting guest speakers from different backgrounds.|다양한 배경의 초청 강사를 모셔서.|Textbooks should be updated every year.;Exchange students often feel homesick.;Language clubs organize monthly festivals.^🗳️|교통 정책|What is the best way to reduce traffic congestion in cities?|도시 교통 체증을 줄이는 가장 좋은 방법은?|Investing in reliable public transportation.|믿을 만한 대중교통에 투자하는 것.|Building more parking lots downtown.;Raising fuel taxes lowers consumption.;Drivers rarely carpool with strangers.^🧪|연구 한계|What is the limitation of this experiment?|이 실험의 한계는 뭐야?|The sample size was too small to generalize.|일반화하기에 표본이 너무 작았어.|The laboratory was equipped with modern devices.;Researchers recorded every trial carefully.;The results contradicted our initial hypothesis.^🌏|기후 난민|Why are some countries reluctant to accept climate refugees?|일부 국가가 기후 난민을 받아들이길 꺼리는 이유는?|They worry about economic and social burdens.|경제적·사회적 부담을 우려해서.|International law defines refugee status clearly.;Coastal cities face frequent flooding.;Many families migrate voluntarily for jobs.^💬|상사 갈등 면접|What would you do if you disagreed with your supervisor?|상사의 의견에 동의하지 않는다면 어떻게 하겠나요?|I would discuss my concerns privately with respect.|존중하는 태도로 개인적으로 우려를 논의하겠습니다.|Supervisors always make the final decision.;Team members should follow orders without question.;Ignoring the issue usually saves time.^🖥️|AI 채점|Should artificial intelligence be used to grade student essays?|인공지능으로 학생 에세이를 채점해도 될까?|It should assist teachers, not replace their judgment.|판단을 대신하는 게 아니라 교사를 도와야 해.|Automated systems save considerable time.;Essays reveal originality and critical thinking.;Students generally dislike grammar tests.'
+};
+const HS_CONV_LEVELS = [
+  { id:'easy', name:'고1 기초', emoji:'🌱', star:2, bonusStar:30, exp:40, desc:'학교생활·수업·일상 고등 기초 회화', max:70, promoStar:0,
+    items: convParse(HS_DIALOGS.easy) },
+  { id:'mid', name:'고2 핵심', emoji:'⭐', star:2, bonusStar:30, exp:60, desc:'발표·토론·이메일·진로·시사 핵심 회화', max:70, promoStar:20,
+    items: convParse(HS_DIALOGS.mid) },
+  { id:'hard', name:'수능 킬러', emoji:'🔥', star:2, bonusStar:30, exp:80, desc:'면접·학술 발표·윤리·시사 고난도 회화', max:70, promoStar:50,
+    items: convParse(HS_DIALOGS.hard) },
+];
+function convLevels(){ return engTrackIsHs() ? HS_CONV_LEVELS : CONV_LEVELS; }
 const CONV_QN = 20;
 const CONV_PROMO_KEY = 'mm.convPromoBonus.';   /* mm.convPromoBonus.mid / .hard = '1' 이면 이미 받음 */
 const CONV_STAR_PER = 2, CONV_BONUS_STAR = 30, CONV_MAX_STAR = 70;
 /* R11: 자동 적응형 대화 난이도 저장값 — mm.convTier(easy|mid|hard) · mm.convHitStreak · mm.convMissStreak */
 const CONV_TIER_KEY = 'mm.convTier', CONV_HIT_KEY = 'mm.convHitStreak', CONV_MISS_KEY = 'mm.convMissStreak';
 const CONV_HIT_UP = 5, CONV_MISS_DOWN = 3;
-function convLevel(id){ for(const l of CONV_LEVELS){ if(l.id === id) return l; } return null; }
+function convLevel(id){ for(const l of convLevels()){ if(l.id === id) return l; } return null; }
 function convTierId(){ const t = getKey(CONV_TIER_KEY, 'easy'); return convLevel(t) ? t : 'easy'; }
-function convTier(){ return convLevel(convTierId()) || CONV_LEVELS[0]; }
+function convTier(){ return convLevel(convTierId()) || convLevels()[0]; }
 function convHitN(){ return Math.max(0, intVal(getKey(CONV_HIT_KEY, '0'), 0)); }
 function convMissN(){ return Math.max(0, intVal(getKey(CONV_MISS_KEY, '0'), 0)); }
 function convSetTier(id){ if(!convLevel(id)) return; saveKey(CONV_TIER_KEY, id); saveKey(CONV_HIT_KEY, '0'); saveKey(CONV_MISS_KEY, '0'); }
@@ -7360,17 +7454,17 @@ function convRenderTodayChip(){
 function renderConvPick(){
   const b = $('#convBody'); if(!b) return;
   const speechNote = engSpeechOK() ? '' : ' · 🔊 듣기·자동 발음은 이 기기에서 안 돼요';
-  const lv = convTier(), idx = CONV_LEVELS.indexOf(lv), isTop = idx >= CONV_LEVELS.length - 1;
-  const nextLv = isTop ? null : CONV_LEVELS[idx + 1];
+  const lvls = convLevels(), lv = convTier(), idx = lvls.indexOf(lv), isTop = idx >= lvls.length - 1;
+  const nextLv = isTop ? null : lvls[idx + 1];
   const hit = Math.min(CONV_HIT_UP, convHitN());
   const pct = isTop ? 100 : Math.round(hit / CONV_HIT_UP * 100);
-  const total = CONV_LEVELS.reduce((a, l) => a + l.items.length, 0);
+  const total = lvls.reduce((a, l) => a + l.items.length, 0);
   const gauge = isTop
     ? '<div class="eng-gauge top"><div class="eg-row"><span>🔥 최고 단계 도전 중!</span><b>MAX</b></div><div class="eg-bar"><i style="width:100%"></i></div></div>'
     : '<div class="eng-gauge"><div class="eg-row"><span>🔥 연속 정답 <b>' + hit + '/' + CONV_HIT_UP + '</b> → 다음 단계 UP!</span><b>' + pct + '%</b></div><div class="eg-bar"><i style="width:' + pct + '%"></i></div></div>';
   b.innerHTML = '<div class="eng-unified">'
     + '<div class="eng-u-card t-' + lv.id + '">'
-    +   '<div class="eng-u-top"><span class="eng-tier-badge">' + lv.emoji + ' ' + lv.name + '</span><span class="eng-u-label">자동 실력 배지</span></div>'
+    +   '<div class="eng-u-top"><span class="eng-tier-badge">' + lv.emoji + ' ' + lv.name + '</span><span class="eng-u-label">자동 실력 배지</span>' + (engTrackIsHs() ? '<span class="track-badge">🎓 고등·수능</span>' : '') + '</div>'
     +   '<div class="eng-u-rule">정답 <b>⭐+2</b> · 완주 <b>⭐+30</b> <span>(만점 ⭐70!)</span></div>'
     +   '<div class="eng-u-rew">'
     +     '<span class="eu-chip x">완주 EXP <b>✨+' + lv.exp + '</b></span>'
@@ -7389,7 +7483,7 @@ function renderConvPick(){
   convSyncAutoUI();
   convRenderTodayChip();
 }
-function convTierOf(id){ return convLevel(id) || CONV_LEVELS[0]; }
+function convTierOf(id){ return convLevel(id) || convLevels()[0]; }
 function convStart(lvId){
   const lv = convTierOf(lvId || convTierId());
   clearTimeout(convNextTimer); clearTimeout(convSpeakTimer);
@@ -7401,7 +7495,8 @@ function convStart(lvId){
 /* R13: 승급 안전장치 — 한 세트 안에서는 최대 1단계 승급, 승급은 다음 세트부터! (완주 EXP는 세트 시작 tier 기준) */
 function convAfterAnswer(ok){
   const curId = convTierId();
-  const curIdx = CONV_LEVELS.indexOf(convLevel(curId));
+  const clvls = convLevels();
+  const curIdx = clvls.indexOf(convLevel(curId));
   const rest = Math.max(0, CONV_QN - Conv.idx - 1);
   const switchTo = nl => {
     saveKey(CONV_TIER_KEY, nl.id);
@@ -7411,8 +7506,8 @@ function convAfterAnswer(ok){
   if(ok){
     const hit = convHitN() + 1;
     saveKey(CONV_MISS_KEY, '0');
-    if(hit >= CONV_HIT_UP && curIdx >= 0 && curIdx < CONV_LEVELS.length - 1 && !Conv.promoUsed){
-      const nl = CONV_LEVELS[curIdx + 1];
+    if(hit >= CONV_HIT_UP && curIdx >= 0 && curIdx < clvls.length - 1 && !Conv.promoUsed){
+      const nl = clvls[curIdx + 1];
       Conv.promoUsed = true;
       saveKey(CONV_TIER_KEY, nl.id); saveKey(CONV_HIT_KEY, '0');
       /* 승급 보너스 별 — 최초 1회만 (내려갔다 재승급해도 중복 지급 0) */
@@ -7431,7 +7526,7 @@ function convAfterAnswer(ok){
     const miss = convMissN() + 1;
     saveKey(CONV_HIT_KEY, '0');
     if(miss >= CONV_MISS_DOWN && curIdx > 0){
-      const nl = CONV_LEVELS[curIdx - 1];
+      const nl = clvls[curIdx - 1];
       switchTo(nl); saveKey(CONV_MISS_KEY, '0');
       toast('조금 편한 대화로 워밍업해요 ♪ ' + nl.emoji + ' ' + nl.name + ' 단계', 2600);
       return { type:'down', lv:nl };
@@ -7453,7 +7548,7 @@ function renderConvPlay(){
   const q = Conv.qs[Conv.idx], lv = Conv.lv, it = q.it;
   const speakBtn = engSpeechOK() ? '<button type="button" class="conv-listen" id="convListen" aria-label="상대방 말 듣기">🔊 듣기</button>' : '';
   b.innerHTML = '<div class="eng-card conv-card" id="convCard">'
-    + '<div class="eng-top"><span class="eng-prog">' + (Conv.idx + 1) + ' / ' + CONV_QN + '</span><span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · 상황 대화</span>'
+    + '<div class="eng-top"><span class="eng-prog">' + (Conv.idx + 1) + ' / ' + CONV_QN + '</span>' + (engTrackIsHs() ? '<span class="track-badge sm">🎓 고등·수능</span>' : '') + '<span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · 상황 대화</span>'
     + (lv.id === 'hard' ? '<span class="eng-streak-chip top" aria-label="최고 단계 도전 중">🔥 최고 단계</span>' : '<span class="eng-streak-chip" aria-label="연속 정답 ' + Math.min(CONV_HIT_UP, convHitN()) + '/' + CONV_HIT_UP + '">🔥 ' + Math.min(CONV_HIT_UP, convHitN()) + '/' + CONV_HIT_UP + '</span>')
     + '<span class="eng-right">맞힌 수 ' + Conv.correct + '</span></div>'
     + '<span class="conv-sit"><span aria-hidden="true">' + it.emoji + '</span>' + it.tag + '</span>'
@@ -7573,15 +7668,26 @@ const SPEAK_LEVELS = [
   { id:'mid',  name:'성장', emoji:'⭐', star:2, bonusStar:20, exp:45, desc:'학교·시간·날씨·음식·장소 문장', max:40, items: speakParse(SPEAK_RAW.mid) },
   { id:'hard', name:'도전', emoji:'🔥', star:2, bonusStar:20, exp:60, desc:'생각·계획·부탁·여행 긴 문장', max:40, items: speakParse(SPEAK_RAW.hard) },
 ];
+const HS_SENTENCES = {
+  easy: 'Reading books helps me understand other people.|책을 읽는 것은 다른 사람들을 이해하도록 도와줘.^I want to become a scientist who studies the ocean.|나는 바다를 연구하는 과학자가 되고 싶어.^This is the school where my father studied.|이곳은 우리 아버지가 공부하셨던 학교야.^The book that I borrowed yesterday is very interesting.|내가 어제 빌린 그 책은 아주 흥미로워.^If it rains tomorrow, we will stay at home.|내일 비가 오면 우리는 집에 있을 거야.^She is taller than any other student in her class.|그녀는 반에서 어느 학생보다도 키가 커.^I have never been to another country before.|나는 전에 다른 나라에 가 본 적이 없어.^It is important to listen to different opinions.|서로 다른 의견을 듣는 것은 중요해.^My teacher encouraged me to join the debate club.|선생님은 내가 토론 동아리에 가입하도록 격려하셨어.^The more you practice, the better you will become.|연습할수록 더 잘하게 될 거야.^I am looking forward to meeting my new classmates.|나는 새 반 친구들을 만나기를 기대하고 있어.^He decided to give up watching television this year.|그는 올해 텔레비전 시청을 그만두기로 결정했어.^There are many ways to solve this math problem.|이 수학 문제를 푸는 방법은 많이 있어.^The museum was built more than two hundred years ago.|그 박물관은 200년도 더 전에 지어졌어.^I would like to know how this machine works.|나는 이 기계가 어떻게 작동하는지 알고 싶어.^Although the test was difficult, I did my best.|시험이 어려웠지만 나는 최선을 다했어.^One of my friends is studying abroad this year.|내 친구들 중 한 명은 올해 유학하고 있어.^We should save water because it is limited.|물은 한정되어 있기 때문에 우리는 물을 아껴야 해.^This is the reason why I chose this topic.|이것이 내가 이 주제를 선택한 이유야.^Thank you for helping me with my report.|내 보고서를 도와줘서 고마워.',
+  mid: 'Having finished my homework, I went out for a walk.|숙제를 끝내고 나서 나는 산책하러 나갔어.^The students chosen for the contest will practice every day.|대회에 뽑힌 학생들은 매일 연습할 거야.^Not knowing the answer, he remained silent.|답을 몰랐기 때문에 그는 침묵을 지켰어.^The bridge, which was built in 1990, is being repaired now.|1990년에 지어진 그 다리는 지금 보수되고 있어.^I wish I had more time to prepare for the presentation.|발표를 준비할 시간이 더 있으면 좋겠어.^The more carefully you check your answers, the fewer mistakes you make.|답을 더 신중하게 확인할수록 실수는 줄어들어.^It was such a moving speech that everyone stood up and clapped.|너무 감동적인 연설이어서 모두가 일어나 박수를 쳤어.^This is the reason why many students choose to study abroad.|이것이 많은 학생이 유학을 선택하는 이유야.^If I were you, I would apologize to her right away.|내가 너라면 그녀에게 바로 사과할 거야.^The letter sent to my teacher was written in English.|선생님께 보낸 편지는 영어로 쓰였어.^He suggested that we should start the project early.|그는 우리가 프로젝트를 일찍 시작하자고 제안했어.^By using public transportation, we can reduce air pollution.|대중교통을 이용함으로써 우리는 대기 오염을 줄일 수 있어.^The problem is that many people ignore small warnings.|문제는 많은 사람이 작은 경고를 무시한다는 것이다.^I have learned a lot from the experiences I had during the trip.|그 여행에서 겪은 경험들로부터 나는 많은 것을 배웠어.^The teacher who inspired me the most was my music teacher.|나에게 가장 큰 영감을 준 선생님은 음악 선생님이었어.^Despite the heavy rain, the festival continued as planned.|폭우에도 불구하고 축제는 계획대로 계속되었어.^It is said that this building was designed by a famous architect.|이 건물은 유명한 건축가가 설계했다고 해.^We were surprised to hear that the team had won the game.|그 팀이 경기에서 이겼다는 소식을 듣고 우리는 놀랐어.^Instead of complaining about the problem, let us find a solution.|문제를 불평하는 대신 해결책을 찾아보자.^The book that you recommended to me was worth reading.|네가 내게 추천한 그 책은 읽을 가치가 있었어.',
+  hard: 'Had it not been for your advice, I would have failed the interview.|네 조언이 없었더라면 나는 면접에서 떨어졌을 거야.^Not only did the company increase its sales, but it also improved its image.|그 회사는 매출을 늘렸을 뿐만 아니라 이미지도 개선했어.^What matters most is not how fast we work, but how carefully we think.|가장 중요한 것은 우리가 얼마나 빨리 일하는가가 아니라 얼마나 신중하게 생각하는가이다.^The research, conducted over ten years, revealed a surprising pattern.|10년에 걸쳐 수행된 그 연구는 놀라운 패턴을 밝혀냈어.^So rapidly did technology develop that laws could not keep up.|기술이 너무 빠르게 발전해서 법률이 따라가지 못했어.^Given that the evidence is limited, we should avoid hasty conclusions.|증거가 제한적이라는 점을 고려하면 우리는 성급한 결론을 피해야 해.^Those who are willing to learn from failure are more likely to succeed.|실패로부터 배우려는 의지가 있는 사람들은 성공할 가능성이 더 높아.^This is the very book that shaped my view of human nature.|이것이 바로 내 인간관을 형성한 그 책이야.^The more we depend on technology, the less we may remember ourselves.|기술에 더 의존할수록 우리는 스스로를 덜 기억하게 될지도 몰라.^Faced with a difficult choice, she decided to follow her principles.|어려운 선택에 직면하여 그녀는 자신의 원칙을 따르기로 했어.^It is not what you say but how you say it that matters in a debate.|토론에서 중요한 것은 무엇을 말하느냐가 아니라 어떻게 말하느냐이다.^Had we known the risk in advance, we would have prepared differently.|우리가 위험을 미리 알았더라면 다르게 준비했을 거야.^No sooner had the announcement been made than the crowd began to cheer.|발표가 나오자마자 군중은 환호하기 시작했어.^While the benefits of the policy are clear, its costs must also be considered.|그 정책의 이점은 분명하지만 비용도 함께 고려되어야 해.^The extent to which media influence public opinion is still debated.|매체가 여론에 영향을 미치는 정도는 여전히 논쟁 중이야.^Having been warned about the weather, the hikers packed extra clothes.|날씨에 대해 주의를 받았기 때문에 등산객들은 여분의 옷을 챙겼어.^What struck me most was the courage with which she admitted her mistake.|나를 가장 감동시킨 것은 그녀가 자신의 실수를 인정한 용기였어.^Rather than blaming others, we should ask what we can change ourselves.|남을 탓하기보다는 우리 스스로 무엇을 바꿀 수 있는지 물어야 해.^The dilemma is whether to protect privacy or to prevent crime.|딜레마는 프라이버시를 보호할지 범죄를 예방할지이다.^Only when we understand the cause can we find a lasting solution.|원인을 이해할 때에만 우리는 지속적인 해결책을 찾을 수 있어.'
+};
+const HS_SPEAK_LEVELS = [
+  { id:'easy', name:'고1 기초', emoji:'🌱', star:2, bonusStar:20, exp:30, desc:'관계사·비교급·기본 구문 20문장', max:40, items: speakParse(HS_SENTENCES.easy) },
+  { id:'mid',  name:'고2 핵심', emoji:'⭐', star:2, bonusStar:20, exp:45, desc:'분사구문·가정법·수동태 핵심 구문 20문장', max:40, items: speakParse(HS_SENTENCES.mid) },
+  { id:'hard', name:'수능 킬러', emoji:'🔥', star:2, bonusStar:20, exp:60, desc:'도치·가정법 과거완료·복합 구문 20문장', max:40, items: speakParse(HS_SENTENCES.hard) },
+];
+function speakLevels(){ return engTrackIsHs() ? HS_SPEAK_LEVELS : SPEAK_LEVELS; }
 const SPEAK_QN = 10;
 const SPEAK_STAR_PER = 2, SPEAK_BONUS_STAR = 20, SPEAK_MAX_STAR = 40;
 const SPEAK_TIER_KEY = 'mm.speakTier';
 const SPEAK_AUTO_RATE = 0.82, SPEAK_MANUAL_RATE = 0.78;
 const SPEAK_MATCH_GOOD = 0.65;    /* 단어 일치율 ≥ 65% → "🌟 정말 잘 말했어!" (낮아도 실패 아님! 💛 좋은 시도야!) */
 const SPEAK_REC_TIMEOUT = 6500;   /* 6.5초 동안 아무 말도 안 들리면 따뜻하게 백업 모드로 */
-function speakLevel(id){ for(const l of SPEAK_LEVELS){ if(l.id === id) return l; } return null; }
+function speakLevel(id){ for(const l of speakLevels()){ if(l.id === id) return l; } return null; }
 function speakTierId(){ const t = getKey(SPEAK_TIER_KEY, 'easy'); return speakLevel(t) ? t : 'easy'; }
-function speakTier(){ return speakLevel(speakTierId()) || SPEAK_LEVELS[0]; }
+function speakTier(){ return speakLevel(speakTierId()) || speakLevels()[0]; }
 function speakSetTier(id){ if(!speakLevel(id)) return; saveKey(SPEAK_TIER_KEY, id); }
 function speakTodayN(){ return Math.max(0, intVal(getKey('mm.dailySpeak.' + todayKey(), '0'), 0)); }
 function speakBumpToday(n){ saveKey('mm.dailySpeak.' + todayKey(), String(speakTodayN() + n)); }
@@ -7767,7 +7873,7 @@ function speakNext(){
   renderSpeakPlay();
 }
 function speakStart(lvId){
-  const lv = speakLevel(lvId || speakTierId()) || SPEAK_LEVELS[0];
+  const lv = speakLevel(lvId || speakTierId()) || speakLevels()[0];
   speakStopRec();
   if(engSpeechOK()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   Speak.lv = lv; Speak.startLv = lv;
@@ -7805,10 +7911,11 @@ function speakRenderTodayChip(){
 }
 function renderSpeakPick(){
   const b = $('#speakBody'); if(!b) return;
-  const total = SPEAK_LEVELS.reduce((a, l) => a + l.items.length, 0);
+  const slvls = speakLevels();
+  const total = slvls.reduce((a, l) => a + l.items.length, 0);
   const hasLast = getKey(SPEAK_TIER_KEY, '') !== '';
   const last = speakTierId();
-  const lvs = SPEAK_LEVELS.map(l =>
+  const lvs = slvls.map(l =>
     '<button type="button" class="eng-lv-btn el-' + l.id + ' spk-lv-btn" data-lv="' + l.id + '" aria-label="' + l.emoji + ' ' + l.name + ' ' + l.items.length + '문장으로 시작 · 완주 EXP +' + l.exp + '">'
     + '<span class="elv-emoji" aria-hidden="true">' + l.emoji + '</span>'
     + '<span class="elv-tx"><b>' + l.name + (hasLast && l.id === last ? ' <i class="spk-lv-last">지난번</i>' : '') + '</b><small>' + l.desc + '</small>'
@@ -7816,7 +7923,7 @@ function renderSpeakPick(){
     + '<span class="elv-go" aria-hidden="true">›</span></button>').join('');
   b.innerHTML = '<div class="eng-unified">'
     + '<div class="eng-u-card t-speak">'
-    +   '<div class="eng-u-top"><span class="eng-tier-badge">🗣️ 문장 따라 말하기</span><span class="eng-u-label">듣고 따라 말해요</span></div>'
+    +   '<div class="eng-u-top"><span class="eng-tier-badge">🗣️ 문장 따라 말하기</span><span class="eng-u-label">듣고 따라 말해요</span>' + (engTrackIsHs() ? '<span class="track-badge">🎓 고등·수능</span>' : '') + '</div>'
     +   '<div class="eng-u-rule">말해 보면 <b>⭐+' + SPEAK_STAR_PER + '</b> · 10문장 완주 <b>⭐+' + SPEAK_BONUS_STAR + '</b> <span>(만점 ⭐' + SPEAK_MAX_STAR + '!)</span></div>'
     +   '<div class="eng-u-rew">'
     +     '<span class="eu-chip x">완주 EXP <b>✨+30 / +45 / +60</b></span>'
@@ -7878,7 +7985,7 @@ function renderSpeakPlay(){
   const b = $('#speakBody'); if(!b || !Speak.lv || Speak.phase !== 'play') return;
   const it = Speak.qs[Speak.idx], lv = Speak.lv; if(!it) return;
   b.innerHTML = '<div class="eng-card spk-card" id="speakCard">'
-    + '<div class="eng-top"><span class="eng-prog">' + (Speak.idx + 1) + ' / ' + SPEAK_QN + '</span><span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · 따라 말하기</span><span class="eng-right" id="spkCount">말한 문장 ' + Speak.attempted + '</span></div>'
+    + '<div class="eng-top"><span class="eng-prog">' + (Speak.idx + 1) + ' / ' + SPEAK_QN + '</span>' + (engTrackIsHs() ? '<span class="track-badge sm">🎓 고등·수능</span>' : '') + '<span class="eng-mode">' + lv.emoji + ' ' + lv.name + ' · 따라 말하기</span><span class="eng-right" id="spkCount">말한 문장 ' + Speak.attempted + '</span></div>'
     + '<div class="spk-box"><span class="spk-en" id="spkEn">' + it.en + '</span><span class="spk-ko" id="spkKo">' + it.ko + '</span></div>'
     + '<div class="spk-tools">'
     +   '<button type="button" class="eng-listen spk-listen" id="spkListen" aria-label="문장 듣기">🔊 듣기</button>'
@@ -7900,7 +8007,7 @@ function renderSpeakPlay(){
 function speakFinish(){
   Speak.phase = 'done';
   speakStopRec();
-  const lv = Speak.startLv || Speak.lv || SPEAK_LEVELS[0];
+  const lv = Speak.startLv || Speak.lv || speakLevels()[0];
   const bonusStar = lv.bonusStar, exp = lv.exp;
   Speak.lastStars += bonusStar;
   addCoins(bonusStar);
@@ -9062,6 +9169,7 @@ function renderMgHub(){
     if(td) td.textContent = done ? '완료 ✓' : ('오늘 ' + n + '/3');
   }
   const gd = $('#mgDoneGuide'); if(gd) gd.hidden = !anyDone;
+  renderTrackUI();
 }
 
 /* =====================================================================
@@ -9214,6 +9322,7 @@ function renderSettings(){
   if(pw) pw.hidden = !petUnlocked();
   if(pnIn && petUnlocked()) pnIn.value = getKey('mm.pet.name', '');
   renderProfile();   /* R16: 설정으로 옮긴 '우리 친구 소개' 값 갱신 */
+  renderTrackUI();
   renderSoundUI();
   if(typeof renderInstallUI === 'function') renderInstallUI();
   if(typeof renderEvoSettings === 'function') renderEvoSettings();
@@ -10697,17 +10806,19 @@ function closeLockCard(){ const lb = $('#lockBack'); if(lb){ lb.hidden = true; l
 /* ---------- 설명서 (다시 보기) ---------- */
 function manualHTML(){
   const decoN = DECO.length, houseN = HOUSE_ORDER.length, petN = Object.keys(PET_KINDS).length;
-  const totalWords = ENG_LEVELS.reduce((a, l) => a + l.words.length, 0);
-  const totalConv = CONV_LEVELS.reduce((a, l) => a + l.items.length, 0);
-  const convN = CONV_LEVELS.map(l => l.name + ' ' + l.items.length).join(' · ');
-  const totalSpeak = SPEAK_LEVELS.reduce((a, l) => a + l.items.length, 0);
-  const speakN = SPEAK_LEVELS.map(l => l.name + ' ' + l.items.length).join(' · ');
-  const engChips = ENG_LEVELS.map((l, i) => '<span class="e' + i + '">' + l.emoji + ' ' + l.name + ' ' + l.words.length + ' · ✨+' + l.exp + ' EXP</span>').join('');
+  const mLvls = engLevels(), mCvls = convLevels(), mSpvls = speakLevels();
+  const totalWords = mLvls.reduce((a, l) => a + l.words.length, 0);
+  const engN = mLvls.map(l => l.name + ' ' + l.words.length).join(' · ');
+  const totalConv = mCvls.reduce((a, l) => a + l.items.length, 0);
+  const convN = mCvls.map(l => l.name + ' ' + l.items.length).join(' · ');
+  const totalSpeak = mSpvls.reduce((a, l) => a + l.items.length, 0);
+  const speakN = mSpvls.map(l => l.name + ' ' + l.items.length).join(' · ');
+  const engChips = mLvls.map((l, i) => '<span class="e' + i + '">' + l.emoji + ' ' + l.name + ' ' + l.words.length + ' · ✨+' + l.exp + ' EXP</span>').join('');
   const games = [
     { e:'🎹', n:'별모으기 피아노', d:'동요 6곡 + <b>매번 새로 만드는 랜덤 오르골 곡!</b> 별 타일을 리듬에 맞춰 톡톡 ♪', tag:'하루 3회', free:false },
     { e:'🏃‍♀️', n:'구름 런', d:'화면 톡 → <b>2단 점프!</b> 하트 3개로 <b>300m</b> 달리기', tag:'하루 3회', free:false },
     { e:'💣', n:'폭탄 피하기', d:'◀ ▶·드래그로 움직여 <b>목숨 1개</b>로 <b>20초</b> 피하기!', tag:'하루 3회', free:false },
-    { e:'🔤', n:'영어단어 퀴즈', d:'총 <b>' + totalWords.toLocaleString('en-US') + '단어!</b> (입문 500 · 성장 500 · 도전 500) · 1세트 <b>30문제</b><br>하나로 시작! 정답 <b>⭐+2</b> · 완주 <b>⭐+40</b> (만점 <b>⭐100!</b>) · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
+    { e:'🔤', n:'영어단어 퀴즈', d:'총 <b>' + totalWords.toLocaleString('en-US') + '단어!</b> (' + engN + ') · 1세트 <b>30문제</b><br>하나로 시작! 정답 <b>⭐+2</b> · 완주 <b>⭐+40</b> (만점 <b>⭐100!</b>) · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
     { e:'💬', n:'상황 대화 고르기', d:'친구 말풍선에 <b>알맞은 영어 대답</b> 고르기! 총 <b>' + totalConv + '대화!</b> (' + convN + ') · 1세트 <b>20문제</b><br>정답 <b>⭐+2</b> · 완주 <b>⭐+30</b> (만점 <b>⭐70!</b>) · 완주 EXP <b>40 / 60 / 80</b> · 잘 풀면 자동으로 단계 UP!', tag:'무한 ♾', free:true },
     { e:'🗣️', n:'문장 따라 말하기', d:'🔊 듣고 <b>🎤 따라 말하기</b>! 총 <b>' + totalSpeak + '문장!</b> (' + speakN + ') · 1게임 <b>10문장</b><br>말해 보면 <b>⭐+2</b> · 10문장 완주 <b>⭐+20</b> (만점 <b>⭐40!</b>) · 완주 EXP <b>30 / 45 / 60</b> · 발음이 완벽하지 않아도 괜찮아요! (마이크가 안 되면 <b>읽었어요 ✓</b> 백업 모드)', tag:'무한 ♾', free:true },
   ];
@@ -10732,7 +10843,7 @@ function manualHTML(){
         + '<span class="m2-gt"><b>' + g.n + '</b><small>' + g.d + '</small></span>'
         + '<span class="m2-tag' + (g.free ? ' free' : '') + '">' + g.tag + '</span></div>').join('')
     +   '<div class="m2-engrow">' + engChips + '</div>'
-    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>하나로 시작!</b> 잘 풀면(연속 5정답) 자동으로 단계가 올라가고(EXP UP!), 3번 틀리면 한 단계 내려서 워밍업 ♪ 승급 보너스 ⭐+20 / +50 (최초 1회) · 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 자동 발음 ON/OFF 토글로 새 단어를 저절로 들을 수 있어요.<br>💬 <b>상황 대화 고르기</b>는 총 <b>' + totalConv + '대화</b>(' + convN + ') · 1세트 20문제 · 정답 ⭐+2 · 완주 ⭐+30(만점 ⭐70) · 완주 EXP 40/60/80 · 연속 5정답 승급(보너스 ⭐+20 / +50 최초 1회) · 3연속 오답 완화 · <b>힌트 보기</b> 버튼 · 🔊 자동 발음은 상대방 대사 → 정답 대사 순서로 읽어 줘요.<br>🗣️ <b>문장 따라 말하기</b>는 총 <b>' + totalSpeak + '문장</b>(' + speakN + ') · 1게임 <b>10문장</b> · 말해 보면 ⭐+2 · 10문장 완주 ⭐+20(만점 ⭐40) · 완주 EXP 30/45/60 · 🌟 정말 잘 말했어! / 💛 아주 좋은 시도야! / 👏 멋지게 읽었어! 칭찬 배지로 부드럽게 통과! 마이크가 안 되면 🔊 듣고 소리 내어 읽은 뒤 <b>읽었어요 ✓</b> 백업 모드.</div>'
+    +   '<div class="m2-tip">🔤 영어단어 퀴즈는 <b>하나로 시작!</b> 잘 풀면(연속 5정답) 자동으로 단계가 올라가고(EXP UP!), 3번 틀리면 한 단계 내려서 워밍업 ♪ 승급 보너스 ⭐+20 / +50 (최초 1회) · 정답을 맞히면 <b>별이 바로</b> 쌓여서 중간에 나가도 그대로 남아요. 🔊 자동 발음 ON/OFF 토글로 새 단어를 저절로 들을 수 있어요.<br>💬 <b>상황 대화 고르기</b>는 총 <b>' + totalConv + '대화</b>(' + convN + ') · 1세트 20문제 · 정답 ⭐+2 · 완주 ⭐+30(만점 ⭐70) · 완주 EXP 40/60/80 · 연속 5정답 승급(보너스 ⭐+20 / +50 최초 1회) · 3연속 오답 완화 · <b>힌트 보기</b> 버튼 · 🔊 자동 발음은 상대방 대사 → 정답 대사 순서로 읽어 줘요.<br>🗣️ <b>문장 따라 말하기</b>는 총 <b>' + totalSpeak + '문장</b>(' + speakN + ') · 1게임 <b>10문장</b> · 말해 보면 ⭐+2 · 10문장 완주 ⭐+20(만점 ⭐40) · 완주 EXP 30/45/60 · 🌟 정말 잘 말했어! / 💛 아주 좋은 시도야! / 👏 멋지게 읽었어! 칭찬 배지로 부드럽게 통과! 마이크가 안 되면 🔊 듣고 소리 내어 읽은 뒤 <b>읽었어요 ✓</b> 백업 모드.<br>🎓 <b>영어 학습 트랙</b>: ⚙️ 설정이나 미니게임 허브의 <b>초등 기초 | 고등·수능</b> 토글로 바꿔요! 별·레벨·미션·꾸미기는 그대로 공유되고 영어 콘텐츠만 바뀌어요.</div>'
     + '</div>'
 
     /* 3) 일일미션 2탭 */
@@ -11778,6 +11889,7 @@ function init(){
   const mgDoneBtn = $('#mgDoneGuide'); if(mgDoneBtn) mgDoneBtn.addEventListener('click', () => { sfx('tap'); mgShow('eng'); });
   const engBackBtn = $('#engBack'); if(engBackBtn) engBackBtn.addEventListener('click', () => { sfx('tap'); mgShow('hub'); });
   const engAutoBtn = $('#engAutoBtn'); if(engAutoBtn) engAutoBtn.addEventListener('click', engToggleAuto);
+  $$('#hubTrackPill .tp-btn, #setTrackSeg .tsg').forEach(b => b.addEventListener('click', () => { sfx('tap'); const changed = engSetTrack(b.dataset.track); if(changed){ const tw = engTrackTotalWords(), tc = convLevels().reduce((a, l) => a + l.items.length, 0), ts = speakLevels().reduce((a, l) => a + l.items.length, 0); toast((engTrackIsHs() ? '🎓 고등·수능' : '🌱 초등 기초') + ' 영어로 바뀌었어! 🔤 ' + tw + '단어 · 💬 ' + tc + '대화 · 🗣️ ' + ts + '문장 ♥', 2600); } }));
   const setEvoTg = $('#setEvoToggle'); if(setEvoTg) setEvoTg.addEventListener('click', toggleEvoView);
   bombBind();
   const mgBackBtn = $('#mgBack'); if(mgBackBtn) mgBackBtn.addEventListener('click', () => { sfx('tap'); mgShow('hub'); });
@@ -12030,6 +12142,7 @@ window.MM = {
   cap: { towerUsed: towerUsedToday, towerLeft: towerCapLeft, jumpUsed: jumpUsedToday, jumpLeft: jumpCapLeft, towerHeld: towerHeld, jumpLv: jumpLvOf, grantHeld: grantHeldLevels },
   exp: { get: expOf, needFor: expNeededForLevel, need: () => expNeededForLevel(friendLv(state.current)), lv: expLvOf, add: expReward, addExp: addExp, settle: expSettle, settleAll: expSettleAll, starUsed: starExpUsedToday, starLeft: starExpLeft, jumpUsedN: jumpRewardsToday, jumpLeftN: jumpRewardsLeft, consts: { starDaily: STAR_DAILY_EXP, starBase: STAR_EXP_BASE, jumpStars: JUMP_STARS, jumpExp: JUMP_EXP, jumpDailyN: JUMP_DAILY_N, jumpStarCoef: JUMP_STAR_COEF, levelupStars: LEVELUP_STARS, lightStep: LIGHT_LV_STEP, lightStars: LIGHT_LV_STARS } },
   mgShow: mgShow, renderMgHub: renderMgHub,
+  track: { key: ENG_TRACK_KEY, get: engTrackId, set: engSetTrack, isHs: engTrackIsHs, name: engTrackName, totalWords: engTrackTotalWords },
   mission: {
     tab: () => missionTab, setTab: t => { missionTab = (t === 'mini') ? 'mini' : 'care'; renderTowerMap(); },
     careDone: careMissDone, careCount: careMissCount, careAll: careMissAllDone, careClaimed: careClaimDone,
@@ -12085,9 +12198,9 @@ window.MM = {
     pop: (f, stage) => { const p = evoPopObj(f, stage); showLevelPop(p.title, p.lines, p.ids, p.friend, p.go, p.evo); },
   },
   eng: {
-    levels: ENG_LEVELS.map(l => ({ id:l.id, name:l.name, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, n:l.words.length })),
-    words: () => ENG_LEVELS.map(l => ({ id:l.id, n:l.words.length })),
-    all: () => ENG_LEVELS.map(l => ({ id:l.id, words:l.words })),
+    levels: () => engLevels().map(l => ({ id:l.id, name:l.name, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, n:l.words.length })),
+    words: () => engLevels().map(l => ({ id:l.id, n:l.words.length })),
+    all: () => engLevels().map(l => ({ id:l.id, words:l.words })),
     recent: () => ({ easy:engRecent.easy.slice(), mid:engRecent.mid.slice(), hard:engRecent.hard.slice() }),
     recentMax: ENG_RECENT_MAX,
     overlap: (a, b) => engMeaningOverlap(a, b),
@@ -12096,13 +12209,14 @@ window.MM = {
     state: () => ({ phase:Eng.phase, lv:Eng.lv ? Eng.lv.id : null, idx:Eng.idx, correct:Eng.correct, locked:Eng.locked, lastStars:Eng.lastStars, lastExp:Eng.lastExp, review:Eng.review, total:Eng.total, startLv:Eng.startLv ? Eng.startLv.id : null, promoUsed:Eng.promoUsed, q: (Eng.lv && Eng.qs[Eng.idx]) ? { word:Eng.qs[Eng.idx].w, mode:Eng.qs[Eng.idx].mode, ans:Eng.qs[Eng.idx].ans, opts:Eng.qs[Eng.idx].opts, lvId:Eng.qs[Eng.idx].lvId || (Eng.lv.id) } : null, qn:ENG_QN }),
     today: engTodayN, speechOK: engSpeechOK,
     auto: { on: engAutoOn, toggle: engToggleAuto, set: v => { saveKey(ENG_AUTO_KEY, v ? '1' : '0'); engSyncAutoUI(); }, key: ENG_AUTO_KEY, rate: ENG_AUTO_RATE, log: () => ENG_SPEAK_LOG.slice(), sync: engSyncAutoUI },
-    tier: { get: engTierId, set: engSetTier, hit: engHitN, miss: engMissN, hitUp: ENG_HIT_UP, missDown: ENG_MISS_DOWN, key: ENG_TIER_KEY, levels: () => ENG_LEVELS.map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, promoStar:l.promoStar, n:l.words.length })), promoGot: id => getKey(ENG_PROMO_KEY + id, '') === '1', starPer: ENG_STAR_PER, bonusStar: ENG_BONUS_STAR, maxStar: ENG_MAX_STAR },
+    tier: { get: engTierId, set: engSetTier, hit: engHitN, miss: engMissN, hitUp: ENG_HIT_UP, missDown: ENG_MISS_DOWN, key: ENG_TIER_KEY, levels: () => engLevels().map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, promoStar:l.promoStar, n:l.words.length })), promoGot: id => getKey(ENG_PROMO_KEY + id, '') === '1', starPer: ENG_STAR_PER, bonusStar: ENG_BONUS_STAR, maxStar: ENG_MAX_STAR },
     wrong: { key: ENG_WRONG_KEY, max: ENG_WRONG_MAX, list: () => engWrongList().slice(), entries: () => engWrongEntries().map(e => e.lvId + ':' + e.w[0]), add: engWrongAdd, remove: engWrongRemove },
     startReview: engStartReview, pos: w => engPosOf(w),
+    track: { key: ENG_TRACK_KEY, get: engTrackId, set: engSetTrack, isHs: engTrackIsHs, name: engTrackName, totalWords: engTrackTotalWords },
   },
   conv: {
-    levels: () => CONV_LEVELS.map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, promoStar:l.promoStar, n:l.items.length })),
-    all: () => CONV_LEVELS.map(l => ({ id:l.id, items:l.items.map(it => ({ emoji:it.emoji, tag:it.tag, line:it.line, hint:it.hint, ans:it.ans, ko:it.ko, wrongs:it.wrongs.slice() })) })),
+    levels: () => convLevels().map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, promoStar:l.promoStar, n:l.items.length })),
+    all: () => convLevels().map(l => ({ id:l.id, items:l.items.map(it => ({ emoji:it.emoji, tag:it.tag, line:it.line, hint:it.hint, ans:it.ans, ko:it.ko, wrongs:it.wrongs.slice() })) })),
     overlap: (a, b) => convMeaningOverlap(a, b),
     tokens: t => convTokens(t),
     qn: CONV_QN,
@@ -12117,9 +12231,9 @@ window.MM = {
     tier: { get: convTierId, set: convSetTier, hit: convHitN, miss: convMissN, hitUp: CONV_HIT_UP, missDown: CONV_MISS_DOWN, key: CONV_TIER_KEY, promoGot: id => getKey(CONV_PROMO_KEY + id, '') === '1', starPer: CONV_STAR_PER, bonusStar: CONV_BONUS_STAR, maxStar: CONV_MAX_STAR },
   },
   speak: {
-    levels: () => SPEAK_LEVELS.map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, n:l.items.length, desc:l.desc })),
-    all: () => SPEAK_LEVELS.map(l => ({ id:l.id, items:l.items.map(it => ({ en:it.en, ko:it.ko })) })),
-    total: () => SPEAK_LEVELS.reduce((a, l) => a + l.items.length, 0),
+    levels: () => speakLevels().map(l => ({ id:l.id, name:l.name, emoji:l.emoji, star:l.star, bonusStar:l.bonusStar, exp:l.exp, max:l.max, n:l.items.length, desc:l.desc })),
+    all: () => speakLevels().map(l => ({ id:l.id, items:l.items.map(it => ({ en:it.en, ko:it.ko })) })),
+    total: () => speakLevels().reduce((a, l) => a + l.items.length, 0),
     qn: SPEAK_QN, starPer: SPEAK_STAR_PER, bonusStar: SPEAK_BONUS_STAR, maxStar: SPEAK_MAX_STAR,
     match: (t, h) => speakMatchRate(t, h),
     matchGood: SPEAK_MATCH_GOOD, timeout: SPEAK_REC_TIMEOUT,
